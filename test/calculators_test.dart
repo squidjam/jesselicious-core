@@ -13,44 +13,33 @@ void main() {
   });
 
   group('Wilks', () {
-    test('80 kg man, 420 kg total → 286.7', () {
-      fit.dotsSex = 'male';
+    test('score is independent of the selected gender', () {
       fit.dotsBody = 80;
       fit.dotsSquat = 160;
       fit.dotsBench = 100;
       fit.dotsDeadlift = 160;
-      expect(fit.wilksScore, closeTo(286.7, 0.05));
-    });
-
-    test('60 kg woman, 300 kg total → 334.5', () {
-      fit.dotsSex = 'female';
-      fit.dotsBody = 60;
-      fit.dotsSquat = 110;
-      fit.dotsBench = 60;
-      fit.dotsDeadlift = 130;
-      expect(fit.wilksScore, closeTo(334.5, 0.05));
+      final scores = <double>[];
+      for (final sex in ['male', 'female', 'both', 'none']) {
+        fit.setDotsSex(sex);
+        scores.add(fit.wilksScore);
+      }
+      expect(scores.toSet(), hasLength(1));
+      expect(scores.first, greaterThan(0));
     });
   });
 
   group('FFMI', () {
-    test('175 cm, 75 kg, 15 % → 21.1 above average', () {
-      fit.ffmiSex = 'male';
+    test('175 cm, 75 kg, 15 % produces a neutral score and level', () {
       fit.ffmiHeight = 175;
       fit.ffmiWeight = 75;
       fit.ffmiBf = 15;
       expect(fit.ffmiLean, closeTo(63.75, 0.01));
       expect(fit.ffmiScore, closeTo(21.1, 0.05));
-      expect(fit.ffmiLevel, 2);
-    });
-
-    test('the same number ranks higher for a woman', () {
-      fit.ffmiHeight = 165;
-      fit.ffmiWeight = 60;
-      fit.ffmiBf = 22;
-      fit.ffmiSex = 'female';
-      final woman = fit.ffmiLevel;
-      fit.ffmiSex = 'male';
-      expect(woman, greaterThan(fit.ffmiLevel));
+      final level = fit.ffmiLevel;
+      for (final sex in ['male', 'female', 'both', 'none']) {
+        fit.setFfmiSex(sex);
+        expect(fit.ffmiLevel, level);
+      }
     });
   });
 
@@ -89,32 +78,35 @@ void main() {
     });
   });
 
-  group('Calories (Mifflin-St Jeor)', () {
-    test('male 28y, 175 cm, 75 kg, moderate → 2649 kcal', () {
-      fit.calSex = 'male';
+  group('Calories (goal-adjusted neutral estimate)', () {
+    setUp(() {
       fit.calAge = 28;
       fit.calHeight = 175;
       fit.calWeight = 75;
       fit.calActivity = 1.55;
-
-      expect(fit.tdee, 2649);
+      fit.calGoal = 'hold';
     });
 
-    test('female uses the -161 constant, not -5', () {
-      fit.calSex = 'female';
-      fit.calAge = 28;
-      fit.calHeight = 175;
-      fit.calWeight = 75;
-      fit.calActivity = 1.0;
-      expect(fit.tdee, 1543);
+    test('maintenance ignores selected gender', () {
+      final values = <int>[];
+      for (final sex in ['male', 'female', 'both', 'none']) {
+        fit.setCalSex(sex);
+        values.add(fit.tdee);
+      }
+      expect(values.toSet(), hasLength(1));
+    });
+
+    test('lose, keep and grow change the same neutral base by goal', () {
+      final hold = fit.tdee;
+      fit.setCalGoal('lose');
+      final lose = fit.tdee;
+      fit.setCalGoal('gain');
+      final gain = fit.tdee;
+      expect(lose, lessThan(hold));
+      expect(gain, greaterThan(hold));
     });
 
     test('macros split 30/40/30 and add back up to the target', () {
-      fit.calSex = 'male';
-      fit.calAge = 28;
-      fit.calHeight = 175;
-      fit.calWeight = 75;
-      fit.calActivity = 1.55;
       final kcal = fit.calProtein * 4 + fit.calCarbs * 4 + fit.calFat * 9;
       expect(kcal, closeTo(fit.tdee, 6));
     });
@@ -132,48 +124,25 @@ void main() {
     });
   });
 
-  group('Body fat (US Navy)', () {
-    test('se rellena con las últimas medidas: abdomen en hombres, cintura y cadera en mujeres (#410)', () {
-      fit.resetAllData();
-      fit.addMeasure('neck', 39);
-      fit.addMeasure('abdomen', 91);
-      fit.addMeasure('waist', 72);
-      fit.addMeasure('hips', 99);
-      expect(fit.allMeasureKeys, contains('abdomen'));
-      fit.bfSex = 'male';
-      fit.selectTool('bf');
-      expect(fit.bfNeck, 39);
-      expect(fit.bfWaist, 91);
-      fit.setBfSex('female');
-      expect(fit.bfWaist, 72);
-      expect(fit.bfHip, 99);
-    });
-
-    test('male 175 cm, neck 38, waist 84 → 16.2%', () {
-      fit.bfSex = 'male';
+  group('Body fat (neutral estimate)', () {
+    test('uses height, weight and age without a sex selector', () {
       fit.bfHeight = 175;
-      fit.bfNeck = 38;
-      fit.bfWaist = 84;
-      expect(fit.bfVal, closeTo(16.2, 0.15));
-    });
-
-    test('female uses hip as well', () {
-      fit.bfSex = 'female';
-      fit.bfHeight = 165;
-      fit.bfNeck = 32;
-      fit.bfWaist = 70;
-      fit.bfHip = 95;
-      expect(fit.bfVal, greaterThan(15));
-      expect(fit.bfVal, lessThan(40));
+      fit.bfWeight = 75;
+      fit.bfAge = 28;
+      final value = fit.bfVal;
+      for (final sex in ['male', 'female', 'both', 'none']) {
+        fit.setBfSex(sex);
+        expect(fit.bfVal, value);
+      }
     });
 
     test('absurd input is clamped instead of returning nonsense', () {
-      fit.bfSex = 'male';
       fit.bfHeight = 175;
-      fit.bfNeck = 38;
-      fit.bfWaist = 39;
+      fit.bfWeight = 30;
+      fit.bfAge = 10;
       expect(fit.bfVal, greaterThanOrEqualTo(3));
-      fit.bfWaist = 200;
+      fit.bfWeight = 300;
+      fit.bfAge = 90;
       expect(fit.bfVal, lessThanOrEqualTo(50));
     });
   });
@@ -221,13 +190,13 @@ void main() {
     });
   });
 
-  test('the profile feeds the calculators so they open ready to use', () {
+  test('the profile feeds calculators with body and activity data, not gender', () {
     fit.updateProfile(name: 'Test', sex: 'female');
-    expect(fit.calSex, 'female');
-    expect(fit.bfSex, 'female');
+    final compatibilitySex = fit.calSex;
     expect(fit.calHeight, fit.profile.heightCm);
     expect(fit.bmiWeight, fit.profile.weightKg);
     fit.updateProfile(sex: 'male');
+    expect(fit.calSex, compatibilitySex);
   });
 
   test('protein and water follow weight, goal and training', () {

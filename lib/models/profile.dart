@@ -53,7 +53,14 @@ class Profile {
       };
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         name: (j['name'] as String?) ?? kDefaultName,
-        sex: (j['sex'] as String?) ?? 'male',
+        sex: switch (j['sex'] as String? ?? 'male') {
+          'neither' => 'none',
+          'other' => 'none',
+          'both' => 'both',
+          'none' => 'none',
+          'female' => 'female',
+          _ => 'male',
+        },
         bodyVariant: j['bodyVariant'] as String?,
         age: (j['age'] as num?)?.toInt() ?? 28,
         heightCm: (j['h'] as num?)?.toDouble() ?? 175,

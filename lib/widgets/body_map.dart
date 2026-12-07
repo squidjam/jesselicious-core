@@ -11,8 +11,25 @@ const double kBodyAspect = bodyViewH / bodyViewW;
 
 BodyArt get currentBody => bodyArtForVariant(fit.profile.bodyVariant);
 
+const double _bodyJoin = 190;
+final Path _lowerBodyRegion = Path()
+  ..addPolygon(const [
+    Offset(70, _bodyJoin), Offset(160, _bodyJoin), Offset(175, 230),
+    Offset(200, 462), Offset(30, 462), Offset(55, 230),
+  ], true)
+  ..addPolygon(const [
+    Offset(366, _bodyJoin), Offset(456, _bodyJoin), Offset(471, 230),
+    Offset(496, 462), Offset(326, 462), Offset(351, 230),
+  ], true);
+final Path _upperBodyRegion = Path.combine(
+  PathOperation.difference,
+  Path()..addRect(const Rect.fromLTRB(-bodyViewW, -bodyViewH, bodyViewW * 2, bodyViewH * 2)),
+  _lowerBodyRegion,
+);
+
 String? muscleAt(Offset p) {
-  final art = currentBody;
+  final body = currentBody;
+  final art = _lowerBodyRegion.contains(p) ? body.lower ?? body : body.upper ?? body;
   for (final id in art.fills.keys) {
     final hits = art.hits[id];
     final probes = (hits != null && hits.isNotEmpty) ? hits : art.fills[id]!;
@@ -24,6 +41,10 @@ String? muscleAt(Offset p) {
 }
 
 void paintBodyBase(Canvas canvas, BodyArt art, Color main, Color lite) {
+  if (art.upper != null && art.lower != null) {
+    _paintBodyHalves(canvas, art, (part) => paintBodyBase(canvas, part, main, lite));
+    return;
+  }
   final paint = Paint()..isAntiAlias = true;
   final cut = art.head.isNotEmpty;
   if (cut) {
@@ -42,6 +63,45 @@ void paintBodyBase(Canvas canvas, BodyArt art, Color main, Color lite) {
       canvas.drawPath(svgPath(d), paint..color = lite);
     }
   }
+}
+
+void _paintBodyHalves(Canvas canvas, BodyArt art, void Function(BodyArt) paint) {
+  canvas.save();
+  canvas.clipPath(_upperBodyRegion);
+  paint(art.upper!);
+  canvas.restore();
+  canvas.save();
+  canvas.clipPath(_lowerBodyRegion);
+  paint(art.lower!);
+  canvas.restore();
+}
+
+void paintBodyMuscles(Canvas canvas, BodyArt art, Color Function(String) color, {String? outline, Color? outlineColor}) {
+  if (art.upper != null && art.lower != null) {
+    _paintBodyHalves(canvas, art,
+        (part) => paintBodyMuscles(canvas, part, color, outline: outline, outlineColor: outlineColor));
+    return;
+  }
+  canvas.save();
+  clipMuscles(canvas, art);
+  final paint = Paint()..isAntiAlias = true;
+  for (final entry in art.fills.entries) {
+    paint.color = color(entry.key);
+    for (final d in entry.value) {
+      canvas.drawPath(svgPath(d), paint);
+    }
+  }
+  if (outline != null && outlineColor != null) {
+    final stroke = Paint()
+      ..color = outlineColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..isAntiAlias = true;
+    for (final d in art.fills[outline] ?? const <String>[]) {
+      canvas.drawPath(svgPath(d), stroke);
+    }
+  }
+  canvas.restore();
 }
 
 final Map<String, Path> _muscleClips = {};
@@ -235,31 +295,8 @@ class BodyPainter extends CustomPainter {
     final bodyMain = quiet ? Color.lerp(gc.bgRaised2, gc.textTertiary, 0.1)! : gc.bgRaised2;
     final bodyLite = Color.lerp(gc.bgRaised2, gc.textTertiary, quiet ? 0.22 : 0.14)!;
 
-    void fill(String d, Color c) =>
-        canvas.drawPath(svgPath(d), Paint()..color = c..style = PaintingStyle.fill..isAntiAlias = true);
-
     paintBodyBase(canvas, art, bodyMain, bodyLite);
-    canvas.save();
-    clipMuscles(canvas, art);
-    for (final entry in art.fills.entries) {
-      final c = color(entry.key);
-      for (final d in entry.value) {
-        fill(d, c);
-      }
-    }
-
-    final id = outline;
-    if (id != null) {
-      final stroke = Paint()
-        ..color = gc.text
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..isAntiAlias = true;
-      for (final d in art.fills[id] ?? const <String>[]) {
-        canvas.drawPath(svgPath(d), stroke);
-      }
-    }
-    canvas.restore();
+    paintBodyMuscles(canvas, art, color, outline: outline, outlineColor: gc.text);
   }
 
   @override

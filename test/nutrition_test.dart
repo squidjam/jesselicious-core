@@ -1221,11 +1221,11 @@ void main() {
     });
 
     test('las metas salen del perfil hasta que pones las tuyas, y viajan en la copia', () {
-      fit.updateProfile(sex: 'female');
-      expect(fit.ironGoal(fit.nutritionGoals), 18);
-      fit.updateProfile(sex: 'male');
-      expect(fit.ironGoal(fit.nutritionGoals), 8);
-      expect(fit.potassiumGoal(fit.nutritionGoals), 3400);
+      for (final sex in ['female', 'male', 'both', 'none']) {
+        fit.updateProfile(sex: sex);
+        expect(fit.ironGoal(fit.nutritionGoals), 13);
+        expect(fit.potassiumGoal(fit.nutritionGoals), 3000);
+      }
       fit.setNutritionGoals(fit.nutritionGoals.copyWith(iron: 12, potassium: 4000));
       final g = NutritionGoals.fromJson(fit.nutritionGoals.toJson());
       expect((g.iron, g.potassium), (12, 4000));

@@ -226,7 +226,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }) {
     if (name != null) profile.name = name.trim();
     if (sex != null) profile.sex = sex;
-    if (bodyVariant != null && const {'a', 'b', 'c'}.contains(bodyVariant)) profile.bodyVariant = bodyVariant;
+    if (bodyVariant != null && const {'a', 'b', 'c', 'd'}.contains(bodyVariant)) profile.bodyVariant = bodyVariant;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
     if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);

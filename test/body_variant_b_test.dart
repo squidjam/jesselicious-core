@@ -8,13 +8,35 @@ void main() {
   test('selected variant drives body art and hit testing', () {
     final old = fit.profile.bodyVariant;
     addTearDown(() => fit.profile.bodyVariant = old);
-    for (final (variant, art) in [('a', bodyVariantA), ('b', bodyVariantB), ('c', bodyVariantC)]) {
+    for (final (variant, art) in [('a', bodyVariantA), ('b', bodyVariantB), ('c', bodyVariantC), ('d', bodyVariantD)]) {
       fit.profile.bodyVariant = variant;
       expect(currentBody, same(art));
     }
     fit.profile.bodyVariant = 'b';
     expect(muscleAt(const Offset(100, 110)), 'chest');
     expect(muscleAt(const Offset(400, 210)), 'glutes');
+  });
+
+  test('hybrid variants use the requested shoulder and hip artwork', () {
+    expect(bodyVariantB.upper, same(bodyVariantC));
+    expect(bodyVariantB.lower, same(bodyVariantA));
+    expect(bodyVariantD.upper, same(bodyVariantA));
+    expect(bodyVariantD.lower, same(bodyVariantC));
+  });
+
+  test('hybrids select shoulder, chest, leg and back muscles', () {
+    final old = fit.profile.bodyVariant;
+    addTearDown(() => fit.profile.bodyVariant = old);
+    for (final variant in ['b', 'd']) {
+      fit.profile.bodyVariant = variant;
+      for (final (point, muscle) in [
+        (const Offset(100, 110), 'chest'),
+        (const Offset(90, 260), 'quads'),
+        (const Offset(400, 210), 'glutes'),
+      ]) {
+        expect(muscleAt(point), muscle, reason: '$variant at $point');
+      }
+    }
   });
 
   test('variant B has valid selectable artwork for both views', () {

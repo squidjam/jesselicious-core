@@ -114,7 +114,6 @@ void main() {
 
     test('the formula keeps working in centimetres whatever is shown', () {
       fit.setUnits('kg');
-      fit.bfSex = 'male';
       fit.bfHeight = 178;
       fit.bfNeck = 38;
       fit.bfWaist = 88;

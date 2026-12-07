@@ -1186,7 +1186,7 @@ class FitState extends FitCore
     final lines = <String>[
       'Jesselicious · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
-      '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
+      '- ${heightLabel(profile.heightCm)} · ${weightLabel(profile.weightKg)} · ${profile.age}',
       '- ${t.planDays(weeklyTarget)}',
       if (sessions.isEmpty) '- ${t.planNoHistory}' else '- ${t.planHistory(recent)}',
       if (records.isNotEmpty) '- ${t.planBestLifts}: ${records.map((r) => '${r.name} ${recordLabel(r)}').join('; ')}',

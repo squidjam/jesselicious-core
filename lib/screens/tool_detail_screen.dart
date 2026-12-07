@@ -143,10 +143,11 @@ class ToolDetailScreen extends StatelessWidget {
       case 'cal':
         return [
           ToolRow(
-            label: t.sexLabel,
+            label: t.proteinGoalLabel,
             control: SegToggle([
-              SegOption(t.male, fit.calSex == 'male', () => fit.setCalSex('male')),
-              SegOption(t.female, fit.calSex == 'female', () => fit.setCalSex('female')),
+              SegOption(t.paceLose, fit.calGoal == 'lose', () => fit.setCalGoal('lose')),
+              SegOption(t.paceHold, fit.calGoal == 'hold', () => fit.setCalGoal('hold')),
+              SegOption(t.paceGain, fit.calGoal == 'gain', () => fit.setCalGoal('gain')),
             ]),
           ),
           const SizedBox(height: 10),
@@ -161,26 +162,12 @@ class ToolDetailScreen extends StatelessWidget {
           _macros(gc),
         ];
       case 'bf':
-        final male = fit.bfSex == 'male';
-        final girth = male ? t.bfAbdomen : t.bfWaistNarrow;
         return [
-          ToolRow(
-            label: t.sexLabel,
-            control: SegToggle([
-              SegOption(t.male, male, () => fit.setBfSex('male')),
-              SegOption(t.female, !male, () => fit.setBfSex('female')),
-            ]),
-          ),
-          const SizedBox(height: 10),
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.bfHeight), onDec: () => fit.bumpBfHeight(-fit.heightStep), onInc: () => fit.bumpBfHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.bfHeight), decimal: true, apply: (v) => fit.bumpBfHeight(fit.fromDisplayCm(v) - fit.bfHeight)))),
           const SizedBox(height: 10),
-          ToolRow(label: t.bfNeckBelow, control: StepperControl(value: fit.cmLabel(fit.bfNeck), onDec: () => fit.bumpBfNeck(-fit.girthStep), onInc: () => fit.bumpBfNeck(fit.girthStep), onEdit: () => _editNumber(context, title: t.bfNeckBelow, current: fit.toDisplayCm(fit.bfNeck), decimal: true, apply: (v) => fit.bumpBfNeck(fit.fromDisplayCm(v) - fit.bfNeck)))),
+          ToolRow(label: t.ageLabel, control: StepperControl(value: '${fit.bfAge}', onDec: () => fit.bumpBfAge(-1), onInc: () => fit.bumpBfAge(1))),
           const SizedBox(height: 10),
-          ToolRow(label: girth, control: StepperControl(value: fit.cmLabel(fit.bfWaist), onDec: () => fit.bumpBfWaist(-fit.girthStep), onInc: () => fit.bumpBfWaist(fit.girthStep), onEdit: () => _editNumber(context, title: girth, current: fit.toDisplayCm(fit.bfWaist), decimal: true, apply: (v) => fit.bumpBfWaist(fit.fromDisplayCm(v) - fit.bfWaist)))),
-          if (!male) ...[
-            const SizedBox(height: 10),
-            ToolRow(label: t.bfHipWide, control: StepperControl(value: fit.cmLabel(fit.bfHip), onDec: () => fit.bumpBfHip(-fit.girthStep), onInc: () => fit.bumpBfHip(fit.girthStep), onEdit: () => _editNumber(context, title: t.bfHipWide, current: fit.toDisplayCm(fit.bfHip), decimal: true, apply: (v) => fit.bumpBfHip(fit.fromDisplayCm(v) - fit.bfHip)))),
-          ],
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.bfWeight)} ${fit.units}'), onDec: () => fit.bumpBfWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpBfWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)))),
         ];
       case 'plate':
         return [
@@ -221,13 +208,6 @@ class ToolDetailScreen extends StatelessWidget {
               ),
             );
         return [
-          ToolRow(
-            label: t.sexLabel,
-            control: SegToggle([
-              SegOption(t.male, fit.dotsSex == 'male', () => fit.setDotsSex('male')),
-              SegOption(t.female, fit.dotsSex == 'female', () => fit.setDotsSex('female')),
-            ]),
-          ),
           lift(t.bodyweight, fit.dotsBody, fit.bumpDotsBody),
           _sectionLabel(gc, t.dotsBestLifts),
           lift(t.dotsSquat, fit.dotsSquat, fit.bumpDotsSquat),
@@ -237,13 +217,6 @@ class ToolDetailScreen extends StatelessWidget {
         ];
       case 'ffmi':
         return [
-          ToolRow(
-            label: t.sexLabel,
-            control: SegToggle([
-              SegOption(t.male, fit.ffmiSex == 'male', () => fit.setFfmiSex('male')),
-              SegOption(t.female, fit.ffmiSex == 'female', () => fit.setFfmiSex('female')),
-            ]),
-          ),
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.ffmiHeight), onDec: () => fit.bumpFfmiHeight(-fit.heightStep), onInc: () => fit.bumpFfmiHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.ffmiHeight), decimal: true, apply: (v) => fit.bumpFfmiHeight(fit.fromDisplayCm(v) - fit.ffmiHeight)))),
           ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.ffmiWeight)} ${fit.units}'), onDec: () => fit.bumpFfmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpFfmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.ffmiWeight), decimal: true, apply: (v) => fit.bumpFfmiWeight(fit.fromDisplayWeight(v) - fit.ffmiWeight)))),
           ToolRow(label: t.ffmiBodyFat, control: StepperControl(value: '${fmt(fit.ffmiBf)}%', minWidth: 52, onDec: () => fit.bumpFfmiBf(-0.5), onInc: () => fit.bumpFfmiBf(0.5), onEdit: () => _editNumber(context, title: t.ffmiBodyFat, current: fit.ffmiBf, decimal: true, apply: (v) => fit.bumpFfmiBf(v - fit.ffmiBf)))),

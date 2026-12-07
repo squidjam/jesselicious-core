@@ -2,7 +2,7 @@ import 'body_svg.dart';
 import 'body_svg_female.dart';
 
 class BodyArt {
-  const BodyArt(this.id, this.base, this.lite, this.fills, this.hits, {this.head = const [], this.headInner = const [], this.headCut = 0});
+  const BodyArt(this.id, this.base, this.lite, this.fills, this.hits, {this.head = const [], this.headInner = const [], this.headCut = 0, this.upper, this.lower});
 
   final String id;
   final List<String> base;
@@ -12,6 +12,8 @@ class BodyArt {
   final List<String> head;
   final List<String> headInner;
   final double headCut;
+  final BodyArt? upper;
+  final BodyArt? lower;
 }
 
 const maleBody = BodyArt('m', bodyBaseMain, bodyBaseLite, muscleFills, muscleHits);

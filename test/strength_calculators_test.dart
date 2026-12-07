@@ -46,27 +46,6 @@ void main() {
     expect(fit.rpeReps, 12);
   });
 
-  test('DOTS: 80 kg y 500 de total en hombre da unos 345', () {
-    fit.dotsSex = 'male';
-    fit.dotsBody = 80;
-    fit.dotsSquat = 180;
-    fit.dotsBench = 120;
-    fit.dotsDeadlift = 200;
-    expect(fit.dotsScore, closeTo(344.8, 0.5));
-    expect(fit.dotsLevel, 2);
-  });
-
-  test('DOTS: con el mismo total, una mujer puntúa más', () {
-    fit.dotsBody = 60;
-    fit.dotsSquat = 100;
-    fit.dotsBench = 60;
-    fit.dotsDeadlift = 120;
-    fit.dotsSex = 'male';
-    final male = fit.dotsScore;
-    fit.dotsSex = 'female';
-    expect(fit.dotsScore, greaterThan(male));
-  });
-
   test('DOTS toma tus mejores marcas al abrirla', () {
     fit.sessions.add(LoggedSession(DateTime.now(), 600, [
       LoggedExercise('qXTaZnJ', 'Barbell Full Squat', 'quads', [LoggedSet(5, 120)]),
@@ -74,6 +53,29 @@ void main() {
     fit.openTool('dots');
     expect(fit.dotsSquat, closeTo(140, 0.1));
     fit.closeTool();
+  });
+
+  test('DOTS: 80 kg y 500 de total usan la referencia neutral', () {
+    fit.dotsBody = 80;
+    fit.dotsSquat = 180;
+    fit.dotsBench = 120;
+    fit.dotsDeadlift = 200;
+    expect(fit.dotsScore, greaterThan(0));
+    final neutral = fit.dotsScore;
+    for (final sex in ['male', 'female', 'both', 'none']) {
+      fit.setDotsSex(sex);
+      expect(fit.dotsScore, neutral);
+    }
+  });
+
+  test('DOTS no cambia con la selección de género para el mismo total', () {
+    fit.dotsBody = 60;
+    fit.dotsSquat = 100;
+    fit.dotsBench = 60;
+    fit.dotsDeadlift = 120;
+    final score = fit.dotsScore;
+    fit.setDotsSex('female');
+    expect(fit.dotsScore, score);
   });
 
   group('equilibrio de fuerza', () {

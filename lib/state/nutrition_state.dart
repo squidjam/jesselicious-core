@@ -118,9 +118,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         potassium: a.potassium);
   }
 
-  int ironGoal(NutritionGoals g) => g.iron > 0 ? g.iron : (profile.sex == 'female' ? 18 : profile.sex == 'neither' ? 13 : 8);
+  int ironGoal(NutritionGoals g) => g.iron > 0 ? g.iron : 13;
 
-  int potassiumGoal(NutritionGoals g) => g.potassium > 0 ? g.potassium : (profile.sex == 'female' ? 2600 : profile.sex == 'neither' ? 3000 : 3400);
+  int potassiumGoal(NutritionGoals g) => g.potassium > 0 ? g.potassium : 3000;
 
   ({int known, int total}) mineralsCoverage(DateTime day) {
     final items = entriesOn(day).where((e) => e.total.kcal > 0).toList();

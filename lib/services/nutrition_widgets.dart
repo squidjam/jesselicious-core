@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../services/nutrition_day_goals.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
@@ -32,7 +33,7 @@ class NutritionWidgets {
 
   static String signature() {
     final today = DateTime.now();
-    final g = fit.goalsFor(today);
+    final g = NutritionDayGoals.goalsFor(fit, today);
     final m = fit.totalOn(today);
     return [
       fit.nutritionBeta,
@@ -102,7 +103,7 @@ class NutritionWidgets {
     required bool framed,
   }) async {
     final today = DateTime.now();
-    final g = fit.goalsFor(today);
+    final g = NutritionDayGoals.goalsFor(fit, today);
     final total = fit.totalOn(today);
     final off = fit.nutritionBeta ? null : t.widgetNutritionOff;
     await HomeWidget.saveWidgetData<String>('nutri_on', fit.nutritionBeta ? '1' : '0');

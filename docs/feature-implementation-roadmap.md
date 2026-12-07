@@ -26,9 +26,9 @@
 | Landscape idea | Overlap and decision | Preferred foundation | Status |
 |---|---|---|---|
 | Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | Done |
-| Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Done: local deterministic debrief |
+| Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Done |
 | Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Done: single-routine draft |
-| Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Planned |
+| Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Approved: plan-aware goals |
 | On-device form cues | Keep as an opt-in experimental capability, not a prerequisite for coaching. | GymGenie's pose pipeline and detector tests as a reference; select a maintained native engine after feasibility review | Research later |
 | Evidence references | Add a small curated source catalog when coaching claims need it; do not build general RAG first. | Reviewed exercise-science sources; coaching skills as references | Planned, scoped to coaching |
 
@@ -68,7 +68,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 4. Training-day nutrition
 
-**Status:** Planned; after the program/routine foundation.
+**Status:** Approved on `feat/training-day-nutrition`; awaiting commit and merge.
 **Outcome:** Optional training-day and rest-day targets within existing nutrition and meal-plan views, with clear assumptions and editable values.
 
 - Use actual scheduled training and user goals; no gender-derived recommendations or automatic medical claims. Keep current manual goals and offline food library available.
@@ -123,6 +123,8 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-07 | Approved | Validated routine draft passed 54 focused tests, was visually reviewed on Android, and was approved by the user. |
 | 2026-12-07 | Merged | Validated routine draft merged as `5fb76f9`. |
 | 2026-12-07 | Approved | Weekly coaching debrief passed 81 focused tests, was reviewed on Android with populated demo data, and was approved by the user. |
+| 2026-12-07 | Merged | Weekly coaching debrief merged as `c7ed0e3`. |
+| 2026-12-07 | Approved | Plan-aware training/rest nutrition passed 212 focused tests and was visually reviewed on Android with seeded goals and schedule data. |
 
 ## Evidence and Limitations
 

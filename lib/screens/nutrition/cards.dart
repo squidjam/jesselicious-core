@@ -8,9 +8,9 @@ class _HeroCard extends StatelessWidget {
     final gc = context.gc;
     final day = fit.nutritionDay;
     final total = fit.totalOn(day);
-    final goals = fit.goalsFor(day);
+    final goals = NutritionDayGoals.goalsFor(fit, day);
     final burned = fit.burnedOn(day);
-    final budget = fit.kcalBudgetOn(day);
+    final budget = NutritionDayGoals.kcalBudget(fit, day);
     final left = fit.energyOf(budget) - fit.energyOf(total.kcal);
     Widget side(IconData icon, Color color, String value, String label) => Expanded(
           child: Column(children: [
@@ -50,7 +50,7 @@ class _HeroCard extends StatelessWidget {
             ]),
           ]),
         );
-    final training = fit.isTrainingDay(day);
+    final training = NutritionDayGoals.isTrainingDay(fit, day);
     final macros = [
       if (fit.trackerOn(Tracker.carbs))
         macro(PhosphorIconsFill.grains, t.macroCarbs, total.carbs, goals.carbs, gc.carbs),
@@ -178,7 +178,7 @@ class _DetailGrid extends StatelessWidget {
     final gc = context.gc;
     final day = fit.nutritionDay;
     final total = fit.totalOn(day);
-    final goals = fit.goalsFor(day);
+    final goals = NutritionDayGoals.goalsFor(fit, day);
     final cards = <Widget>[
       if (fit.trackerOn(Tracker.animal))
         _RingCard(
@@ -542,7 +542,7 @@ class _FatTypesCard extends StatelessWidget {
     final gc = context.gc;
     final day = fit.nutritionDay;
     final total = of ?? fit.totalOn(day);
-    final limit = fit.goalsFor(day).satLimit;
+    final limit = NutritionDayGoals.goalsFor(fit, day).satLimit;
     final over = total.sat > limit;
     Widget legend(Color c, String name, double g) => Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -813,7 +813,7 @@ class _ShakeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final protein = fit.totalOn(fit.nutritionDay).protein;
-    final goal = fit.goalsFor(fit.nutritionDay).protein;
+    final goal = NutritionDayGoals.goalsFor(fit, fit.nutritionDay).protein;
     final level = goal <= 0 ? 0.0 : protein / goal;
     final shake = fit.shakeFood;
     return _Tile(
@@ -1997,7 +1997,7 @@ class _WeekTile extends StatelessWidget {
     final days = fit.nutritionWeek;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final goal = fit.energyOf(fit.kcalBudgetOn(fit.nutritionDay)).toDouble();
+    final goal = fit.energyOf(NutritionDayGoals.kcalBudget(fit, fit.nutritionDay)).toDouble();
     return _ChartCard(
       icon: PhosphorIconsFill.chartLineUp,
       color: gc.teal,

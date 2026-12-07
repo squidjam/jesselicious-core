@@ -7,6 +7,7 @@ import '../services/health_metrics.dart';
 import '../state/fit_state.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/ui_kit.dart';
+import 'nutrition_day_goals.dart';
 
 const kReportDetailDays = 92;
 
@@ -192,9 +193,9 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
   var fiber = 0.0;
   for (final d in days) {
     final total = fit.totalOn(d);
-    final budget = fit.kcalBudgetOn(d);
+    final budget = NutritionDayGoals.kcalBudget(fit, d);
     if (budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) onTarget++;
-    if (total.protein >= fit.goalsFor(d).protein) protein++;
+    if (total.protein >= NutritionDayGoals.goalsFor(fit, d).protein) protein++;
     fiber += total.fiber;
   }
   final rest = fit.restGoals;
@@ -359,7 +360,7 @@ String _macros(Macros m) =>
 
 String _foodLine(DateTime d) {
   final m = fit.totalOn(d);
-  final budget = fit.kcalBudgetOn(d);
+  final budget = NutritionDayGoals.kcalBudget(fit, d);
   final water = fit.waterOn(d);
   return [
     budget > 0

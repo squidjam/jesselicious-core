@@ -124,8 +124,8 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
       final hot = days.indexOf(fit.nutritionDay);
       final labels = [for (final d in days) t.weekdayInitial(d.weekday)];
       bool open(DateTime d) => d.isAfter(today) || fit.entriesOn(d).isEmpty;
-      final kcalGoal = fit.energyOf(fit.kcalBudgetOn(fit.nutritionDay)).toDouble();
-      final proteinGoal = fit.goalsFor(fit.nutritionDay).protein.toDouble();
+      final kcalGoal = fit.energyOf(NutritionDayGoals.kcalBudget(fit, fit.nutritionDay)).toDouble();
+      final proteinGoal = NutritionDayGoals.goalsFor(fit, fit.nutritionDay).protein.toDouble();
       Widget chartBox(String title, Color color, Widget chart) => SoftCard(
             radius: 22,
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),

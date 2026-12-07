@@ -10,6 +10,7 @@ import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/supplement_reminder.dart';
 import 'package:jesselicious/services/sticker_cutout.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/services/nutrition_day_goals.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 FoodItem lib(String es) => FoodLibrary.foods.firstWhere((f) => f.names['es'] == es).item('es');
@@ -1230,6 +1231,45 @@ void main() {
       final g = NutritionGoals.fromJson(fit.nutritionGoals.toJson());
       expect((g.iron, g.potassium), (12, 4000));
       expect(NutritionGoals.fromJson(const NutritionGoals().toJson()).iron, 0);
+    });
+  });
+
+  group('control de entrenamientos semanales', () {
+    test('los días de entrenamiento planeados usan los objetivos de nutrición de entrenamiento ahora y en el futuro', () {
+      fit.setNutritionGoals(const NutritionGoals(kcal: 2600, carbs: 350));
+      fit.splitRestGoals(true);
+      final id = fit.createRoutine('Demo training day');
+      final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
+      fit.toggleRoutineExercise(id, exercise.id);
+      final future = shiftDays(DateTime.now(), 2);
+      fit.assignRoutineToDay(future.weekday, id);
+
+      expect(NutritionDayGoals.isTrainingDay(fit, future), isTrue);
+      expect(NutritionDayGoals.goalsFor(fit, future).kcal, 2600);
+      expect(NutritionDayGoals.goalsFor(fit, future).carbs, 350);
+      final rest = shiftDays(DateTime.now(), 1);
+      if (rest.weekday != future.weekday) {
+        expect(NutritionDayGoals.isTrainingDay(fit, rest), isFalse);
+        expect(NutritionDayGoals.goalsFor(fit, rest).kcal, lessThan(2600));
+      }
+    });
+
+    test('un entrenamiento planeado movido traslada la clasificación de nutrición de entrenamiento con él', () {
+      fit.setNutritionGoals(const NutritionGoals(kcal: 2600));
+      fit.splitRestGoals(true);
+      final id = fit.createRoutine('Move me');
+      final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
+      fit.toggleRoutineExercise(id, exercise.id);
+      final from = shiftDays(DateTime.now(), 3);
+      final to = shiftDays(from, 1);
+      fit.assignRoutineToDay(from.weekday, id);
+      final undo = fit.moveRoutineDay(id, from, to);
+
+      expect(undo, isNotNull);
+      expect(NutritionDayGoals.isTrainingDay(fit, from), isFalse);
+      expect(NutritionDayGoals.isTrainingDay(fit, to), isTrue);
+      expect(NutritionDayGoals.goalsFor(fit, from).kcal, lessThan(2600));
+      expect(NutritionDayGoals.goalsFor(fit, to).kcal, 2600);
     });
   });
 }

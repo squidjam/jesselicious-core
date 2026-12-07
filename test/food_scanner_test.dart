@@ -60,5 +60,12 @@ void main() {
     expect(restored.per100.protein, 13);
     expect(parseScannerServingAmount('250 ml'), 250);
     expect(parseScannerServingAmount('1 cup'), isNull);
+    expect(parseScannerServingAmount('1 pot (125 g)'), 125);
+    expect(parseScannerServingAmount('2 tbsp (30g)'), 30);
+    expect(parseScannerServingAmount('1 bottle 250 ml'), 250);
+    expect(parseScannerServingAmount('½ bar (42,5 g)'), 42.5);
+    expect(parseScannerServingAmount('1 cup'), isNull);
+    expect(parseScannerServingAmount('1 slice'), isNull);
+    expect(parseScannerServingAmount('1 cup (240 ml / 120 g)'), 120);
   });
 }

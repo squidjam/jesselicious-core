@@ -329,8 +329,12 @@ double? _number(Object? value) {
 }
 
 double? parseScannerServingAmount(String text) {
-  final match = RegExp(r'([0-9]+(?:[.,][0-9]+)?)\s*(?:g|ml)', caseSensitive: false).firstMatch(text);
-  return match == null ? null : _number(match.group(1));
+  final cleaned = text.replaceAll(RegExp(r'\s+'), ' ').trim().toLowerCase();
+  double? matchUnit(String unit) {
+    final match = RegExp('(\\d+(?:[.,]\\d+)?)\\s*$unit\\b').firstMatch(cleaned);
+    return match == null ? null : _number(match.group(1));
+  }
+  return matchUnit('g') ?? matchUnit('ml');
 }
 
 extension<T> on T? {

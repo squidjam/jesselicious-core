@@ -1841,7 +1841,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeKicker => 'WELCOME TO';
 
   @override
-  String get welcomeBlurb => 'Everything stays on your phone. No account, no internet, nothing to pay.';
+  String get welcomeBlurb =>
+      'Offline by default. No account or subscription. Nothing leaves this device unless you choose an optional connected feature.';
 
   @override
   String get welcomeStart => 'GET STARTED';
@@ -7792,7 +7793,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get webSyncedPhone => 'Your phone\'s changes are in';
 
   @override
-  String get webWelcomeBlurb => 'Everything stays on your own server. No account, no cloud, nothing to pay.';
+  String get webWelcomeBlurb =>
+      'Your own server, with privacy-first defaults. Data reaches connected services only when you choose to enable them.';
 
   @override
   String get webOwnServer => 'Your server, your rules';

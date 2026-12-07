@@ -38,7 +38,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _at = ValueNotifier<int>(0);
 
   int get _index => _at.value;
-  int get _last => _slow ? 7 : 6;
+  int get _last => _slow ? 8 : 7;
   final Map<String, Set<String>> _places = {};
   final _frames = <FrameTiming>[];
   bool _slow = false;
@@ -214,6 +214,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _unitsStep(gc),
                   _bodyStep(gc),
                   _goalStep(gc),
+                  _privacyStep(gc),
                   _placeStep(gc),
                   if (_slow) _speedStep(gc),
                 ])
@@ -948,10 +949,45 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     'outdoors': PhosphorIconsRegular.tree,
   };
 
+  Widget _privacyStep(GymColors gc) {
+    return _step(
+      gc,
+      step: 6,
+      title: 'Optional online food lookup',
+      why: 'The barcode scanner works with local history and manual entry. Online product lookup is optional.',
+      hero: (h) => Icon(PhosphorIconsRegular.shieldCheck, size: h * 0.55, color: gc.teal),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(PhosphorIconsRegular.globeSimple,
+                color: fit.foodOnlineLookup ? gc.teal : gc.textSecondary),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Online food lookup',
+                    style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+                const SizedBox(height: 4),
+                Text(
+                    'If enabled, the barcode and app language are sent to Open Food Facts. Camera images, activity and profile data stay on this device.',
+                    style: AppTheme.f(12.5,
+                        weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+              ]),
+            ),
+            TinySwitch(on: fit.foodOnlineLookup),
+          ]),
+        ),
+      ),
+    );
+  }
+
   Widget _speedStep(GymColors gc) {
     return _step(
       gc,
-      step: 7,
+      step: 8,
       title: t.onbSpeedTitle,
       why: t.onbSpeedWhy,
       child: SpeedPanel(footer: t.onbSpeedLater, rows: [
@@ -964,7 +1000,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _placeStep(GymColors gc) {
     return _step(
       gc,
-      step: 6,
+      step: 7,
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
       hero: (h) {

@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,6 +13,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/nutrition.dart';
 import '../services/food_library.dart';
+import '../services/food_scanner.dart';
 import '../services/meal_ai.dart';
 import '../services/report_content.dart' show dayHasMore, dayMarkdown;
 import '../services/media_store.dart';
@@ -31,10 +34,10 @@ import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../services/file_share.dart';
-import '../services/community_apps.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
+part 'nutrition/scanner_screen.dart';
 part 'nutrition/cards.dart';
 part 'nutrition/prep.dart';
 part 'nutrition/settings.dart';

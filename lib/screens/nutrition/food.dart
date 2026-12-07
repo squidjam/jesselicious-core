@@ -1631,55 +1631,6 @@ Macros _macrosOf(
 Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick}) =>
     _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick));
 
-Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (sheet) {
-      final gc = sheet.gc;
-      return _sheetFrame(sheet, [
-        Center(
-          child: Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
-            child: Icon(PhosphorIconsRegular.barcode, size: 30, color: gc.text),
-          ),
-        ),
-        const SizedBox(height: 14),
-        SheetTitle(t.scannerTitle, subtitle: t.scannerKicker),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-          child: Column(children: [
-            for (final (i, (icon, text)) in [
-              (PhosphorIconsRegular.barcode, t.scannerBody),
-              (PhosphorIconsRegular.globeSimple, t.scannerBody2),
-            ].indexed) ...[
-              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(children: [
-                  Icon(icon, size: 18, color: gc.textSecondary),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(text, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.35)),
-                  ),
-                ]),
-              ),
-            ],
-          ]),
-        ),
-        const SizedBox(height: 22),
-        PrimaryButton(
-          label: t.scannerGet,
-          onTap: () async {
-            Navigator.of(sheet).pop();
-            await launchUrl(Uri.parse(CommunityApps.scannerPage), mode: LaunchMode.externalApplication);
-          },
-        ),
-        const SizedBox(height: 10),
-        GhostButton(label: t.todayNotNow, icon: PhosphorIconsRegular.x, onTap: () => Navigator.of(sheet).pop()),
-      ]);
-    });
-
 class _QuickAddSheet extends StatefulWidget {
   const _QuickAddSheet({required this.meal, this.pick});
 
@@ -2116,13 +2067,16 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   Future<void> _scan() async {
     HapticFeedback.selectionClick();
-    final nav = Navigator.of(context);
-    final outer = nav.context;
-    if (await CommunityApps.openScanner()) {
-      if (mounted) nav.pop();
-      return;
-    }
-    if (outer.mounted) showScannerInfo(outer);
+    if (kIsWeb) return;
+    final scanned = await showFoodScanner(context);
+    if (scanned == null || !mounted) return;
+    if (await showScannerPreview(context, scanned) != true || !mounted) return;
+    final product = scanned;
+    setState(() => _take(product.toPick()));
+    showNotchToast(context, 'Product values added',
+        subtitle: 'Check them against the packaging before saving.',
+        icon: PhosphorIconsFill.checkCircle,
+        accent: context.gc.teal);
   }
 
   Future<void> _fromAi() async {
@@ -2341,7 +2295,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           badge: BetaTag(t.sectionBeta, small: true),
           onTap: _fromAi,
         ),
-        if (CommunityApps.canScan) ...[
+        if (!kIsWeb) ...[
           const SizedBox(height: 8),
           _FoodRow(
             leading: Container(
@@ -2350,8 +2304,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
               child: Icon(PhosphorIconsRegular.barcode, size: 18, color: gc.text),
             ),
-            title: t.scanRow,
-            detail: t.scanRowHint,
+            title: 'Scan a barcode',
+            detail: 'Built into Jesselicious',
             onTap: _scan,
           ),
         ],

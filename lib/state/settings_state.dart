@@ -133,6 +133,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int trainAgainMin = 0;
   bool smartReminder = false;
   bool onboarded = false;
+  bool foodOnlineLookup = false;
   bool alarmAllowed = true;
   int? alarmAskedAt;
   String language = 'en';
@@ -330,6 +331,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     onboarded = true;
     refreshAwards();
     persistNow();
+    notifyListeners();
+  }
+
+  void setFoodOnlineLookup(bool on) {
+    if (foodOnlineLookup == on) return;
+    foodOnlineLookup = on;
+    _persist();
     notifyListeners();
   }
 

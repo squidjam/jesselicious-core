@@ -90,7 +90,7 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Jesselicious saves your finished workouts to Health.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Jesselicious uses the camera to take your progress photos.</string>
+	<string>Jesselicious uses the camera to take progress photos and scan food barcodes on your device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Jesselicious saves the cards you share to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

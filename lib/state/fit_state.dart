@@ -30,6 +30,7 @@ import '../services/beeper.dart';
 import '../services/device_kind.dart';
 import '../services/exercise_match.dart';
 import '../services/food_library.dart';
+import '../services/food_scanner.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
 import '../services/local_store.dart';
@@ -150,6 +151,7 @@ class FitState extends FitCore
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
+      foodOnlineLookup = data['foodOnlineLookup'] as bool? ?? false;
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -669,6 +671,7 @@ class FitState extends FitCore
         if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
         'alarmAskedAt': alarmAskedAt,
         'onboarded': onboarded,
+        if (foodOnlineLookup) 'foodOnlineLookup': true,
         'favorites': favorites,
         'notes': notes.map((n) => n.toJson()).toList(),
         if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
@@ -790,6 +793,7 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     loadNutrition(null);
+    FoodScannerService.instance.clearHistory();
     loadSteps(null);
     loadRecovery(null);
     loadHealth(null);
@@ -897,6 +901,7 @@ class FitState extends FitCore
     trainAgainMin = 0;
     TrainReminder.instance.cancel();
     onboarded = false;
+    foodOnlineLookup = false;
     strengthExerciseId = null;
     _photoBytes = null;
     _photoCacheKey = null;
@@ -967,6 +972,7 @@ class FitState extends FitCore
     heatTone = map['heatTone'] as String? ?? heatTone;
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
+    foodOnlineLookup = map['foodOnlineLookup'] as bool? ?? foodOnlineLookup;
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));

@@ -635,7 +635,7 @@
   "reset": "RESET",
 
   "welcomeKicker": "WELCOME TO",
-  "welcomeBlurb": "Everything stays on your phone. No account, no internet, nothing to pay.",
+  "welcomeBlurb": "Offline by default. No account or subscription. Nothing leaves this device unless you choose an optional connected feature.",
   "welcomeStart": "GET STARTED",
   "onbStep": "STEP {i} OF {n}",
   "@onbStep": { "placeholders": { "i": { "type": "int" }, "n": { "type": "int" } } },
@@ -2700,7 +2700,7 @@
   "webSynced": "Updated with changes from another device",
   "webSyncedPhone": "Your phone's changes are in",
 
-  "webWelcomeBlurb": "Everything stays on your own server. No account, no cloud, nothing to pay.",
+  "webWelcomeBlurb": "Your own server, with privacy-first defaults. Data reaches connected services only when you choose to enable them.",
   "webOwnServer": "Your server, your rules",
   "webOwnServerWhy": "No accounts and no third-party cloud. Your data lives where you run it.",
 

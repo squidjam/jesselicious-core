@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/screens/help_topics.dart';
 import 'package:jesselicious/screens/settings_screen.dart';
+import 'package:jesselicious/services/food_scanner.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/rest_alarm.dart';
 import 'package:jesselicious/state/fit_state.dart';
@@ -91,6 +92,28 @@ void main() {
       fit.loadFromStore();
       expect(fit.alarmStyle, 'vibrate');
       fit.setAlarmStyle('loud');
+    });
+
+    test('online food lookup is opt-in and the choice is persisted', () {
+      expect(fit.foodOnlineLookup, isFalse);
+      fit.setFoodOnlineLookup(true);
+      fit.persistNow();
+      fit.setFoodOnlineLookup(false);
+      fit.loadFromStore();
+      expect(fit.foodOnlineLookup, isTrue);
+      fit.setFoodOnlineLookup(false);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.foodOnlineLookup, isFalse);
+    });
+
+    test('resetAllData revokes online lookup and clears local scanner history', () {
+      fit.setFoodOnlineLookup(true);
+      FoodScannerService.instance.manual(barcode: '4006381333931', name: 'Oats');
+      expect(FoodScannerService.instance.history(), hasLength(1));
+      fit.resetAllData();
+      expect(fit.foodOnlineLookup, isFalse);
+      expect(FoodScannerService.instance.history(), isEmpty);
     });
 
     test('height reads in feet and inches for imperial users', () {

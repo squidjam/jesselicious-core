@@ -770,6 +770,18 @@ class SettingsScreen extends StatelessWidget {
                         hint: t.nutritionBetaHint,
                         badge: BetaTag(t.sectionBeta, small: true)),
                   ),
+                  if (!kIsWeb)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => fit.setFoodOnlineLookup(!fit.foodOnlineLookup),
+                      child: _prefRow(
+                          gc,
+                          PhosphorIconsRegular.barcode,
+                          'Online food lookup',
+                          TinySwitch(on: fit.foodOnlineLookup),
+                          hint:
+                              'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.'),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => fit.setRecoveryOn(!fit.recoveryOn),

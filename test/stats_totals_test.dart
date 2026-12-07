@@ -203,6 +203,7 @@ void main() {
 
     test('sin historial no dice nada', () {
       expect(fit.weekInsights, isEmpty);
+      expect(fit.homeInsight, isNull);
     });
 
     test('avisa del músculo olvidado y de quien se ha hecho más fuerte', () {
@@ -212,6 +213,8 @@ void main() {
       log(3, 'chest', 70);
       final notes = fit.weekInsights;
       expect(notes.map((n) => n.kind), containsAll(['muscle', 'up']));
+      expect(fit.homeInsight, notes.first);
+      expect(fit.homeInsight!.kind, 'muscle');
       expect(notes.firstWhere((n) => n.kind == 'up').exerciseId, idFor('chest'));
     });
 

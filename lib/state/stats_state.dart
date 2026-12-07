@@ -1534,6 +1534,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   List<({String kind, String text, String? exerciseId})> get weekInsights =>
       _remember('insights', _weekInsights, (_dayKey(DateTime.now()), weekStartDay, t.localeName));
 
+  ({String kind, String text, String? exerciseId})? get homeInsight => weekInsights.firstOrNull;
+
   List<({String kind, String text, String? exerciseId})> _weekInsights() {
     final today = _dayKey(DateTime.now());
     final lastHit = <String, DateTime>{};

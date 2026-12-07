@@ -16,7 +16,7 @@
 ## Current Baseline
 
 - Native barcode scanning, manual entry, local history, and opt-in Open Food Facts lookup are integrated. The attached landscape report predates this integration; do not build a second scanner or restore a companion-app dependency.
-- A/B/C/D body art and gender-independent calculations are on `feat/onboarding-visual-polish` in commit `eaec932`; at this review they are not yet merged into `main`.
+- A/B/C/D body art and gender-independent calculations were merged into `main` in commit `eaec932`.
 - Mood and period data models, persistence, and opt-in controls exist, but logging screens and navigation do not. Do not treat opt-in controls as a complete tracking feature.
 - Routine templates, weekly plans, recovery metrics, nutrition and meal plans, and deterministic weekly insights already exist. Reuse these foundations.
 - The WebStorm checkout has uncommitted and untracked experiments. It is not a verified source of truth: its program builder has incomplete state, its Health Connect workout importer has no demonstrated native handler, and some AI flows send data to Gemini. Consider individual ideas only after independent verification.
@@ -25,7 +25,7 @@
 
 | Landscape idea | Overlap and decision | Preferred foundation | Status |
 |---|---|---|---|
-| Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | Planned, next |
+| Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | In progress |
 | Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Planned |
 | Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Planned |
 | Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Planned |
@@ -38,7 +38,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 1. One grounded home insight
 
-**Status:** Planned. **Next slice.**
+**Status:** Approved on `feat/grounded-home-insight`; awaiting commit and merge.
 **Outcome:** Show at most one useful, deterministic insight on the home screen with a link to the underlying session, progress, or recovery view. Include an unobtrusive empty state and no AI/network dependency.
 
 - Reuse existing weekly insights and recovery/session data. Define and test an explicit priority order, tie-breaking, freshness, and insufficient-data behavior.
@@ -118,6 +118,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 |---|---|---|
 | 2026-12-07 | Baseline recorded | Scanner integrated; body-profile refinement committed on feature branch; mood/period state and controls exist but UI is missing. |
 | 2026-12-07 | Decisions recorded | Prefer mature tested foundations over WebStorm experiments. Next implementation slice: one grounded home insight. |
+| 2026-12-07 | Approved | `feat/grounded-home-insight` reuses the first weekly insight and links to Progress. 50 home/statistics tests passed; the user reviewed the Android demo and approved it. |
 
 ## Evidence and Limitations
 

@@ -53,6 +53,10 @@ class HomeScreen extends StatelessWidget {
               ScrollAway(radius: 26, child: _hero(context, gc)),
               const SizedBox(height: 14),
             ],
+            if (fit.homeInsight case final insight?) ...[
+              _away(_homeInsight(gc, insight)),
+              const SizedBox(height: 14),
+            ],
             if (fit.photoDue) ...[
               const SizedBox(height: 14),
               _away(_photoNudge(gc)),
@@ -83,6 +87,9 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_hero(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    if (fit.homeInsight case final insight?) {
+      add(_homeInsight(gc, insight), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    }
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -300,6 +307,30 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
+
+  Widget _homeInsight(GymColors gc, ({String kind, String text, String? exerciseId}) insight) {
+    return Semantics(
+      button: true,
+      label: '${t.thisWeek}: ${insight.text}',
+      child: GestureDetector(
+        key: const ValueKey('home-insight'),
+        behavior: HitTestBehavior.opaque,
+        onTap: fit.goProgress,
+        child: SoftCard(
+          radius: 16,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.chartLineUp, size: 20, color: gc.teal),
+            const SizedBox(width: 12),
+            Expanded(child: Text(insight.text,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.35))),
+            const SizedBox(width: 10),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+          ]),
+        ),
+      ),
+    );
+  }
 
   Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
         Column(

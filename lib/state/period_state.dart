@@ -27,6 +27,7 @@ mixin PeriodState on FitCore {
     periodTrackingEnabled = on;
     _persist();
     notifyListeners();
+    syncPeriodReminder();
   }
 
   PeriodEntry addPeriodEntry({
@@ -49,6 +50,7 @@ mixin PeriodState on FitCore {
       ..sort((a, b) => a.startDate.compareTo(b.startDate));
     _persist();
     notifyListeners();
+    syncPeriodReminder();
     return entry;
   }
 
@@ -58,12 +60,14 @@ mixin PeriodState on FitCore {
     periodEntries[index] = entry;
     _persist();
     notifyListeners();
+    syncPeriodReminder();
   }
 
   void removePeriodEntry(String id) {
     periodEntries.removeWhere((entry) => entry.id == id);
     _persist();
     notifyListeners();
+    syncPeriodReminder();
   }
 
   PeriodEntry? get lastPeriod => periodEntries.isEmpty ? null : periodEntries.last;
@@ -100,7 +104,26 @@ mixin PeriodState on FitCore {
 
   DateTime? get nextExpectedPeriod {
     final last = lastPeriod;
-    return last == null ? null : last.startDate.add(Duration(days: avgCycleLength ?? 28));
+    return last?.startDate.add(Duration(days: avgCycleLength ?? 28));
+  }
+
+  ({DateTime start, DateTime end})? get fertileWindow {
+    final next = nextExpectedPeriod;
+    if (next == null) return null;
+    final cycle = avgCycleLength ?? 28;
+    final ovulation = next.subtract(Duration(days: cycle - (cycle / 2).round()));
+    return (start: ovulation.subtract(const Duration(days: 5)), end: ovulation.add(const Duration(days: 1)));
+  }
+
+  void syncPeriodReminder() {
+    if (!periodTrackingEnabled) {
+      TrackingReminder.instance.cancelPeriod();
+      return;
+    }
+    final expected = nextExpectedPeriod;
+    if (expected == null) return;
+    final when = DateTime(expected.year, expected.month, expected.day - 2, 19);
+    if (when.isAfter(DateTime.now())) TrackingReminder.instance.schedulePeriod(when);
   }
 
   bool isPeriodDay(DateTime date) => periodEntries.any((entry) {

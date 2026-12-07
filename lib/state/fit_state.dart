@@ -47,6 +47,7 @@ import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
 import '../services/workout_import.dart';
+import '../services/tracking_reminder.dart';
 
 part 'awards_state.dart';
 part 'circuit_state.dart';
@@ -1562,6 +1563,9 @@ class FitState extends FitCore
         backFromNutrition();
       case 'note-edit':
         closeNoteEditor();
+      case 'mood':
+      case 'period':
+        popRoute(fallback: 'preferences');
       case 'train':
         trainStep == 'review' ? trainBack() : closeTrain();
       case 'preferences':
@@ -1593,6 +1597,35 @@ class FitState extends FitCore
     _sessionTimer?.cancel();
     _restTimer?.cancel();
     super.dispose();
+  }
+
+  ({String title, String detail, String route})? get todayCheckinPrompt {
+    if (moodTrackingEnabled && todayMood == null) {
+      return (title: 'Mood check-in', detail: 'How are you feeling today?', route: 'mood');
+    }
+    if (periodTrackingEnabled && lastPeriod == null) {
+      return (title: 'Period log', detail: 'Add a cycle to enable local calendar estimates.', route: 'period');
+    }
+    return null;
+  }
+
+  String? get takeItSlowerHint {
+    final cycleDay = currentCycleDay;
+    if (periodTrackingEnabled && isPeriodDay(DateTime.now())) {
+      return cycleDay == null ? 'Period logged today: consider an easier session if you need it.'
+          : 'Cycle day $cycleDay: consider an easier session if you need it.';
+    }
+    final mood = todayMood;
+    if (moodTrackingEnabled && mood?.sleep != null && mood!.sleep! <= 2) {
+      return 'Low sleep check-in: consider lower load, shorter volume, or more rest.';
+    }
+    final sleepMinutes = healthShown.contains(HealthMetric.sleep)
+        ? healthOnDay(HealthMetric.sleep, DateTime.now())?.firstOrNull
+        : null;
+    if (sleepMinutes != null && sleepMinutes < 360) {
+      return 'Health Connect sleep was under 6 hours: consider an easier session.';
+    }
+    return null;
   }
 }
 

@@ -27,6 +27,7 @@ mixin MoodState on FitCore {
     moodTrackingEnabled = on;
     _persist();
     notifyListeners();
+    syncMoodReminder();
   }
 
   MoodEntry addMoodEntry({
@@ -57,6 +58,7 @@ mixin MoodState on FitCore {
     moodEntries.sort((a, b) => a.date.compareTo(b.date));
     _persist();
     notifyListeners();
+    syncMoodReminder();
     return entry;
   }
 
@@ -69,6 +71,22 @@ mixin MoodState on FitCore {
   MoodEntry? moodOn(DateTime date) => moodEntries.where((entry) => _sameDay(entry.date, date)).firstOrNull;
 
   MoodEntry? get todayMood => moodOn(DateTime.now());
+
+  void syncMoodReminder() {
+    if (!moodTrackingEnabled) {
+      TrackingReminder.instance.cancelMood();
+      return;
+    }
+    if (todayMood != null) {
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      TrackingReminder.instance.scheduleMood(DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 19));
+    } else {
+      final now = DateTime.now();
+      var when = DateTime(now.year, now.month, now.day, 19);
+      if (!when.isAfter(now)) when = when.add(const Duration(days: 1));
+      TrackingReminder.instance.scheduleMood(when);
+    }
+  }
 
   List<MoodEntry> moodForMonth(int year, int month) =>
       moodEntries.where((entry) => entry.date.year == year && entry.date.month == month).toList();

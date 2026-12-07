@@ -28,7 +28,7 @@
 | Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | Done |
 | Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Done |
 | Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Done: single-routine draft |
-| Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Approved: plan-aware goals |
+| Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Done |
 | On-device form cues | Keep as an opt-in experimental capability, not a prerequisite for coaching. | GymGenie's pose pipeline and detector tests as a reference; select a maintained native engine after feasibility review | Research later |
 | Evidence references | Add a small curated source catalog when coaching claims need it; do not build general RAG first. | Reviewed exercise-science sources; coaching skills as references | Planned, scoped to coaching |
 
@@ -76,7 +76,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 5. Mood and period logging
 
-**Status:** Deferred, existing partial feature.
+**Status:** Approved on `feat/mood-period-logging`; awaiting commit and merge.
 **Outcome:** Complete the existing opt-ins with usable local logging, history, editing and deletion. Before starting, verify whether another workspace implementation has a better-tested equivalent; WebStorm screens are reference material, not a presumed finished port.
 
 - Clarify or disable any opt-in that promises logging before the UI exists if it would otherwise mislead users. No data leaves the device by default; do not infer cycle phases as medical facts.
@@ -125,6 +125,8 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-07 | Approved | Weekly coaching debrief passed 81 focused tests, was reviewed on Android with populated demo data, and was approved by the user. |
 | 2026-12-07 | Merged | Weekly coaching debrief merged as `c7ed0e3`. |
 | 2026-12-07 | Approved | Plan-aware training/rest nutrition passed 212 focused tests and was visually reviewed on Android with seeded goals and schedule data. |
+| 2026-12-07 | Merged | Plan-aware training/rest nutrition merged as `f30a120`. |
+| 2026-12-07 | Approved | Mood and period logging, Home check-ins, predictions, reminders, sleep/period guidance, and journal handoff passed focused tests and Android review. |
 
 ## Evidence and Limitations
 

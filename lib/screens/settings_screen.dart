@@ -939,6 +939,18 @@ class SettingsScreen extends StatelessWidget {
                 hint: 'Store daily mood and wellbeing scores locally.',
               ),
             ),
+            if (fit.moodTrackingEnabled)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.pushRoute('mood'),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.smiley,
+                  'Open mood check-in',
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: fit.todayMood == null ? 'No entry for today.' : 'Today is logged.',
+                ),
+              ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
@@ -950,6 +962,18 @@ class SettingsScreen extends StatelessWidget {
                 hint: 'Store cycle dates and symptoms on this device only.',
               ),
             ),
+            if (fit.periodTrackingEnabled)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.pushRoute('period'),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.drop,
+                  'Open period log',
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: fit.lastPeriod == null ? 'No cycle recorded.' : 'Cycle history is available locally.',
+                ),
+              ),
           ]),
           const SizedBox(height: 28),
           Padding(

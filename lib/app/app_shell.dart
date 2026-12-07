@@ -18,6 +18,8 @@ import '../screens/gym_pass_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/measures_screen.dart';
+import '../screens/mood_screen.dart';
+import '../screens/period_screen.dart';
 import '../screens/note_edit_screen.dart';
 import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
@@ -681,6 +683,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'health' => t.healthTitle,
         'nutrition' => t.nutrition,
         'recovery' => t.recoveryTitle,
+        'mood' => 'Mood check-in',
+        'period' => 'Period log',
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
       };
@@ -735,6 +739,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const WorkoutViewScreen();
       case 'nutrition':
         return NutritionScreen();
+      case 'mood':
+        return MoodScreen();
+      case 'period':
+        return PeriodScreen();
       case 'recovery':
         return RecoveryScreen();
       case 'health':

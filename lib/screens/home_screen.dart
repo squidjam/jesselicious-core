@@ -58,9 +58,13 @@ class HomeScreen extends StatelessWidget {
               _homeInsight(context, gc, insight),
               const SizedBox(height: 14),
             ],
-            if (fit.photoDue) ...[
+            if (fit.moodTrackingEnabled || fit.periodTrackingEnabled) ...[
+              _trackerCheckins(gc),
               const SizedBox(height: 14),
-              _away(_photoNudge(gc)),
+            ],
+            if (fit.takeItSlowerHint case final hint?) ...[
+              _slowerHint(gc, hint),
+              const SizedBox(height: 14),
             ],
             ..._homeBlocks(context, gc, routines, recommended),
           ]),
@@ -778,6 +782,65 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _slowerHint(GymColors gc, String text) => SoftCard(
+    radius: 18,
+    color: Color.lerp(gc.bgRaised, gc.warn, 0.08),
+    padding: const EdgeInsets.all(16),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(PhosphorIconsRegular.warning, color: gc.warn, size: 20),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Take it a little slower today', style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+        const SizedBox(height: 3),
+        Text(text, style: AppTheme.f(12, color: gc.textSecondary, height: 1.35)),
+      ])),
+    ]),
+  );
+
+  Widget _trackerCheckins(GymColors gc) => SoftCard(
+    radius: 18,
+    padding: const EdgeInsets.all(8),
+    child: Row(children: [
+      if (fit.moodTrackingEnabled)
+        Expanded(child: _trackerAction(
+          gc,
+          PhosphorIconsRegular.smiley,
+          'Mood',
+          fit.todayMood == null ? 'Check in today' : 'Logged today',
+          'mood',
+        )),
+      if (fit.moodTrackingEnabled && fit.periodTrackingEnabled)
+        const SizedBox(width: 8),
+      if (fit.periodTrackingEnabled)
+        Expanded(child: _trackerAction(
+          gc,
+          PhosphorIconsRegular.drop,
+          'Period',
+          fit.isPeriodDay(DateTime.now()) ? 'Period today' : (fit.lastPeriod == null ? 'Add cycle' : 'View log'),
+          'period',
+        )),
+    ]),
+  );
+
+  Widget _trackerAction(GymColors gc, IconData icon, String title, String detail, String route) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: () => fit.pushRoute(route),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      child: Row(children: [
+        Icon(icon, color: gc.lavender, size: 18),
+        const SizedBox(width: 10),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+          Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(11.5, color: gc.textSecondary)),
+        ])),
+        Icon(PhosphorIconsBold.caretRight, color: gc.textTertiary, size: 12),
+      ]),
+    ),
+  );
 }
 
 void showWeeklyGoalSheet(BuildContext context) {

@@ -25,9 +25,9 @@
 
 | Landscape idea | Overlap and decision | Preferred foundation | Status |
 |---|---|---|---|
-| Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | In progress |
+| Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | Done |
 | Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Planned |
-| Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Planned |
+| Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Done: single-routine draft |
 | Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Planned |
 | On-device form cues | Keep as an opt-in experimental capability, not a prerequisite for coaching. | GymGenie's pose pipeline and detector tests as a reference; select a maintained native engine after feasibility review | Research later |
 | Evidence references | Add a small curated source catalog when coaching claims need it; do not build general RAG first. | Reviewed exercise-science sources; coaching skills as references | Planned, scoped to coaching |
@@ -38,7 +38,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 1. One grounded home insight
 
-**Status:** Approved on `feat/grounded-home-insight`; awaiting commit and merge.
+**Status:** Done; merged into `main` as `d72e698` after user review.
 **Outcome:** Show at most one useful, deterministic insight on the home screen with a link to the underlying session, progress, or recovery view. Include an unobtrusive empty state and no AI/network dependency.
 
 - Reuse existing weekly insights and recovery/session data. Define and test an explicit priority order, tie-breaking, freshness, and insufficient-data behavior.
@@ -48,7 +48,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 2. Validated routine draft and program foundation
 
-**Status:** Planned.
+**Status:** Approved on `feat/validated-routine-draft`; awaiting commit and merge.
 **Outcome:** Compose an editable draft from existing exercise catalog, equipment, goals, and schedule; validate it before an explicit save. Begin without an AI provider.
 
 - Adapt Endurance Coach's contract-first template validation and GymCoach's draft-before-persist approach to existing Jesselicious routines; do not import their data formats or backend wholesale.
@@ -119,6 +119,8 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-07 | Baseline recorded | Scanner integrated; body-profile refinement committed on feature branch; mood/period state and controls exist but UI is missing. |
 | 2026-12-07 | Decisions recorded | Prefer mature tested foundations over WebStorm experiments. Next implementation slice: one grounded home insight. |
 | 2026-12-07 | Approved | `feat/grounded-home-insight` reuses the first weekly insight and links to Progress. 50 home/statistics tests passed; the user reviewed the Android demo and approved it. |
+| 2026-12-07 | Merged / in progress | Home insight merged as `d72e698`; the single-routine draft is on `feat/validated-routine-draft`, with Android review build installed and user approval pending. |
+| 2026-12-07 | Approved | Validated routine draft passed 54 focused tests, was visually reviewed on Android, and was approved by the user. |
 
 ## Evidence and Limitations
 

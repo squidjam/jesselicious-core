@@ -20,6 +20,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
 import 'circuit_screen.dart';
 import 'plan_import_sheet.dart';
+import 'routine_draft_sheet.dart';
 
 class RoutinesScreen extends StatelessWidget {
   const RoutinesScreen({super.key});
@@ -172,6 +173,12 @@ class RoutinesScreen extends StatelessWidget {
       PrimaryButton(
         label: t.newRoutine,
         onTap: () => fit.openRoutine(fit.createRoutine()),
+      ),
+      const SizedBox(height: 10),
+      GhostButton(
+        label: 'Draft routine',
+        icon: PhosphorIconsRegular.listChecks,
+        onTap: () => showRoutineDraftSheet(context),
       ),
       const SizedBox(height: 10),
       GhostButton(

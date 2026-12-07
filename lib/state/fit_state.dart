@@ -21,6 +21,7 @@ import '../models/note.dart';
 import '../models/nutrition.dart';
 import '../models/mood.dart';
 import '../models/period.dart';
+import '../models/routine_draft.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
@@ -1108,6 +1109,21 @@ class FitState extends FitCore
   }
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);
+
+  Set<RoutineDraftIssue> validateRoutineDraft(RoutineDraft draft) => draft.validate(
+        exerciseExists: (id) => exerciseById(id) != null && !isArchived(id),
+        equipmentAvailable: (id) => fitsHere(exerciseById(id)!),
+      );
+
+  String? saveRoutineDraft(RoutineDraft draft) {
+    if (validateRoutineDraft(draft).isNotEmpty) return null;
+    final id = createRoutine(draft.name);
+    for (final exercise in draft.exercises) {
+      toggleRoutineExercise(id, exercise.id);
+      setRoutineSetCount(id, exercise.id, exercise.sets);
+    }
+    return id;
+  }
 
   int applyTemplate(ProgramTemplate template) {
     final planWasEmpty = weeklyPlan.isEmpty;

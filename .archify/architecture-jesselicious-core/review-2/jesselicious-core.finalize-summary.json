@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/candidate.json",
+    "sha256": "18a6cafe80b4646c792a5786bb2a1cf4801fc9c4576b13390524f598e3185f50",
+    "bytes": 4035
+  },
+  "artifact": {
+    "path": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+    "sha256": "5806307f4a728051129292153cdde001a6fb00fe6083b566d890d718a07fe160",
+    "bytes": 948378
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.finalize.json",
+    "summaryReceipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.finalize-summary.json",
+    "browserCheckReceipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-06T08:26:32.589Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2935,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

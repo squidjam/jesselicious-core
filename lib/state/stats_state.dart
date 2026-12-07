@@ -1744,7 +1744,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     if (best <= 0) return null;
     final ratio = best / body;
-    final cuts = profile.sex == 'female' ? steps.$2 : steps.$1;
+    final cuts = profile.sex == 'female' ? steps.$2 :
+        profile.sex == 'neither' ? [for (var i = 0; i < steps.$1.length; i++) (steps.$1[i] + steps.$2[i]) / 2] : steps.$1;
     final level = cuts.where((c) => ratio >= c).length;
     final lo = level == 0 ? 0.0 : cuts[level - 1];
     final toNext = level >= cuts.length ? 1.0 : ((ratio - lo) / (cuts[level] - lo)).clamp(0.0, 1.0);

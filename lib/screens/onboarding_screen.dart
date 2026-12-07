@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-import '../catalog/body_art.dart';
+import '../catalog/body_variants.dart';
 import '../catalog/exercise_catalog.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
@@ -700,7 +700,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       why: t.onbBodyWhy,
       hero: (h) {
         const view = Rect.fromLTRB(-4, -2, 234, 466);
-        final art = bodyArtFor(p.sex);
+        final art = bodyArtForVariant(p.bodyVariant);
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 360),
           switchInCurve: Curves.easeOutCubic,
@@ -727,12 +727,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: _group(gc, [
         _bodyRow(
           gc,
-          PhosphorIconsRegular.genderIntersex,
-          t.sexLabel,
+          PhosphorIconsRegular.user,
+          'Body type',
           SegToggle([
-            SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-            SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+            for (final variant in ['a', 'b', 'c'])
+              SegOption(variant.toUpperCase(), p.bodyVariant == variant,
+                  () => _up(() => fit.updateProfile(bodyVariant: variant))),
           ]),
+        ),
+        _bodyRow(
+          gc,
+          PhosphorIconsRegular.genderIntersex,
+          'Gender',
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SegToggle([
+              SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
+              SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+              SegOption('Neither', p.sex == 'neither', () => _up(() => fit.updateProfile(sex: 'neither'))),
+            ], hPad: 6),
+          ),
         ),
         _valueRow(gc, PhosphorIconsRegular.cake, t.ageLabel, '${p.age}', editAge),
         _valueRow(gc, PhosphorIconsRegular.ruler, t.heightLabel, fit.heightLabel(p.heightCm), editHeight),

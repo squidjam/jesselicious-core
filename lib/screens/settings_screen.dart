@@ -2372,10 +2372,19 @@ class _ProfileSheetState extends State<_ProfileSheet> {
             ]),
             const SizedBox(height: 12),
             _group(gc, [
-              _row(gc, t.sexLabel, SegToggle([
-                SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-                SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+              _row(gc, 'Body type', SegToggle([
+                for (final variant in ['a', 'b', 'c'])
+                  SegOption(variant.toUpperCase(), p.bodyVariant == variant,
+                      () => _up(() => fit.updateProfile(bodyVariant: variant))),
               ])),
+              _row(gc, t.sexLabel, SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: SegToggle([
+                  SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
+                  SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+                  SegOption('Neither', p.sex == 'neither', () => _up(() => fit.updateProfile(sex: 'neither'))),
+                ], hPad: 6),
+              )),
               _stepRow(gc, t.ageLabel, '${p.age}', () => _up(() => fit.updateProfile(ageDelta: -1)), () => _up(() => fit.updateProfile(ageDelta: 1)), edit: editAge),
               _stepRow(gc, t.heightLabel, fit.heightLabel(p.heightCm), () => _up(() => fit.updateProfile(heightDelta: -fit.heightStep)), () => _up(() => fit.updateProfile(heightDelta: fit.heightStep)), edit: editHeight),
               _stepRow(gc, t.weightLabel, fit.weightLabel(p.weightKg),

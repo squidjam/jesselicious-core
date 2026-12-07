@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart';
+import '../catalog/body_variants.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'svg_icon.dart';
 
 const double kBodyAspect = bodyViewH / bodyViewW;
 
-BodyArt get currentBody => bodyArtFor(fit.profile.sex);
+BodyArt get currentBody => bodyArtForVariant(fit.profile.bodyVariant);
 
 String? muscleAt(Offset p) {
   final art = currentBody;

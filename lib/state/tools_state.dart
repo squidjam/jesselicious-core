@@ -115,9 +115,8 @@ mixin ToolsState on FitCore {
     return 'Obese';
   }
 
-  double get _bmr => calSex == 'male'
-      ? 10 * calWeight + 6.25 * calHeight - 5 * calAge + 5
-      : 10 * calWeight + 6.25 * calHeight - 5 * calAge - 161;
+  double get _bmr => 10 * calWeight + 6.25 * calHeight - 5 * calAge +
+      (calSex == 'male' ? 5 : calSex == 'neither' ? -78 : -161);
 
   int get tdee => (_bmr * calActivity).round();
 
@@ -137,16 +136,20 @@ mixin ToolsState on FitCore {
   double _log10(double x) => math.log(x) / math.ln10;
 
   double get bfVal {
-    double v;
-
-    if (bfSex == 'male') {
-      final girth = math.max(1.0, bfWaist - bfNeck);
-      v = 495 / (1.0324 - 0.19077 * _log10(girth) + 0.15456 * _log10(bfHeight)) - 450;
-    } else {
-      final girth = math.max(1.0, bfWaist + bfHip - bfNeck);
-      v = 495 / (1.29579 - 0.35004 * _log10(girth) + 0.221 * _log10(bfHeight)) - 450;
+    double calculate(bool male) {
+      double v;
+      if (male) {
+        final girth = math.max(1.0, bfWaist - bfNeck);
+        v = 495 / (1.0324 - 0.19077 * _log10(girth) + 0.15456 * _log10(bfHeight)) - 450;
+      } else {
+        final girth = math.max(1.0, bfWaist + bfHip - bfNeck);
+        v = 495 / (1.29579 - 0.35004 * _log10(girth) + 0.221 * _log10(bfHeight)) - 450;
+      }
+      return math.max(3, math.min(50, v)).toDouble();
     }
-    return _round1(math.max(3, math.min(50, v)));
+    return _round1(bfSex == 'neither'
+        ? (calculate(true) + calculate(false)) / 2
+        : calculate(bfSex == 'male'));
   }
 
   List<double> get barOptions => isLb ? const [45, 35, 15] : const [20, 15, 10];
@@ -325,28 +328,34 @@ mixin ToolsState on FitCore {
   double get dotsTotal => dotsSquat + dotsBench + dotsDeadlift;
 
   double get dotsScore {
-    final male = dotsSex == 'male';
-    final bw = dotsBody.clamp(40, male ? 210 : 150).toDouble();
-    final c = male
-        ? const [-307.75076, 24.0900756, -0.1918759221, 0.0007391293, -0.000001093]
-        : const [-57.96288, 13.6175032, -0.1126655495, 0.0005158568, -0.0000010706];
-    final den = c[0] + c[1] * bw + c[2] * bw * bw + c[3] * math.pow(bw, 3) + c[4] * math.pow(bw, 4);
-    return _round1(dotsTotal * 500 / den);
+    double calculate(bool male) {
+      final bw = dotsBody.clamp(40, male ? 210 : 150).toDouble();
+      final c = male
+          ? const [-307.75076, 24.0900756, -0.1918759221, 0.0007391293, -0.000001093]
+          : const [-57.96288, 13.6175032, -0.1126655495, 0.0005158568, -0.0000010706];
+      final den = c[0] + c[1] * bw + c[2] * bw * bw + c[3] * math.pow(bw, 3) + c[4] * math.pow(bw, 4);
+      return dotsTotal * 500 / den;
+    }
+    return _round1(dotsSex == 'neither'
+        ? (calculate(true) + calculate(false)) / 2
+        : calculate(dotsSex == 'male'));
   }
 
   int get dotsLevel => strengthLevel(dotsScore);
 
   double get wilksScore {
-    final male = dotsSex == 'male';
-    final bw = dotsBody.clamp(male ? 40 : 26.51, male ? 201.9 : 154.53).toDouble();
-    final c = male
-        ? const [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-6, -1.291e-8]
-        : const [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 4.731582e-5, -9.054e-8];
-    var den = 0.0;
-    for (var i = 0; i < c.length; i++) {
-      den += c[i] * math.pow(bw, i);
+    double calculate(bool male) {
+      final bw = dotsBody.clamp(male ? 40 : 26.51, male ? 201.9 : 154.53).toDouble();
+      final c = male
+          ? const [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-6, -1.291e-8]
+          : const [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 4.731582e-5, -9.054e-8];
+      var den = 0.0;
+      for (var i = 0; i < c.length; i++) den += c[i] * math.pow(bw, i);
+      return dotsTotal * 500 / den;
     }
-    return _round1(dotsTotal * 500 / den);
+    return _round1(dotsSex == 'neither'
+        ? (calculate(true) + calculate(false)) / 2
+        : calculate(dotsSex == 'male'));
   }
 
   int get wilksLevel => strengthLevel(wilksScore);
@@ -377,7 +386,7 @@ mixin ToolsState on FitCore {
   }
 
   int get ffmiLevel {
-    final s = ffmiScore + (ffmiSex == 'male' ? 0 : 3);
+    final s = ffmiScore + (ffmiSex == 'male' ? 0 : ffmiSex == 'neither' ? 1.5 : 3);
     if (s < 18) return 0;
     if (s < 20) return 1;
     if (s < 22) return 2;

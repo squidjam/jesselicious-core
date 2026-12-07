@@ -15,11 +15,14 @@ class Profile {
     this.badge = 'blue',
     this.banner = '',
     this.since,
+    String? bodyVariant,
     List<String>? medals,
-  }) : medals = medals ?? [];
+  })  : bodyVariant = bodyVariant ?? (sex == 'female' ? 'a' : sex == 'male' ? 'c' : 'b'),
+        medals = medals ?? [];
 
   String name;
   String sex;
+  String bodyVariant;
   int age;
   double heightCm;
   double weightKg;
@@ -35,6 +38,7 @@ class Profile {
   Map<String, dynamic> toJson() => {
         'name': name,
         'sex': sex,
+        'bodyVariant': bodyVariant,
         'age': age,
         'h': heightCm,
         'w': weightKg,
@@ -50,6 +54,7 @@ class Profile {
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         name: (j['name'] as String?) ?? kDefaultName,
         sex: (j['sex'] as String?) ?? 'male',
+        bodyVariant: j['bodyVariant'] as String?,
         age: (j['age'] as num?)?.toInt() ?? 28,
         heightCm: (j['h'] as num?)?.toDouble() ?? 175,
         weightKg: (j['w'] as num?)?.toDouble() ?? 75,

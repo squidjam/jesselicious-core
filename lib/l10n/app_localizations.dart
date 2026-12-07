@@ -3401,7 +3401,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on your phone. No account, no internet, nothing to pay.'**
+  /// **'Offline by default. No account or subscription. Nothing leaves this device unless you choose an optional connected feature.'**
   String get welcomeBlurb;
 
   /// No description provided for @welcomeStart.
@@ -13703,7 +13703,7 @@ abstract class AppLocalizations {
   /// No description provided for @webWelcomeBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on your own server. No account, no cloud, nothing to pay.'**
+  /// **'Your own server, with privacy-first defaults. Data reaches connected services only when you choose to enable them.'**
   String get webWelcomeBlurb;
 
   /// No description provided for @webOwnServer.

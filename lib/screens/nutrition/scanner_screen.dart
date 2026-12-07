@@ -62,6 +62,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       final product = await FoodScannerService.instance.lookup(
         code,
         allowOnline: fit.foodOnlineLookup,
+        allowImages: fit.foodProductImages,
         language: fit.language,
       );
       if (mounted) Navigator.of(context).pop(product);
@@ -208,6 +209,18 @@ Future<bool?> showScannerPreview(BuildContext context, ScannerProduct product) =
       ];
       return _sheetFrame(sheet, [
         SheetTitle(product.name, subtitle: product.brand.isEmpty ? product.barcode : product.brand),
+        if (product.imageCache.isNotEmpty && File(product.imageCache).existsSync()) ...[
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.file(File(product.imageCache), height: 120, width: double.infinity, fit: BoxFit.contain),
+          ),
+          const SizedBox(height: 6),
+          Text('Product image cached on this device.',
+              textAlign: TextAlign.center,
+              style: AppTheme.f(10.5, color: gc.textTertiary)),
+          const SizedBox(height: 10),
+        ],
         const SizedBox(height: 8),
         if (product.serving.isNotEmpty)
           Padding(

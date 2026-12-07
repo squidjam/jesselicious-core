@@ -928,50 +928,28 @@ class SettingsScreen extends StatelessWidget {
                       'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.',
                 ),
               ),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled),
-              child: _prefRow(
-                gc,
-                PhosphorIconsRegular.smiley,
-                'Mood tracking',
-                TinySwitch(on: fit.moodTrackingEnabled),
-                hint: 'Store daily mood and wellbeing scores locally.',
-              ),
-            ),
-            if (fit.moodTrackingEnabled)
+            if (!kIsWeb && fit.foodOnlineLookup)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => fit.pushRoute('mood'),
+                onTap: () => fit.setFoodProductImages(!fit.foodProductImages),
                 child: _prefRow(
                   gc,
-                  PhosphorIconsRegular.smiley,
-                  'Open mood check-in',
-                  const Icon(PhosphorIconsBold.caretRight),
-                  hint: fit.todayMood == null ? 'No entry for today.' : 'Today is logged.',
+                  PhosphorIconsRegular.image,
+                  'Product images',
+                  TinySwitch(on: fit.foodProductImages),
+                  hint: 'Download the product image from Open Food Facts and keep it in app-private cache.',
                 ),
               ),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
-              child: _prefRow(
-                gc,
-                PhosphorIconsRegular.drop,
-                'Period tracking',
-                TinySwitch(on: fit.periodTrackingEnabled),
-                hint: 'Store cycle dates and symptoms on this device only.',
-              ),
-            ),
-            if (fit.periodTrackingEnabled)
+            if (!kIsWeb)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => fit.pushRoute('period'),
+                onTap: () => _showFoodPrivacyExplainer(context),
                 child: _prefRow(
                   gc,
-                  PhosphorIconsRegular.drop,
-                  'Open period log',
+                  PhosphorIconsRegular.shieldCheck,
+                  'Food lookup privacy',
                   const Icon(PhosphorIconsBold.caretRight),
-                  hint: fit.lastPeriod == null ? 'No cycle recorded.' : 'Cycle history is available locally.',
+                  hint: 'Review what barcode and product-image lookups disclose.',
                 ),
               ),
           ]),
@@ -1634,7 +1612,7 @@ class SettingsScreen extends StatelessWidget {
                                 ),
                               ),
                             ],
-                          ],
+                          },
                         ),
                       ),
                       Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
@@ -3752,6 +3730,32 @@ class _SettingsHomeState extends State<_SettingsHome> {
           _helpGroup(gc, cats, asked),
         ],
       ],
+    );
+  }
+}
+
+class EdgeBlur extends StatelessWidget {
+  const EdgeBlur({super.key, required this.height, required this.sigma});
+
+  final double height;
+  final double sigma;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            gc.bg.withValues(alpha: 0),
+            gc.bg,
+          ],
+          stops: const [0.0, 1.0],
+        ),
+      ),
     );
   }
 }

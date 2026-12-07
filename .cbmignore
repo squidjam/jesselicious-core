@@ -1,0 +1,2 @@
+# Index local-only reference documents while keeping them out of Git.
+!/assets/docs/context/

@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "codebaseMemory": {
+      "type": "stdio",
+      "command": "/home/rebecca/.local/bin/codebase-memory-mcp",
+      "args": [],
+      "tools": [
+        "list_projects",
+        "index_repository",
+        "index_status",
+        "check_index_coverage",
+        "search_graph",
+        "trace_path",
+        "detect_changes",
+        "query_graph",
+        "get_graph_schema",
+        "compare_graphs",
+        "get_code_snippet",
+        "get_file_outline",
+        "get_architecture",
+        "manage_adr",
+        "search_code"
+      ]
+    }
+  }
+}

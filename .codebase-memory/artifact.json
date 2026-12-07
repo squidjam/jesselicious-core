@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "37af7e6e42775203077340e021075d5714166f03",
+    "indexed_at": "2026-12-07T21:51:54Z",
+    "project": "home-rebecca-Projects-jesselicious-core",
+    "nodes": 16095,
+    "edges": 71841,
+    "original_size": 67764224,
+    "compressed_size": 8117944,
+    "compression_level": 3
+}

@@ -784,13 +784,18 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => fit.setRecoveryOn(!fit.recoveryOn),
-                    child: _prefRow(gc, PhosphorIconsRegular.thermometerSimple, t.recoveryTitle,
-                        TinySwitch(on: fit.recoveryOn),
-                        hint: t.recoverySettingHint,
-                        badge: BetaTag(t.sectionBeta, small: true)),
+                    onTap: () => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled),
+                    child: _prefRow(gc, PhosphorIconsRegular.smiley, 'Mood tracking',
+                        TinySwitch(on: fit.moodTrackingEnabled),
+                        hint: 'Store daily mood and wellbeing scores locally.'),
                   ),
-
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
+                    child: _prefRow(gc, PhosphorIconsRegular.drop, 'Period tracking',
+                        TinySwitch(on: fit.periodTrackingEnabled),
+                        hint: 'Store cycle dates and symptoms on this device only.'),
+                  ),
           ]),
           const SizedBox(height: 28),
           Padding(

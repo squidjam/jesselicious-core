@@ -19,6 +19,8 @@ import '../models/circuit.dart';
 import '../models/measure.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
+import '../models/mood.dart';
+import '../models/period.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
@@ -55,6 +57,8 @@ part 'measures_state.dart';
 part 'moments_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
+part 'mood_state.dart';
+part 'period_state.dart';
 part 'places_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
@@ -67,7 +71,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, MoodState, PeriodState {
   FitState() {
     setLoad = loadOf;
   }
@@ -208,6 +212,8 @@ class FitState extends FitCore
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
+      loadMood((data['mood'] as Map?)?.cast<String, dynamic>());
+      loadPeriod((data['period'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
     }
@@ -729,7 +735,8 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
-        'health': healthJson(),
+        'mood': moodJson(),
+        'period': periodJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
         if (session != null && !session!.complete) ...{
           'live': session!.toJson(),
@@ -796,6 +803,8 @@ class FitState extends FitCore
     FoodScannerService.instance.clearHistory();
     loadSteps(null);
     loadRecovery(null);
+    loadMood(null);
+    loadPeriod(null);
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
@@ -1021,6 +1030,8 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
+    loadMood((map['mood'] as Map?)?.cast<String, dynamic>());
+    loadPeriod((map['period'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();
     _loading = false;

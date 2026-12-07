@@ -956,33 +956,79 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: 'Optional online food lookup',
       why: 'The barcode scanner works with local history and manual entry. Online product lookup is optional.',
       hero: (h) => Icon(PhosphorIconsRegular.shieldCheck, size: h * 0.55, color: gc.teal),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(PhosphorIconsRegular.globeSimple,
-                color: fit.foodOnlineLookup ? gc.teal : gc.textSecondary),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Online food lookup',
-                    style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
-                const SizedBox(height: 4),
-                Text(
-                    'If enabled, the barcode and app language are sent to Open Food Facts. Camera images, activity and profile data stay on this device.',
-                    style: AppTheme.f(12.5,
-                        weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-              ]),
-            ),
-            TinySwitch(on: fit.foodOnlineLookup),
-          ]),
+      child: _group(gc, [
+        _optInRow(
+          gc,
+          icon: PhosphorIconsRegular.barcode,
+          title: 'Online food lookup',
+          detail: 'Sends the barcode and app language to Open Food Facts. Camera images and health data stay local.',
+          on: fit.foodOnlineLookup,
+          onTap: () => _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
         ),
-      ),
+        _optInRow(
+          gc,
+          icon: PhosphorIconsRegular.smiley,
+          title: 'Mood tracking',
+          detail: 'Log daily mood and optional energy, stress, sleep and pain scores locally.',
+          on: fit.moodTrackingEnabled,
+          onTap: () => _up(() => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled)),
+        ),
+        _optInRow(
+          gc,
+          icon: PhosphorIconsRegular.drop,
+          title: 'Period tracking',
+          detail: 'Keep cycle dates and symptoms on this device only, ready for future training context.',
+          on: fit.periodTrackingEnabled,
+          onTap: () => _up(() => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled)),
+        ),
+      ]),
     );
   }
+
+  Widget _optInRow(
+      GymColors gc, {
+      required IconData icon,
+      required String title,
+      required String detail,
+      required bool on,
+      required VoidCallback onTap,
+    }) {
+      return Semantics(
+        button: true,
+        selected: on,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: on ? gc.teal.withValues(alpha: 0.14) : gc.bgRaised2,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 18, color: on ? gc.teal : gc.textSecondary),
+              ),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const SizedBox(height: 1),
+                  Text(title, style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+                  const SizedBox(height: 3),
+                  Text(detail,
+                      style: AppTheme.f(12.2,
+                          weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                ]),
+              ),
+              const SizedBox(width: 10),
+              TinySwitch(on: on),
+            ]),
+          ),
+        ),
+      );
+    }
 
   Widget _speedStep(GymColors gc) {
     return _step(

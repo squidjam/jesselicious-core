@@ -45,15 +45,16 @@ void main() {
     expect(find.text(insight!.text), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('home-insight')));
     await tester.tap(find.byKey(const ValueKey('home-insight')));
-    await tester.pump();
-    expect(fit.route, 'progress');
+    await tester.pumpAndSettle();
+    expect(fit.route, 'home');
+    expect(find.text('Weekly coaching debrief'), findsOneWidget);
   }
 
-  testWidgets('shows one insight and opens progress on mobile', (tester) async {
+  testWidgets('shows one insight and opens debrief on mobile', (tester) async {
     await checkInsight(tester, const Size(390, 844));
   });
 
-  testWidgets('shows one insight and opens progress on desktop', (tester) async {
+  testWidgets('shows one insight and opens debrief on desktop', (tester) async {
     await checkInsight(tester, const Size(1280, 900));
   });
 }

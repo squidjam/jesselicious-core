@@ -27,6 +27,7 @@ import '../widgets/ui_kit.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
 import 'start_sheet.dart';
+import 'weekly_debrief_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -54,7 +55,7 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 14),
             ],
             if (fit.homeInsight case final insight?) ...[
-              _away(_homeInsight(gc, insight)),
+              _homeInsight(context, gc, insight),
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[
@@ -88,7 +89,7 @@ class HomeScreen extends StatelessWidget {
     }
     if (hero) add(_hero(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.homeInsight case final insight?) {
-      add(_homeInsight(gc, insight), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+      add(_homeInsight(context, gc, insight), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     }
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
@@ -308,14 +309,14 @@ class HomeScreen extends StatelessWidget {
 
   Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
 
-  Widget _homeInsight(GymColors gc, ({String kind, String text, String? exerciseId}) insight) {
+  Widget _homeInsight(BuildContext context, GymColors gc, ({String kind, String text, String? exerciseId}) insight) {
     return Semantics(
       button: true,
       label: '${t.thisWeek}: ${insight.text}',
       child: GestureDetector(
         key: const ValueKey('home-insight'),
         behavior: HitTestBehavior.opaque,
-        onTap: fit.goProgress,
+        onTap: () => showWeeklyDebriefSheet(context),
         child: SoftCard(
           radius: 16,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

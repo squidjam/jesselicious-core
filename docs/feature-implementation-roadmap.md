@@ -26,7 +26,7 @@
 | Landscape idea | Overlap and decision | Preferred foundation | Status |
 |---|---|---|---|
 | Prioritized home insight | Extend existing `weekInsights`; do not create a second analytics engine. | Jesselicious rules; GymCoach prioritization as a product reference | Done |
-| Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Planned |
+| Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Done: local deterministic debrief |
 | Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Done: single-routine draft |
 | Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Planned |
 | On-device form cues | Keep as an opt-in experimental capability, not a prerequisite for coaching. | GymGenie's pose pipeline and detector tests as a reference; select a maintained native engine after feasibility review | Research later |
@@ -58,7 +58,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 3. Weekly coaching debrief
 
-**Status:** Planned; depends on slice 1, with plan-changing suggestions depending on slice 2.
+**Status:** Approved on `feat/weekly-coaching-debrief`; awaiting commit and merge.
 **Outcome:** A local, grounded weekly summary with links to the sessions behind its claims and editable next steps.
 
 - Start with deterministic rules and insufficient-data handling. Later add an optional provider interface only when there is a concrete benefit and a verified local/self-hosted option.
@@ -121,6 +121,8 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-07 | Approved | `feat/grounded-home-insight` reuses the first weekly insight and links to Progress. 50 home/statistics tests passed; the user reviewed the Android demo and approved it. |
 | 2026-12-07 | Merged / in progress | Home insight merged as `d72e698`; the single-routine draft is on `feat/validated-routine-draft`, with Android review build installed and user approval pending. |
 | 2026-12-07 | Approved | Validated routine draft passed 54 focused tests, was visually reviewed on Android, and was approved by the user. |
+| 2026-12-07 | Merged | Validated routine draft merged as `5fb76f9`. |
+| 2026-12-07 | Approved | Weekly coaching debrief passed 81 focused tests, was reviewed on Android with populated demo data, and was approved by the user. |
 
 ## Evidence and Limitations
 

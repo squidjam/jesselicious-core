@@ -500,11 +500,11 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
 
   final ok = fit.tryApplyBackup(
     data,
-    restoredMedia: restored,
-    restoredNoteMedia: restoredNotes,
-    restoredShots: restoredShots,
-    restoredMoments: restoredMoments,
-    restoredFoods: restoredFoods,
+      restoredMedia: restored,
+      restoredNoteMedia: restoredNotes,
+      restoredShots: restoredShots,
+      restoredMoments: restoredMoments,
+      restoredFoods: restoredFoods,
     restoredPasses: restoredPasses,
   );
   final added = {

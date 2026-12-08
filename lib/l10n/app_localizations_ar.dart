@@ -9555,6 +9555,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodPackageWarning => 'Check them against the packaging before saving.';
 
   @override
+  String get groceryListTitle => 'Grocery list';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans scheduled plans',
+      one: '1 scheduled plan',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left items left',
+      one: '1 item left',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty => 'Assign a meal plan to at least one day to build a grocery list.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw raw · $cooked cooked';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return '$portions portions';
+  }
+
+  @override
+  String get groceryClearChecked => 'Reset checked items';
+
+  @override
+  String get groceryOther => 'Other';
+
+  @override
   String readinessExerciseGap(int count, int days) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

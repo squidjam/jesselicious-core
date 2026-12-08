@@ -8,18 +8,29 @@ class VoiceCoach {
 
   static const _channel = MethodChannel('jesselicious/voice');
   static bool enabled = true;
+  static double volume = 1;
 
   static Future<void> say(String text, String lang) async {
     if (!enabled || kIsWeb || !(Platform.isAndroid || Platform.isIOS) || text.trim().isEmpty) return;
     try {
-      await _channel.invokeMethod('say', {'text': text, 'lang': lang});
+      await _channel.invokeMethod('say', {
+        'text': text,
+        'lang': lang,
+        'volume': volume,
+        'duck': true,
+      });
     } catch (_) {}
   }
 
   static Future<void> sayAndWait(String text, String lang) async {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS) || text.trim().isEmpty) return;
     try {
-      await _channel.invokeMethod('sayWait', {'text': text, 'lang': lang});
+      await _channel.invokeMethod('sayWait', {
+        'text': text,
+        'lang': lang,
+        'volume': volume,
+        'duck': true,
+      });
     } catch (_) {}
   }
 

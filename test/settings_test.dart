@@ -94,6 +94,20 @@ void main() {
       fit.setAlarmStyle('loud');
     });
 
+    test('announcer volume is clamped and survives restart and backup', () {
+      expect(fit.voiceVolume, 1);
+      fit.setVoiceVolume(0.64);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.voiceVolume, closeTo(0.64, 0.001));
+      expect(fit.toJson()['voiceVolume'], closeTo(0.64, 0.001));
+
+      fit.setVoiceVolume(0);
+      expect(fit.voiceVolume, 0.1);
+      fit.applyBackup({...fit.toJson(), 'voiceVolume': 7});
+      expect(fit.voiceVolume, 1);
+    });
+
     test('online food lookup is opt-in and the choice is persisted', () {
       expect(fit.foodOnlineLookup, isFalse);
       fit.setFoodOnlineLookup(true);

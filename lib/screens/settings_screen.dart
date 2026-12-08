@@ -581,8 +581,8 @@ class SettingsScreen extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                fit.toggleVoiceCoach();
-                if (fit.voiceCoach) showVoiceSheet(context);
+                if (!fit.voiceCoach) fit.toggleVoiceCoach();
+                showVoiceSheet(context);
               },
               child: _prefRow(
                 gc,

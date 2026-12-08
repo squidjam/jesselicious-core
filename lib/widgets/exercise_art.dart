@@ -10,6 +10,7 @@ import 'package:path_drawing/path_drawing.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
+import '../l10n/l10n.dart';
 import '../services/exercise_artwork.dart';
 import '../theme/app_colors.dart';
 import 'shimmer.dart';
@@ -577,11 +578,13 @@ class _OriginalExerciseArtState extends State<_OriginalExerciseArt> with SingleT
           size: height * (widget.icon == null ? 0.26 : 0.32),
           color: widget.icon == null ? gc.textTertiary : gc.textSecondary,
         ),
-        const SizedBox(height: 8),
-        Text(
-          'Image missing',
-          style: TextStyle(color: gc.textTertiary, fontSize: 12, fontWeight: FontWeight.w600),
-        ),
+        if (height >= 80) ...[
+          const SizedBox(height: 8),
+          Text(
+            t.imageMissing,
+            style: TextStyle(color: gc.textTertiary, fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+        ],
       ],
     ),
   );

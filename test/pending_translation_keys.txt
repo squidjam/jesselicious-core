@@ -24,6 +24,9 @@ healthRemSleep
 healthSkinTemperatureDelta
 healthTotalKcal
 healthVo2Max
+exerciseArtwork
+exerciseArtworkHint
+imageMissing
 heartRateAgeEstimate
 heartRateBelowZone
 heartRateWatchTitle

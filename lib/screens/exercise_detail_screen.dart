@@ -72,7 +72,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         if (fit.hasArtworkProviderOverride(ex.id)) ...[
           const SizedBox(width: 8),
           IconButton(
-            tooltip: 'Use app default',
+            tooltip: t.useDefaultArt,
             visualDensity: VisualDensity.compact,
             onPressed: () => fit.clearExerciseArtworkProvider(ex.id),
             icon: Icon(

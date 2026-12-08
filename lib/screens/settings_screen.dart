@@ -159,15 +159,14 @@ class SettingsScreen extends StatelessWidget {
               context,
               gc,
               PhosphorIconsRegular.images,
-              'Exercise artwork',
+              t.exerciseArtwork,
               [
                 for (final provider in ExerciseArtworkProvider.values)
                   (provider.id, provider.label, PhosphorIconsRegular.image),
               ],
               () => fit.artworkProvider.id,
               fit.setArtworkProvider,
-              hint:
-                  'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.',
+              hint: t.exerciseArtworkHint,
               rowHint: 'Original / Still / WebP / Flow',
             ),
             _choiceRow(
@@ -1222,7 +1221,7 @@ class SettingsScreen extends StatelessWidget {
     const r = PhosphorIconsRegular.gearSix;
     return [
       _Category('general', PhosphorIconsRegular.slidersHorizontal, _sectionTitle('general'), [
-        ('Exercise artwork', PhosphorIconsRegular.images),
+        (t.exerciseArtwork, PhosphorIconsRegular.images),
         (t.theme, PhosphorIconsRegular.moon),
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
@@ -2863,7 +2862,11 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                 t.genderLabel,
                 SegToggle([
                   SegOption(t.male, p.gender == 'male', () => _up(() => fit.updateProfile(gender: 'male'))),
-                  SegOption(t.female, p.gender == 'female', () => _up(() => fit.updateProfile(gender: 'female'))),
+                  SegOption(
+                    t.female,
+                    p.gender == 'female',
+                    () => _up(() => fit.updateProfile(gender: 'female')),
+                  ),
                   SegOption('Both', p.gender == 'both', () => _up(() => fit.updateProfile(gender: 'both'))),
                   SegOption('None', p.gender == 'none', () => _up(() => fit.updateProfile(gender: 'none'))),
                 ], hPad: 6),

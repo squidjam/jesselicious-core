@@ -35,6 +35,8 @@ void showVoiceSheet(BuildContext context) {
           const SizedBox(height: 20),
           Text(t.voiceSheetTitle, textAlign: TextAlign.center, style: AppTheme.f(19, color: gc.text)),
           const SizedBox(height: 22),
+          const _VoiceEnabledControl(),
+          const SizedBox(height: 12),
           for (final (icon, text) in points)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -71,6 +73,8 @@ void showVoiceSheet(BuildContext context) {
               );
             },
           ),
+          const _VoiceVolumeControl(),
+          const SizedBox(height: 12),
           Center(
             child: Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
               const _TryButton(),
@@ -87,6 +91,104 @@ void showVoiceSheet(BuildContext context) {
       ),
     ),
   );
+}
+
+class _VoiceEnabledControl extends StatefulWidget {
+  const _VoiceEnabledControl();
+
+  @override
+  State<_VoiceEnabledControl> createState() => _VoiceEnabledControlState();
+}
+
+class _VoiceEnabledControlState extends State<_VoiceEnabledControl> {
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        fit.toggleVoiceCoach();
+        setState(() {});
+      },
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.waveform, size: 17, color: gc.teal),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(t.voiceSetting,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+          ),
+          TinySwitch(on: fit.voiceCoach),
+        ],
+      ),
+    );
+  }
+}
+
+class _VoiceVolumeControl extends StatefulWidget {
+  const _VoiceVolumeControl();
+
+  @override
+  State<_VoiceVolumeControl> createState() => _VoiceVolumeControlState();
+}
+
+class _VoiceVolumeControlState extends State<_VoiceVolumeControl> {
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final percent = (fit.voiceVolume * 100).round();
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: gc.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(PhosphorIconsRegular.speakerHigh, size: 16, color: gc.teal),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(t.volume,
+                    style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
+              ),
+              Text('$percent%',
+                  style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
+            ],
+          ),
+          Row(
+            children: [
+              Icon(PhosphorIconsRegular.speakerLow,
+                  size: 15, color: gc.textTertiary),
+              Expanded(
+                child: Semantics(
+                  label: t.voiceSheetTitle,
+                  value: '$percent%',
+                  slider: true,
+                  child: Slider.adaptive(
+                    value: fit.voiceVolume,
+                    min: 0.1,
+                    max: 1,
+                    divisions: 9,
+                    activeColor: gc.teal,
+                    onChanged: (value) {
+                      fit.setVoiceVolume(value);
+                      setState(() {});
+                    },
+                  ),
+                ),
+              ),
+              Icon(PhosphorIconsRegular.speakerHigh,
+                  size: 15, color: gc.textTertiary),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _TryButton extends StatefulWidget {

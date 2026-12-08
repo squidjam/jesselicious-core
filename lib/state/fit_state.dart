@@ -359,6 +359,8 @@ class FitState extends FitCore
     askCheckIn = data['checkIn'] as bool? ?? true;
     muscleTune = data['mTune'] as bool? ?? true;
     voiceCoach = data['voice'] as bool? ?? false;
+    voiceVolume = ((data['voiceVolume'] as num?)?.toDouble() ?? 1).clamp(0.1, 1.0).toDouble();
+    VoiceCoach.volume = voiceVolume;
     nfcTag = data['nfc'] as bool? ?? false;
     final every = (data['deload'] as num?)?.toInt() ?? 0;
     deloadEvery = SettingsState.deloadChoices.contains(every) ? every : 0;
@@ -648,6 +650,7 @@ class FitState extends FitCore
         if (!askCheckIn) 'checkIn': false,
         if (!muscleTune) 'mTune': false,
         if (voiceCoach) 'voice': true,
+        if (voiceVolume < 1) 'voiceVolume': voiceVolume,
         if (nfcTag) 'nfc': true,
         if (deloadEvery > 0) 'deload': deloadEvery,
         if (deloadFrom != null) 'deloadFrom': deloadFrom!.toIso8601String(),
@@ -904,6 +907,8 @@ class FitState extends FitCore
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
     hideShots = false;
+    voiceVolume = 1;
+    VoiceCoach.volume = voiceVolume;
     weekStartDay = DateTime.monday;
     autoAdvance = true;
     autoHold = false;

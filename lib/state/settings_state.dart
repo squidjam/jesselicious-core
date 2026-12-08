@@ -62,6 +62,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool muscleTune = true;
 
   bool voiceCoach = false;
+  double voiceVolume = 1;
   bool nfcTag = false;
   int deloadEvery = 0;
   DateTime? deloadFrom;
@@ -102,6 +103,15 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void toggleVoiceCoach() {
     voiceCoach = !voiceCoach;
     if (!voiceCoach) VoiceCoach.stop();
+    _persist();
+    notifyListeners();
+  }
+
+  void setVoiceVolume(double value) {
+    final next = value.clamp(0.1, 1.0).toDouble();
+    if (next == voiceVolume) return;
+    voiceVolume = next;
+    VoiceCoach.volume = next;
     _persist();
     notifyListeners();
   }

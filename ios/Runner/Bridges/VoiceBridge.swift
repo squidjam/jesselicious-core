@@ -21,9 +21,11 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
     let args = call.arguments as? [String: Any]
     let text = args?["text"] as? String ?? ""
     let lang = args?["lang"] as? String ?? ""
+    let volume = Float(min(max(args?["volume"] as? Double ?? 1, 0), 1))
+    let duck = args?["duck"] as? Bool ?? true
     switch call.method {
     case "say":
-      if !text.isEmpty { speak(text, lang) }
+      if !text.isEmpty { speak(text, lang, volume, duck) }
       result(true)
     case "sayWait":
       release(false)
@@ -32,7 +34,7 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
         return
       }
       waiting = result
-      waitingUtterance = speak(text, lang)
+      waitingUtterance = speak(text, lang, volume, duck)
     case "stop":
       synthesizer.stopSpeaking(at: .immediate)
       release(false)
@@ -51,13 +53,14 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
   }
 
   @discardableResult
-  private func speak(_ text: String, _ lang: String) -> AVSpeechUtterance {
+  private func speak(_ text: String, _ lang: String, _ volume: Float, _ duck: Bool) -> AVSpeechUtterance {
     if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
     let session = AVAudioSession.sharedInstance()
-    try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+    try? session.setCategory(.playback, mode: .spokenAudio, options: duck ? [.duckOthers] : [])
     try? session.setActive(true)
     let utterance = AVSpeechUtterance(string: text)
     utterance.voice = voice(for: lang)
+    utterance.volume = volume
     synthesizer.speak(utterance)
     return utterance
   }

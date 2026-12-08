@@ -16637,6 +16637,48 @@ abstract class AppLocalizations {
   /// **'Check them against the packaging before saving.'**
   String get foodPackageWarning;
 
+  /// No description provided for @groceryListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery list'**
+  String get groceryListTitle;
+
+  /// No description provided for @groceryListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{plans, plural, one{1 scheduled plan} other{{plans} scheduled plans}} · {left, plural, one{1 item left} other{{left} items left}}'**
+  String groceryListSubtitle(int plans, int left);
+
+  /// No description provided for @groceryListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a meal plan to at least one day to build a grocery list.'**
+  String get groceryListEmpty;
+
+  /// No description provided for @groceryRawCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'{raw} raw · {cooked} cooked'**
+  String groceryRawCooked(String raw, String cooked);
+
+  /// No description provided for @groceryPortions.
+  ///
+  /// In en, this message translates to:
+  /// **'{portions} portions'**
+  String groceryPortions(num portions);
+
+  /// No description provided for @groceryClearChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset checked items'**
+  String get groceryClearChecked;
+
+  /// No description provided for @groceryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get groceryOther;
+
   /// No description provided for @readinessExerciseGap.
   ///
   /// In en, this message translates to:

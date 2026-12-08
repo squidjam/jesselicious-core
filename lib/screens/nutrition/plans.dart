@@ -51,6 +51,14 @@ class _PlansSection extends StatelessWidget {
       if (plans.isNotEmpty || archived.isNotEmpty) ...[
         _PlanWeek(),
         const SizedBox(height: 12),
+        if (fit.mealWeek.isNotEmpty) ...[
+          GhostButton(
+            label: t.groceryListTitle,
+            icon: PhosphorIconsRegular.basket,
+            onTap: () => showGrocerySheet(context),
+          ),
+          const SizedBox(height: 12),
+        ],
       ],
       if (plans.isEmpty)
         Pressable(

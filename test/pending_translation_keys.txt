@@ -106,3 +106,10 @@ readinessBeforeStartTitle
 readinessBeforeStartHint
 readinessStartPlanned
 readinessStartConservative
+groceryListTitle
+groceryListSubtitle
+groceryListEmpty
+groceryRawCooked
+groceryPortions
+groceryClearChecked
+groceryOther

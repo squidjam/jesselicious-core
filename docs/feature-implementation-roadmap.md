@@ -29,8 +29,8 @@
 | Data-grounded coaching debrief | Combine GymCoach's debrief and WebStorm progress/workout AI concepts into one optional coaching flow. Start with deterministic facts and no provider. | GymCoach's more developed coaching patterns; Jesselicious session and recovery data | Done |
 | Constrained plan generation | Combine program builder and AI routine-generation ideas into one validated draft workflow, with manual composition first. | Endurance Coach's template/schema validation and GymCoach's draft/validation patterns; existing Jesselicious routines | Done: single-routine draft |
 | Training/rest-day nutrition | Extend existing nutrition goals and meal plans, not a second planner or food database. | Jesselicious nutrition; AI Fitness Planner as a coordination reference | Done |
-| Safe backup/import preflight | Add bounded archive inspection, preview, duplicate reporting, and limits around existing import/restore flows. | Jesselicious backup services; Strength Training Coach's tested archive inspector as a reference | Planned |
-| Readiness and return to training | Add optional, explainable pre-session readiness and conservative post-layoff guidance before any provider-backed coaching. | Jesselicious sleep/energy and recovery data; GymCoach's tested readiness/progression patterns as a reference | Planned |
+| Safe backup/import preflight | Add bounded archive inspection, preview, duplicate reporting, and limits around existing import/restore flows. | Jesselicious backup services; Strength Training Coach's tested archive inspector as a reference | Done |
+| Readiness and return to training | Add optional, explainable pre-session readiness and conservative post-layoff guidance before any provider-backed coaching. | Jesselicious sleep/energy and recovery data; GymCoach's tested readiness/progression patterns as a reference | Done |
 | On-device form cues | Keep as an opt-in experimental capability, not a prerequisite for coaching. | GymGenie's pose pipeline and detector tests as a reference; select a maintained native engine after feasibility review | Research later |
 | Evidence references | Add a small curated source catalog when coaching claims need it; do not build general RAG first. | Reviewed exercise-science sources; coaching skills as references | Planned, scoped to coaching |
 
@@ -87,7 +87,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 6. Scanner improvements
 
-**Status:** Deferred; core scanner is implemented.
+**Status:** Done for the verified hardening slice; further scanner work is deferred unless a concrete gap is found.
 **Outcome:** Improve existing scanner only where a verified gap warrants it: serving labels, product image handling, or camera controls.
 
 - Preserve manual entry, local history, opt-in lookup, and clear Open Food Facts attribution. Do not assume a volume equals a food's mass without known density or an explicit package value.
@@ -110,7 +110,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 9. Curated evidence for coaching
 
-**Status:** Planned alongside slice 3, not a standalone RAG project.
+**Status:** Done; implemented as a local curated catalog, not a standalone RAG project.
 **Outcome:** Reviewed, dated references and confidence/limitations for a small set of coaching claims, linked from the relevant advice.
 
 - Record source title, author/body, date, stable identifier, and provenance for every curated item. Distinguish recorded facts, inferences, assumptions, and user preferences.
@@ -119,7 +119,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 10. Safe backup and import preflight
 
-**Status:** Planned.
+**Status:** Done; merged into `main` as `55b2823` after user approval.
 **Outcome:** Inspect archives and imported plans before mutation, show a useful preview, and refuse unsafe, ambiguous, oversized, or duplicate content without damaging existing data.
 
 - Reuse Jesselicious backup/restore, media, and plan-import contracts. Show expected sessions, routines, notes, records, and media before explicit confirmation.
@@ -129,7 +129,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 11. Readiness and return to training
 
-**Status:** Planned; deterministic first, no provider required.
+**Status:** Done; deterministic first, merged into `main` as `e89f28a`.
 **Outcome:** Offer optional pre-session readiness/soreness context and conservative post-layoff guidance, with explanations and explicit approval before changing a workout.
 
 - Build on existing sleep/energy ratings, recovery, progression, and workout history. Keep soreness and readiness as user-reported inputs, not diagnoses.
@@ -154,6 +154,10 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-07 | Approved | Mood and period logging, Home check-ins, predictions, reminders, sleep/period guidance, and journal handoff passed focused tests and Android review. |
 | 2026-12-07 | Merged | Mood and period logging merged as `e6c4c82`. |
 | 2026-12-08 | Reassessed | Cross-workspace review found three concrete follow-ups: backup/import preflight, readiness/return-to-training guidance, and meal-plan grocery aggregation. Evidence requirements were expanded; Health Connect read/import wording was clarified. |
+| 2026-12-08 | Merged | Safe backup/import preflight merged as `55b2823` with bounded archive inspection, CRC/path/link checks, limits, and confirmation preview. |
+| 2026-12-08 | Merged | Deterministic readiness and conservative return-to-training guidance merged as `e89f28a`. |
+| 2026-12-08 | Merged | Weekly meal-plan grocery aggregation merged as `e5e90ab`; equivalent ingredients aggregate by food/category with raw, cooked, and portions-aware totals. |
+| 2026-12-08 | Implemented | Coaching evidence now uses a small reviewed HTTPS catalog with source metadata, provenance, fingerprints, age limits, and explicit limitations in weekly/progress advice. |
 
 ## Evidence and Limitations
 

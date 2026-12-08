@@ -9677,6 +9677,40 @@ class AppLocalizationsUk extends AppLocalizations {
   String get foodPackageWarning => 'Check them against the packaging before saving.';
 
   @override
+  String get coachingEvidenceTitle => 'Why this signal?';
+
+  @override
+  String get coachingEvidenceSubtitle => 'Reviewed sources and important limitations';
+
+  @override
+  String get coachingEvidenceUnavailable => 'No current reviewed reference is available for this signal.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'Evidence strength: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'Consensus';
+
+  @override
+  String get coachingEvidenceModerate => 'Moderate';
+
+  @override
+  String get coachingEvidenceLimited => 'Limited';
+
+  @override
+  String get coachingEvidenceLimitations => 'LIMITATIONS';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'Reviewed $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'Open original source';
+
+  @override
   String get groceryListTitle => 'Grocery list';
 
   @override

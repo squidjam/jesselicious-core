@@ -113,3 +113,13 @@ groceryRawCooked
 groceryPortions
 groceryClearChecked
 groceryOther
+coachingEvidenceTitle
+coachingEvidenceSubtitle
+coachingEvidenceUnavailable
+coachingEvidenceStrength
+coachingEvidenceConsensus
+coachingEvidenceModerate
+coachingEvidenceLimited
+coachingEvidenceLimitations
+coachingEvidenceReviewed
+coachingEvidenceOpen

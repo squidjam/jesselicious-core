@@ -16637,6 +16637,66 @@ abstract class AppLocalizations {
   /// **'Check them against the packaging before saving.'**
   String get foodPackageWarning;
 
+  /// No description provided for @coachingEvidenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this signal?'**
+  String get coachingEvidenceTitle;
+
+  /// No description provided for @coachingEvidenceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed sources and important limitations'**
+  String get coachingEvidenceSubtitle;
+
+  /// No description provided for @coachingEvidenceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No current reviewed reference is available for this signal.'**
+  String get coachingEvidenceUnavailable;
+
+  /// No description provided for @coachingEvidenceStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence strength: {strength}'**
+  String coachingEvidenceStrength(String strength);
+
+  /// No description provided for @coachingEvidenceConsensus.
+  ///
+  /// In en, this message translates to:
+  /// **'Consensus'**
+  String get coachingEvidenceConsensus;
+
+  /// No description provided for @coachingEvidenceModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get coachingEvidenceModerate;
+
+  /// No description provided for @coachingEvidenceLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited'**
+  String get coachingEvidenceLimited;
+
+  /// No description provided for @coachingEvidenceLimitations.
+  ///
+  /// In en, this message translates to:
+  /// **'LIMITATIONS'**
+  String get coachingEvidenceLimitations;
+
+  /// No description provided for @coachingEvidenceReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed {date}'**
+  String coachingEvidenceReviewed(String date);
+
+  /// No description provided for @coachingEvidenceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open original source'**
+  String get coachingEvidenceOpen;
+
   /// No description provided for @groceryListTitle.
   ///
   /// In en, this message translates to:

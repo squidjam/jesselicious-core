@@ -1556,6 +1556,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'GymMane سے ایکسپورٹ کیا ہوا ‎.zip (یا پرانا ‎.json) بیک اپ چنو۔ یہ تمہارے موجودہ ڈیٹا کو، میڈیا سمیت، بدل دے گا۔';
 
   @override
+  String get importGymMane => 'Import from GymMane';
+
+  @override
   String get import => 'امپورٹ';
 
   @override
@@ -5978,6 +5981,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String get healthTitle => 'صحت';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => 'صحت کا ڈیٹا';
 
   @override
@@ -6101,6 +6122,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get healthAllow => 'اجازت کے لیے ٹیپ کرو';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => 'پچھلے 7 دن';

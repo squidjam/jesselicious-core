@@ -1531,6 +1531,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn bản sao lưu .zip (hoặc .json cũ hơn) đã xuất từ GymMane. Thao tác này thay thế dữ liệu hiện tại, kể cả ảnh và video.';
 
   @override
+  String get importGymMane => 'Import from GymMane';
+
+  @override
   String get import => 'Nhập';
 
   @override
@@ -5909,6 +5912,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthTitle => 'Sức khỏe';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => 'Dữ liệu sức khỏe';
 
   @override
@@ -6032,6 +6053,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get healthAllow => 'Chạm để cho phép';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => '7 ngày qua';

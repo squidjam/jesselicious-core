@@ -1535,6 +1535,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get importHint => 'GymMane에서 내보낸 .zip(또는 이전 .json) 백업을 선택하세요. 미디어를 포함한 현재 데이터가 대체됩니다.';
 
   @override
+  String get importGymMane => 'Import from GymMane';
+
+  @override
   String get import => '가져오기';
 
   @override
@@ -5864,6 +5867,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthTitle => '건강';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => '건강 데이터';
 
   @override
@@ -5987,6 +6008,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get healthAllow => '탭해서 허용';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => '최근 7일';

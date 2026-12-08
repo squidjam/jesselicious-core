@@ -1133,6 +1133,7 @@ class SettingsScreen extends StatelessWidget {
             (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
             (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
             (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
+            (PhosphorIconsRegular.arrowSquareIn, t.importGymMane, () => _importBackup(context, gymMane: true)),
             if (AutoBackup.instance.supported)
               (PhosphorIconsRegular.clockCounterClockwise, t.autoBackup, () => showAutoBackupSheet(context)),
             if (WatchLink.instance.available)
@@ -1294,6 +1295,7 @@ class SettingsScreen extends StatelessWidget {
         (t.reportTitle, PhosphorIconsRegular.fileText),
         (t.exportBackup, PhosphorIconsRegular.fileZip),
         (t.importBackup, PhosphorIconsRegular.downloadSimple),
+        (t.importGymMane, PhosphorIconsRegular.arrowSquareIn),
         (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
         if (WatchLink.instance.available) (t.watchRow, PhosphorIconsRegular.watch),
         (t.importFromApp, PhosphorIconsRegular.arrowSquareIn),
@@ -1743,40 +1745,61 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _importBackup(BuildContext context) async {
+  Future<void> _importBackup(BuildContext context, {bool gymMane = false}) async {
     final ok = await askConfirm(
       context,
-      title: t.importBackup,
+      title: gymMane ? t.importGymMane : t.importBackup,
       body: t.importHint,
       confirmLabel: t.chooseFile,
     );
     if (!ok) return;
 
     Uint8List? bytes;
+    String? path;
     try {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['zip', 'json'],
-        withData: true,
+        withData: kIsWeb,
       );
       if (result == null) return;
       final picked = result.files.single;
-      bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
-    } catch (_) {
-      bytes = null;
+      bytes = picked.bytes;
+      path = picked.path;
+    } catch (error) {
+      debugPrint('Backup file selection failed: $error');
     }
 
     if (!context.mounted) return;
-    if (bytes == null) {
+    if (bytes == null && path == null) {
       _snack(context, t.backupFailed);
       return;
     }
-    final preflight = inspectBackupBytes(bytes);
+    final BackupPreflight preflight;
+    try {
+      preflight = path != null
+          ? await compute(inspectBackupFile, path)
+          : inspectBackupBytes(bytes!);
+    } catch (error) {
+      debugPrint('Backup inspection failed: $error');
+      if (context.mounted) _snack(context, t.backupFailed);
+      return;
+    }
+    if (!context.mounted) return;
     final approved = await showBackupPreflight(context, preflight);
     if (!approved || !context.mounted) return;
-    final success = preflight.isZip
-        ? await restoreBackupZip(bytes)
-        : fit.importJson(utf8.decode(bytes, allowMalformed: true));
+    final bool success;
+    try {
+      success = preflight.isZip
+          ? path != null
+              ? await restoreBackupFile(path)
+              : await restoreBackupZip(bytes!)
+          : fit.importJson(utf8.decode(bytes ?? await File(path!).readAsBytes(), allowMalformed: true));
+    } catch (error) {
+      debugPrint('Backup restore failed: $error');
+      if (context.mounted) _snack(context, t.backupFailed);
+      return;
+    }
     if (context.mounted) {
       _snack(context, success ? t.backupImported : t.backupFailed);
     }

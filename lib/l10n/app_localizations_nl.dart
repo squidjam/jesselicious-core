@@ -1569,6 +1569,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kies een .zip-back-up (of oudere .json) die uit GymMane is geëxporteerd. Dit vervangt je huidige gegevens, inclusief media.';
 
   @override
+  String get importGymMane => 'Import from GymMane';
+
+  @override
   String get import => 'Importeren';
 
   @override
@@ -6036,6 +6039,24 @@ class AppLocalizationsNl extends AppLocalizations {
   String get healthTitle => 'Gezondheid';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => 'Gezondheidsgegevens';
 
   @override
@@ -6159,6 +6180,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get healthAllow => 'Tik om toe te staan';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => 'Laatste 7 dagen';

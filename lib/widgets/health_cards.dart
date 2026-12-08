@@ -278,7 +278,21 @@ class HealthScreen extends StatelessWidget {
               Text(t.healthTitle,
                   style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.9, height: 1.05)),
               const SizedBox(height: 4),
-              Text(health(t.healthFrom), style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+              Text(t.healthDashboardHint, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+              if (!fit.healthShown.contains(HealthMetric.heartRate) || !fit.healthGranted.contains(HealthMetric.heartRate)) ...[
+                const SizedBox(height: 12),
+                GhostButton(
+                  label: health(t.healthHeartPermission),
+                  icon: PhosphorIconsRegular.heartbeat,
+                  onTap: () async {
+                    if (await fit.setHealthMetric(HealthMetric.heartRate, true)) return;
+                    if (await HealthSteps.openSettings()) return;
+                    if (context.mounted) showNotchToast(context, health(t.healthLinkDenied));
+                  },
+                ),
+              ],
+              const SizedBox(height: 20),
+              const _HealthHistoryCharts(),
               for (final g in HealthGroup.values)
                 if (shown.any((m) => m.group == g) || (g == HealthGroup.activity && fit.stepsOn))
                   Column(
@@ -319,6 +333,164 @@ class HealthScreen extends StatelessWidget {
           ),
         ],
       ];
+}
+
+class _HealthHistoryCharts extends StatelessWidget {
+  const _HealthHistoryCharts();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final days = fit.healthLastDays(7);
+    final weights = [...fit.bodyweight]..sort((a, b) => a.date.compareTo(b.date));
+    final moods = [...fit.moodEntries]..sort((a, b) => a.date.compareTo(b.date));
+    final weightPoints = [
+      for (final e in weights) (date: e.date, value: fit.toDisplayWeight(e.kg)),
+    ];
+    final stressPoints = [
+      for (final e in moods) if (e.stress != null) (date: e.date, value: e.stress!.toDouble()),
+    ];
+
+    List<double?> byDay(List<TrendPoint> points) => [
+      for (final day in days)
+        points.where((p) => HealthMetrics.dayKey(p.date) == HealthMetrics.dayKey(day)).lastOrNull?.value,
+    ];
+
+    void openLocal(String name, String unit, List<TrendPoint> points, Color color, String source) {
+      openTrendScreen(context, title: name, subtitle: source, series: [
+        TrendSeries(
+          name: name,
+          unit: unit,
+          points: points,
+          format: (v) => fmt((v * 10).round() / 10),
+          judged: false,
+          color: color,
+        ),
+      ]);
+    }
+
+    Widget healthChart(HealthMetric metric, Color color) {
+      final enabled = fit.healthShown.contains(metric);
+      final granted = fit.healthGranted.contains(metric);
+      final latest = enabled && granted ? fit.healthLatest(metric) : null;
+      final values = [
+        for (final day in days)
+          if ((enabled && granted ? fit.healthOnDay(metric, day)?.firstOrNull : null) case final v?)
+            healthShown(metric, v)
+          else
+            null,
+      ];
+      return _HistoryChart(
+        title: healthName(metric),
+        source: health(t.healthFrom),
+        value: latest == null ? null : '${healthValue(metric, latest.values)} ${healthUnit(metric)}',
+        when: latest == null
+            ? null
+            : fit.healthFailed.contains(metric)
+                ? '${healthWhen(latest.day)} · ${t.healthReadFailed}'
+                : healthWhen(latest.day),
+        empty: !enabled || !granted
+            ? t.healthAllow
+            : fit.healthFailed.contains(metric)
+                ? t.healthReadFailed
+                : t.healthNoData,
+        values: values,
+        labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+        format: (v) => _trendNumber(metric, v),
+        color: color,
+        onTap: !enabled || !granted
+            ? () => _allow(metric)
+            : () => showHealthDetail(context, metric),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _HistoryChart(
+        title: titleCase(t.bodyweight),
+        source: t.healthWeightSource,
+        value: weights.isEmpty ? null : fit.weightLabel(weights.last.kg),
+        when: weights.isEmpty ? null : healthWhen(weights.last.date),
+        empty: t.healthNoData,
+        values: byDay(weightPoints),
+        labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+        format: (v) => fmt((v * 10).round() / 10),
+        color: gc.teal,
+        onTap: weightPoints.length < 2
+            ? null
+            : () => openLocal(titleCase(t.bodyweight), fit.units, weightPoints, gc.teal, t.healthWeightSource),
+      ),
+      const SizedBox(height: 12),
+      healthChart(HealthMetric.sleep, gc.lavender),
+      const SizedBox(height: 12),
+      healthChart(HealthMetric.heartRate, gc.danger),
+      const SizedBox(height: 12),
+      _HistoryChart(
+        title: t.healthStress,
+        source: t.healthStressSource,
+        value: stressPoints.isEmpty ? null : '${stressPoints.last.value.round()} / 5',
+        when: stressPoints.isEmpty ? null : healthWhen(stressPoints.last.date),
+        empty: t.healthNoData,
+        values: byDay(stressPoints),
+        labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+        format: (v) => '${v.round()}',
+        color: gc.marigold,
+        onTap: stressPoints.length < 2
+            ? null
+            : () => openLocal(t.healthStress, '/ 5', stressPoints, gc.marigold, t.healthStressSource),
+      ),
+    ]);
+  }
+}
+
+class _HistoryChart extends StatelessWidget {
+  const _HistoryChart({
+    required this.title,
+    required this.source,
+    required this.value,
+    required this.when,
+    required this.empty,
+    required this.values,
+    required this.labels,
+    required this.format,
+    required this.color,
+    this.onTap,
+  });
+
+  final String title, source, empty;
+  final String? value, when;
+  final List<double?> values;
+  final List<String> labels;
+  final String Function(double) format;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final card = Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(title, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text))),
+          if (onTap != null) Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+        ]),
+        const SizedBox(height: 6),
+        Text(value ?? '—', style: AppTheme.d(25, weight: FontWeight.w800, color: gc.text)),
+        Text(when ?? empty, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+        if (values.any((v) => v != null)) ...[
+          const SizedBox(height: 8),
+          Text(t.healthLast7, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          ValueLineChart(values: values, labels: labels, format: format, color: color, fromZero: false, height: 115),
+        ],
+        const SizedBox(height: 6),
+        Text(source, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+      ]),
+    );
+    return onTap == null ? card : Pressable(onTap: onTap!, child: card);
+  }
 }
 
 void showHealthPins(BuildContext context) {
@@ -408,9 +580,12 @@ class HealthTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final tone = healthTone(gc, metric.group);
-    final latest = fit.healthLatest(metric);
     final granted = fit.healthGranted.contains(metric);
-    final series = [for (final v in fit.healthSeries(metric, 14)) if (v != null) healthShown(metric, v)];
+    final latest = granted ? fit.healthLatest(metric) : null;
+    final series = [
+      if (granted)
+        for (final v in fit.healthSeries(metric, 14)) if (v != null) healthShown(metric, v),
+    ];
     final unit = healthUnit(metric);
     return Pressable(
       onTap: granted ? () => showHealthDetail(context, metric) : () => _allow(metric),

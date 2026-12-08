@@ -2885,6 +2885,12 @@ abstract class AppLocalizations {
   /// **'Choose a .zip (or older .json) backup exported from GymMane. This replaces your current data, media included.'**
   String get importHint;
 
+  /// No description provided for @importGymMane.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from GymMane'**
+  String get importGymMane;
+
   /// No description provided for @import.
   ///
   /// In en, this message translates to:
@@ -10733,6 +10739,42 @@ abstract class AppLocalizations {
   /// **'Health'**
   String get healthTitle;
 
+  /// No description provided for @healthDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Health history'**
+  String get healthDashboard;
+
+  /// No description provided for @healthDashboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health, at a glance'**
+  String get healthDashboardHint;
+
+  /// No description provided for @healthWeightSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious history · manual, scale and imported readings'**
+  String get healthWeightSource;
+
+  /// No description provided for @healthStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get healthStress;
+
+  /// No description provided for @healthStressSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood check-ins · self-reported, 1–5'**
+  String get healthStressSource;
+
+  /// No description provided for @healthWorkoutHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole workout average heart rate'**
+  String get healthWorkoutHeart;
+
   /// No description provided for @healthSetting.
   ///
   /// In en, this message translates to:
@@ -10966,6 +11008,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to allow'**
   String get healthAllow;
+
+  /// No description provided for @healthHeartPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow heart rate access'**
+  String get healthHeartPermission;
 
   /// No description provided for @healthLast7.
   ///

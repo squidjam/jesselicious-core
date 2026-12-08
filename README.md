@@ -86,6 +86,7 @@ asset licenses are listed in [CREDITS.md](CREDITS.md).
 - Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
 - **Import from GymMane** — bring your existing GymMane backup into Jesselicious
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
+- **Profile health history** combines local and imported weigh-ins and self-reported stress with opted-in Health Connect sleep and heart-rate charts. Health Connect charts use the latest 30 days; exercise history labels available heart-rate averages as workout-wide, not exercise-specific.
 - No account, no ads, no analytics, no **internet permission**
 - **22 languages**, light and dark, kg or lb
 - Delete everything in one tap
@@ -126,8 +127,11 @@ If you're migrating from GymMane, Jesselicious can import your existing backup:
 
 1. In GymMane, go to **Settings › Data & backup** and export a ZIP backup
 2. Transfer the backup file to your device
-3. In Jesselicious, go to **Settings › Data & backup › Import backup**
-4. Select the GymMane backup file — your workouts, routines, nutrition data, and notes will be migrated
+3. In Jesselicious, go to **Settings › Data & backup › Import from GymMane**
+4. Select the backup and check its contents and any missing-media warnings
+5. Confirm **Replace current data** to restore the backup, including media. This replaces existing Jesselicious data, so export a Jesselicious backup first if you need to keep it.
+
+On the profile health dashboard, use **Allow heart rate access** to request heart-rate permission from Health Connect (or Apple Health on iOS).
 
 ## Download
 

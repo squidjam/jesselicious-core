@@ -1567,6 +1567,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Обери резервну копію .zip (або старий .json), експортовану з GymMane. Поточні дані, включно з медіа, буде замінено.';
 
   @override
+  String get importGymMane => 'Import from GymMane';
+
+  @override
   String get import => 'Імпортувати';
 
   @override
@@ -6090,6 +6093,24 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthTitle => 'Здоров\'я';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => 'Дані про здоров\'я';
 
   @override
@@ -6213,6 +6234,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get healthAllow => 'Торкніться, щоб дозволити';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => 'Останні 7 днів';

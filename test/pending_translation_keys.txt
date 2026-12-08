@@ -46,6 +46,14 @@ bleScaleTuyaStartPair
 bleScaleTuyaPairing
 bleScaleTuyaPairFailed
 bleScaleTuyaManual
+healthDashboard
+healthDashboardHint
+healthHeartPermission
+importGymMane
+healthWeightSource
+healthStress
+healthStressSource
+healthWorkoutHeart
 draftRoutine
 foodLookupPrivacyHint
 foodLookupPrivacyTitle

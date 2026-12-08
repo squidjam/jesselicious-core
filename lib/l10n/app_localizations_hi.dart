@@ -9314,6 +9314,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scannerGet => 'Get GymMane Scanner';
 
   @override
+  String get backupPreflightTitle => 'Review backup before replacing data';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'Nothing changes until you confirm. Review the contents and any warnings below.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'Backup cannot be imported';
+
+  @override
+  String get backupPreflightInvalidSubtitle =>
+      'The archive was inspected without changing your current data.';
+
+  @override
+  String get backupPreflightSessions => 'Sessions';
+
+  @override
+  String get backupPreflightRoutines => 'Routines';
+
+  @override
+  String get backupPreflightNotes => 'Notes';
+
+  @override
+  String get backupPreflightMedia => 'Referenced media';
+
+  @override
+  String get backupPreflightFiles => 'Files';
+
+  @override
+  String get backupPreflightExpanded => 'Expanded size';
+
+  @override
+  String get backupPreflightUnknown => 'Unknown';
+
+  @override
+  String get backupPreflightReplace => 'Replace current data';
+
+  @override
   String get aboutBasedOn => 'Based on GymMane by InlitX';
 
   @override

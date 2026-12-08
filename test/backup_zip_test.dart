@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/models/exercise.dart';
 import 'package:jesselicious/models/note.dart';
+import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/backup_zip.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/media_store.dart';
@@ -44,34 +45,64 @@ void main() {
     return f.path;
   }
 
-  test('the zip keeps the data json and renames the media after the exercise', () async {
-    await fit.attachExerciseMedia(pushUp.id, await source('IMG_1800.png', png));
-    await fit.attachExerciseMedia(bench.id, await source('clip.mp4', mp4));
+  test(
+    'the zip keeps the data json and renames the media after the exercise',
+    () async {
+      await fit.attachExerciseMedia(
+        pushUp.id,
+        await source('IMG_1800.png', png),
+      );
+      await fit.attachExerciseMedia(bench.id, await source('clip.mp4', mp4));
 
-    final archive = ZipDecoder().decodeBytes(await buildBackupZip());
-    final names = archive.files.map((f) => f.name).toList();
+      final archive = ZipDecoder().decodeBytes(await buildBackupZip());
+      final names = archive.files.map((f) => f.name).toList();
 
-    expect(names, contains(kBackupJsonEntry));
-    expect(names, contains('media/images/${slugify(exerciseName(pushUp))}.png'));
-    expect(names, contains('media/videos/${slugify(exerciseName(bench))}.mp4'));
-    expect(archive.findFile('media/images/${slugify(exerciseName(pushUp))}.png')!.readBytes(), png);
+      expect(names, contains(kBackupJsonEntry));
+      expect(
+        names,
+        contains('media/images/${slugify(exerciseName(pushUp))}.png'),
+      );
+      expect(
+        names,
+        contains('media/videos/${slugify(exerciseName(bench))}.mp4'),
+      );
+      expect(
+        archive
+            .findFile('media/images/${slugify(exerciseName(pushUp))}.png')!
+            .readBytes(),
+        png,
+      );
 
-    final data = jsonDecode(utf8.decode(archive.findFile(kBackupJsonEntry)!.readBytes()!))
-        as Map<String, dynamic>;
-    expect((data['media'] as Map)[pushUp.id], 'media/images/${slugify(exerciseName(pushUp))}.png');
-  });
+      final data = jsonDecode(
+        utf8.decode(archive.findFile(kBackupJsonEntry)!.readBytes()!),
+      ) as Map<String, dynamic>;
+      expect(
+        (data['media'] as Map)[pushUp.id],
+        'media/images/${slugify(exerciseName(pushUp))}.png',
+      );
+    },
+  );
 
-  test('two exercises with the same name do not overwrite each other', () async {
-    final id = fit.addCustomExercise(
-        name: exerciseName(pushUp), primary: 'chest', equipment: 'Bodyweight');
-    await fit.attachExerciseMedia(pushUp.id, await source('a.png', png));
-    await fit.attachExerciseMedia(id, await source('b.png', png));
+  test(
+    'two exercises with the same name do not overwrite each other',
+    () async {
+      final id = fit.addCustomExercise(
+        name: exerciseName(pushUp),
+        primary: 'chest',
+        equipment: 'Bodyweight',
+      );
+      await fit.attachExerciseMedia(pushUp.id, await source('a.png', png));
+      await fit.attachExerciseMedia(id, await source('b.png', png));
 
-    final slug = slugify(exerciseName(pushUp));
-    final names = ZipDecoder().decodeBytes(await buildBackupZip()).files.map((f) => f.name);
-    expect(names, contains('media/images/$slug.png'));
-    expect(names, contains('media/images/$slug-2.png'));
-  });
+      final slug = slugify(exerciseName(pushUp));
+      final names = ZipDecoder()
+          .decodeBytes(await buildBackupZip())
+          .files
+          .map((f) => f.name);
+      expect(names, contains('media/images/$slug.png'));
+      expect(names, contains('media/images/$slug-2.png'));
+    },
+  );
 
   test('importing the zip brings back the data and the media files', () async {
     fit.updateProfile(name: 'Alex');
@@ -91,16 +122,22 @@ void main() {
     expect(await MediaStore.readBytes(restored), png);
   });
 
-  test('a zip without media still restores, and a broken file is rejected', () async {
-    fit.updateProfile(name: 'Alex');
-    final zip = await buildBackupZip();
-    fit.resetAllData();
+  test(
+    'a zip without media still restores, and a broken file is rejected',
+    () async {
+      fit.updateProfile(name: 'Alex');
+      final zip = await buildBackupZip();
+      fit.resetAllData();
 
-    expect(await restoreBackupZip(zip), true);
-    expect(fit.profile.name, 'Alex');
-    expect(fit.exerciseMedia, isEmpty);
-    expect(await restoreBackupZip(Uint8List.fromList([1, 2, 3, 4, 5])), false);
-  });
+      expect(await restoreBackupZip(zip), true);
+      expect(fit.profile.name, 'Alex');
+      expect(fit.exerciseMedia, isEmpty);
+      expect(
+        await restoreBackupZip(Uint8List.fromList([1, 2, 3, 4, 5])),
+        false,
+      );
+    },
+  );
 
   test('a json backup from 1.0 still imports, media included', () async {
     await fit.attachExerciseMedia(pushUp.id, await source('IMG_1800.png', png));
@@ -112,39 +149,53 @@ void main() {
     expect(fit.mediaFor(pushUp.id), basename);
   });
 
-  test('the zip carries the photos hanging off a note and brings them back', () async {
-    fit.saveNote(
+  test(
+    'the zip carries the photos hanging off a note and brings them back',
+    () async {
+      fit.saveNote(
         exerciseId: pushUp.id,
         date: DateTime(2026, 9, 3),
         kind: NoteKind.done,
         text: 'Primera dominada limpia',
-        media: [(await MediaStore.importFor('note', await source('shot.png', png)))!]);
+        media: [
+          (await MediaStore.importFor('note', await source('shot.png', png)))!,
+        ],
+      );
 
-    final zip = await buildBackupZip();
-    final archive = ZipDecoder().decodeBytes(zip);
-    expect(archive.files.map((f) => f.name),
-        contains('media/notes/2026-09-03-primera-dominada-limpia.png'));
+      final zip = await buildBackupZip();
+      final archive = ZipDecoder().decodeBytes(zip);
+      expect(
+        archive.files.map((f) => f.name),
+        contains('media/notes/2026-09-03-primera-dominada-limpia.png'),
+      );
 
-    fit.resetAllData();
-    expect(await restoreBackupZip(zip), true);
+      fit.resetAllData();
+      expect(await restoreBackupZip(zip), true);
 
-    final note = fit.notes.single;
-    expect(note.text, 'Primera dominada limpia');
-    expect(note.media, hasLength(1));
-    expect(await MediaStore.readBytes(note.media.single), png);
-  });
+      final note = fit.notes.single;
+      expect(note.text, 'Primera dominada limpia');
+      expect(note.media, hasLength(1));
+      expect(await MediaStore.readBytes(note.media.single), png);
+    },
+  );
 
   test('a 1.0 backup with the old per-exercise notes lands in the journal', () {
     expect(
-        fit.importJson(jsonEncode({
+      fit.importJson(
+        jsonEncode({
           'profile': {'name': 'Alex'},
           'exNotes': {
             pushUp.id: [
-              {'d': '2026-07-16T17:12:08.558090', 't': 'Subir a 82.5 la próxima.'},
+              {
+                'd': '2026-07-16T17:12:08.558090',
+                't': 'Subir a 82.5 la próxima.',
+              },
             ],
           },
-        })),
-        true);
+        }),
+      ),
+      true,
+    );
 
     final note = fit.notesFor(pushUp.id).single;
     expect(note.text, 'Subir a 82.5 la próxima.');
@@ -154,11 +205,12 @@ void main() {
 
   test('a note whose file is gone does not sink the backup', () async {
     fit.saveNote(
-        exerciseId: pushUp.id,
-        date: DateTime(2026, 9, 3),
-        kind: NoteKind.note,
-        text: 'sin foto',
-        media: const ['note-desaparecida.png']);
+      exerciseId: pushUp.id,
+      date: DateTime(2026, 9, 3),
+      kind: NoteKind.note,
+      text: 'sin foto',
+      media: const ['note-desaparecida.png'],
+    );
 
     final zip = await buildBackupZip();
     fit.resetAllData();
@@ -167,8 +219,16 @@ void main() {
   });
 
   test('the progress photos travel in the zip named by day and pose', () async {
-    await fit.attachShot(DateTime(2026, 2, 1), 'front', await source('f.png', png));
-    await fit.attachShot(DateTime(2026, 2, 1), 'back', await source('b.png', png));
+    await fit.attachShot(
+      DateTime(2026, 2, 1),
+      'front',
+      await source('f.png', png),
+    );
+    await fit.attachShot(
+      DateTime(2026, 2, 1),
+      'back',
+      await source('b.png', png),
+    );
     fit.setPhotoInterval(15);
 
     final zip = await buildBackupZip();
@@ -186,20 +246,27 @@ void main() {
     expect(fit.photoIntervalDays, 15);
   });
 
-  test('a day whose photos are missing from the zip is dropped, not left broken', () async {
-    await fit.attachShot(DateTime(2026, 2, 1), 'front', await source('f.png', png));
-    final zip = await buildBackupZip();
-    final stripped = Archive();
-    for (final f in ZipDecoder().decodeBytes(zip).files) {
-      if (f.name.startsWith('timeline/')) continue;
-      final bytes = f.readBytes()!;
-      stripped.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
-    }
+  test(
+    'a day whose photos are missing from the zip is dropped, not left broken',
+    () async {
+      await fit.attachShot(
+        DateTime(2026, 2, 1),
+        'front',
+        await source('f.png', png),
+      );
+      final zip = await buildBackupZip();
+      final stripped = Archive();
+      for (final f in ZipDecoder().decodeBytes(zip).files) {
+        if (f.name.startsWith('timeline/')) continue;
+        final bytes = f.readBytes()!;
+        stripped.addFile(ArchiveFile.noCompress(f.name, bytes.length, bytes));
+      }
 
-    fit.resetAllData();
-    expect(await restoreBackupZip(ZipEncoder().encodeBytes(stripped)), true);
-    expect(fit.timeline, isEmpty);
-  });
+      fit.resetAllData();
+      expect(await restoreBackupZip(ZipEncoder().encodeBytes(stripped)), true);
+      expect(fit.timeline, isEmpty);
+    },
+  );
 
   test('slugs are file-safe and keep the exercise readable', () {
     expect(slugify('Flexiones'), 'flexiones');
@@ -210,19 +277,90 @@ void main() {
 
   test('looksLikeZip only accepts a real zip header', () {
     expect(looksLikeZip(Uint8List.fromList([0x50, 0x4B, 0x03, 0x04, 0])), true);
-    expect(looksLikeZip(Uint8List.fromList(utf8.encode('{"profile":{}}'))), false);
+    expect(
+      looksLikeZip(Uint8List.fromList(utf8.encode('{"profile":{}}'))),
+      false,
+    );
   });
 
-  test('la foto propia de un suplemento entra en la copia y vuelve al restaurar', () async {
-    final photo = await MediaStore.saveBytes('food', 'png', png);
-    fit.addSupplement('Creatina', photo: photo!);
-    final zip = await buildBackupZip();
-    final names = ZipDecoder().decodeBytes(zip).files.map((f) => f.name).toList();
-    expect(names, contains('foods/creatina.png'));
-    fit.resetAllData();
-    expect(await restoreBackupZip(zip), isTrue);
-    final back = fit.supplements.single.photo;
-    expect(back, isNotEmpty);
-    expect(await MediaStore.readBytes(back), png);
+  test(
+    'preflight reports backup contents and missing media without restoring',
+    () {
+      fit.sessions.add(LoggedSession(DateTime(2026, 12, 1), 3600, const []));
+      final data = fit.toJson()
+        ..['media'] = {'exercise': 'media/images/missing.jpg'};
+      final archive = Archive()
+        ..addFile(ArchiveFile.string(kBackupJsonEntry, jsonEncode(data)));
+
+      final before = fit.sessions.length;
+      final preflight = inspectBackupBytes(ZipEncoder().encodeBytes(archive));
+
+      expect(preflight.safe, isTrue);
+      expect(preflight.sessions, 1);
+      expect(preflight.media, 1);
+      expect(preflight.missingMedia, 1);
+      expect(fit.sessions, hasLength(before));
+    },
+  );
+
+  test('preflight rejects unsafe paths and duplicate normalized entries', () {
+    final unsafe = Archive()
+      ..addFile(
+        ArchiveFile.string('../outside.json', jsonEncode({'profile': {}})),
+      );
+    expect(inspectBackupBytes(ZipEncoder().encodeBytes(unsafe)).safe, isFalse);
+
+    final duplicate = Archive()
+      ..addFile(
+        ArchiveFile.string(kBackupJsonEntry, jsonEncode({'profile': {}})),
+      )
+      ..addFile(
+        ArchiveFile.string(
+          kBackupJsonEntry.replaceFirst('/', '\\'),
+          'duplicate',
+        ),
+      );
+    expect(
+      inspectBackupBytes(ZipEncoder().encodeBytes(duplicate)).safe,
+      isFalse,
+    );
   });
+
+  test('preflight accepts legacy JSON and distinguishes missing counts', () {
+    final preflight = inspectBackupBytes(
+      Uint8List.fromList(
+        utf8.encode(
+          jsonEncode({
+            'profile': {'name': 'Alex'},
+            'routines': [],
+          }),
+        ),
+      ),
+    );
+
+    expect(preflight.safe, isTrue);
+    expect(preflight.isZip, isFalse);
+    expect(preflight.routines, 0);
+    expect(preflight.sessions, isNull);
+  });
+
+  test(
+    'la foto propia de un suplemento entra en la copia y vuelve al restaurar',
+    () async {
+      final photo = await MediaStore.saveBytes('food', 'png', png);
+      fit.addSupplement('Creatina', photo: photo!);
+      final zip = await buildBackupZip();
+      final names = ZipDecoder()
+          .decodeBytes(zip)
+          .files
+          .map((f) => f.name)
+          .toList();
+      expect(names, contains('foods/creatina.png'));
+      fit.resetAllData();
+      expect(await restoreBackupZip(zip), isTrue);
+      final back = fit.supplements.single.photo;
+      expect(back, isNotEmpty);
+      expect(await MediaStore.readBytes(back), png);
+    },
+  );
 }

@@ -87,3 +87,15 @@ scannerCameraPermissionBody
 scannerCameraOpenSettings
 scannerCameraUnavailableTitle
 scannerCameraUnavailable
+backupPreflightTitle
+backupPreflightSubtitle
+backupPreflightInvalidTitle
+backupPreflightInvalidSubtitle
+backupPreflightSessions
+backupPreflightRoutines
+backupPreflightNotes
+backupPreflightMedia
+backupPreflightFiles
+backupPreflightExpanded
+backupPreflightUnknown
+backupPreflightReplace

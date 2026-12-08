@@ -8657,6 +8657,48 @@ abstract class AppLocalizations {
   /// **'Product lookup failed. Try again or enter it manually.'**
   String get scannerLookupFailed;
 
+  /// No description provided for @scannerLookupTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The product service took too long to respond. Check your connection and try again.'**
+  String get scannerLookupTimeout;
+
+  /// No description provided for @scannerLookupNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection is available for product lookup. You can still use a locally cached product or enter one manually.'**
+  String get scannerLookupNetwork;
+
+  /// No description provided for @scannerCameraPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission is off'**
+  String get scannerCameraPermissionTitle;
+
+  /// No description provided for @scannerCameraPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.'**
+  String get scannerCameraPermissionBody;
+
+  /// No description provided for @scannerCameraOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get scannerCameraOpenSettings;
+
+  /// No description provided for @scannerCameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable'**
+  String get scannerCameraUnavailableTitle;
+
+  /// No description provided for @scannerCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not start. Close other camera apps and try again, or enter the product manually.'**
+  String get scannerCameraUnavailable;
+
   /// No description provided for @scannerHistoryTooltip.
   ///
   /// In en, this message translates to:

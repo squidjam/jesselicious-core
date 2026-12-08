@@ -16,6 +16,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
     formats: const [BarcodeFormat.ean8, BarcodeFormat.ean13, BarcodeFormat.upcA, BarcodeFormat.upcE],
   );
   bool _processing = false;
+  bool _cameraFailed = false;
   String? _error;
 
   @override
@@ -69,11 +70,76 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       if (!mounted) return;
       setState(() {
         _processing = false;
-        _error = error is FormatException || error is StateError
-            ? '$error'.replaceFirst(RegExp(r'^(FormatException|Bad state): '), '')
-            : t.scannerLookupFailed;
+        _error = switch (error) {
+          ScannerLookupException(failure: ScannerLookupFailure.timeout) => t.scannerLookupTimeout,
+          ScannerLookupException(failure: ScannerLookupFailure.network) => t.scannerLookupNetwork,
+          ScannerLookupException(failure: ScannerLookupFailure.invalidData) => t.scannerLookupFailed,
+          FormatException() || StateError() =>
+            '$error'.replaceFirst(RegExp(r'^(FormatException|Bad state): '), ''),
+          _ => t.scannerLookupFailed,
+        };
       });
     }
+  }
+
+  Future<void> _retryCamera() async {
+    setState(() {
+      _error = null;
+      _cameraFailed = false;
+    });
+    try {
+      await _controller.start();
+    } on MobileScannerException {
+      if (mounted) setState(() => _error = t.scannerCameraUnavailable);
+    }
+  }
+
+  Widget _cameraError(BuildContext context, MobileScannerException error) {
+    if (!_cameraFailed) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_cameraFailed) setState(() => _cameraFailed = true);
+      });
+    }
+    final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
+    return ColoredBox(
+      color: Colors.black,
+      child: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(PhosphorIconsRegular.cameraSlash, color: Colors.white, size: 42),
+                const SizedBox(height: 18),
+                Text(
+                  denied ? t.scannerCameraPermissionTitle : t.scannerCameraUnavailableTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(18, weight: FontWeight.w800, color: Colors.white),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  denied ? t.scannerCameraPermissionBody : t.scannerCameraUnavailable,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(13, color: Colors.white70, height: 1.4),
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: denied
+                      ? () => AppSettings.openAppSettings(type: AppSettingsType.settings)
+                      : _retryCamera,
+                  child: Text(denied ? t.scannerCameraOpenSettings : t.nfcRetry),
+                ),
+                if (denied) ...[
+                  const SizedBox(height: 4),
+                  TextButton(onPressed: _retryCamera, child: Text(t.nfcRetry)),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _manual() async {
@@ -94,7 +160,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          MobileScanner(controller: _controller, onDetect: _detect),
+          MobileScanner(controller: _controller, onDetect: _detect, errorBuilder: _cameraError),
           const Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -123,32 +189,36 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                         tooltip: t.scannerHistoryTooltip,
                         icon: const Icon(PhosphorIconsRegular.clockCounterClockwise, color: Colors.white),
                       ),
-                      IconButton(
-                        onPressed: () => _controller.toggleTorch(),
-                        tooltip: t.scannerFlashTooltip,
-                        icon: const Icon(PhosphorIconsRegular.flashlight, color: Colors.white),
-                      ),
+                      if (!_cameraFailed)
+                        IconButton(
+                          onPressed: () => _controller.toggleTorch(),
+                          tooltip: t.scannerFlashTooltip,
+                          icon: const Icon(PhosphorIconsRegular.flashlight, color: Colors.white),
+                        ),
                     ],
                   ),
                 ),
                 const Spacer(),
-                Container(
-                  width: math.min(MediaQuery.sizeOf(context).width - 48, 420),
-                  height: 180,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: gc.teal, width: 2),
-                    borderRadius: BorderRadius.circular(22),
+                if (!_cameraFailed)
+                  Container(
+                    width: math.min(MediaQuery.sizeOf(context).width - 48, 420),
+                    height: 180,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: gc.teal, width: 2),
+                      borderRadius: BorderRadius.circular(22),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 22),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: Text(
-                    t.scannerAimBarcode,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.f(14, weight: FontWeight.w700, color: Colors.white, height: 1.4),
+                if (!_cameraFailed) ...[
+                  const SizedBox(height: 22),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: Text(
+                      t.scannerAimBarcode,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: Colors.white, height: 1.4),
+                    ),
                   ),
-                ),
+                ],
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
@@ -317,7 +387,15 @@ class _ScannerHistoryState extends State<_ScannerHistory> {
                   leading: Icon(PhosphorIconsRegular.barcode, color: gc.textSecondary),
                   title: product.brand.isEmpty ? product.name : '${product.brand} ${product.name}',
                   detail: product.barcode,
-                  onTap: () => Navigator.of(context).pop(product),
+                  onTap: () async {
+                    final current = await FoodScannerService.instance.lookup(
+                      product.barcode,
+                      allowOnline: fit.foodOnlineLookup,
+                      allowImages: fit.foodProductImages,
+                      language: fit.language,
+                    );
+                    if (mounted && context.mounted) Navigator.of(context).pop(current);
+                  },
                 ),
               ],
             if (products.isNotEmpty) ...[

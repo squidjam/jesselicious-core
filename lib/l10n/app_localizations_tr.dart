@@ -4862,6 +4862,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
 
   @override
+  String get scannerLookupTimeout =>
+      'The product service took too long to respond. Check your connection and try again.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'No connection is available for product lookup. You can still use a locally cached product or enter one manually.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'Camera permission is off';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.';
+
+  @override
+  String get scannerCameraOpenSettings => 'Open app settings';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'Camera unavailable';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'The camera could not start. Close other camera apps and try again, or enter the product manually.';
+
+  @override
   String get scannerHistoryTooltip => 'Scan history';
 
   @override

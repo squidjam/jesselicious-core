@@ -4,10 +4,13 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../services/health_metrics.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
+import '../widgets/health_cards.dart' show healthValue;
+import '../widgets/heart_rate_zone.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/set_kind.dart';
@@ -84,33 +87,64 @@ class _Totals extends StatelessWidget {
       t.setCount(s.setCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
     ].join(' · ');
+    final healthSleep = fit.healthOnDay(HealthMetric.sleep, s.day)?.firstOrNull;
     return SoftCard(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(s.volume > 0 ? t.volume : t.timeCaps,
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-            const SizedBox(height: 6),
-            FitText(big, style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -1, height: 1)),
-            const SizedBox(height: 8),
-            Text(meta,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-          ]),
-        ),
-        if (records > 0) ...[
-          const SizedBox(width: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(color: gc.tealSoft, borderRadius: BorderRadius.circular(100)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(PhosphorIconsFill.trophy, size: 12, color: gc.teal),
-              const SizedBox(width: 5),
-              Text('$records', style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.teal)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.volume > 0 ? t.volume : t.timeCaps,
+                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              const SizedBox(height: 6),
+              FitText(big, style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -1, height: 1)),
+              const SizedBox(height: 8),
+              Text(meta,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
             ]),
           ),
+          if (records > 0) ...[
+            const SizedBox(width: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(color: gc.tealSoft, borderRadius: BorderRadius.circular(100)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsFill.trophy, size: 12, color: gc.teal),
+                const SizedBox(width: 5),
+                Text('$records', style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.teal)),
+              ]),
+            ),
+          ],
+        ]),
+        if (s.hrAvg != null || healthSleep != null) ...[
+          const SizedBox(height: 12),
+          Divider(height: 1, color: gc.border),
+          const SizedBox(height: 10),
+          if (s.hrAvg case final avg?) ...[
+            Text(
+              t.heartRateWorkoutSummary(avg, s.hrMax ?? avg),
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              heartRateZoneText(avg, fit.profile.age),
+              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.teal),
+            ),
+          ],
+          if (healthSleep != null) ...[
+            if (s.hrAvg != null) const SizedBox(height: 8),
+            Text(
+              '${t.healthSleep}: ${healthValue(HealthMetric.sleep, [healthSleep])}',
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+            ),
+          ],
+          if (s.hrAvg != null) ...[
+            const SizedBox(height: 6),
+            Text(t.heartRateZoneDisclaimer,
+                style: AppTheme.f(10.5, color: gc.textTertiary, height: 1.3)),
+          ],
         ],
       ]),
     );

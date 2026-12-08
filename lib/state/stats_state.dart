@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState, HealthState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -452,7 +452,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     out
       ..add('')
-      ..add('${t.setCount(s.setCount)} · ${t.repCount(reps)} · ${volumeLabel(s.volume)}');
+      ..add([
+        t.setCount(s.setCount),
+        t.repCount(reps),
+        volumeLabel(s.volume),
+        if (s.hrAvg != null) t.heartRateWorkoutSummary(s.hrAvg!, s.hrMax ?? s.hrAvg!),
+      ].join(' · '));
     return out.join('\n');
   }
 
@@ -1725,11 +1730,14 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     int longestGapDays,
     double? sleep,
     double? energy,
+    double? healthSleepMinutes,
   }) readinessForRoutine(Routine routine) {
     final recent = readinessRecent;
+    final healthSleep = readinessHealthSleep?.minutes;
     final lowReadiness = recent.rated > 0 &&
         ((recent.sleep != null && recent.sleep! <= 2.5) ||
             (recent.energy != null && recent.energy! <= 2.5));
+    final lowHealthSleep = healthSleep != null && healthSleep < 360;
     final now = DateTime.now();
     var staleExercises = 0;
     var longestGapDays = 0;
@@ -1749,11 +1757,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       }
     }
     return (
-      needsReview: lowReadiness || staleExercises > 0,
+      needsReview: lowReadiness || lowHealthSleep || staleExercises > 0,
       staleExercises: staleExercises,
       longestGapDays: longestGapDays,
       sleep: recent.sleep,
       energy: recent.energy,
+      healthSleepMinutes: healthSleep,
     );
   }
 

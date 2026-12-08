@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/report_doc.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/health_metrics.dart';
 import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/report_content.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,6 +18,7 @@ void main() {
     await Store.instance.init();
     fit.resetAllData();
     fit.setUnits('kg');
+    setAppLanguage('en');
   });
 
   void log(int daysAgo, double kg, {int reps = 5}) {
@@ -69,5 +74,28 @@ void main() {
     expect(r.weightTo, 81);
     expect(fit.rangeReport(today.subtract(const Duration(days: 100)), today.subtract(const Duration(days: 90))).empty,
         true);
+  });
+
+  test('training report includes Health Connect sleep and heart zones', () {
+    final session = LoggedSession(
+      today.add(const Duration(hours: 19)),
+      3600,
+      [LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(5, 100)])],
+      hrAvg: 145,
+      hrMax: 170,
+    );
+    fit.sessions.add(session);
+    fit.profile.age = 35;
+    fit.healthShown.add(HealthMetric.sleep);
+    fit.healthByDay[HealthMetric.sleep] = {
+      HealthMetrics.dayKey(today): [330],
+    };
+
+    final report = fit.rangeReport(today, today);
+    final text = reportMarkdown(reportBlocks(report, ReportKind.training));
+
+    expect(text, contains('145 bpm avg · 170 bpm max'));
+    expect(text, contains('Zone 3 · Aerobic'));
+    expect(text, contains('Sleep 5:30'));
   });
 }

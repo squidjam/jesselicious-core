@@ -283,6 +283,19 @@ mixin HealthState on FitCore {
     return (day: day, values: healthOnDay(m, day)!);
   }
 
+  ({DateTime day, double minutes})? get readinessHealthSleep {
+    if (!healthShown.contains(HealthMetric.sleep)) return null;
+    final today = DateTime.now();
+    for (var ago = 0; ago < 3; ago++) {
+      final day = DateTime(today.year, today.month, today.day - ago);
+      final minutes = healthOnDay(HealthMetric.sleep, day)?.firstOrNull;
+      if (minutes != null && minutes.isFinite && minutes > 0) {
+        return (day: day, minutes: minutes);
+      }
+    }
+    return null;
+  }
+
   List<DateTime> healthLastDays(int n) {
     final now = DateTime.now();
     return [for (var i = n - 1; i >= 0; i--) DateTime(now.year, now.month, now.day - i)];

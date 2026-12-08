@@ -160,6 +160,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-08 | Implemented | Coaching evidence now uses a small reviewed HTTPS catalog with source metadata, provenance, fingerprints, age limits, and explicit limitations in weekly/progress advice. |
 | 2026-12-08 | Merged | Scanner hardening now verifies image signatures, parses explicit localized metric serving units, and preserves liquid behavior for manual entry. |
 | 2026-12-08 | Implemented | Health Connect read support adds opt-in VO₂ max, skin-temperature delta, deep/REM sleep, and total calories with per-metric permission and local-only storage. |
+| 2026-12-08 | Implemented | Health Connect sleep below six hours now triggers a non-blocking readiness advisory. Opted-in watch heart rate is polled during live workouts with age-estimated zones, and average, peak, zone, and sleep context flow into workout detail and PDF reports. |
 
 ## Evidence and Limitations
 

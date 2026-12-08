@@ -10577,6 +10577,78 @@ abstract class AppLocalizations {
   /// **'Total calories'**
   String get healthTotalKcal;
 
+  /// No description provided for @heartRateWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch heart rate'**
+  String get heartRateWatchTitle;
+
+  /// No description provided for @heartRateWatchWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a recent watch reading'**
+  String get heartRateWatchWaiting;
+
+  /// No description provided for @heartRateBelowZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Below estimated training zones'**
+  String get heartRateBelowZone;
+
+  /// No description provided for @heartRateZoneRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get heartRateZoneRecovery;
+
+  /// No description provided for @heartRateZoneEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get heartRateZoneEasy;
+
+  /// No description provided for @heartRateZoneAerobic.
+  ///
+  /// In en, this message translates to:
+  /// **'Aerobic'**
+  String get heartRateZoneAerobic;
+
+  /// No description provided for @heartRateZoneThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get heartRateZoneThreshold;
+
+  /// No description provided for @heartRateZoneMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get heartRateZoneMaximum;
+
+  /// No description provided for @heartRateZoneRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone} · {name} · {low}–{high} bpm'**
+  String heartRateZoneRange(int zone, String name, int low, int high);
+
+  /// No description provided for @heartRateAgeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}: estimated max {max} bpm. These zones are a general guide.'**
+  String heartRateAgeEstimate(int age, int max);
+
+  /// No description provided for @heartRateZoneDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.'**
+  String get heartRateZoneDisclaimer;
+
+  /// No description provided for @heartRateWorkoutSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{avg} bpm avg · {max} bpm max'**
+  String heartRateWorkoutSummary(int avg, int max);
+
   /// No description provided for @healthNoData.
   ///
   /// In en, this message translates to:
@@ -16780,6 +16852,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent sleep check-ins average {value}.'**
   String readinessLowSleep(String value);
+
+  /// No description provided for @readinessHealthSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect shows {duration} of recent sleep, which may affect today\'s training.'**
+  String readinessHealthSleep(String duration);
 
   /// No description provided for @readinessLowEnergy.
   ///

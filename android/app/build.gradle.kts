@@ -100,6 +100,10 @@ extensions.configure<ApplicationExtension> {
 
     buildTypes {
         release {
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
@@ -116,6 +120,7 @@ tasks.withType<KotlinCompile>().configureEach {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation(fileTree("libs") { include("*.aar") })
+    implementation("com.facebook.soloader:soloader:0.10.4")
     implementation("com.alibaba:fastjson:1.1.67.android")
     implementation("com.squareup.okhttp3:okhttp-urlconnection:3.14.9")
     implementation("com.thingclips.smart:thingsmart:$tuyaSdkVersion") {

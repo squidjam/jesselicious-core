@@ -161,9 +161,10 @@ with the phone through Syncthing, is in [SELFHOST.md](SELFHOST.md).
 
 ## Privacy
 
-Jesselicious doesn't require the internet permission, so your training never leaves
-your phone unless you choose to connect to the optional cloud server. The permissions
-it asks for are for the rest timer, its notification and the widgets.
+Training data is stored locally by default. Android includes internet permission
+for network features, including optional cloud sync and Tuya scale activation.
+Health Connect access is opt-in. Other permissions support features such as
+Bluetooth scales, media capture, rest-timer notifications, and widgets.
 
 ## Contributing
 
@@ -177,6 +178,13 @@ cd jesselicious-core
 flutter pub get
 flutter build apk --release
 ```
+
+Android release builds use the shrinker rules in `android/app/proguard-rules.pro`
+to preserve Tuya reflection/JNI entry points and account for unused optional SDK
+modules. Native Tuya activation additionally requires the app-specific
+`security-algorithm` AAR in `android/app/libs` and `tuya.appKey` / `tuya.appSecret`
+in local `android/local.properties`. These private files must not be committed;
+builds without credentials leave SDK activation unavailable.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
 

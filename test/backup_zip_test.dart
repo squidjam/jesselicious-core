@@ -253,6 +253,65 @@ void main() {
     expect(preflight.sessions, isNull);
   });
 
+  test('file-backed legacy GymMane backup restores video and data', () async {
+    final backupDir = await Directory.systemTemp.createTemp('jesselicious_backup_test');
+    addTearDown(() => backupDir.delete(recursive: true));
+    final video = Uint8List.fromList(List.generate(8 * 1024 * 1024, (i) => i % 251));
+    final data = fit.toJson()
+      ..['profile'] = {'name': 'GymMane'}
+      ..['media'] = {pushUp.id: 'media/videos/clip.mp4'};
+    final archive = Archive()
+      ..addFile(ArchiveFile.string(kLegacyBackupJsonEntry, jsonEncode(data)))
+      ..addFile(ArchiveFile.noCompress('media/videos/clip.mp4', video.length, video));
+    final file = File('${backupDir.path}/backup.zip');
+    await file.writeAsBytes(ZipEncoder().encodeBytes(archive));
+
+    final preflight = inspectBackupFile(file.path);
+    expect(preflight.safe, isTrue);
+    expect(preflight.missingMedia, 0);
+    expect(await restoreBackupFile(file.path), isTrue);
+    expect(fit.profile.name, 'GymMane');
+    expect(await MediaStore.readBytes(fit.mediaFor(pushUp.id)), video);
+  });
+
+  test('file-backed preflight rejects corrupted media before replacing data', () async {
+    final backupDir = await Directory.systemTemp.createTemp('jesselicious_backup_test');
+    addTearDown(() => backupDir.delete(recursive: true));
+    final content = Uint8List.fromList(List.generate(64, (i) => i + 32));
+    final archive = Archive()
+      ..addFile(ArchiveFile.string(kLegacyBackupJsonEntry, jsonEncode(fit.toJson())))
+      ..addFile(ArchiveFile.noCompress('media/videos/clip.mp4', content.length, content));
+    final bytes = ZipEncoder().encodeBytes(archive);
+    final offset = List.generate(bytes.length - content.length + 1, (i) => i)
+        .firstWhere((i) => bytes[i] == content.first &&
+            bytes.sublist(i, i + content.length).toString() == content.toString());
+    expect(bytes.sublist(offset, offset + content.length), content);
+    bytes[offset + 8] ^= 0xff;
+    final file = File('${backupDir.path}/corrupt.zip');
+    await file.writeAsBytes(bytes);
+    fit.updateProfile(name: 'Keep existing');
+
+    expect(inspectBackupFile(file.path).safe, isFalse);
+    expect(await restoreBackupFile(file.path), isFalse);
+    expect(fit.profile.name, 'Keep existing');
+  });
+
+  test('file-backed restore leaves existing data intact when media cannot be saved', () async {
+    final backupDir = await Directory.systemTemp.createTemp('jesselicious_backup_test');
+    addTearDown(() => backupDir.delete(recursive: true));
+    final data = fit.toJson()..['media'] = {pushUp.id: 'media/images/photo.png'};
+    final archive = Archive()
+      ..addFile(ArchiveFile.string(kLegacyBackupJsonEntry, jsonEncode(data)))
+      ..addFile(ArchiveFile.noCompress('media/images/photo.png', png.length, png));
+    final file = File('${backupDir.path}/backup.zip');
+    await file.writeAsBytes(ZipEncoder().encodeBytes(archive));
+    fit.updateProfile(name: 'Keep existing');
+    MediaStore.directory = null;
+
+    expect(await restoreBackupFile(file.path), isFalse);
+    expect(fit.profile.name, 'Keep existing');
+  });
+
   test('la foto propia de un suplemento entra en la copia y vuelve al restaurar', () async {
     final photo = await MediaStore.saveBytes('food', 'png', png);
     fit.addSupplement('Creatina', photo: photo!);

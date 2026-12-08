@@ -473,6 +473,157 @@ class AppLocalizationsId extends AppLocalizations {
   String get trackWeight => 'Pantau berat badanmu dari waktu ke waktu';
 
   @override
+  String get bleScaleTitle => 'Connect a scale';
+
+  @override
+  String get bleScaleSubtitle => 'Bluetooth stays local. Review manual readings before saving.';
+
+  @override
+  String get bleScaleConnect => 'Read from a Bluetooth scale';
+
+  @override
+  String get bleScaleUnavailable => 'Bluetooth Low Energy is not available on this device.';
+
+  @override
+  String get bleScaleBluetoothOff => 'Turn Bluetooth on to find a scale.';
+
+  @override
+  String get bleScalePermissionRequired => 'Bluetooth permission is needed only to find nearby scales.';
+
+  @override
+  String get bleScaleScanFailed => 'The Bluetooth scan could not start. Try again.';
+
+  @override
+  String get bleScaleConnectFailed =>
+      'The scale could not be connected. Bring the app close and wake the scale.';
+
+  @override
+  String get bleScaleAutoSaveFailed => 'The automatic scale reading could not be saved.';
+
+  @override
+  String get bleScaleAutoStaleReading =>
+      'The scale reading could not be verified as current, so it was not saved.';
+
+  @override
+  String get bleScaleAutoTimeout => 'No scale reading arrived. Automatic scanning will retry.';
+
+  @override
+  String get bleScaleAutoReceived => 'Scale reading received. Check your weight history.';
+
+  @override
+  String get bleScaleWakePaired => 'Saved scale. Wake it and tap here to scan again.';
+
+  @override
+  String get bleScaleSearching => 'Scanning nearby scales…';
+
+  @override
+  String get bleScaleStandard => 'Standard weight scale';
+
+  @override
+  String get bleScaleDriverNeeded => 'Found, but a specific driver is needed';
+
+  @override
+  String get bleScaleDiagnostics => 'Show scan diagnostics';
+
+  @override
+  String get bleScaleDiagnosticsOn => 'Hide scan diagnostics';
+
+  @override
+  String get bleScaleDiagnosticsHint =>
+      'Diagnostics stay on this phone for this scan and are never saved or uploaded.';
+
+  @override
+  String get bleScaleReadingReady => 'Check the value, then save it to your bodyweight history.';
+
+  @override
+  String get bleScaleUseReading => 'Use this reading';
+
+  @override
+  String get bleScaleScanAgain => 'Scan again';
+
+  @override
+  String get bleScaleTuyaDriver => 'Silvergear Tuya scale';
+
+  @override
+  String get bleScaleTuyaTitle => 'Scale credentials';
+
+  @override
+  String get bleScaleTuyaHint =>
+      'Use a user-authorized Smart Life/Tuya QR export. Enter only this scale\'s values; Jesselicious does not read another app\'s private storage.';
+
+  @override
+  String get bleScaleTuyaDeviceId => 'Device ID';
+
+  @override
+  String get bleScaleTuyaUuid => 'UUID';
+
+  @override
+  String get bleScaleTuyaLocalKey => 'Local key';
+
+  @override
+  String get bleScaleTuyaSecKey => 'Security key (optional)';
+
+  @override
+  String get bleScaleTuyaSecurity =>
+      'These values are encrypted by Android Keystore and stay on this phone. They are not included in backups or server sync.';
+
+  @override
+  String get bleScaleTuyaInvalid =>
+      'Enter the device ID, UUID, and local key. The security key must be empty or 16 characters.';
+
+  @override
+  String get bleScaleTuyaSave => 'Save credentials and connect';
+
+  @override
+  String get bleScaleTuyaPairTitle => 'Pair with this app';
+
+  @override
+  String get bleScaleTuyaPairHint =>
+      'Create a private Tuya pairing session owned by Jesselicious. This does not require or reuse your Smart Life account.';
+
+  @override
+  String get bleScaleTuyaConsent =>
+      'I agree to Tuya\'s service agreement and privacy policy for device pairing.';
+
+  @override
+  String get bleScaleTuyaPairAccount => 'Create private pairing account';
+
+  @override
+  String get bleScaleTuyaEmail => 'Smart Life email';
+
+  @override
+  String get bleScaleTuyaCountry => 'Country calling code';
+
+  @override
+  String get bleScaleTuyaSendCode => 'Send verification code';
+
+  @override
+  String get bleScaleTuyaPassword => 'Smart Life password';
+
+  @override
+  String get bleScaleTuyaLogin => 'Sign in and load homes';
+
+  @override
+  String get bleScaleTuyaHome => 'Smart Life home';
+
+  @override
+  String get bleScaleTuyaResetHint =>
+      'When prompted below, reset the scale into pairing mode. Keep it awake and close to the phone. Your existing Smart Life binding may be replaced.';
+
+  @override
+  String get bleScaleTuyaStartPair => 'Reset scale and start pairing';
+
+  @override
+  String get bleScaleTuyaPairing => 'Pairing with Tuya… Keep the scale awake.';
+
+  @override
+  String get bleScaleTuyaPairFailed =>
+      'Tuya sign-in could not be completed. Check the email, country code, and password.';
+
+  @override
+  String get bleScaleTuyaManual => 'Enter existing credentials instead';
+
+  @override
   String get muscleMap => 'PETA OTOT';
 
   @override
@@ -1383,6 +1534,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get importHint =>
       'Pilih cadangan .zip (atau .json lama) yang diekspor dari GymMane. Ini menggantikan datamu saat ini, termasuk media.';
+
+  @override
+  String get importGymMane => 'Import from GymMane';
 
   @override
   String get import => 'Impor';
@@ -5757,6 +5911,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get healthTitle => 'Kesehatan';
 
   @override
+  String get healthDashboard => 'Health history';
+
+  @override
+  String get healthDashboardHint => 'Your health, at a glance';
+
+  @override
+  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+
+  @override
+  String get healthWorkoutHeart => 'Whole workout average heart rate';
+
+  @override
   String get healthSetting => 'Data kesehatan';
 
   @override
@@ -5880,6 +6052,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get healthAllow => 'Ketuk untuk mengizinkan';
+
+  @override
+  String get healthHeartPermission => 'Allow heart rate access';
 
   @override
   String get healthLast7 => '7 hari terakhir';

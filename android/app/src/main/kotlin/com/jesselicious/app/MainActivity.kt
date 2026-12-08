@@ -19,6 +19,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterShellArgs
 import io.flutter.plugin.common.MethodChannel
+import com.jesselicious.app.scale.BleScaleBridge
 import java.io.File
 import java.io.FileOutputStream
 
@@ -173,6 +174,7 @@ class MainActivity : FlutterActivity() {
         }
 
         HealthBridge.attach(this, MethodChannel(messenger, HealthBridge.CHANNEL))
+        BleScaleBridge.attach(this, MethodChannel(messenger, BleScaleBridge.CHANNEL))
         BackupBridge.attach(this, MethodChannel(messenger, BackupBridge.CHANNEL))
         SoundBridge.attach(this, MethodChannel(messenger, SoundBridge.CHANNEL))
         AppIconBridge.attach(this, MethodChannel(messenger, AppIconBridge.CHANNEL))
@@ -276,6 +278,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        if (BleScaleBridge.onPermissionResult(requestCode, permissions, grantResults)) return
         if (HealthBridge.onPermissionResult(requestCode, grantResults)) return
         if (WatchLinkBridge.onPermissionResult(requestCode, grantResults)) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -305,6 +308,7 @@ class MainActivity : FlutterActivity() {
         WatchLinkBridge.detach()
         LiveNotifier.dart = null
         HealthBridge.channel = null
+        BleScaleBridge.detach()
         if (isFinishing) LiveNotifier.cancel(this)
         super.cleanUpFlutterEngine(flutterEngine)
     }

@@ -179,6 +179,26 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                 child: _boxes(
                   context,
                   children: [
+                    Rise(
+                      index: 0,
+                      child: _box(gc,
+                          title: t.healthDashboard,
+                          onMore: () => fit.pushRoute('health'),
+                          child: Pressable(
+                            onTap: () => fit.pushRoute('health'),
+                            child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Row(children: [
+                                Icon(PhosphorIconsFill.heart, color: gc.danger, size: 26),
+                                const SizedBox(width: 12),
+                                Expanded(child: Text(t.healthDashboardHint,
+                                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
+                                Icon(PhosphorIconsBold.caretRight, color: gc.textSecondary, size: 16),
+                              ]),
+                            ),
+                          )),
+                    ),
+                    const SizedBox(height: 30),
                     if (fit.gamification) ...[
                       Rise(
                         index: 1,

@@ -42,6 +42,7 @@ import '../screens/tools_screen.dart';
 import '../screens/train_screen.dart';
 import '../screens/workout_view_screen.dart';
 import '../services/auto_backup.dart';
+import '../services/auto_scale_logging.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
 import '../services/incoming_share.dart';
@@ -109,12 +110,28 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   ui.Image? _blurred;
   bool _blurQueued = false;
   bool _changedUnder = false;
+  StreamSubscription<String>? _scaleMessages;
 
   @override
   void initState() {
     super.initState();
     _collapse = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
     WidgetsBinding.instance.addObserver(this);
+    _scaleMessages = AutoScaleLogging.instance.messages.listen((message) {
+      if (!mounted) return;
+      showNotchToast(
+        context,
+        t.bleScaleTitle,
+        subtitle: message,
+        accent: context.gc.teal,
+        sound: false,
+        maxSubtitleLines: 5,
+      );
+    });
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (lifecycle == null || lifecycle == AppLifecycleState.resumed) {
+      AutoScaleLogging.instance.setForeground(true);
+    }
     glassOpen.addListener(_syncSnap);
     glassShown.addListener(_syncSnap);
     sheetRecede.addListener(_syncBlurSnap);
@@ -360,6 +377,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   @override
   void dispose() {
+    AutoScaleLogging.instance.setForeground(false);
+    unawaited(_scaleMessages?.cancel());
     sheetRecede.removeListener(_syncBlurSnap);
     _blurAgain?.cancel();
     _snapLater?.cancel();
@@ -402,6 +421,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.detached) {
+      AutoScaleLogging.instance.setForeground(false);
+    } else if (state == AppLifecycleState.resumed) {
+      AutoScaleLogging.instance.setForeground(true);
+    }
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {

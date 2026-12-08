@@ -70,6 +70,13 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
           : '${fit.loggedSetLabel(s, id: _id)} ${fit.effortTag(s.rpe!)}')
       .join(' · ');
 
+  LoggedSession? _sessionFor(LoggedExercise exercise) {
+    for (final session in fit.sessions) {
+      if (session.exercises.any((e) => identical(e, exercise))) return session;
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -124,6 +131,11 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(_summary(rows[i].ex.sets),
                               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                          if (_sessionFor(rows[i].ex)?.hrAvg case final avg?) ...[
+                            const SizedBox(height: 3),
+                            Text('${t.healthWorkoutHeart}: $avg ${t.healthBpm}',
+                                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.teal)),
+                          ],
                           for (var k = 0; k < rows[i].ex.sets.length; k++)
                             if (rows[i].ex.sets[k].note.isNotEmpty) ...[
                               const SizedBox(height: 3),

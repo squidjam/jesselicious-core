@@ -1,4 +1,4 @@
-part of '../nutrition_screen.dart';
+﻿part of '../nutrition_screen.dart';
 
 Future<ScannerProduct?> showFoodScanner(BuildContext context) =>
     Navigator.of(context).push<ScannerProduct>(MaterialPageRoute(builder: (_) => const FoodScannerScreen()));
@@ -74,8 +74,8 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
           ScannerLookupException(failure: ScannerLookupFailure.timeout) => t.scannerLookupTimeout,
           ScannerLookupException(failure: ScannerLookupFailure.network) => t.scannerLookupNetwork,
           ScannerLookupException(failure: ScannerLookupFailure.invalidData) => t.scannerLookupFailed,
-          FormatException() ||
-          StateError() => '$error'.replaceFirst(RegExp(r'^(FormatException|Bad state): '), ''),
+          FormatException() || StateError() =>
+            '$error'.replaceFirst(RegExp(r'^(FormatException|Bad state): '), ''),
           _ => t.scannerLookupFailed,
         };
       });
@@ -263,96 +263,77 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
   }
 }
 
-Future<bool?> showScannerPreview(BuildContext context, ScannerProduct product) => _sheet<bool>(context, (
-  sheet,
-) {
-  final gc = sheet.gc;
-  final nutrients = product.per100;
-  final rows = <(String, String)>[
-    if (nutrients.kcal != null) (t.scannerEnergy, _energy(nutrients.kcal!)),
-    if (nutrients.protein != null) (t.scannerProtein, '${_g(nutrients.protein!)} g'),
-    if (nutrients.carbs != null) (t.scannerCarbohydrates, '${_g(nutrients.carbs!)} g'),
-    if (nutrients.fat != null) (t.scannerFat, '${_g(nutrients.fat!)} g'),
-    if (nutrients.fiber != null) (t.scannerFiber, '${_g(nutrients.fiber!)} g'),
-    if (nutrients.sugar != null) (t.scannerSugar, '${_g(nutrients.sugar!)} g'),
-    if (nutrients.sodium != null) (t.scannerSodium, '${_g(nutrients.sodium!)} g'),
-  ];
-  return _sheetFrame(sheet, [
-    SheetTitle(product.name, subtitle: product.brand.isEmpty ? product.barcode : product.brand),
-    if (product.imageCache.isNotEmpty && File(product.imageCache).existsSync()) ...[
-      const SizedBox(height: 8),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Image.file(File(product.imageCache), height: 120, width: double.infinity, fit: BoxFit.contain),
-      ),
-      const SizedBox(height: 6),
-      Text(
-        t.scannerImageCached,
-        textAlign: TextAlign.center,
-        style: AppTheme.f(10.5, color: gc.textTertiary),
-      ),
-      const SizedBox(height: 10),
-    ],
-    const SizedBox(height: 8),
-    if (product.serving.isNotEmpty)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text(
-          t.scannerServing(product.serving),
-          textAlign: TextAlign.center,
-          style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
-        ),
-      ),
-    if (rows.isEmpty)
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18),
-        child: Text(
-          t.scannerNoValues,
-          textAlign: TextAlign.center,
-          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
-        ),
-      )
-    else
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Column(
-          children: [
-            for (final (index, row) in rows.indexed) ...[
-              if (index > 0) Divider(height: 1, color: gc.border),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 11),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        row.$1,
-                        style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
-                      ),
-                    ),
-                    Text(
-                      row.$2,
-                      style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text),
-                    ),
-                  ],
+Future<bool?> showScannerPreview(BuildContext context, ScannerProduct product) =>
+    _sheet<bool>(context, (sheet) {
+      final gc = sheet.gc;
+      final nutrients = product.per100;
+      final rows = <(String, String)>[
+        if (nutrients.kcal != null) (t.scannerEnergy, _energy(nutrients.kcal!)),
+        if (nutrients.protein != null) (t.scannerProtein, '${_g(nutrients.protein!)} g'),
+        if (nutrients.carbs != null) (t.scannerCarbohydrates, '${_g(nutrients.carbs!)} g'),
+        if (nutrients.fat != null) (t.scannerFat, '${_g(nutrients.fat!)} g'),
+        if (nutrients.fiber != null) (t.scannerFiber, '${_g(nutrients.fiber!)} g'),
+        if (nutrients.sugar != null) (t.scannerSugar, '${_g(nutrients.sugar!)} g'),
+        if (nutrients.sodium != null) (t.scannerSodium, '${_g(nutrients.sodium!)} g'),
+      ];
+      return _sheetFrame(sheet, [
+        SheetTitle(product.name, subtitle: product.brand.isEmpty ? product.barcode : product.brand),
+        if (product.imageCache.isNotEmpty && File(product.imageCache).existsSync()) ...[
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.file(File(product.imageCache), height: 120, width: double.infinity, fit: BoxFit.contain),
+          ),
+          const SizedBox(height: 6),
+          Text(t.scannerImageCached,
+              textAlign: TextAlign.center,
+              style: AppTheme.f(10.5, color: gc.textTertiary)),
+          const SizedBox(height: 10),
+        ],
+        const SizedBox(height: 8),
+        if (product.serving.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(t.scannerServing(product.serving),
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+          ),
+        if (rows.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 18),
+            child: Text(t.scannerNoValues,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+          )
+        else
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+            child: Column(children: [
+              for (final (index, row) in rows.indexed) ...[
+                if (index > 0) Divider(height: 1, color: gc.border),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 11),
+                  child: Row(children: [
+                    Expanded(child: Text(row.$1,
+                        style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary))),
+                    Text(row.$2, style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+                  ]),
                 ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    const SizedBox(height: 10),
-    Text(
-      t.scannerSource,
-      textAlign: TextAlign.center,
-      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
-    ),
-    const SizedBox(height: 18),
-    PrimaryButton(label: t.scannerUseValues, onTap: () => Navigator.of(sheet).pop(true)),
-    const SizedBox(height: 8),
-    GhostButton(label: t.cancel, icon: PhosphorIconsRegular.x, onTap: () => Navigator.of(sheet).pop(false)),
-  ]);
-});
+              ],
+            ]),
+          ),
+        const SizedBox(height: 10),
+        Text(t.scannerSource,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+        const SizedBox(height: 18),
+        PrimaryButton(label: t.scannerUseValues, onTap: () => Navigator.of(sheet).pop(true)),
+        const SizedBox(height: 8),
+        GhostButton(label: t.cancel, icon: PhosphorIconsRegular.x,
+            onTap: () => Navigator.of(sheet).pop(false)),
+      ]);
+    });
 
 Future<ScannerProduct?> showScannerHistory(BuildContext context) =>
     _sheet<ScannerProduct?>(context, (_) => const _ScannerHistory());
@@ -417,10 +398,14 @@ class _ScannerHistoryState extends State<_ScannerHistory> {
                   },
                 ),
               ],
-              if (products.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                GhostButton(label: t.scannerClearConfirm, icon: PhosphorIconsRegular.trash, onTap: _clear),
-              ],
+            if (products.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              GhostButton(
+                label: t.scannerClearConfirm,
+                icon: PhosphorIconsRegular.trash,
+                onTap: _clear,
+              ),
+            ],
             ],
           ),
         ),

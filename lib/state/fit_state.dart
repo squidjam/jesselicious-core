@@ -36,6 +36,7 @@ import '../services/food_library.dart';
 import '../services/food_scanner.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
+import '../services/heart_rate_zones.dart';
 import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
@@ -73,7 +74,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, MoodState, PeriodState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, HealthState, StatsState, StepsState, RecoveryState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, MoodState, PeriodState {
   FitState() {
     setLoad = loadOf;
   }
@@ -1630,9 +1631,7 @@ class FitState extends FitCore
     if (moodTrackingEnabled && mood?.sleep != null && mood!.sleep! <= 2) {
       return 'Low sleep check-in: consider lower load, shorter volume, or more rest.';
     }
-    final sleepMinutes = healthShown.contains(HealthMetric.sleep)
-        ? healthOnDay(HealthMetric.sleep, DateTime.now())?.firstOrNull
-        : null;
+    final sleepMinutes = readinessHealthSleep?.minutes;
     if (sleepMinutes != null && sleepMinutes < 360) {
       return 'Health Connect sleep was under 6 hours: consider an easier session.';
     }

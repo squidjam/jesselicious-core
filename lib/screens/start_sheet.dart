@@ -207,6 +207,7 @@ class StartSheet extends StatelessWidget {
         longestGapDays: advice.longestGapDays,
         sleep: advice.sleep,
         energy: advice.energy,
+        healthSleepMinutes: advice.healthSleepMinutes,
       ),
     );
     if (conservative == null || !context.mounted) return;
@@ -222,6 +223,7 @@ class _ReadinessDecision extends StatelessWidget {
     required this.longestGapDays,
     required this.sleep,
     required this.energy,
+    required this.healthSleepMinutes,
   });
 
   final Routine routine;
@@ -229,6 +231,7 @@ class _ReadinessDecision extends StatelessWidget {
   final int longestGapDays;
   final double? sleep;
   final double? energy;
+  final double? healthSleepMinutes;
 
   @override
   Widget build(BuildContext context) {
@@ -236,6 +239,8 @@ class _ReadinessDecision extends StatelessWidget {
     final reasons = <String>[
       if (staleExercises > 0) t.readinessExerciseGap(staleExercises, longestGapDays),
       if ((sleep ?? 5) <= 2.5) t.readinessLowSleep(checkInWord(sleep?.round() ?? 0)),
+      if (healthSleepMinutes != null && healthSleepMinutes! < 360)
+        t.readinessHealthSleep('${(healthSleepMinutes! / 60).toStringAsFixed(1)} h'),
       if ((energy ?? 5) <= 2.5) t.readinessLowEnergy(checkInWord(energy?.round() ?? 0)),
     ];
     return Container(

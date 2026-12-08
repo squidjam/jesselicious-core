@@ -6,6 +6,7 @@ import '../models/workout.dart';
 import '../services/health_metrics.dart';
 import '../state/fit_state.dart';
 import '../widgets/health_cards.dart';
+import '../widgets/heart_rate_zone.dart';
 import '../widgets/ui_kit.dart';
 import 'nutrition_day_goals.dart';
 
@@ -329,16 +330,22 @@ List<LoggedSession> _sessionsIn(DateTime from, DateTime to) {
     ..sort((a, b) => a.date.compareTo(b.date));
 }
 
-String _sessionLine(LoggedSession s, {bool title = true}) => [
+String _sessionLine(LoggedSession s, {bool title = true}) {
+  final sleep = fit.healthOnDay(HealthMetric.sleep, s.day)?.firstOrNull;
+  final avg = s.hrAvg;
+  return [
       if (title) ?fit.sessionTitle(s),
       if (s.durationSec > 0) '${s.durationSec ~/ 60} min',
       t.setCount(s.setCount),
       if (s.volume > 0) fit.volumeLabel(s.volume),
-      if (s.hrAvg != null) '${s.hrAvg} ${t.healthBpm}',
+      if (avg != null) t.heartRateWorkoutSummary(avg, s.hrMax ?? avg),
+      if (avg != null) heartRateZoneText(avg, fit.profile.age),
+      if (sleep != null) '${t.healthSleep} ${healthValue(HealthMetric.sleep, [sleep])}',
       if (s.sleep != null) '${t.checkInSleep} ${s.sleep}/5',
       if (s.energy != null) '${t.checkInEnergy} ${s.energy}/5',
       if (s.deload) t.deloadNow,
-    ].join(' · ');
+  ].join(' · ');
+}
 
 List<ReportBlock> _sessionGroups(LoggedSession s) => [
       for (final e in s.exercises)

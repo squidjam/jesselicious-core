@@ -19,6 +19,7 @@ import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/glass.dart';
+import '../widgets/heart_rate_zone.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/share_cards.dart';
@@ -99,6 +100,10 @@ class SessionScreen extends StatelessWidget {
         s.manual ? _manualBar(context, gc, s) : _liveBar(gc, locked),
         const SizedBox(height: 14),
         _progressStrip(context, gc, s, locked),
+        if (fit.hcHeart && !s.manual) ...[
+          const SizedBox(height: 12),
+          LiveHeartRateCard(bpm: fit.liveWorkoutHeartBpm, age: fit.profile.age),
+        ],
         const SizedBox(height: 16),
         if (s.deload) ...[
           _deloadNote(gc),
@@ -309,6 +314,10 @@ class SessionScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _listStats(gc, s),
+        if (fit.hcHeart && !s.manual) ...[
+          const SizedBox(height: 12),
+          LiveHeartRateCard(bpm: fit.liveWorkoutHeartBpm, age: fit.profile.age),
+        ],
         const SizedBox(height: 16),
         if (s.deload) ...[
           _deloadNote(gc),

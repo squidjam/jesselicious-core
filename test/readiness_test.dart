@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/health_metrics.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,6 +118,36 @@ void main() {
     expect(advice.needsReview, isTrue);
     expect(advice.sleep, 2);
     expect(advice.energy, 4);
+  });
+
+  test('fresh Health Connect sleep can request a conservative start', () {
+    final routine = Routine('routine', 'Routine', ['new-exercise']);
+    fit.healthShown.add(HealthMetric.sleep);
+    fit.healthByDay[HealthMetric.sleep] = {
+      HealthMetrics.dayKey(DateTime.now()): [330],
+    };
+
+    final advice = fit.readinessForRoutine(routine);
+
+    expect(advice.needsReview, isTrue);
+    expect(advice.healthSleepMinutes, 330);
+  });
+
+  test('stale or sufficient Health Connect sleep does not alter readiness', () {
+    final routine = Routine('routine', 'Routine', ['new-exercise']);
+    final stale = DateTime.now().subtract(const Duration(days: 4));
+    fit.healthShown.add(HealthMetric.sleep);
+    fit.healthByDay[HealthMetric.sleep] = {
+      HealthMetrics.dayKey(stale): [300],
+      HealthMetrics.dayKey(DateTime.now()): [420],
+    };
+
+    expect(fit.readinessHealthSleep?.minutes, 420);
+    expect(fit.readinessForRoutine(routine).needsReview, isFalse);
+    fit.healthByDay[HealthMetric.sleep] = {
+      HealthMetrics.dayKey(stale): [300],
+    };
+    expect(fit.readinessHealthSleep, isNull);
   });
 
   test('conservative routine start lightens session without changing routine', () {

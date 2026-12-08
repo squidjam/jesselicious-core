@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState {
+mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState, HealthState {
   final List<String> selectedMuscles = [];
   final Set<String> sessionPicks = {};
   final Set<String> pickSeed = {};
@@ -15,6 +15,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   bool sessionLocked = false;
   DateTime? logDay;
   int restDoneTick = 0;
+  int? liveWorkoutHeartBpm;
+  DateTime? liveWorkoutHeartAt;
+  DateTime? _liveWorkoutStartedAt;
+  final Map<int, int> _liveHeartSamples = {};
+  final Map<int, int> _liveHeartWindows = {};
+  final Map<int, int> _liveHeartWindowPeaks = {};
+  bool _readingLiveHeart = false;
   final ValueNotifier<int> clock = ValueNotifier(0);
   int restTotal = 0;
   int autoMoves = 0;
@@ -587,6 +594,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     sessionPaused = false;
     sessionLocked = false;
     countdownUntil = startCountdown && !s.manual ? DateTime.now().add(countdownLength) : null;
+    _resetLiveHeart();
+    if (!s.manual) _liveWorkoutStartedAt = DateTime.now();
     _startTicking(from: countdownUntil);
     session = s;
     route = 'session';
@@ -654,7 +663,81 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void _startTicking({DateTime? from}) {
     _sessionTimer?.cancel();
     _runningSince = from ?? DateTime.now();
-    _sessionTimer = Timer.periodic(const Duration(seconds: 1), (_) => clock.value++);
+    _sessionTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      clock.value++;
+      if (hcHeart && clock.value % 15 == 0) unawaited(_refreshLiveWorkoutHeart());
+    });
+    if (hcHeart) unawaited(_refreshLiveWorkoutHeart());
+  }
+
+  void _resetLiveHeart() {
+    liveWorkoutHeartBpm = null;
+    liveWorkoutHeartAt = null;
+    _liveWorkoutStartedAt = null;
+    _liveHeartSamples.clear();
+    _liveHeartWindows.clear();
+    _liveHeartWindowPeaks.clear();
+  }
+
+  Future<void> _refreshLiveWorkoutHeart() async {
+    final s = session;
+    if (!hcHeart || s == null || s.manual || s.complete || sessionPaused) return;
+    if (_readingLiveHeart) return;
+    _readingLiveHeart = true;
+    try {
+      final now = DateTime.now();
+      final since = _liveWorkoutStartedAt ??=
+          now.subtract(Duration(seconds: sessionElapsed));
+      final from = [since, now.subtract(const Duration(minutes: 2))]
+          .reduce((a, b) => a.isAfter(b) ? a : b);
+      var rows = await HealthMetrics.readKey('workoutHr', from, now);
+      var aggregate = false;
+      if (rows == null || rows.isEmpty) {
+        rows = await HealthMetrics.readKey('workoutHrLive', from, now);
+        aggregate = true;
+      }
+      if (rows != null) {
+        for (final row in rows) {
+          final bpm = row[1].round();
+          if (bpm > 30 && bpm < 240 && row[0] <= now.millisecondsSinceEpoch) {
+            final timestamp = row[0].round();
+            if (aggregate) {
+              _liveHeartWindows[timestamp] = bpm;
+              if (row.length > 2) _liveHeartWindowPeaks[timestamp] = row[2].round();
+            } else {
+              _liveHeartSamples[timestamp] = bpm;
+            }
+          }
+        }
+      }
+      final latestSamples = _liveHeartSamples.entries
+          .where((entry) => entry.key <= now.millisecondsSinceEpoch)
+          .toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
+      final latestWindows = _liveHeartWindows.entries
+          .where((entry) => entry.key <= now.millisecondsSinceEpoch)
+          .toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
+      final latest = latestSamples.isNotEmpty && (latestWindows.isEmpty ||
+              latestSamples.last.key >= latestWindows.last.key)
+          ? latestSamples
+          : latestWindows;
+      final fresh = latest.isEmpty
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(latest.last.key)
+                  .isAfter(now.subtract(const Duration(seconds: 90)))
+              ? latest.last
+              : null;
+      final nextBpm = fresh?.value;
+      final nextAt = fresh == null ? null : DateTime.fromMillisecondsSinceEpoch(fresh.key);
+      if (liveWorkoutHeartBpm != nextBpm || liveWorkoutHeartAt != nextAt) {
+        liveWorkoutHeartBpm = nextBpm;
+        liveWorkoutHeartAt = nextAt;
+        notifyListeners();
+      }
+    } finally {
+      _readingLiveHeart = false;
+    }
   }
 
   int get sessionElapsed => _runningSince == null
@@ -2015,7 +2098,23 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
           logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets, incline: lastIncline(e.id)));
         }
       }
-      final entry = LoggedSession(s.loggedAt ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
+      final heart = summarizeHeartRateSamples(_liveHeartSamples.values);
+      final windowHeart = summarizeHeartRateSamples(_liveHeartWindows.values);
+      final selectedHeart = heart ?? windowHeart;
+      final maximum = [
+        if (heart != null) heart.maximum,
+        ..._liveHeartWindowPeaks.values,
+      ].fold<int?>(selectedHeart?.maximum, (a, b) => a == null || b > a ? b : a);
+      final entry = LoggedSession(
+        s.loggedAt ?? DateTime.now(),
+        s.summaryDuration ?? 0,
+        logged,
+        routineId: s.routineId,
+        name: s.name,
+        deload: s.deload,
+        hrAvg: selectedHeart?.average,
+        hrMax: maximum,
+      );
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
       _rotationBefore = (rotationNextId, rotationRestDay);
@@ -2039,6 +2138,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     _refreshWidgets();
     syncTrainReminder();
     refreshAwards();
+    _resetLiveHeart();
     notifyListeners();
   }
 
@@ -2590,6 +2690,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     sessionPaused = false;
     sessionLocked = false;
     session = null;
+    _resetLiveHeart();
     _filed = null;
     _votes.clear();
     selectedMuscles.clear();

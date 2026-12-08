@@ -5933,6 +5933,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String get healthTotalKcal => 'Total calories';
 
   @override
+  String get heartRateWatchTitle => 'Watch heart rate';
+
+  @override
+  String get heartRateWatchWaiting => 'Waiting for a recent watch reading';
+
+  @override
+  String get heartRateBelowZone => 'Below estimated training zones';
+
+  @override
+  String get heartRateZoneRecovery => 'Recovery';
+
+  @override
+  String get heartRateZoneEasy => 'Easy';
+
+  @override
+  String get heartRateZoneAerobic => 'Aerobic';
+
+  @override
+  String get heartRateZoneThreshold => 'Threshold';
+
+  @override
+  String get heartRateZoneMaximum => 'Maximum';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'Zone $zone · $name · $low–$high bpm';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'Age $age: estimated max $max bpm. These zones are a general guide.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return '$avg bpm avg · $max bpm max';
+  }
+
+  @override
   String get healthNoData => 'Henüz veri yok';
 
   @override
@@ -9565,6 +9608,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String readinessLowSleep(String value) {
     return 'Recent sleep check-ins average $value.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connect shows $duration of recent sleep, which may affect today\'s training.';
   }
 
   @override

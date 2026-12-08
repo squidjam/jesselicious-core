@@ -9462,4 +9462,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get foodPackageWarning => 'Check them against the packaging before saving.';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises include one not logged for $days days',
+      one: '$count exercise has not been logged for $days days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'Recent sleep check-ins average $value.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'Recent energy check-ins average $value.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'Review before starting';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.';
+
+  @override
+  String get readinessStartPlanned => 'Start as planned';
+
+  @override
+  String get readinessStartConservative => 'Start conservatively';
 }

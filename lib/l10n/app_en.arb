@@ -3292,5 +3292,15 @@
   "weeklyDebriefNoSignals": "No unusual signals this week. Keep using your recorded plan as a stable baseline.",
   "weeklyDebriefDraft": "Review a routine draft",
   "weeklyDebriefDraftDisclaimer": "The draft is a suggestion only. Nothing changes until you review and save it.",
-  "foodPackageWarning": "Check them against the packaging before saving."
+  "foodPackageWarning": "Check them against the packaging before saving.",
+  "readinessExerciseGap": "{count, plural, one{{count} exercise has not been logged for {days} days} other{{count} exercises include one not logged for {days} days}}",
+  "@readinessExerciseGap": {"placeholders": {"count": {"type": "int"}, "days": {"type": "int"}}},
+  "readinessLowSleep": "Recent sleep check-ins average {value}.",
+  "@readinessLowSleep": {"placeholders": {"value": {"type": "String"}}},
+  "readinessLowEnergy": "Recent energy check-ins average {value}.",
+  "@readinessLowEnergy": {"placeholders": {"value": {"type": "String"}}},
+  "readinessBeforeStartTitle": "Review before starting",
+  "readinessBeforeStartHint": "A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.",
+  "readinessStartPlanned": "Start as planned",
+  "readinessStartConservative": "Start conservatively"
 }

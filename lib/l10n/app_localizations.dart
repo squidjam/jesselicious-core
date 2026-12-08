@@ -16636,6 +16636,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check them against the packaging before saving.'**
   String get foodPackageWarning;
+
+  /// No description provided for @readinessExerciseGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} exercise has not been logged for {days} days} other{{count} exercises include one not logged for {days} days}}'**
+  String readinessExerciseGap(int count, int days);
+
+  /// No description provided for @readinessLowSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sleep check-ins average {value}.'**
+  String readinessLowSleep(String value);
+
+  /// No description provided for @readinessLowEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent energy check-ins average {value}.'**
+  String readinessLowEnergy(String value);
+
+  /// No description provided for @readinessBeforeStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before starting'**
+  String get readinessBeforeStartTitle;
+
+  /// No description provided for @readinessBeforeStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.'**
+  String get readinessBeforeStartHint;
+
+  /// No description provided for @readinessStartPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Start as planned'**
+  String get readinessStartPlanned;
+
+  /// No description provided for @readinessStartConservative.
+  ///
+  /// In en, this message translates to:
+  /// **'Start conservatively'**
+  String get readinessStartConservative;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1719,6 +1719,44 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     return a.pct.abs() >= b.pct.abs() ? a : b;
   }
 
+  ({
+    bool needsReview,
+    int staleExercises,
+    int longestGapDays,
+    double? sleep,
+    double? energy,
+  }) readinessForRoutine(Routine routine) {
+    final recent = readinessRecent;
+    final lowReadiness = recent.rated > 0 &&
+        ((recent.sleep != null && recent.sleep! <= 2.5) ||
+            (recent.energy != null && recent.energy! <= 2.5));
+    final now = DateTime.now();
+    var staleExercises = 0;
+    var longestGapDays = 0;
+    for (final id in routine.exerciseIds.toSet()) {
+      DateTime? last;
+      for (final session in sessions) {
+        if (session.exercises.any((exercise) => exercise.id == id) &&
+            (last == null || session.date.isAfter(last))) {
+          last = session.date;
+        }
+      }
+      if (last == null) continue;
+      final gap = now.difference(last).inDays;
+      if (gap >= 42) {
+        staleExercises++;
+        if (gap > longestGapDays) longestGapDays = gap;
+      }
+    }
+    return (
+      needsReview: lowReadiness || staleExercises > 0,
+      staleExercises: staleExercises,
+      longestGapDays: longestGapDays,
+      sleep: recent.sleep,
+      energy: recent.energy,
+    );
+  }
+
   ({int rated, double? sleep, double? energy}) get readinessRecent {
     final since = DateTime.now().subtract(const Duration(days: 30));
     final sl = <int>[], en = <int>[];

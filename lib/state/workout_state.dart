@@ -203,7 +203,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     popRoute();
   }
 
-  void startRoutine(Routine r, {DateTime? on}) {
+  void startRoutine(Routine r, {DateTime? on, bool conservative = false}) {
     if (_backToParked()) return;
     final slots = routineSlots(r);
     if (slots.isEmpty) return;
@@ -214,7 +214,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         chained: {for (final s in slots) if (chainsToNext(r, s.slot)) s.slot},
         jumped: {for (final s in slots) if (jumpsToNext(r, s.slot)) s.slot},
         routineId: r.id,
-        on: on);
+        on: on,
+        conservative: conservative);
   }
 
   ({int n, int of}) blockOf(SessionExercise e) {
@@ -556,7 +557,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       Set<String> chained = const {},
       Set<String> jumped = const {},
       String? routineId,
-      DateTime? on}) {
+      DateTime? on,
+      bool conservative = false}) {
     final s = WorkoutSession()..routineId = routineId;
     if (on != null) {
       s.loggedAt = DateTime(on.year, on.month, on.day, 12);
@@ -579,7 +581,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         slot: slots?[i],
       ));
     }
-    if (deloadWeek && !s.manual) _lighten(s);
+    if ((deloadWeek || conservative) && !s.manual) _lighten(s);
     _restTimer?.cancel();
     _elapsedBefore = 0;
     sessionPaused = false;

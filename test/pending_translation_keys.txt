@@ -19,6 +19,11 @@ foodPrivacySheetSubtitle
 foodPrivacySheetTitle
 foodProductImagesHint
 foodProductImagesTitle
+healthDeepSleep
+healthRemSleep
+healthSkinTemperatureDelta
+healthTotalKcal
+healthVo2Max
 homeSlowDown
 moodCheckIn
 moodHowFeel

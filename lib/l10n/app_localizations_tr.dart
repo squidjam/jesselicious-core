@@ -5891,6 +5891,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get healthHrv => 'Kalp atış hızı değişkenliği';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Kan oksijeni';
 
   @override
@@ -5903,7 +5906,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get healthTemperature => 'Vücut ısısı';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Uyku';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Mesafe';
@@ -5916,6 +5928,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Aktif kalori';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Henüz veri yok';

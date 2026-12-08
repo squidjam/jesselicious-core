@@ -32,7 +32,10 @@ import android.health.connect.datatypes.Record
 import android.health.connect.datatypes.RespiratoryRateRecord
 import android.health.connect.datatypes.RestingHeartRateRecord
 import android.health.connect.datatypes.SleepSessionRecord
+import android.health.connect.datatypes.SkinTemperatureRecord
 import android.health.connect.datatypes.StepsRecord
+import android.health.connect.datatypes.TotalCaloriesBurnedRecord
+import android.health.connect.datatypes.Vo2MaxRecord
 import android.health.connect.datatypes.WeightRecord
 import android.os.Build
 import android.os.OutcomeReceiver
@@ -59,15 +62,20 @@ object HealthBridge {
         "restingHr" to "android.permission.health.READ_RESTING_HEART_RATE",
         "heartRate" to "android.permission.health.READ_HEART_RATE",
         "hrv" to "android.permission.health.READ_HEART_RATE_VARIABILITY",
+        "vo2Max" to "android.permission.health.READ_VO2_MAX",
         "spo2" to "android.permission.health.READ_OXYGEN_SATURATION",
         "respiration" to "android.permission.health.READ_RESPIRATORY_RATE",
         "bloodPressure" to "android.permission.health.READ_BLOOD_PRESSURE",
         "temperature" to "android.permission.health.READ_BODY_TEMPERATURE",
+        "skinTemperatureDelta" to "android.permission.health.READ_SKIN_TEMPERATURE",
         "sleep" to "android.permission.health.READ_SLEEP",
+        "deepSleep" to "android.permission.health.READ_SLEEP",
+        "remSleep" to "android.permission.health.READ_SLEEP",
         "distance" to "android.permission.health.READ_DISTANCE",
         "floors" to "android.permission.health.READ_FLOORS_CLIMBED",
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "totalKcal" to "android.permission.health.READ_TOTAL_CALORIES_BURNED",
         "workoutHr" to "android.permission.health.READ_HEART_RATE",
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
@@ -187,6 +195,7 @@ object HealthBridge {
         if (activity.getSystemService(HealthConnectManager::class.java) == null) return result.success(false)
         val wanted = keys.mapNotNull { metrics[it] }
             .filter { activity.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+            .distinct()
         if (wanted.isEmpty()) return result.success(keys.all { it in metrics })
         pending?.success(false)
         pending = result
@@ -277,6 +286,9 @@ object HealthBridge {
         when (key) {
             "restingHr" -> reader.daily(RestingHeartRateRecord.BPM_AVG) { it.toDouble() }
             "heartRate" -> reader.daily(HeartRateRecord.BPM_AVG) { it.toDouble() }
+            "vo2Max" -> reader.records(Vo2MaxRecord::class.java) {
+                listOf(it.time.toEpochMilli().toDouble(), it.vo2MillilitersPerMinuteKilogram)
+            }
             "distance" -> reader.daily(DistanceRecord.DISTANCE_TOTAL) { it.inMeters }
             "floors" -> reader.daily(FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL) { it }
             "elevation" -> reader.daily(ElevationGainedRecord.ELEVATION_GAINED_TOTAL) { it.inMeters }
@@ -300,6 +312,9 @@ object HealthBridge {
             "temperature" -> reader.records(BodyTemperatureRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.temperature.inCelsius)
             }
+            "skinTemperatureDelta" -> reader.daily(SkinTemperatureRecord.SKIN_TEMPERATURE_DELTA_AVG) {
+                it.inCelsius
+            }
             "workoutHr" -> reader.flat(HeartRateRecord::class.java) { record ->
                 record.samples.map { listOf(it.time.toEpochMilli().toDouble(), it.beatsPerMinute.toDouble()) }
             }
@@ -311,6 +326,27 @@ object HealthBridge {
                 val end = it.endTime.toEpochMilli()
                 listOf(end.toDouble(), (end - start) / 60000.0)
             }
+            "deepSleep" -> reader.flat(SleepSessionRecord::class.java) { record ->
+                record.stages
+                    .filter { it.type == SleepSessionRecord.StageType.STAGE_TYPE_SLEEPING_DEEP }
+                    .map {
+                        listOf(
+                            it.endTime.toEpochMilli().toDouble(),
+                            (it.endTime.toEpochMilli() - it.startTime.toEpochMilli()) / 60000.0,
+                        )
+                    }
+            }
+            "remSleep" -> reader.flat(SleepSessionRecord::class.java) { record ->
+                record.stages
+                    .filter { it.type == SleepSessionRecord.StageType.STAGE_TYPE_SLEEPING_REM }
+                    .map {
+                        listOf(
+                            it.endTime.toEpochMilli().toDouble(),
+                            (it.endTime.toEpochMilli() - it.startTime.toEpochMilli()) / 60000.0,
+                        )
+                    }
+            }
+            "totalKcal" -> reader.daily(TotalCaloriesBurnedRecord.ENERGY_TOTAL) { it.inCalories / 1000 }
             else -> result.success(null)
         }
     }

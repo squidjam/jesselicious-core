@@ -6069,6 +6069,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthHrv => 'Вариабельность пульса';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Кислород в крови';
 
   @override
@@ -6081,7 +6084,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthTemperature => 'Температура тела';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Сон';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Дистанция';
@@ -6094,6 +6106,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Активные калории';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Пока нет данных';

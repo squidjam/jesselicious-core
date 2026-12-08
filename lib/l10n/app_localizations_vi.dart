@@ -5779,6 +5779,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthHrv => 'Biến thiên nhịp tim';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Oxy trong máu';
 
   @override
@@ -5791,7 +5794,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthTemperature => 'Nhiệt độ cơ thể';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Giấc ngủ';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Quãng đường';
@@ -5804,6 +5816,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Calo hoạt động';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Chưa có dữ liệu';

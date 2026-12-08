@@ -5885,6 +5885,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get healthHrv => 'হৃৎস্পন্দনের পরিবর্তনশীলতা';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'রক্তে অক্সিজেন';
 
   @override
@@ -5897,7 +5900,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get healthTemperature => 'শরীরের তাপমাত্রা';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'ঘুম';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'দূরত্ব';
@@ -5910,6 +5922,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'সক্রিয় ক্যালরি';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'এখনও ডেটা নেই';

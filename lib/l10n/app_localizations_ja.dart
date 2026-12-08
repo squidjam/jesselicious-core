@@ -5723,6 +5723,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get healthHrv => '心拍変動';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => '血中酸素';
 
   @override
@@ -5735,7 +5738,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get healthTemperature => '体温';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => '睡眠';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => '距離';
@@ -5748,6 +5760,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'アクティブカロリー';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'まだデータがありません';

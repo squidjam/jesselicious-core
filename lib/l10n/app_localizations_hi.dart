@@ -5872,6 +5872,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get healthHrv => 'धड़कन में बदलाव (HRV)';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'ख़ून में ऑक्सीजन';
 
   @override
@@ -5884,7 +5887,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get healthTemperature => 'शरीर का तापमान';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'नींद';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'दूरी';
@@ -5897,6 +5909,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'सक्रिय कैलोरी';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'अभी डेटा नहीं';

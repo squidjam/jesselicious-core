@@ -56,6 +56,16 @@ void main() {
       expect(days.containsKey(key(1)), isFalse);
     });
 
+    test('deep and REM sleep merge overlapping watch records', () {
+      final rows = <List<double>>[
+        [at(0, 7), 120],
+        [at(0, 7), 120],
+        [at(0, 7) + 30 * 60000, 30],
+      ];
+      expect(HealthMetrics.byDay(HealthMetric.deepSleep, rows)[key(0)], [150]);
+      expect(HealthMetrics.byDay(HealthMetric.remSleep, rows)[key(0)], [150]);
+    });
+
     test('#426 la misma noche de dos fuentes no se suma dos veces', () {
       final days = HealthMetrics.byDay(HealthMetric.sleep, [
         [at(0, 7), 418],
@@ -129,6 +139,11 @@ void main() {
       expect(healthValue(HealthMetric.sleep, [452]), '7:32');
       expect(healthValue(HealthMetric.bloodPressure, [121.4, 79.6]), '121/80');
       expect(healthValue(HealthMetric.restingHr, [57.6]), '58');
+      expect(healthValue(HealthMetric.deepSleep, [82]), '1:22');
+      expect(healthValue(HealthMetric.vo2Max, [47.6]), '48');
+      expect(healthUnit(HealthMetric.vo2Max), 'mL/kg/min');
+      expect(healthUnit(HealthMetric.skinTemperatureDelta), '°C');
+      expect(healthUnit(HealthMetric.totalKcal), 'kcal');
     });
 
     test('distancia, desnivel y temperatura siguen las unidades', () {

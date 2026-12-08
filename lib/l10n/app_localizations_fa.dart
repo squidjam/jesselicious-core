@@ -5838,6 +5838,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get healthHrv => 'تغییرپذیری ضربان قلب';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'اکسیژن خون';
 
   @override
@@ -5850,7 +5853,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get healthTemperature => 'دمای بدن';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'خواب';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'مسافت';
@@ -5863,6 +5875,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'کالری فعال';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'هنوز داده‌ای نیست';

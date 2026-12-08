@@ -87,7 +87,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 6. Scanner improvements
 
-**Status:** Done for the verified hardening slice; further scanner work is deferred unless a concrete gap is found.
+**Status:** Done; privacy, parsing, camera recovery, cache bounds, and image verification are implemented and verified. Further work resumes only for a concrete gap.
 **Outcome:** Improve existing scanner only where a verified gap warrants it: serving labels, product image handling, or camera controls.
 
 - Preserve manual entry, local history, opt-in lookup, and clear Open Food Facts attribution. Do not assume a volume equals a food's mass without known density or an explicit package value.
@@ -95,10 +95,10 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 ### 7. Health Connect workout import
 
-**Status:** Deferred; source prototype is incomplete.
-**Outcome:** Evaluate a native, permission-gated read/import path for Health Connect workout records with preview and duplicate protection. Jesselicious already writes completed workouts and reads supported health metrics; this item concerns bringing complete external workout records in.
+**Status:** Partially complete; read support for watch-derived health metrics and workout heart rate is implemented. Importing complete external workout sessions remains deferred.
+**Outcome:** Continue using the native, permission-gated read path for Health Connect metrics. Jesselicious already reads watch metrics and completed workout heart rate, imports weight once, and writes its own completed workouts. A later slice may bring complete external workout sessions in after a preview and duplicate-protection design exists.
 
-- Test permission denial, partial records, duplicate imports, deletion/rollback, local-only processing, and backup behavior. Do not treat the WebStorm method-channel stub as functional.
+- Test permission denial, missing stage data, estimate handling, local-only processing, and backup behavior for metric reads. Complete-session import must still cover preview, duplicate protection, permission denial, deletion/rollback, and malformed records before implementation.
 
 ### 8. On-device form coaching
 
@@ -158,6 +158,8 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 | 2026-12-08 | Merged | Deterministic readiness and conservative return-to-training guidance merged as `e89f28a`. |
 | 2026-12-08 | Merged | Weekly meal-plan grocery aggregation merged as `e5e90ab`; equivalent ingredients aggregate by food/category with raw, cooked, and portions-aware totals. |
 | 2026-12-08 | Implemented | Coaching evidence now uses a small reviewed HTTPS catalog with source metadata, provenance, fingerprints, age limits, and explicit limitations in weekly/progress advice. |
+| 2026-12-08 | Merged | Scanner hardening now verifies image signatures, parses explicit localized metric serving units, and preserves liquid behavior for manual entry. |
+| 2026-12-08 | Implemented | Health Connect read support adds opt-in VO₂ max, skin-temperature delta, deep/REM sleep, and total calories with per-metric permission and local-only storage. |
 
 ## Evidence and Limitations
 

@@ -4,6 +4,7 @@ import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/weekly_debrief.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/coaching_evidence_sheet.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/screens/weekly_debrief_sheet.dart';
@@ -33,12 +34,11 @@ void main() {
 
   test('debrief reuses the same weekly metrics and ranked insight objects', () {
     final exercise = fit.matchExerciseByName('Barbell Squat')!;
-    fit.sessions.add(LoggedSession(DateTime.now(), 600, [
-      LoggedExercise(exercise.id, exercise.name, exercise.primary, [
-        LoggedSet(5, 60),
-        LoggedSet(5, 65),
+    fit.sessions.add(
+      LoggedSession(DateTime.now(), 600, [
+        LoggedExercise(exercise.id, exercise.name, exercise.primary, [LoggedSet(5, 60), LoggedSet(5, 65)]),
       ]),
-    ]));
+    );
     final debrief = WeeklyDebrief.fromState(fit);
     expect(debrief.hasData, isTrue);
     expect(debrief.sessions, fit.sessionsThisWeek);
@@ -67,9 +67,11 @@ void main() {
 
   testWidgets('populated debrief can open a draft without mutating routines', (tester) async {
     final exercise = fit.matchExerciseByName('Barbell Squat')!;
-    fit.sessions.add(LoggedSession(DateTime.now(), 600, [
-      LoggedExercise(exercise.id, exercise.name, exercise.primary, [LoggedSet(5, 60)]),
-    ]));
+    fit.sessions.add(
+      LoggedSession(DateTime.now(), 600, [
+        LoggedExercise(exercise.id, exercise.name, exercise.primary, [LoggedSet(5, 60)]),
+      ]),
+    );
     await openDebrief(tester);
     expect(find.byKey(const ValueKey('debrief-history')), findsOneWidget);
     expect(find.byKey(const ValueKey('debrief-draft')), findsOneWidget);
@@ -79,5 +81,20 @@ void main() {
     expect(find.text('Draft routine'), findsNothing);
     expect(find.text(t.newRoutine), findsOneWidget);
     expect(fit.routines, isEmpty);
+  });
+
+  testWidgets('coaching evidence shows reviewed provenance and limitations', (tester) async {
+    await tester.pumpWidget(const JesseliciousApp());
+    fit.resetRoute('home');
+    await tester.pump(const Duration(seconds: 1));
+    final context = tester.element(find.byType(Scaffold).first);
+
+    showCoachingEvidenceSheet(context, 'load');
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.coachingEvidenceTitle), findsOneWidget);
+    expect(find.text('Progression Models in Resistance Training for Healthy Adults'), findsOneWidget);
+    expect(find.textContaining('not a diagnosis'), findsOneWidget);
+    expect(find.byKey(const ValueKey('open-evidence-acsm-progression-2009')), findsOneWidget);
   });
 }

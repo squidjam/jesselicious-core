@@ -33,6 +33,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
+import 'coaching_evidence_sheet.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
@@ -506,8 +507,26 @@ class ProgressScreen extends StatelessWidget {
       ),
       const SizedBox(width: 12),
       Expanded(
-        child: Text(note.text,
-            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.35)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(note.text, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.35)),
+            const SizedBox(height: 3),
+            Builder(
+              builder: (context) => TextButton.icon(
+                key: ValueKey('progress-evidence-${note.kind}'),
+                onPressed: () => showCoachingEvidenceSheet(context, note.kind),
+                icon: const Icon(PhosphorIconsRegular.bookOpen, size: 12),
+                label: Text(t.coachingEvidenceTitle),
+                style: TextButton.styleFrom(
+                  foregroundColor: gc.textTertiary,
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
       if (id != null) ...[
         const SizedBox(width: 8),

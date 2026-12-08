@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
+import 'coaching_evidence_sheet.dart';
 import 'routine_draft_sheet.dart';
 
 void showWeeklyDebriefSheet(BuildContext context) {
@@ -75,10 +76,7 @@ class _WeeklyDebriefSheet extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               if (debrief.insights.isEmpty)
-                Text(
-                  t.weeklyDebriefNoSignals,
-                  style: AppTheme.f(13, color: gc.textSecondary, height: 1.4),
-                )
+                Text(t.weeklyDebriefNoSignals, style: AppTheme.f(13, color: gc.textSecondary, height: 1.4))
               else
                 for (final insight in debrief.insights) ...[
                   _insight(context, gc, insight),
@@ -158,20 +156,40 @@ class _WeeklyDebriefSheet extends StatelessWidget {
         child: SoftCard(
           radius: 16,
           padding: const EdgeInsets.all(14),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(PhosphorIconsRegular.lightbulb, size: 18, color: gc.lavender),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  insight.text,
-                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.4),
+              Row(
+                children: [
+                  Icon(PhosphorIconsRegular.lightbulb, size: 18, color: gc.lavender),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      insight.text,
+                      style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.4),
+                    ),
+                  ),
+                  if (insight.exerciseId != null) ...[
+                    const SizedBox(width: 8),
+                    Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: ValueKey('evidence-${insight.kind}'),
+                  onPressed: () => showCoachingEvidenceSheet(context, insight.kind),
+                  icon: const Icon(PhosphorIconsRegular.bookOpen, size: 14),
+                  label: Text(t.coachingEvidenceTitle),
+                  style: TextButton.styleFrom(
+                    foregroundColor: gc.textTertiary,
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ),
-              if (insight.exerciseId != null) ...[
-                const SizedBox(width: 8),
-                Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
-              ],
             ],
           ),
         ),

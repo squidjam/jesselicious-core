@@ -130,7 +130,7 @@ class AboutScreen extends StatelessWidget {
                 Text('Jesselicious',
                     style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 6),
-                Text('Based on GymMane by InlitX',
+                Text(t.aboutBasedOn,
                     textAlign: TextAlign.center,
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 10),

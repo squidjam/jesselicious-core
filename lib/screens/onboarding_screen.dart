@@ -858,10 +858,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           PhosphorIconsRegular.genderIntersex,
           'Gender',
           SegToggle([
-            SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-            SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
-            SegOption('Both', p.sex == 'both', () => _up(() => fit.updateProfile(sex: 'both'))),
-            SegOption('None', p.sex == 'none', () => _up(() => fit.updateProfile(sex: 'none'))),
+            SegOption(t.male, p.gender == 'male', () => _up(() => fit.updateProfile(gender: 'male'))),
+            SegOption(t.female, p.gender == 'female', () => _up(() => fit.updateProfile(gender: 'female'))),
+            SegOption('Both', p.gender == 'both', () => _up(() => fit.updateProfile(gender: 'both'))),
+            SegOption('None', p.gender == 'none', () => _up(() => fit.updateProfile(gender: 'none'))),
           ], hPad: 6),
           responsive: true,
         ),
@@ -1177,24 +1177,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return _step(
       gc,
       step: 6,
-      title: 'Optional online food lookup',
-      why:
-          'The barcode scanner works with local history and manual entry. Online product lookup is optional.',
+      title: t.onboardingFoodPrivacyTitle,
+      why: t.onboardingFoodPrivacyWhy,
       hero: (h) => Icon(PhosphorIconsRegular.shieldCheck, size: h * 0.55, color: gc.teal),
       child: _group(gc, [
         _optInRow(
           gc,
           icon: PhosphorIconsRegular.barcode,
-          title: 'Online food lookup',
-          detail:
-              'Sends the barcode and app language to Open Food Facts. Camera images and health data stay local.',
+          title: t.foodOnlineLookupTitle,
+          detail: t.foodOnlineLookupHint,
           on: fit.foodOnlineLookup,
           onTap: () => _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
         ),
         _optInRow(
           gc,
           icon: PhosphorIconsRegular.smiley,
-          title: 'Mood tracking',
+          title: t.moodTracking,
           detail: 'Log daily mood and optional energy, stress, sleep and pain scores locally.',
           on: fit.moodTrackingEnabled,
           onTap: () => _up(() => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled)),
@@ -1202,7 +1200,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _optInRow(
           gc,
           icon: PhosphorIconsRegular.drop,
-          title: 'Period tracking',
+          title: t.periodTracking,
           detail: 'Keep cycle dates and symptoms on this device only, ready for future training context.',
           on: fit.periodTrackingEnabled,
           onTap: () => _up(() => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled)),

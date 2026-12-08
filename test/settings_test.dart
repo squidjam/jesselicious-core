@@ -107,6 +107,33 @@ void main() {
       expect(fit.foodOnlineLookup, isFalse);
     });
 
+    test('product images require online lookup and revoke safely', () async {
+      expect(fit.foodProductImages, isFalse);
+      await fit.setFoodProductImages(true);
+      expect(fit.foodProductImages, isFalse);
+
+      await fit.setFoodOnlineLookup(true);
+      await fit.setFoodProductImages(true);
+      expect(fit.foodProductImages, isTrue);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.foodProductImages, isTrue);
+
+      await fit.setFoodOnlineLookup(false);
+      expect(fit.foodOnlineLookup, isFalse);
+      expect(fit.foodProductImages, isFalse);
+      expect(fit.toJson().containsKey('foodProductImages'), isFalse);
+    });
+
+    test('older backups default product images to off', () {
+      fit.applyBackup({'foodOnlineLookup': true, 'foodProductImages': true});
+      expect(fit.foodProductImages, isTrue);
+
+      fit.applyBackup({'foodOnlineLookup': true});
+      expect(fit.foodOnlineLookup, isTrue);
+      expect(fit.foodProductImages, isFalse);
+    });
+
     test('resetAllData revokes online lookup and clears local scanner history', () {
       fit.setFoodOnlineLookup(true);
       FoodScannerService.instance.manual(barcode: '4006381333931', name: 'Oats');
@@ -160,7 +187,11 @@ void main() {
       expect((fit.blurOn, fit.fineOn, fit.highRefresh, fit.calmMotion), (false, false, false, true));
       expect(fit.perfLevel, 'lite');
       fit.setPerfLevel('balanced');
-      expect(fit.highRefresh, isTrue, reason: '#427 Equilibrado ya no deja la pantalla a 60 Hz en móviles de 120');
+      expect(
+        fit.highRefresh,
+        isTrue,
+        reason: '#427 Equilibrado ya no deja la pantalla a 60 Hz en móviles de 120',
+      );
       expect(fit.perfLevel, 'balanced');
       fit.maxRefresh = 60;
       fit.setPerfLevel('max');
@@ -231,7 +262,11 @@ void main() {
             expect(rows.any((r) => r.$1 == h.section), isTrue, reason: '${h.id} lleva a ${h.section}');
             continue;
           }
-          expect(rows.contains((h.section!, h.row!)), isTrue, reason: '${h.id} lleva a ${h.section} › ${h.row}');
+          expect(
+            rows.contains((h.section!, h.row!)),
+            isTrue,
+            reason: '${h.id} lleva a ${h.section} › ${h.row}',
+          );
         }
         for (final id in kHelpCommon.where((id) => id != 'steps')) {
           expect(topics.any((h) => h.id == id), isTrue, reason: 'frecuente sin entrada: $id');
@@ -245,7 +280,10 @@ void main() {
     test('se encuentra preguntando con palabras sueltas, sin tildes ni orden', () {
       setAppLanguage('es');
       final topics = helpTopics();
-      List<String> find(String q) => [for (final h in topics) if (h.matches(q)) h.id];
+      List<String> find(String q) => [
+        for (final h in topics)
+          if (h.matches(q)) h.id,
+      ];
       expect(find('superserie'), contains('superset'));
       expect(find('movil nuevo'), contains('phone'));
       expect(find('lenta'), contains('slow'));

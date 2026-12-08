@@ -63,20 +63,20 @@ class _WeeklyDebriefSheet extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Log a workout first, then review what changed.',
+                t.weeklyDebriefEmpty,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(12.5, color: gc.textTertiary, height: 1.4),
               ),
             ] else ...[
               const SizedBox(height: 20),
               Text(
-                'Signals from your recorded week',
+                t.weeklyDebriefSignals,
                 style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1),
               ),
               const SizedBox(height: 10),
               if (debrief.insights.isEmpty)
                 Text(
-                  'No unusual signals this week. Keep using your recorded plan as a stable baseline.',
+                  t.weeklyDebriefNoSignals,
                   style: AppTheme.f(13, color: gc.textSecondary, height: 1.4),
                 )
               else
@@ -97,7 +97,7 @@ class _WeeklyDebriefSheet extends StatelessWidget {
               const SizedBox(height: 10),
               PrimaryButton(
                 key: const ValueKey('debrief-draft'),
-                label: 'Review a routine draft',
+                label: t.weeklyDebriefDraft,
                 onTap: () {
                   Navigator.pop(context);
                   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -107,7 +107,7 @@ class _WeeklyDebriefSheet extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                'The draft is a suggestion only. Nothing changes until you review and save it.',
+                t.weeklyDebriefDraftDisclaimer,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(11.5, color: gc.textTertiary, height: 1.4),
               ),

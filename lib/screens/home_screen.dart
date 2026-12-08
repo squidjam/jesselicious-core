@@ -791,7 +791,7 @@ class HomeScreen extends StatelessWidget {
       Icon(PhosphorIconsRegular.warning, color: gc.warn, size: 20),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Take it a little slower today', style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+        Text(t.homeSlowDown, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 3),
         Text(text, style: AppTheme.f(12, color: gc.textSecondary, height: 1.35)),
       ])),

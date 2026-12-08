@@ -20,4 +20,4 @@ const maleBody = BodyArt('m', bodyBaseMain, bodyBaseLite, muscleFills, muscleHit
 const femaleBody =
     BodyArt('f', femaleBaseMain, femaleBaseLite, femaleFills, femaleHits, head: femaleHead, headInner: femaleHeadInner, headCut: femaleHeadCut);
 
-BodyArt bodyArtFor(String sex) => sex == 'female' ? femaleBody : maleBody;
+BodyArt bodyArtFor(String gender) => gender == 'female' ? femaleBody : maleBody;

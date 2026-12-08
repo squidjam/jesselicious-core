@@ -69,6 +69,7 @@ import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
 import 'about_screen.dart';
+import 'food_privacy_sheet.dart';
 
 const _kRepoUrl = 'https://github.com/InlitX/jesselicious-core';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
@@ -918,14 +919,37 @@ class SettingsScreen extends StatelessWidget {
             if (!kIsWeb)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => fit.setFoodOnlineLookup(!fit.foodOnlineLookup),
+                onTap: () async => fit.setFoodOnlineLookup(!fit.foodOnlineLookup),
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.barcode,
-                  'Online food lookup',
+                  t.foodOnlineLookupTitle,
                   TinySwitch(on: fit.foodOnlineLookup),
-                  hint:
-                      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.',
+                  hint: t.foodOnlineLookupHint,
+                ),
+              ),
+            if (!kIsWeb && fit.foodOnlineLookup)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async => fit.setFoodProductImages(!fit.foodProductImages),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.image,
+                  t.foodProductImagesTitle,
+                  TinySwitch(on: fit.foodProductImages),
+                  hint: t.foodProductImagesHint,
+                ),
+              ),
+            if (!kIsWeb)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showFoodPrivacyExplainer(context),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.shieldCheck,
+                  t.foodLookupPrivacyTitle,
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: t.foodLookupPrivacyHint,
                 ),
               ),
             GestureDetector(
@@ -2815,12 +2839,12 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               ),
               _row(
                 gc,
-                t.sexLabel,
+                t.genderLabel,
                 SegToggle([
-                  SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-                  SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
-                  SegOption('Both', p.sex == 'both', () => _up(() => fit.updateProfile(sex: 'both'))),
-                  SegOption('None', p.sex == 'none', () => _up(() => fit.updateProfile(sex: 'none'))),
+                  SegOption(t.male, p.gender == 'male', () => _up(() => fit.updateProfile(gender: 'male'))),
+                  SegOption(t.female, p.gender == 'female', () => _up(() => fit.updateProfile(gender: 'female'))),
+                  SegOption('Both', p.gender == 'both', () => _up(() => fit.updateProfile(gender: 'both'))),
+                  SegOption('None', p.gender == 'none', () => _up(() => fit.updateProfile(gender: 'none'))),
                 ], hPad: 6),
                 responsive: true,
               ),

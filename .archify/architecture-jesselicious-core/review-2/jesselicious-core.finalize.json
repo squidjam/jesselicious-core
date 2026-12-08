@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-06T08:27:07.624Z",
+  "specification": {
+    "path": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/candidate.json",
+    "sha256": "18a6cafe80b4646c792a5786bb2a1cf4801fc9c4576b13390524f598e3185f50",
+    "bytes": 4035
+  },
+  "artifact": {
+    "path": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+    "sha256": "5806307f4a728051129292153cdde001a6fb00fe6083b566d890d718a07fe160",
+    "bytes": 948378
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/rebecca/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/candidate.json",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/rebecca/Projects/jesselicious-core",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "18a6cafe80b4646c792a5786bb2a1cf4801fc9c4576b13390524f598e3185f50",
+          "bytes": 4035
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2131,
+      "command": [
+        "/usr/bin/node",
+        "/home/rebecca/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/candidate.json",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/rebecca/Projects/jesselicious-core",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "64cb3f28-7941-4545-918e-be4202302af3",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/candidate.json",
+        "output": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "specification": {
+          "sha256": "18a6cafe80b4646c792a5786bb2a1cf4801fc9c4576b13390524f598e3185f50",
+          "bytes": 4035
+        },
+        "artifact": {
+          "sha256": "5806307f4a728051129292153cdde001a6fb00fe6083b566d890d718a07fe160",
+          "bytes": 948378
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/squidjam/jesselicious-core",
+          "revision": "06d6ba94beb5a82a87070ec676d9944326d28a66",
+          "references": 15
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 358,
+      "command": [
+        "/usr/bin/node",
+        "/home/rebecca/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "artifact": {
+          "sha256": "5806307f4a728051129292153cdde001a6fb00fe6083b566d890d718a07fe160",
+          "bytes": 948378
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 87,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9.6,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 68,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.059,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 816,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "selfhost-server"
+            },
+            "minimumSourceTextPx": 9.6,
+            "minimumProjectedTextPx": 9.6,
+            "semanticTextCount": 20
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "64cb3f28-7941-4545-918e-be4202302af3"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 99,
+      "command": [
+        "/usr/bin/node",
+        "/home/rebecca/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "64cb3f28-7941-4545-918e-be4202302af3",
+        "artifact": {
+          "path": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html",
+          "sha256": "5806307f4a728051129292153cdde001a6fb00fe6083b566d890d718a07fe160",
+          "bytes": 948378
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2",
+          "receipt": "jesselicious-core.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/jesselicious-core.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.finalize.json",
+    "summaryReceipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.finalize-summary.json",
+    "browserCheckReceipt": "/home/rebecca/Projects/jesselicious-core/.archify/architecture-jesselicious-core/review-2/jesselicious-core.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-06T08:27:10.559Z",
+  "durationMs": 2935,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-06T08:26:32.589Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

@@ -1,4 +1,4 @@
-part of 'fit_state.dart';
+﻿part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
@@ -134,6 +134,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool smartReminder = false;
   bool onboarded = false;
   bool foodOnlineLookup = false;
+  bool foodProductImages = false;
   bool alarmAllowed = true;
   int? alarmAskedAt;
   String language = 'en';
@@ -216,7 +217,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void updateProfile({
     String? name,
-    String? sex,
+    String? gender,
     String? bodyVariant,
     int? ageDelta,
     double? heightDelta,
@@ -225,7 +226,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     int? weeklyGoalDelta,
   }) {
     if (name != null) profile.name = name.trim();
-    if (sex != null) profile.sex = sex;
+    if (gender != null) profile.gender = gender;
     if (bodyVariant != null && const {'a', 'b', 'c', 'd'}.contains(bodyVariant)) profile.bodyVariant = bodyVariant;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
@@ -336,11 +337,23 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
-  void setFoodOnlineLookup(bool on) {
+  Future<void> setFoodOnlineLookup(bool on) async {
     if (foodOnlineLookup == on) return;
+    final hadImageConsent = foodProductImages;
     foodOnlineLookup = on;
+    if (!on) foodProductImages = false;
     _persist();
     notifyListeners();
+    if (!on && hadImageConsent) await FoodScannerService.instance.clearImageCache();
+  }
+
+  Future<void> setFoodProductImages(bool on) async {
+    final next = on && foodOnlineLookup;
+    if (foodProductImages == next) return;
+    foodProductImages = next;
+    _persist();
+    notifyListeners();
+    if (!next) await FoodScannerService.instance.clearImageCache();
   }
 
   void setRestSeconds(int v) {

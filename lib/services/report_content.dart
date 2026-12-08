@@ -112,7 +112,7 @@ RepHeader _header(RangeReport r, ReportKind kind, DateTime now) {
     who: [if (p.name.trim().isNotEmpty) p.name.trim(), t.shortDateYear(now)].join(' · '),
     about: kind == ReportKind.summary
         ? ''
-        : t.planBody(p.sex == 'female' ? t.female : t.male, p.age, fit.heightLabel(p.heightCm),
+        : t.planBody(p.gender == 'female' ? t.female : t.male, p.age, fit.heightLabel(p.heightCm),
             fit.weightLabel(kg > 0 ? kg : p.weightKg)),
   );
 }

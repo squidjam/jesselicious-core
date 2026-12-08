@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher;
@@ -158,6 +158,10 @@ class FitState extends FitCore
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
       foodOnlineLookup = data['foodOnlineLookup'] as bool? ?? false;
+      foodProductImages = foodOnlineLookup && (data['foodProductImages'] as bool? ?? false);
+      if (!foodProductImages && FoodScannerService.instance.hasCachedImages) {
+        unawaited(FoodScannerService.instance.clearImageCache());
+      }
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -680,6 +684,7 @@ class FitState extends FitCore
         'alarmAskedAt': alarmAskedAt,
         'onboarded': onboarded,
         if (foodOnlineLookup) 'foodOnlineLookup': true,
+        if (foodProductImages) 'foodProductImages': true,
         'favorites': favorites,
         'notes': notes.map((n) => n.toJson()).toList(),
         if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
@@ -737,6 +742,7 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
+        'health': healthJson(),
         'mood': moodJson(),
         'period': periodJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
@@ -802,7 +808,7 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     loadNutrition(null);
-    FoodScannerService.instance.clearHistory();
+    unawaited(FoodScannerService.instance.clearHistory());
     loadSteps(null);
     loadRecovery(null);
     loadMood(null);
@@ -913,6 +919,7 @@ class FitState extends FitCore
     TrainReminder.instance.cancel();
     onboarded = false;
     foodOnlineLookup = false;
+    foodProductImages = false;
     strengthExerciseId = null;
     _photoBytes = null;
     _photoCacheKey = null;
@@ -984,6 +991,10 @@ class FitState extends FitCore
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     foodOnlineLookup = map['foodOnlineLookup'] as bool? ?? foodOnlineLookup;
+    foodProductImages = foodOnlineLookup && (map['foodProductImages'] as bool? ?? false);
+    if (!foodProductImages && FoodScannerService.instance.hasCachedImages) {
+      unawaited(FoodScannerService.instance.clearImageCache());
+    }
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -1408,7 +1419,7 @@ class FitState extends FitCore
 
   String exportPlanJson(List<Routine> list, {bool withSchedule = true}) {
     return encodePlan({
-      'gymmane': 'plan',
+      'jesselicious': 'plan',
       'v': 1,
       'unit': 'kg',
       'routines': [

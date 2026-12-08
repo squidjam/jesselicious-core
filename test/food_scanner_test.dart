@@ -1,7 +1,21 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:jesselicious/services/food_scanner.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+  });
+
   group('barcode normalization', () {
     test('validates common EAN and UPC formats', () {
       expect(normalizeBarcode('4006381333931'), '4006381333931');
@@ -67,5 +81,189 @@ void main() {
     expect(parseScannerServingAmount('1 cup'), isNull);
     expect(parseScannerServingAmount('1 slice'), isNull);
     expect(parseScannerServingAmount('1 cup (240 ml / 120 g)'), 120);
+  });
+
+  test('requests product images only after separate image consent', () async {
+    var lookupCount = 0;
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    final service = FoodScannerService(
+      imageCacheDirectory: () async => cache,
+      client: MockClient((request) async {
+        if (request.url.host == 'world.openfoodfacts.org') {
+          lookupCount++;
+          final fields = request.url.queryParameters['fields']!;
+          if (lookupCount == 1) {
+            expect(fields, isNot(contains('image_front_small_url')));
+          } else {
+            expect(fields, contains('image_front_small_url'));
+          }
+          return http.Response(
+            jsonEncode({
+              'status': 1,
+              'product': {
+                'product_name_en': 'Product',
+                'image_front_small_url': lookupCount == 1 ? '' : 'https://images.example/product.webp',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return http.Response.bytes([1, 2, 3], 200, headers: {'content-type': 'image/webp'});
+      }),
+    );
+
+    final withoutImage = await service.lookup('4006381333931', allowOnline: true, allowImages: false);
+    expect(withoutImage.imageCache, isEmpty);
+    expect(cache.listSync(), isEmpty);
+
+    final withImage = await service.lookup('4006381333931', allowOnline: true, allowImages: true);
+    expect(withImage.imageCache, endsWith('4006381333931.webp'));
+    expect(File(withImage.imageCache).existsSync(), isTrue);
+    expect(lookupCount, 2);
+  });
+
+  test('rejects oversized, redirected, and unsupported product images', () async {
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    final cases = <http.Response>[
+      http.Response.bytes(
+        List<int>.filled(2 * 1024 * 1024 + 1, 1),
+        200,
+        headers: {'content-type': 'image/jpeg'},
+      ),
+      http.Response.bytes(
+        [1],
+        302,
+        headers: {'content-type': 'image/jpeg', 'location': 'http://insecure.example/image.jpg'},
+      ),
+      http.Response.bytes([1], 200, headers: {'content-type': 'image/svg+xml'}),
+    ];
+
+    for (var index = 0; index < cases.length; index++) {
+      final service = FoodScannerService(
+        imageCacheDirectory: () async => cache,
+        client: MockClient((request) async {
+          if (request.url.host == 'world.openfoodfacts.org') {
+            return http.Response(
+              jsonEncode({
+                'status': 1,
+                'product': {
+                  'product_name': 'Product $index',
+                  'image_front_small_url': 'https://images.example/product',
+                },
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }
+          return cases[index];
+        }),
+      );
+      final product = await service.lookup(
+        '4006381333931',
+        allowOnline: true,
+        allowImages: true,
+        force: true,
+      );
+      expect(product.imageCache, isEmpty);
+    }
+    expect(cache.listSync(), isEmpty);
+  });
+
+  test('image consent cannot bypass disabled online lookup', () async {
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    Store.instance.setNote(
+      'food_scanner_history',
+      jsonEncode([
+        ScannerProduct(
+          barcode: '4006381333931',
+          name: 'Cached',
+          imageUrl: 'https://images.example/product.jpg',
+        ).toJson(),
+      ]),
+    );
+    var requests = 0;
+    final service = FoodScannerService(
+      imageCacheDirectory: () async => cache,
+      client: MockClient((request) async {
+        requests++;
+        return http.Response.bytes([1], 200, headers: {'content-type': 'image/jpeg'});
+      }),
+    );
+
+    final product = await service.lookup('4006381333931', allowOnline: false, allowImages: true);
+
+    expect(product.imageCache, isEmpty);
+    expect(requests, 0);
+    expect(cache.listSync(), isEmpty);
+  });
+
+  test('clear removes cached files and stale history references', () async {
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    final service = FoodScannerService(
+      imageCacheDirectory: () async => cache,
+      client: MockClient((request) async {
+        if (request.url.host == 'world.openfoodfacts.org') {
+          return http.Response(
+            jsonEncode({
+              'status': 1,
+              'product': {
+                'product_name': 'Product',
+                'image_front_small_url': 'https://images.example/product.jpg',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return http.Response.bytes([1, 2, 3], 200, headers: {'content-type': 'image/jpeg'});
+      }),
+    );
+
+    final product = await service.lookup('4006381333931', allowOnline: true, allowImages: true);
+    expect(File(product.imageCache).existsSync(), isTrue);
+
+    await service.clearImageCache();
+
+    expect(cache.existsSync(), isFalse);
+    expect(service.history().single.imageCache, isEmpty);
+  });
+
+  test('history pruning removes the oldest cached image file', () async {
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    final products = <ScannerProduct>[];
+    for (var index = 0; index < 40; index++) {
+      final file = File('${cache.path}/old-$index.jpg');
+      await file.writeAsBytes([index]);
+      products.add(
+        ScannerProduct(barcode: 'old-$index', name: 'Old $index', imageCache: file.path, fetchedAt: index),
+      );
+    }
+    Store.instance.setNote(
+      'food_scanner_history',
+      jsonEncode([for (final product in products) product.toJson()]),
+    );
+    final service = FoodScannerService(imageCacheDirectory: () async => cache);
+
+    service.manual(barcode: '4006381333931', name: 'Newest');
+    await Future<void>.delayed(Duration.zero);
+
+    expect(service.history(), hasLength(40));
+    expect(File(products.first.imageCache).existsSync(), isFalse);
   });
 }

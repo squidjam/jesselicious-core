@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Jesselicious Core Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-jesselicious-core/jesselicious-core.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/squidjam/jesselicious-core.git",
+      "provider": "github",
+      "revision": "06d6ba94beb5a82a87070ec676d9944326d28a66"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "flutter-app",
+      "type": "frontend",
+      "label": "Flutter App",
+      "sublabel": "Android · iOS · Web · Wear",
+      "sources": [
+        { "path": "lib/main.dart", "line": 28, "end_line": 70 },
+        { "path": "lib/app/jesselicious_app.dart", "line": 43, "end_line": 72 }
+      ]
+    },
+    {
+      "id": "fit-state",
+      "type": "backend",
+      "label": "FitState",
+      "sublabel": "Workout, plans, profile and health state",
+      "sources": [
+        { "path": "lib/state/fit_state.dart", "line": 68, "end_line": 72 },
+        { "path": "lib/state/fit_core.dart", "line": 36, "end_line": 68 }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "backend",
+      "label": "Store",
+      "sublabel": "JSON state · local fallback · web adapter",
+      "sources": [
+        { "path": "lib/services/local_store.dart", "line": 16, "end_line": 30 },
+        { "path": "lib/services/local_store.dart", "line": 47, "end_line": 62 }
+      ]
+    },
+    {
+      "id": "preferences",
+      "type": "database",
+      "label": "SharedPreferences",
+      "sublabel": "Local state and notes",
+      "sources": [
+        { "path": "lib/services/local_store.dart", "line": 11, "end_line": 20 },
+        { "path": "lib/services/local_store.dart", "line": 43, "end_line": 45 }
+      ]
+    },
+    {
+      "id": "server-link",
+      "type": "frontend",
+      "label": "Web ServerLink",
+      "sublabel": "Browser-only GET/PUT state transport",
+      "sources": [
+        { "path": "lib/services/server/server_link.dart", "line": 31, "end_line": 39 },
+        { "path": "lib/services/server/server_link.dart", "line": 66, "end_line": 90 }
+      ]
+    },
+    {
+      "id": "selfhost-server",
+      "type": "backend",
+      "label": "Self-hosted Server",
+      "sublabel": "HTTP API · static web · optional deployment",
+      "sources": [
+        { "path": "server/bin/server.dart", "line": 26, "end_line": 35 },
+        { "path": "server/lib/src/server.dart", "line": 94, "end_line": 105 },
+        { "path": "server/lib/src/server.dart", "line": 334, "end_line": 378 }
+      ]
+    },
+    {
+      "id": "server-files",
+      "type": "database",
+      "label": "Server Data Files",
+      "sublabel": "state.json · metadata · daily history",
+      "sources": [
+        { "path": "server/lib/src/state_store.dart", "line": 21, "end_line": 37 },
+        { "path": "server/lib/src/state_store.dart", "line": 66, "end_line": 75 }
+      ]
+    }
+  ],
+  "connections": [
+    { "from": "flutter-app", "to": "fit-state", "label": "loads and updates" },
+    { "from": "fit-state", "to": "store", "label": "serializes app state" },
+    { "from": "store", "to": "preferences", "label": "offline persistence" },
+    { "from": "store", "to": "server-link", "label": "when web transport is available" },
+    { "from": "server-link", "to": "selfhost-server", "label": "GET/PUT api/state" },
+    { "from": "selfhost-server", "to": "server-files", "label": "revisioned JSON and history" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary mode",
+      "items": [
+        "The Flutter client loads the shared fit state and persists through the Store.",
+        "SharedPreferences is the local fallback when the web server link is unavailable."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Optional self-hosting",
+      "items": [
+        "The browser transport is enabled only for Flutter Web.",
+        "The server keeps state and revision history in its configured data directory."
+      ]
+    }
+  ]
+}

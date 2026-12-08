@@ -4,7 +4,7 @@ const String kDefaultHandle = 'inlitx';
 class Profile {
   Profile({
     this.name = kDefaultName,
-    this.sex = 'male',
+    this.gender = 'male',
     this.age = 28,
     this.heightCm = 175,
     this.weightKg = 75,
@@ -17,11 +17,11 @@ class Profile {
     this.since,
     String? bodyVariant,
     List<String>? medals,
-  })  : bodyVariant = bodyVariant ?? (sex == 'female' ? 'a' : sex == 'male' ? 'c' : 'b'),
+  })  : bodyVariant = bodyVariant ?? (gender == 'female' ? 'a' : gender == 'male' ? 'c' : 'b'),
         medals = medals ?? [];
 
   String name;
-  String sex;
+  String gender;
   String bodyVariant;
   int age;
   double heightCm;
@@ -37,7 +37,7 @@ class Profile {
 
   Map<String, dynamic> toJson() => {
         'name': name,
-        'sex': sex,
+        'gender': gender,
         'bodyVariant': bodyVariant,
         'age': age,
         'h': heightCm,
@@ -53,7 +53,8 @@ class Profile {
       };
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         name: (j['name'] as String?) ?? kDefaultName,
-        sex: switch (j['sex'] as String? ?? 'male') {
+        // Read the former persistence key so existing backups continue to work.
+        gender: switch ((j['gender'] ?? j['sex']) as String? ?? 'male') {
           'neither' => 'none',
           'other' => 'none',
           'both' => 'both',

@@ -1,4 +1,4 @@
-part of '../nutrition_screen.dart';
+﻿part of '../nutrition_screen.dart';
 
 Future<ScannerProduct?> showFoodScanner(BuildContext context) =>
     Navigator.of(context).push<ScannerProduct>(MaterialPageRoute(builder: (_) => const FoodScannerScreen()));
@@ -47,21 +47,21 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       if (!cached && !fit.foodOnlineLookup) {
         final allowed = await askConfirm(
           context,
-          title: 'Look this product up online?',
-          body:
-              'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.',
-          confirmLabel: 'Allow lookup',
+          title: t.scannerLookupTitle,
+          body: t.scannerLookupBody,
+          confirmLabel: t.scannerLookupAllow,
         );
         if (!mounted) return;
         if (!allowed) {
           setState(() => _processing = false);
           return;
         }
-        fit.setFoodOnlineLookup(true);
+        await fit.setFoodOnlineLookup(true);
       }
       final product = await FoodScannerService.instance.lookup(
         code,
         allowOnline: fit.foodOnlineLookup,
+        allowImages: fit.foodProductImages,
         language: fit.language,
       );
       if (mounted) Navigator.of(context).pop(product);
@@ -71,7 +71,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
         _processing = false;
         _error = error is FormatException || error is StateError
             ? '$error'.replaceFirst(RegExp(r'^(FormatException|Bad state): '), '')
-            : 'Product lookup failed. Try again or enter it manually.';
+            : t.scannerLookupFailed;
       });
     }
   }
@@ -120,12 +120,12 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                       const Spacer(),
                       IconButton(
                         onPressed: _history,
-                        tooltip: 'Scan history',
+                        tooltip: t.scannerHistoryTooltip,
                         icon: const Icon(PhosphorIconsRegular.clockCounterClockwise, color: Colors.white),
                       ),
                       IconButton(
                         onPressed: () => _controller.toggleTorch(),
-                        tooltip: 'Toggle flash',
+                        tooltip: t.scannerFlashTooltip,
                         icon: const Icon(PhosphorIconsRegular.flashlight, color: Colors.white),
                       ),
                     ],
@@ -144,7 +144,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 28),
                   child: Text(
-                    'Aim the barcode inside the frame',
+                    t.scannerAimBarcode,
                     textAlign: TextAlign.center,
                     style: AppTheme.f(14, weight: FontWeight.w700, color: Colors.white, height: 1.4),
                   ),
@@ -167,12 +167,12 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                         onPressed: _manual,
                         icon: const Icon(PhosphorIconsRegular.keyboard, color: Colors.white),
                         label: Text(
-                          'Enter a product manually',
+                          t.scannerEnterManually,
                           style: AppTheme.f(13.5, weight: FontWeight.w700, color: Colors.white),
                         ),
                       ),
                       Text(
-                        'Camera processing stays on this device. Online lookup is optional.',
+                        t.scannerCameraLocal,
                         textAlign: TextAlign.center,
                         style: AppTheme.f(11.5, weight: FontWeight.w500, color: Colors.white70, height: 1.35),
                       ),
@@ -198,28 +198,40 @@ Future<bool?> showScannerPreview(BuildContext context, ScannerProduct product) =
       final gc = sheet.gc;
       final nutrients = product.per100;
       final rows = <(String, String)>[
-        if (nutrients.kcal != null) ('Energy', _energy(nutrients.kcal!)),
-        if (nutrients.protein != null) ('Protein', '${_g(nutrients.protein!)} g'),
-        if (nutrients.carbs != null) ('Carbohydrates', '${_g(nutrients.carbs!)} g'),
-        if (nutrients.fat != null) ('Fat', '${_g(nutrients.fat!)} g'),
-        if (nutrients.fiber != null) ('Fiber', '${_g(nutrients.fiber!)} g'),
-        if (nutrients.sugar != null) ('Sugar', '${_g(nutrients.sugar!)} g'),
-        if (nutrients.sodium != null) ('Sodium', '${_g(nutrients.sodium!)} g'),
+        if (nutrients.kcal != null) (t.scannerEnergy, _energy(nutrients.kcal!)),
+        if (nutrients.protein != null) (t.scannerProtein, '${_g(nutrients.protein!)} g'),
+        if (nutrients.carbs != null) (t.scannerCarbohydrates, '${_g(nutrients.carbs!)} g'),
+        if (nutrients.fat != null) (t.scannerFat, '${_g(nutrients.fat!)} g'),
+        if (nutrients.fiber != null) (t.scannerFiber, '${_g(nutrients.fiber!)} g'),
+        if (nutrients.sugar != null) (t.scannerSugar, '${_g(nutrients.sugar!)} g'),
+        if (nutrients.sodium != null) (t.scannerSodium, '${_g(nutrients.sodium!)} g'),
       ];
       return _sheetFrame(sheet, [
         SheetTitle(product.name, subtitle: product.brand.isEmpty ? product.barcode : product.brand),
+        if (product.imageCache.isNotEmpty && File(product.imageCache).existsSync()) ...[
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.file(File(product.imageCache), height: 120, width: double.infinity, fit: BoxFit.contain),
+          ),
+          const SizedBox(height: 6),
+          Text(t.scannerImageCached,
+              textAlign: TextAlign.center,
+              style: AppTheme.f(10.5, color: gc.textTertiary)),
+          const SizedBox(height: 10),
+        ],
         const SizedBox(height: 8),
         if (product.serving.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text('Serving: ${product.serving}',
+            child: Text(t.scannerServing(product.serving),
                 textAlign: TextAlign.center,
                 style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
           ),
         if (rows.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 18),
-            child: Text('No nutrition values were listed. You can enter them in the food editor.',
+            child: Text(t.scannerNoValues,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
           )
@@ -242,11 +254,11 @@ Future<bool?> showScannerPreview(BuildContext context, ScannerProduct product) =
             ]),
           ),
         const SizedBox(height: 10),
-        Text('Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.',
+        Text(t.scannerSource,
             textAlign: TextAlign.center,
             style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
         const SizedBox(height: 18),
-        PrimaryButton(label: 'Use these values', onTap: () => Navigator.of(sheet).pop(true)),
+        PrimaryButton(label: t.scannerUseValues, onTap: () => Navigator.of(sheet).pop(true)),
         const SizedBox(height: 8),
         GhostButton(label: t.cancel, icon: PhosphorIconsRegular.x,
             onTap: () => Navigator.of(sheet).pop(false)),
@@ -267,12 +279,12 @@ class _ScannerHistoryState extends State<_ScannerHistory> {
   Future<void> _clear() async {
     final confirmed = await askConfirm(
       context,
-      title: 'Clear scan history?',
-      body: 'This removes locally saved scanner products from this device.',
-      confirmLabel: 'Clear history',
+      title: t.scannerClearTitle,
+      body: t.scannerClearBody,
+      confirmLabel: t.scannerClearConfirm,
     );
     if (!confirmed || !mounted) return;
-    FoodScannerService.instance.clearHistory();
+    await FoodScannerService.instance.clearHistory();
     setState(() {});
   }
 
@@ -281,14 +293,14 @@ class _ScannerHistoryState extends State<_ScannerHistory> {
     final products = FoodScannerService.instance.history();
     final gc = context.gc;
     return _sheetFrame(context, [
-      SheetTitle('Scan history', subtitle: 'Stored locally for offline reuse'),
+      SheetTitle(t.scannerHistoryTitle, subtitle: t.scannerHistorySubtitle),
       const SizedBox(height: 16),
       if (products.isEmpty)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 42),
           child: Center(
             child: Text(
-              'No scanned products yet',
+              t.scannerHistoryEmpty,
               style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ),
@@ -311,7 +323,7 @@ class _ScannerHistoryState extends State<_ScannerHistory> {
             if (products.isNotEmpty) ...[
               const SizedBox(height: 12),
               GhostButton(
-                label: 'Clear history',
+                label: t.scannerClearConfirm,
                 icon: PhosphorIconsRegular.trash,
                 onTap: _clear,
               ),
@@ -349,7 +361,7 @@ class _ScannerManualState extends State<_ScannerManual> {
 
   void _save() {
     if (normalizeBarcode(_barcode.text) == null || _name.text.trim().isEmpty) {
-      setState(() => _error = 'Enter a valid EAN/UPC barcode and product name.');
+      setState(() => _error = t.scannerManualInvalid);
       return;
     }
     Navigator.of(context).pop(
@@ -364,13 +376,13 @@ class _ScannerManualState extends State<_ScannerManual> {
 
   @override
   Widget build(BuildContext context) => _sheetFrame(context, [
-    SheetTitle('Enter a product manually', subtitle: 'No camera or online listing needed'),
+    SheetTitle(t.scannerManualTitle, subtitle: t.scannerManualSubtitle),
     const SizedBox(height: 16),
-    _TextInput(controller: _barcode, hint: 'Barcode', label: 'Barcode'),
+    _TextInput(controller: _barcode, hint: t.scannerBarcode, label: t.scannerBarcode),
     const SizedBox(height: 10),
-    _TextInput(controller: _name, hint: 'Product name', label: 'Product name'),
+    _TextInput(controller: _name, hint: t.scannerProductName, label: t.scannerProductName),
     const SizedBox(height: 10),
-    _TextInput(controller: _serving, hint: 'e.g. 30 g or 250 ml', label: 'Serving'),
+    _TextInput(controller: _serving, hint: t.scannerServingExample, label: t.scannerServingLabel),
     if (_error != null)
       Padding(
         padding: const EdgeInsets.only(top: 10),

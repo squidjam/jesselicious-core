@@ -1222,8 +1222,8 @@ void main() {
     });
 
     test('las metas salen del perfil hasta que pones las tuyas, y viajan en la copia', () {
-      for (final sex in ['female', 'male', 'both', 'none']) {
-        fit.updateProfile(sex: sex);
+      for (final gender in ['female', 'male', 'both', 'none']) {
+        fit.updateProfile(gender: gender);
         expect(fit.ironGoal(fit.nutritionGoals), 13);
         expect(fit.potassiumGoal(fit.nutritionGoals), 3000);
       }

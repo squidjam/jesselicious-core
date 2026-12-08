@@ -95,17 +95,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1121,7 +1118,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteEntry.
   ///
   /// In en, this message translates to:
-  /// **'Delete this entry?'**
+  /// **'Delete entry'**
   String get deleteEntry;
 
   /// No description provided for @deleteEntryBody.
@@ -2702,11 +2699,11 @@ abstract class AppLocalizations {
   /// **'NAME'**
   String get nameLabel;
 
-  /// No description provided for @sexLabel.
+  /// No description provided for @genderLabel.
   ///
   /// In en, this message translates to:
-  /// **'SEX'**
-  String get sexLabel;
+  /// **'GENDER'**
+  String get genderLabel;
 
   /// No description provided for @macroProtein.
   ///
@@ -5963,8 +5960,8 @@ abstract class AppLocalizations {
   /// No description provided for @planBody.
   ///
   /// In en, this message translates to:
-  /// **'{sex}, {age} years old, {height} tall, {weight}.'**
-  String planBody(String sex, int age, String height, String weight);
+  /// **'{gender}, {age} years old, {height} tall, {weight}.'**
+  String planBody(String gender, int age, String height, String weight);
 
   /// No description provided for @planDays.
   ///
@@ -8516,6 +8513,330 @@ abstract class AppLocalizations {
   /// **'Meals, water and supplements'**
   String get nutritionBetaHint;
 
+  /// No description provided for @foodOnlineLookupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online food lookup'**
+  String get foodOnlineLookupTitle;
+
+  /// No description provided for @foodOnlineLookupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.'**
+  String get foodOnlineLookupHint;
+
+  /// No description provided for @onboardingFoodPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional online food lookup'**
+  String get onboardingFoodPrivacyTitle;
+
+  /// No description provided for @onboardingFoodPrivacyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The barcode scanner works with local history and manual entry. Online product lookup is optional.'**
+  String get onboardingFoodPrivacyWhy;
+
+  /// No description provided for @foodProductImagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product images'**
+  String get foodProductImagesTitle;
+
+  /// No description provided for @foodProductImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the product image from Open Food Facts and keep it in app-private cache.'**
+  String get foodProductImagesHint;
+
+  /// No description provided for @foodLookupPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food lookup privacy'**
+  String get foodLookupPrivacyTitle;
+
+  /// No description provided for @foodLookupPrivacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what barcode and product-image lookups disclose.'**
+  String get foodLookupPrivacyHint;
+
+  /// No description provided for @foodPrivacySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food lookup and privacy'**
+  String get foodPrivacySheetTitle;
+
+  /// No description provided for @foodPrivacySheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose each online feature separately. Jesselicious stays usable offline.'**
+  String get foodPrivacySheetSubtitle;
+
+  /// No description provided for @foodPrivacyBarcodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode lookup'**
+  String get foodPrivacyBarcodeTitle;
+
+  /// No description provided for @foodPrivacyBarcodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.'**
+  String get foodPrivacyBarcodeBody;
+
+  /// No description provided for @foodPrivacyBarcodeFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Without this option, you can still use the camera and manual entry with locally stored history.'**
+  String get foodPrivacyBarcodeFooter;
+
+  /// No description provided for @foodPrivacyImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product images'**
+  String get foodPrivacyImageTitle;
+
+  /// No description provided for @foodPrivacyImageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.'**
+  String get foodPrivacyImageBody;
+
+  /// No description provided for @foodPrivacyImageFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.'**
+  String get foodPrivacyImageFooter;
+
+  /// No description provided for @foodPrivacyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention and removal'**
+  String get foodPrivacyRetentionTitle;
+
+  /// No description provided for @foodPrivacyRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.'**
+  String get foodPrivacyRetentionBody;
+
+  /// No description provided for @foodPrivacyRetentionFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'The operating system may clear private cache files automatically to recover space.'**
+  String get foodPrivacyRetentionFooter;
+
+  /// No description provided for @foodPrivacyRevenueNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.'**
+  String get foodPrivacyRevenueNote;
+
+  /// No description provided for @scannerLookupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look this product up online?'**
+  String get scannerLookupTitle;
+
+  /// No description provided for @scannerLookupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.'**
+  String get scannerLookupBody;
+
+  /// No description provided for @scannerLookupAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow lookup'**
+  String get scannerLookupAllow;
+
+  /// No description provided for @scannerLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Product lookup failed. Try again or enter it manually.'**
+  String get scannerLookupFailed;
+
+  /// No description provided for @scannerHistoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get scannerHistoryTooltip;
+
+  /// No description provided for @scannerFlashTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle flash'**
+  String get scannerFlashTooltip;
+
+  /// No description provided for @scannerAimBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim the barcode inside the frame'**
+  String get scannerAimBarcode;
+
+  /// No description provided for @scannerEnterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a product manually'**
+  String get scannerEnterManually;
+
+  /// No description provided for @scannerCameraLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera processing stays on this device. Online lookup is optional.'**
+  String get scannerCameraLocal;
+
+  /// No description provided for @scannerEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get scannerEnergy;
+
+  /// No description provided for @scannerProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get scannerProtein;
+
+  /// No description provided for @scannerCarbohydrates.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get scannerCarbohydrates;
+
+  /// No description provided for @scannerFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get scannerFat;
+
+  /// No description provided for @scannerFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get scannerFiber;
+
+  /// No description provided for @scannerSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get scannerSugar;
+
+  /// No description provided for @scannerSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium'**
+  String get scannerSodium;
+
+  /// No description provided for @scannerImageCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Product image cached on this device.'**
+  String get scannerImageCached;
+
+  /// No description provided for @scannerServing.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving: {serving}'**
+  String scannerServing(String serving);
+
+  /// No description provided for @scannerNoValues.
+  ///
+  /// In en, this message translates to:
+  /// **'No nutrition values were listed. You can enter them in the food editor.'**
+  String get scannerNoValues;
+
+  /// No description provided for @scannerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.'**
+  String get scannerSource;
+
+  /// No description provided for @scannerUseValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these values'**
+  String get scannerUseValues;
+
+  /// No description provided for @scannerClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear scan history?'**
+  String get scannerClearTitle;
+
+  /// No description provided for @scannerClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes locally saved scanner products from this device.'**
+  String get scannerClearBody;
+
+  /// No description provided for @scannerClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get scannerClearConfirm;
+
+  /// No description provided for @scannerHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get scannerHistoryTitle;
+
+  /// No description provided for @scannerHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored locally for offline reuse'**
+  String get scannerHistorySubtitle;
+
+  /// No description provided for @scannerHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No scanned products yet'**
+  String get scannerHistoryEmpty;
+
+  /// No description provided for @scannerManualInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid EAN/UPC barcode and product name.'**
+  String get scannerManualInvalid;
+
+  /// No description provided for @scannerManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a product manually'**
+  String get scannerManualTitle;
+
+  /// No description provided for @scannerManualSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera or online listing needed'**
+  String get scannerManualSubtitle;
+
+  /// No description provided for @scannerBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get scannerBarcode;
+
+  /// No description provided for @scannerProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get scannerProductName;
+
+  /// No description provided for @scannerServingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving'**
+  String get scannerServingLabel;
+
+  /// No description provided for @scannerServingExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 30 g or 250 ml'**
+  String get scannerServingExample;
+
   /// No description provided for @nutritionAboutTitle.
   ///
   /// In en, this message translates to:
@@ -8543,13 +8864,13 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutScanTitle.
   ///
   /// In en, this message translates to:
-  /// **'No scanning, ever'**
+  /// **'Scanning is your choice'**
   String get nutritionAboutScanTitle;
 
   /// No description provided for @nutritionAboutScan.
   ///
   /// In en, this message translates to:
-  /// **'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.'**
+  /// **'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.'**
   String get nutritionAboutScan;
 
   /// No description provided for @nutritionAboutLocalTitle.
@@ -16045,6 +16366,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get GymMane Scanner'**
   String get scannerGet;
+
+  /// No description provided for @aboutBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get aboutBasedOn;
+
+  /// No description provided for @homeSlowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it a little slower today'**
+  String get homeSlowDown;
+
+  /// No description provided for @moodWriteAboutIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Write about it?'**
+  String get moodWriteAboutIt;
+
+  /// No description provided for @moodSavedJournalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood is saved. Would you like to continue in your private journal?'**
+  String get moodSavedJournalPrompt;
+
+  /// No description provided for @openJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open journal'**
+  String get openJournal;
+
+  /// No description provided for @moodCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood check-in'**
+  String get moodCheckIn;
+
+  /// No description provided for @moodHowFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel?'**
+  String get moodHowFeel;
+
+  /// No description provided for @moodRememberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything useful to remember?'**
+  String get moodRememberHint;
+
+  /// No description provided for @moodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood tracking'**
+  String get moodTracking;
+
+  /// No description provided for @periodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Period tracking'**
+  String get periodTracking;
+
+  /// No description provided for @periodLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period log'**
+  String get periodLogTitle;
+
+  /// No description provided for @periodEstimateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar estimates only. They are not contraception or medical advice.'**
+  String get periodEstimateDisclaimer;
+
+  /// No description provided for @periodMarkOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ongoing'**
+  String get periodMarkOngoing;
+
+  /// No description provided for @periodAverageCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle'**
+  String get periodAverageCycle;
+
+  /// No description provided for @periodSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get periodSymptoms;
+
+  /// No description provided for @periodOptionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get periodOptionalDetails;
+
+  /// No description provided for @periodAddEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new entry'**
+  String get periodAddEntry;
+
+  /// No description provided for @draftRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft routine'**
+  String get draftRoutine;
+
+  /// No description provided for @routineNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a routine name.'**
+  String get routineNameRequired;
+
+  /// No description provided for @routineUnavailableExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or replace unavailable exercises.'**
+  String get routineUnavailableExercises;
+
+  /// No description provided for @weeklyDebriefEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a workout first, then review what changed.'**
+  String get weeklyDebriefEmpty;
+
+  /// No description provided for @weeklyDebriefSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Signals from your recorded week'**
+  String get weeklyDebriefSignals;
+
+  /// No description provided for @weeklyDebriefNoSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual signals this week. Keep using your recorded plan as a stable baseline.'**
+  String get weeklyDebriefNoSignals;
+
+  /// No description provided for @weeklyDebriefDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Review a routine draft'**
+  String get weeklyDebriefDraft;
+
+  /// No description provided for @weeklyDebriefDraftDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is a suggestion only. Nothing changes until you review and save it.'**
+  String get weeklyDebriefDraftDisclaimer;
+
+  /// No description provided for @foodPackageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them against the packaging before saving.'**
+  String get foodPackageWarning;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

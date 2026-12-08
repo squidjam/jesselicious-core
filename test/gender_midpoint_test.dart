@@ -4,16 +4,16 @@ import 'package:jesselicious/state/fit_state.dart';
 
 void main() {
   test('both and none persist independently of the body variant', () {
-    for (final sex in ['both', 'none']) {
-      final profile = Profile(sex: sex, bodyVariant: 'b');
+    for (final gender in ['both', 'none']) {
+      final profile = Profile(gender: gender, bodyVariant: 'b');
       final restored = Profile.fromJson(profile.toJson());
-      expect(restored.sex, sex);
+      expect(restored.gender, gender);
       expect(restored.bodyVariant, 'b');
     }
   });
 
   test('legacy neither normalizes to none', () {
-    expect(Profile.fromJson({'sex': 'neither'}).sex, 'none');
+    expect(Profile.fromJson({'gender': 'neither'}).gender, 'none');
   });
 
   test('calculator estimates are invariant across gender choices', () {
@@ -25,11 +25,11 @@ void main() {
     final wilks = <double>[];
     final ffmi = <int>[];
 
-    for (final sex in ['male', 'female', 'both', 'none']) {
-      state.setCalSex(sex);
-      state.setBfSex(sex);
-      state.setDotsSex(sex);
-      state.setFfmiSex(sex);
+    for (final gender in ['male', 'female', 'both', 'none']) {
+      state.setCalGender(gender);
+      state.setBfGender(gender);
+      state.setDotsGender(gender);
+      state.setFfmiGender(gender);
       calories.add(state.tdee);
       bodyFat.add(state.bfVal);
       dots.add(state.dotsScore);
@@ -46,8 +46,8 @@ void main() {
 
   test('default mineral targets are goal based and gender neutral', () {
     final state = FitState();
-    for (final sex in ['male', 'female', 'both', 'none']) {
-      state.profile.sex = sex;
+    for (final gender in ['male', 'female', 'both', 'none']) {
+      state.profile.gender = gender;
       expect(state.ironGoal(state.activeGoals), 13);
       expect(state.potassiumGoal(state.activeGoals), 3000);
     }

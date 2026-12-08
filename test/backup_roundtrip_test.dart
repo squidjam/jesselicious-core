@@ -65,7 +65,7 @@ void main() {
       fit.bodyweight.add(BodyweightEntry(day.add(Duration(days: i * 3)), 81.3 - i * 0.2));
     }
 
-    fit.updateProfile(name: 'Prueba', sex: 'female', ageDelta: 2, weeklyGoalDelta: 1);
+    fit.updateProfile(name: 'Prueba', gender: 'female', ageDelta: 2, weeklyGoalDelta: 1);
     fit.setProfileHandle('prueba');
     fit.setProfilePhoto(png);
     fit.setUnits('lb');

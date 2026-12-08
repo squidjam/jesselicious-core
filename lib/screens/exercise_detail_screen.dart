@@ -9,6 +9,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
+import '../services/exercise_artwork.dart';
 import '../services/exercise_match.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -51,6 +52,38 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       final path = res?.files.single.path;
       if (path != null) await fit.attachExerciseMedia(_exId, path);
     } catch (_) {}
+  }
+
+  Widget _artworkProviderPicker(BuildContext context, Exercise ex) {
+    final gc = context.gc;
+    final provider = fit.artworkProviderFor(ex.id);
+    return Row(
+      children: [
+        Expanded(
+          child: SegToggle([
+            for (final item in ExerciseArtworkProvider.values)
+              SegOption(
+                item.label,
+                provider == item,
+                () => fit.setExerciseArtworkProvider(ex.id, item.id),
+              ),
+          ], hPad: 9, fontSize: 11),
+        ),
+        if (fit.hasArtworkProviderOverride(ex.id)) ...[
+          const SizedBox(width: 8),
+          IconButton(
+            tooltip: t.useDefaultArt,
+            visualDensity: VisualDensity.compact,
+            onPressed: () => fit.clearExerciseArtworkProvider(ex.id),
+            icon: Icon(
+              PhosphorIconsRegular.arrowCounterClockwise,
+              size: 18,
+              color: gc.textSecondary,
+            ),
+          ),
+        ],
+      ],
+    );
   }
 
   @override
@@ -130,35 +163,41 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     );
     final media = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Stack(
+      child: Column(
         children: [
-          GestureDetector(
-            onTap: () => showExercisePreview(context, ex),
-            child: SizedBox(
-              width: double.infinity,
-              child: ExerciseMedia(
-                  ex: ex, height: 220, radius: 22, live: true, bordered: false),
-            ),
-          ),
-          Positioned(
-            bottom: 10,
-            right: 10,
-            child: Row(
-              children: [
-                if (hasMedia) ...[
-                  _mediaBtn(gc, PhosphorIconsRegular.arrowCounterClockwise, t.useDefaultArt,
-                      () => fit.clearExerciseMedia(ex.id)),
-                  const SizedBox(width: 8),
-                ],
-                _mediaBtn(
-                  gc,
-                  hasMedia ? PhosphorIconsRegular.pencilSimple : PhosphorIconsRegular.uploadSimple,
-                  hasMedia ? t.changeMedia : t.addMedia,
-                  _pickMedia,
+          Stack(
+            children: [
+              GestureDetector(
+                onTap: () => showExercisePreview(context, ex),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ExerciseMedia(
+                      ex: ex, height: 220, radius: 22, live: true, bordered: false),
                 ),
-              ],
-            ),
+              ),
+              Positioned(
+                bottom: 10,
+                right: 10,
+                child: Row(
+                  children: [
+                    if (hasMedia) ...[
+                      _mediaBtn(gc, PhosphorIconsRegular.arrowCounterClockwise, t.useDefaultArt,
+                          () => fit.clearExerciseMedia(ex.id)),
+                      const SizedBox(width: 8),
+                    ],
+                    _mediaBtn(
+                      gc,
+                      hasMedia ? PhosphorIconsRegular.pencilSimple : PhosphorIconsRegular.uploadSimple,
+                      hasMedia ? t.changeMedia : t.addMedia,
+                      _pickMedia,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: 10),
+          _artworkProviderPicker(context, ex),
         ],
       ),
     );

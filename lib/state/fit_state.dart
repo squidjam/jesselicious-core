@@ -31,6 +31,7 @@ import '../models/workout.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
 import '../services/device_kind.dart';
+import '../services/exercise_artwork.dart';
 import '../services/exercise_match.dart';
 import '../services/food_library.dart';
 import '../services/food_scanner.dart';
@@ -188,6 +189,7 @@ class FitState extends FitCore
         ..clear()
         ..addAll(((data['custom'] as List?) ?? [])
             .map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())));
+      _loadArtworkPreferences(data);
       _loadMedia(data);
       _loadRepsOnly(data);
       _loadExerciseRest(data);
@@ -248,6 +250,34 @@ class FitState extends FitCore
     final dark = data['dark'];
     if (dark is bool) return dark ? 'dark' : 'light';
     return fallback;
+  }
+
+  void _loadArtworkPreferences(
+    Map<String, dynamic> data, {
+    bool preserveMissing = false,
+  }) {
+    if (data['artProvider'] case final String provider) {
+      artworkProvider = ExerciseArtworkProvider.parse(provider);
+    } else if (!preserveMissing) {
+      artworkProvider = ExerciseArtworkProvider.original;
+    }
+    final rawOverrides = data['artOverrides'];
+    if (rawOverrides is Map) {
+      artworkProviderOverrides
+        ..clear()
+        ..addEntries(
+          rawOverrides.entries
+              .where((entry) => entry.key is String && entry.value is String)
+              .map(
+                (entry) => MapEntry(
+                  entry.key as String,
+                  ExerciseArtworkProvider.parse(entry.value).id,
+                ),
+              ),
+        );
+    } else if (!preserveMissing) {
+      artworkProviderOverrides.clear();
+    }
   }
 
   static double _stepFrom(Object? raw, List<double> allowed, double fallback) {
@@ -711,6 +741,8 @@ class FitState extends FitCore
         if (rotationRestDay != null) 'rotationRest': RoutinesState._moveKey(rotationRestDay!),
         if (planMoves.isNotEmpty) 'planMoves': planMoves,
         'custom': customExercises.map((e) => e.toJson()).toList(),
+        if (artworkProvider != ExerciseArtworkProvider.original) 'artProvider': artworkProvider.id,
+        if (artworkProviderOverrides.isNotEmpty) 'artOverrides': artworkProviderOverrides,
         'media': exerciseMedia,
         'exRest': exerciseRest,
         if (exerciseUnits.isNotEmpty) 'exUnits': exerciseUnits,
@@ -842,6 +874,8 @@ class FitState extends FitCore
     rotationRestDay = null;
     planMoves.clear();
     customExercises.clear();
+    artworkProvider = ExerciseArtworkProvider.original;
+    artworkProviderOverrides.clear();
     exerciseMedia.clear();
     repsOnly.clear();
     repsOnlyOff.clear();
@@ -1027,6 +1061,7 @@ class FitState extends FitCore
       ..clear()
       ..addAll(((map['custom'] as List?) ?? [])
           .map((e) => Exercise.fromJson((e as Map).cast<String, dynamic>())));
+    _loadArtworkPreferences(map, preserveMissing: true);
     _loadMedia(map, restored: restoredMedia);
     _loadRepsOnly(map);
     _loadExerciseRest(map);

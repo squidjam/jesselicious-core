@@ -1964,6 +1964,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get useDefaultArt => 'Volver al dibujo original';
 
   @override
+  String get exerciseArtwork => 'Ilustraciones de ejercicios';
+
+  @override
+  String get exerciseArtworkHint =>
+      'Todas las ilustraciones vienen incluidas en local. Si falta una o no está revisada, se usa la original. El movimiento reducido sigue el ajuste de rendimiento.';
+
+  @override
+  String get imageMissing => 'Falta la imagen';
+
+  @override
   String daysShort(int n) {
     return '${n}d';
   }

@@ -675,6 +675,9 @@
   "eachSide": "Each side",
   "eachSideHint": "The timer runs once per side and the rest starts after both.",
   "useDefaultArt": "Back to the default art",
+  "exerciseArtwork": "Exercise artwork",
+  "exerciseArtworkHint": "All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.",
+  "imageMissing": "Image missing",
   "daysShort": "{n}d",
   "@daysShort": { "placeholders": { "n": { "type": "int" } } },
 

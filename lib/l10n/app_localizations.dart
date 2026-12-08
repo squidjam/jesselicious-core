@@ -3617,6 +3617,24 @@ abstract class AppLocalizations {
   /// **'Back to the default art'**
   String get useDefaultArt;
 
+  /// No description provided for @exerciseArtwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise artwork'**
+  String get exerciseArtwork;
+
+  /// No description provided for @exerciseArtworkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.'**
+  String get exerciseArtworkHint;
+
+  /// No description provided for @imageMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Image missing'**
+  String get imageMissing;
+
   /// No description provided for @daysShort.
   ///
   /// In en, this message translates to:

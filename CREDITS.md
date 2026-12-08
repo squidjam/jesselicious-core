@@ -38,6 +38,32 @@ by Alex Mollard, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa
 by moving the arms and the machine parts of that same drawing; the body and the line weight
 are unchanged.
 
+## Exercise artwork pilot providers
+
+The four-provider pilot keeps the original Jesselicious drawings and can render
+locally bundled, uniquely matched assets from these pinned data packs:
+
+- **Open Exercise Art / Ironvellum**, maintained by Alex Mollard. Artwork and
+  catalogue: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  Source revision `0f11ea4680746970e58b83448cdcdb64e4fc2793`.
+  Local files use the upstream exercise PNG unchanged.
+- **Open Exercise Figures**, by Abanoub Amir. Assets, editable pose figures and
+  text: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Source
+  revision `e70493854afa3a8ceb6d049e975b81f0c9d08f8c`. The bundled WebP files
+  are unchanged.
+- **Flow Exercise Dataset**, by Ozan Sozuoz. Custom SVG artwork:
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); exercise data:
+  MIT. Source revision `961bb2739015da373daa43b960c28ee839fe93e6`. SVG frames
+  are unchanged. Upstream notes on AI derivation, provenance and form review
+  remain applicable.
+
+Only deterministic, unique exact-name/alias/equipment matches are bundled.
+Ambiguous entries are not mapped automatically. The complete source revision,
+licence and per-exercise mapping record is in
+`assets/data/exercise_artwork_manifest.json`; unresolved entries are listed in
+`docs/exercise-artwork-mapping-review.md`. Upstream legal notices are preserved
+under `assets/artwork/LICENSES/`.
+
 ## Fonts
 
 Nunito, by the Nunito Project Authors, under the SIL Open Font License

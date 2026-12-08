@@ -21,6 +21,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   String demoSize = 'large';
   String demoLoop = 'always';
+  ExerciseArtworkProvider artworkProvider = ExerciseArtworkProvider.original;
+  final Map<String, String> artworkProviderOverrides = {};
   String sessionLayout = 'cards';
   String heatmapRange = 'weeks';
   String alarmStyle = 'quiet';
@@ -180,6 +182,39 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void setDemoSize(String size) {
     if (!const ['large', 'small', 'off'].contains(size)) return;
     demoSize = size;
+    _persist();
+    notifyListeners();
+  }
+
+  void setArtworkProvider(String provider) {
+    final next = ExerciseArtworkProvider.parse(provider);
+    if (next == artworkProvider) return;
+    artworkProvider = next;
+    _persist();
+    notifyListeners();
+  }
+
+  ExerciseArtworkProvider artworkProviderFor(String exerciseId) =>
+      ExerciseArtworkProvider.parse(
+        artworkProviderOverrides[exerciseId] ?? artworkProvider.id,
+      );
+
+  bool hasArtworkProviderOverride(String exerciseId) =>
+      artworkProviderOverrides.containsKey(exerciseId);
+
+  void setExerciseArtworkProvider(String exerciseId, String provider) {
+    final next = ExerciseArtworkProvider.parse(provider);
+    final changed = next == artworkProvider
+        ? artworkProviderOverrides.remove(exerciseId) != null
+        : artworkProviderOverrides[exerciseId] != next.id;
+    if (!changed) return;
+    if (next != artworkProvider) artworkProviderOverrides[exerciseId] = next.id;
+    _persist();
+    notifyListeners();
+  }
+
+  void clearExerciseArtworkProvider(String exerciseId) {
+    if (artworkProviderOverrides.remove(exerciseId) == null) return;
     _persist();
     notifyListeners();
   }

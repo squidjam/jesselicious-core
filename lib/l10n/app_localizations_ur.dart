@@ -1952,6 +1952,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get useDefaultArt => 'ڈیفالٹ تصویر پر واپس';
 
   @override
+  String get exerciseArtwork => 'Exercise artwork';
+
+  @override
+  String get exerciseArtworkHint =>
+      'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.';
+
+  @override
+  String get imageMissing => 'Image missing';
+
+  @override
   String daysShort(int n) {
     return '$n دن';
   }

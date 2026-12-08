@@ -41,10 +41,13 @@ class ExerciseMedia extends StatelessWidget {
     if (path == null) {
       return ExerciseArt(
           slug: ex.art,
+          exerciseId: ex.id,
+          provider: fit.artworkProviderFor(ex.id),
           icon: sportIcon(ex.id),
           height: height,
           radius: radius,
           live: live,
+          reducedMotion: fit.calmMotion,
           bordered: bordered,
           loops: loops);
     }

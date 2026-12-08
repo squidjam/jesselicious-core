@@ -144,12 +144,15 @@ void main() {
     });
 
     test('a Garmin export zip with zips inside is read, and importing twice adds nothing', () {
+      final strength = _strength(day);
+      final run = _run(day.add(const Duration(days: 1)));
       final inner = Archive()
-        ..addFile(ArchiveFile('a.fit', 0, _strength(day)))
-        ..addFile(ArchiveFile('b.fit', 0, _run(day.add(const Duration(days: 1)))))
+        ..addFile(ArchiveFile('a.fit', strength.length, strength))
+        ..addFile(ArchiveFile('b.fit', run.length, run))
         ..addFile(ArchiveFile('notes.txt', 3, 'hey'.codeUnits));
+      final innerBytes = ZipEncoder().encode(inner);
       final outer = Archive()
-        ..addFile(ArchiveFile('DI_CONNECT/UploadedFiles_0-_Part1.zip', 0, ZipEncoder().encode(inner)));
+        ..addFile(ArchiveFile('DI_CONNECT/UploadedFiles_0-_Part1.zip', innerBytes.length, innerBytes));
       final files = fitFilesFromZip(ZipEncoder().encode(outer));
       expect(files, hasLength(2));
       final parsed = parseFitFiles(files);

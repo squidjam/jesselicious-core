@@ -1192,7 +1192,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _optInRow(
           gc,
           icon: PhosphorIconsRegular.smiley,
-          title: 'Mood tracking',
+          title: t.moodTracking,
           detail: 'Log daily mood and optional energy, stress, sleep and pain scores locally.',
           on: fit.moodTrackingEnabled,
           onTap: () => _up(() => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled)),
@@ -1200,7 +1200,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _optInRow(
           gc,
           icon: PhosphorIconsRegular.drop,
-          title: 'Period tracking',
+          title: t.periodTracking,
           detail: 'Keep cycle dates and symptoms on this device only, ready for future training context.',
           on: fit.periodTrackingEnabled,
           onTap: () => _up(() => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled)),

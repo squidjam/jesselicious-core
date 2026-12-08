@@ -22,12 +22,8 @@ List<Uint8List> fitFilesFromZip(List<int> bytes, {int depth = 0}) {
     if (!file.isFile) continue;
     final name = file.name.toLowerCase();
     if (!name.endsWith('.fit') && !(depth < 2 && name.endsWith('.zip'))) continue;
-    List<int> content;
-    try {
-      content = file.content as List<int>;
-    } catch (_) {
-      continue;
-    }
+    final content = file.readBytes();
+    if (content == null) continue;
     if (name.endsWith('.zip')) {
       out.addAll(fitFilesFromZip(content, depth: depth + 1));
     } else if (looksLikeFit(content)) {

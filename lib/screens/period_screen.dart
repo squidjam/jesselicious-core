@@ -91,7 +91,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 48),
         children: [
-          ScreenHeader(title: 'Period log', onBack: () => fit.handleBack(), titleSize: 22),
+          ScreenHeader(title: t.periodLogTitle, onBack: () => fit.handleBack(), titleSize: 22),
           const SizedBox(height: 22),
           if (phase != null) ...[
             SoftCard(radius: 18, child: Row(children: [
@@ -118,7 +118,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
                   style: AppTheme.f(12.5, color: gc.textSecondary)),
               ],
               const SizedBox(height: 8),
-              Text('Calendar estimates only. They are not contraception or medical advice.',
+              Text(t.periodEstimateDisclaimer,
                 style: AppTheme.f(11.5, color: gc.textTertiary, height: 1.35)),
             ])),
             const SizedBox(height: 14),
@@ -128,17 +128,17 @@ class _PeriodScreenState extends State<PeriodScreen> {
           _dateRow(gc, 'Ended', _end, _pickEnd, empty: 'Still ongoing'),
           if (_end != null) ...[
             const SizedBox(height: 8),
-            Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => setState(() => _end = null), child: const Text('Mark ongoing'))),
+            Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => setState(() => _end = null), child: Text(t.periodMarkOngoing))),
           ],
           const SizedBox(height: 12),
-          ToolRow(label: 'Average cycle', control: StepperControl(
+          ToolRow(label: t.periodAverageCycle, control: StepperControl(
             value: '$_cycleLength days', minWidth: 70,
             onDec: () => setState(() => _cycleLength = (_cycleLength - 1).clamp(15, 60)),
             onInc: () => setState(() => _cycleLength = (_cycleLength + 1).clamp(15, 60)),
           )),
           const SizedBox(height: 14),
           SoftCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Symptoms', style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+            Text(t.periodSymptoms, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final symptom in _symptomOptions)
@@ -157,7 +157,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
             controller: _notes,
             minLines: 3,
             maxLines: 5,
-            decoration: InputDecoration(labelText: 'Notes', hintText: 'Optional details', filled: true,
+            decoration: InputDecoration(labelText: 'Notes', hintText: t.periodOptionalDetails, filled: true,
               fillColor: gc.bgRaised,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none)),
           ),
@@ -167,10 +167,10 @@ class _PeriodScreenState extends State<PeriodScreen> {
             const SizedBox(height: 10),
             TextButton.icon(key: const ValueKey('period-delete'),
               onPressed: () { fit.removePeriodEntry(_editing!.id); Navigator.maybePop(context); },
-              icon: const Icon(PhosphorIconsRegular.trash), label: const Text('Delete entry')),
+              icon: const Icon(PhosphorIconsRegular.trash), label: Text(t.deleteEntry)),
             const SizedBox(height: 4),
             TextButton(onPressed: () { setState(() { _editing = null; _start = DateTime.now(); _end = null; _cycleLength = fit.avgCycleLength ?? 28; _symptoms.clear(); _notes.clear(); }); },
-              child: const Text('Add a new entry')),
+              child: Text(t.periodAddEntry)),
           ],
         ],
       ),

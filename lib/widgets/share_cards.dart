@@ -31,7 +31,7 @@ class ShareCard extends StatelessWidget {
     return Container(
       width: kShareCardSize.width,
       height: kShareCardSize.height,
-      padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 22),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -65,8 +65,13 @@ class ShareCard extends StatelessWidget {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
               ),
               const SizedBox(width: 6),
-              Text('@${fit.profileHandle}',
-                  maxLines: 1, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              Flexible(
+                child: Text('@${fit.profileHandle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              ),
             ],
           ),
         ],

@@ -742,6 +742,7 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
+        'health': healthJson(),
         'mood': moodJson(),
         'period': periodJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
@@ -1418,7 +1419,7 @@ class FitState extends FitCore
 
   String exportPlanJson(List<Routine> list, {bool withSchedule = true}) {
     return encodePlan({
-      'gymmane': 'plan',
+      'jesselicious': 'plan',
       'v': 1,
       'unit': 'kg',
       'routines': [

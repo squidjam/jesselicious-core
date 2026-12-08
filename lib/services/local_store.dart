@@ -12,6 +12,7 @@ class Store {
 
   static const _key = 'jesselicious_v1';
   SharedPreferences? _prefs;
+  String? _latestRaw;
 
   Future<void> init() async {
     final person = ServerLink.person;
@@ -24,7 +25,7 @@ class Store {
     final link = ServerLink.instance;
     var raw = link.available ? link.remoteText : null;
     if (raw == null) {
-      raw = _prefs?.getString(_key);
+      raw = _latestRaw ?? _prefs?.getString(_key);
       if (link.available && raw != null && raw.isNotEmpty) link.push(raw);
     }
     return decodeState(raw);
@@ -51,6 +52,7 @@ class Store {
         text = text.replaceFirst(jsonEncode(rawMark(e.key)), e.value);
       }
       final link = ServerLink.instance;
+      _latestRaw = text;
       if (link.available) {
         link.push(text);
         return;

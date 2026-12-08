@@ -76,11 +76,11 @@ class _MoodScreenState extends State<MoodScreen> {
     final write = hasNotes && mounted && (await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: const Text('Write about it?'),
-        content: const Text('Your mood is saved. Would you like to continue in your private journal?'),
+        title: Text(t.moodWriteAboutIt),
+        content: Text(t.moodSavedJournalPrompt),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(t.cancel)),
-          TextButton(onPressed: () => Navigator.pop(dialog, true), child: const Text('Open journal')),
+          TextButton(onPressed: () => Navigator.pop(dialog, true), child: Text(t.openJournal)),
         ],
       ),
     ) ?? false);
@@ -100,12 +100,12 @@ class _MoodScreenState extends State<MoodScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 48),
         children: [
-          ScreenHeader(title: 'Mood check-in', onBack: () => fit.handleBack(), titleSize: 22),
+          ScreenHeader(title: t.moodCheckIn, onBack: () => fit.handleBack(), titleSize: 22),
           const SizedBox(height: 22),
           _dateCard(gc),
           const SizedBox(height: 14),
           SoftCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('How do you feel?', style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+            Text(t.moodHowFeel, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 14),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               for (var score = 1; score <= 5; score++)
@@ -141,7 +141,7 @@ class _MoodScreenState extends State<MoodScreen> {
             maxLines: 5,
             decoration: InputDecoration(
               labelText: 'Notes',
-              hintText: 'Anything useful to remember?',
+              hintText: t.moodRememberHint,
               filled: true,
               fillColor: gc.bgRaised,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
@@ -158,7 +158,7 @@ class _MoodScreenState extends State<MoodScreen> {
                 Navigator.maybePop(context);
               },
               icon: const Icon(PhosphorIconsRegular.trash),
-              label: const Text('Delete entry'),
+              label: Text(t.deleteEntry),
             ),
           ],
         ],

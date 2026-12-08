@@ -130,15 +130,15 @@ void main() {
           [LoggedExercise(ex.id, ex.name, ex.primary, [LoggedSet(reps, kg)])]));
     }
 
-    test('press banca a 1,0× el peso es intermedio en hombre y muy avanzado en mujer', () {
+    test('press banca a 1,0× el peso usa una escala independiente del género', () {
       fit.profile = Profile(weightKg: 80);
       lift('Barbell Bench Press', 1, 80);
       final id = fit.matchExerciseByName('Barbell Bench Press')!.id;
       final rel = fit.relativeStrength(id)!;
       expect(rel.ratio, closeTo(1.03, 0.01));
-      expect(rel.level, 1);
+      expect(rel.level, 2);
       fit.profile = Profile(weightKg: 80, gender: 'female');
-      expect(fit.relativeStrength(id)!.level, 3);
+      expect(fit.relativeStrength(id)!.level, 2);
     });
 
     test('solo para los básicos y con marcas de los últimos 90 días', () {

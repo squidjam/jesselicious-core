@@ -176,7 +176,7 @@ class RoutinesScreen extends StatelessWidget {
       ),
       const SizedBox(height: 10),
       GhostButton(
-        label: 'Draft routine',
+        label: t.draftRoutine,
         icon: PhosphorIconsRegular.listChecks,
         onTap: () => showRoutineDraftSheet(context),
       ),

@@ -1118,7 +1118,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteEntry.
   ///
   /// In en, this message translates to:
-  /// **'Delete this entry?'**
+  /// **'Delete entry'**
   String get deleteEntry;
 
   /// No description provided for @deleteEntryBody.
@@ -16366,6 +16366,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get GymMane Scanner'**
   String get scannerGet;
+
+  /// No description provided for @aboutBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get aboutBasedOn;
+
+  /// No description provided for @homeSlowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it a little slower today'**
+  String get homeSlowDown;
+
+  /// No description provided for @moodWriteAboutIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Write about it?'**
+  String get moodWriteAboutIt;
+
+  /// No description provided for @moodSavedJournalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood is saved. Would you like to continue in your private journal?'**
+  String get moodSavedJournalPrompt;
+
+  /// No description provided for @openJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open journal'**
+  String get openJournal;
+
+  /// No description provided for @moodCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood check-in'**
+  String get moodCheckIn;
+
+  /// No description provided for @moodHowFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel?'**
+  String get moodHowFeel;
+
+  /// No description provided for @moodRememberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything useful to remember?'**
+  String get moodRememberHint;
+
+  /// No description provided for @moodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood tracking'**
+  String get moodTracking;
+
+  /// No description provided for @periodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Period tracking'**
+  String get periodTracking;
+
+  /// No description provided for @periodLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period log'**
+  String get periodLogTitle;
+
+  /// No description provided for @periodEstimateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar estimates only. They are not contraception or medical advice.'**
+  String get periodEstimateDisclaimer;
+
+  /// No description provided for @periodMarkOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ongoing'**
+  String get periodMarkOngoing;
+
+  /// No description provided for @periodAverageCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle'**
+  String get periodAverageCycle;
+
+  /// No description provided for @periodSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get periodSymptoms;
+
+  /// No description provided for @periodOptionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get periodOptionalDetails;
+
+  /// No description provided for @periodAddEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new entry'**
+  String get periodAddEntry;
+
+  /// No description provided for @draftRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft routine'**
+  String get draftRoutine;
+
+  /// No description provided for @routineNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a routine name.'**
+  String get routineNameRequired;
+
+  /// No description provided for @routineUnavailableExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or replace unavailable exercises.'**
+  String get routineUnavailableExercises;
+
+  /// No description provided for @weeklyDebriefEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a workout first, then review what changed.'**
+  String get weeklyDebriefEmpty;
+
+  /// No description provided for @weeklyDebriefSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Signals from your recorded week'**
+  String get weeklyDebriefSignals;
+
+  /// No description provided for @weeklyDebriefNoSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual signals this week. Keep using your recorded plan as a stable baseline.'**
+  String get weeklyDebriefNoSignals;
+
+  /// No description provided for @weeklyDebriefDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Review a routine draft'**
+  String get weeklyDebriefDraft;
+
+  /// No description provided for @weeklyDebriefDraftDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is a suggestion only. Nothing changes until you review and save it.'**
+  String get weeklyDebriefDraftDisclaimer;
+
+  /// No description provided for @foodPackageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them against the packaging before saving.'**
+  String get foodPackageWarning;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

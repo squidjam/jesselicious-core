@@ -9377,4 +9377,86 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scannerGet => 'Get GymMane Scanner';
+
+  @override
+  String get aboutBasedOn => 'Based on GymMane by InlitX';
+
+  @override
+  String get homeSlowDown => 'Take it a little slower today';
+
+  @override
+  String get moodWriteAboutIt => 'Write about it?';
+
+  @override
+  String get moodSavedJournalPrompt =>
+      'Your mood is saved. Would you like to continue in your private journal?';
+
+  @override
+  String get openJournal => 'Open journal';
+
+  @override
+  String get moodCheckIn => 'Mood check-in';
+
+  @override
+  String get moodHowFeel => 'How do you feel?';
+
+  @override
+  String get moodRememberHint => 'Anything useful to remember?';
+
+  @override
+  String get moodTracking => 'Mood tracking';
+
+  @override
+  String get periodTracking => 'Period tracking';
+
+  @override
+  String get periodLogTitle => 'Period log';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Calendar estimates only. They are not contraception or medical advice.';
+
+  @override
+  String get periodMarkOngoing => 'Mark ongoing';
+
+  @override
+  String get periodAverageCycle => 'Average cycle';
+
+  @override
+  String get periodSymptoms => 'Symptoms';
+
+  @override
+  String get periodOptionalDetails => 'Optional details';
+
+  @override
+  String get periodAddEntry => 'Add a new entry';
+
+  @override
+  String get draftRoutine => 'Draft routine';
+
+  @override
+  String get routineNameRequired => 'Enter a routine name.';
+
+  @override
+  String get routineUnavailableExercises => 'Remove or replace unavailable exercises.';
+
+  @override
+  String get weeklyDebriefEmpty => 'Log a workout first, then review what changed.';
+
+  @override
+  String get weeklyDebriefSignals => 'Signals from your recorded week';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'No unusual signals this week. Keep using your recorded plan as a stable baseline.';
+
+  @override
+  String get weeklyDebriefDraft => 'Review a routine draft';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'The draft is a suggestion only. Nothing changes until you review and save it.';
+
+  @override
+  String get foodPackageWarning => 'Check them against the packaging before saving.';
 }

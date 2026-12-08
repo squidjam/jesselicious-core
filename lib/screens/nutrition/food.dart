@@ -2074,7 +2074,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
     final product = scanned;
     setState(() => _take(product.toPick()));
     showNotchToast(context, 'Product values added',
-        subtitle: 'Check them against the packaging before saving.',
+        subtitle: t.foodPackageWarning,
         icon: PhosphorIconsFill.checkCircle,
         accent: context.gc.teal);
   }
@@ -2304,7 +2304,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
               child: Icon(PhosphorIconsRegular.barcode, size: 18, color: gc.text),
             ),
-            title: 'Scan a barcode',
+            title: t.scanRow,
             detail: 'Built into Jesselicious',
             onTap: _scan,
           ),

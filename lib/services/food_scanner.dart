@@ -379,6 +379,8 @@ class FoodScannerService {
       if (await dir.exists()) await dir.delete(recursive: true);
     } on MissingPluginException catch (error) {
       debugPrint('Scanner image cache is unavailable on this platform: $error');
+    } on FlutterError catch (error) {
+      debugPrint('Scanner image cache is unavailable before app initialization: $error');
     } on FileSystemException catch (error) {
       debugPrint('Unable to clear scanner image cache: $error');
       rethrow;

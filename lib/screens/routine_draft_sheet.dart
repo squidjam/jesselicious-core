@@ -163,11 +163,11 @@ class _RoutineDraftSheetState extends State<_RoutineDraftSheet> {
           GhostButton(label: t.addExercise, icon: PhosphorIconsRegular.plus, onTap: _addExercise),
           const SizedBox(height: 16),
           if (issues.contains(RoutineDraftIssue.emptyName))
-            Text('Enter a routine name.', style: AppTheme.f(12, color: gc.danger)),
+            Text(t.routineNameRequired, style: AppTheme.f(12, color: gc.danger)),
           if (issues.contains(RoutineDraftIssue.emptyExercises))
             Text(t.noExercisesFound, style: AppTheme.f(12, color: gc.danger)),
           if (issues.contains(RoutineDraftIssue.unknownExercise) || issues.contains(RoutineDraftIssue.unavailableEquipment))
-            Text('Remove or replace unavailable exercises.', style: AppTheme.f(12, color: gc.danger)),
+            Text(t.routineUnavailableExercises, style: AppTheme.f(12, color: gc.danger)),
           const SizedBox(height: 8),
           PrimaryButton(
             label: t.save,

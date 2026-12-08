@@ -58,7 +58,12 @@ object BleScaleBridge {
             when (call.method) {
                 "status" -> result.success(status(activity))
                 "requestPermissions" -> requestPermissions(activity, result)
-                "startScan" -> startScan(activity, call.argument<Boolean>("diagnostics") == true, result)
+                "startScan" -> startScan(
+                    activity,
+                    call.argument<Boolean>("diagnostics") == true,
+                    call.argument<Boolean>("automatic") == true,
+                    result,
+                )
                 "stopScan" -> {
                     stopScan()
                     result.success(null)
@@ -137,6 +142,7 @@ object BleScaleBridge {
             "scanGranted" to missingPermissions(activity).isEmpty(),
             "connectGranted" to hasConnectPermission(activity),
             "scanning" to scanning,
+            "pairedAddresses" to credentialStore?.savedAddresses().orEmpty(),
         )
     }
 
@@ -165,7 +171,7 @@ object BleScaleBridge {
         activity.requestPermissions(missing.toTypedArray(), REQUEST_CODE)
     }
 
-    private fun startScan(activity: Activity, diagnostics: Boolean, result: MethodChannel.Result) {
+    private fun startScan(activity: Activity, diagnostics: Boolean, automatic: Boolean, result: MethodChannel.Result) {
         if (missingPermissions(activity).isNotEmpty()) return result.error("permission", "Bluetooth permission is required", null)
         val adapter = manager(activity)?.adapter
         if (adapter == null) return result.error("unsupported", "Bluetooth LE is unavailable", null)
@@ -178,17 +184,21 @@ object BleScaleBridge {
         try {
             adapter.bluetoothLeScanner.startScan(
                 null,
-                ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(),
+                ScanSettings.Builder().setScanMode(
+                    if (automatic) ScanSettings.SCAN_MODE_BALANCED else ScanSettings.SCAN_MODE_LOW_LATENCY,
+                ).build(),
                 scanCallback,
             )
             scanning = true
             send("status", status(activity))
-            val runnable = Runnable {
-                stopScan()
-                send("status", activity.let(::status))
+            if (!automatic) {
+                val runnable = Runnable {
+                    stopScan()
+                    send("status", activity.let(::status))
+                }
+                scannerStop = runnable
+                handler.postDelayed(runnable, SCAN_MS)
             }
-            scannerStop = runnable
-            handler.postDelayed(runnable, SCAN_MS)
             result.success(true)
         } catch (error: SecurityException) {
             result.error("permission", error.message, null)
@@ -232,6 +242,7 @@ object BleScaleBridge {
                 "rssi" to result.rssi,
                 "standard" to standard,
                 "driver" to driver,
+                "paired" to (credentialStore?.contains(address) == true),
                 "serviceUuids" to services,
                 "connectable" to (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || result.isConnectable),
             )
@@ -328,6 +339,7 @@ object BleScaleBridge {
 
     private val gattCallback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+            if (gatt !== BleScaleBridge.gatt) return
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 send("error", mapOf("message" to "Bluetooth scale connection failed"))
                 disconnect()
@@ -342,10 +354,12 @@ object BleScaleBridge {
                 }
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 send("status", mapOf("state" to "disconnected"))
+                disconnect()
             }
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+            if (gatt !== BleScaleBridge.gatt) return
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 send("error", mapOf("message" to "Could not read the scale services"))
                 return
@@ -381,6 +395,7 @@ object BleScaleBridge {
 
         @Deprecated("Deprecated in Java")
         override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int) {
+            if (gatt !== BleScaleBridge.gatt) return
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 send("error", mapOf<String, Any?>("message" to "The scale notification could not be enabled"))
                 disconnect()
@@ -397,12 +412,14 @@ object BleScaleBridge {
                     credentials = credentials,
                     handler = handler,
                     writePackets = ::enqueueWrites,
-                    measurement = { kg, impedance ->
+                    measurement = { kg, impedance, currentTimestamp, timestampSeconds ->
                         send(
                             "measurement",
                             mapOf(
                                 "weightKg" to kg,
                                 "impedance" to impedance,
+                                "currentTimestamp" to currentTimestamp,
+                                "sampleTimestamp" to timestampSeconds * 1000,
                                 "source" to "silvergear-tuya",
                                 "at" to System.currentTimeMillis(),
                                 "address" to gatt.device.address,
@@ -411,8 +428,11 @@ object BleScaleBridge {
                         disconnect()
                     },
                     state = { send("status", mapOf<String, Any?>("state" to it)) },
-                    error = {
-                        send("error", mapOf<String, Any?>("message" to it))
+                    error = { message, pairingRejected ->
+                        send("error", mapOf<String, Any?>(
+                            "message" to message,
+                            "pairingRejected" to pairingRejected,
+                        ))
                         disconnect()
                     },
                 ).also { it.start() }
@@ -423,6 +443,7 @@ object BleScaleBridge {
 
         @Deprecated("Deprecated in Java")
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
+            if (gatt !== BleScaleBridge.gatt) return
             if (selectedDriver == DRIVER_TUYA && characteristic.uuid == ScaleProtocol.TUYA_NOTIFY) {
                 tuyaSession?.onNotification(characteristic.value ?: return)
                 return
@@ -448,6 +469,7 @@ object BleScaleBridge {
             characteristic: BluetoothGattCharacteristic,
             status: Int,
         ) {
+            if (gatt !== BleScaleBridge.gatt) return
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 send("error", mapOf<String, Any?>("message" to "Bluetooth write failed"))
                 disconnect()

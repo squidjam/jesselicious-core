@@ -986,7 +986,7 @@ abstract class AppLocalizations {
   /// No description provided for @bleScaleSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Bluetooth stays local. Review a reading before it is saved.'**
+  /// **'Bluetooth stays local. Review manual readings before saving.'**
   String get bleScaleSubtitle;
 
   /// No description provided for @bleScaleConnect.
@@ -1024,6 +1024,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The scale could not be connected. Bring the app close and wake the scale.'**
   String get bleScaleConnectFailed;
+
+  /// No description provided for @bleScaleAutoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The automatic scale reading could not be saved.'**
+  String get bleScaleAutoSaveFailed;
+
+  /// No description provided for @bleScaleAutoStaleReading.
+  ///
+  /// In en, this message translates to:
+  /// **'The scale reading could not be verified as current, so it was not saved.'**
+  String get bleScaleAutoStaleReading;
+
+  /// No description provided for @bleScaleAutoTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'No scale reading arrived. Automatic scanning will retry.'**
+  String get bleScaleAutoTimeout;
+
+  /// No description provided for @bleScaleAutoReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale reading received. Check your weight history.'**
+  String get bleScaleAutoReceived;
+
+  /// No description provided for @bleScaleWakePaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved scale. Wake it and tap here to scan again.'**
+  String get bleScaleWakePaired;
 
   /// No description provided for @bleScaleSearching.
   ///

@@ -31,6 +31,7 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
   final _subscriptions = <StreamSubscription<Object?>>[];
   BleScaleMeasurement? _measurement;
   BleScaleCandidate? _connecting;
+  BleScaleCandidate? _rejectedPairing;
   bool _starting = true;
   bool _diagnostics = false;
   String? _error;
@@ -42,7 +43,7 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
       _service.candidates.listen((candidate) {
         if (!mounted) return;
         final previous = _devices[candidate.address];
-        if (previous != null && previous.rssi == candidate.rssi && candidate.rssi < -100) return;
+        if (previous != null && previous.connectable && previous.rssi == candidate.rssi && candidate.rssi < -100) return;
         setState(() => _devices[candidate.address] = candidate);
       }),
     );
@@ -61,6 +62,9 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
         if (!mounted) return;
         setState(() {
           if (state['message'] case final message? when '$message'.isNotEmpty) {
+            if (state['pairingRejected'] == true && _connecting?.paired == true) {
+              _rejectedPairing = _connecting;
+            }
             _error = '$message';
             _connecting = null;
           }
@@ -87,12 +91,26 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
       _error = null;
       _measurement = null;
       _connecting = null;
+      _rejectedPairing = null;
     });
     await _service.stopScan();
     var status = await _service.status();
     if (status.supported && status.enabled && !status.scanGranted) {
       await _service.requestPermissions();
       status = await _service.status();
+    }
+    _devices.removeWhere((_, candidate) => candidate.paired);
+    for (final address in status.pairedAddresses) {
+      _devices[address] = BleScaleCandidate(
+        address: address,
+        name: 'TY',
+        rssi: -127,
+        standard: false,
+        driver: 'silvergear-tuya',
+        connectable: false,
+        paired: true,
+        services: const [],
+      );
     }
     if (!status.supported) {
       _error = t.bleScaleUnavailable;
@@ -113,6 +131,7 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
     if (candidate.driver == 'unsupported' || !candidate.connectable) return;
     setState(() {
       _connecting = candidate;
+      _rejectedPairing = null;
       _measurement = null;
       _error = null;
     });
@@ -136,13 +155,7 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final devices = _devices.values.toList()
-      ..sort((a, b) {
-        final compatible = b.standard ? 1 : 0;
-        final left = a.standard ? 1 : 0;
-        final byType = compatible.compareTo(left);
-        return byType != 0 ? byType : b.rssi.compareTo(a.rssi);
-      });
+    final devices = _devices.values.toList()..sort(compareBleScaleCandidates);
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
       padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
@@ -176,8 +189,14 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
                   padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Center(child: CircularProgressIndicator(color: gc.teal)),
                 )
-              else if (_error != null)
-                _message(gc, _error!, PhosphorIconsRegular.warningCircle, warning: true)
+              else if (_error != null) ...[
+                _message(gc, _error!, PhosphorIconsRegular.warningCircle, warning: true),
+                if (_rejectedPairing case final candidate?)
+                  TextButton(
+                    onPressed: () => _connect(candidate, pairAgain: true),
+                    child: Text(t.bleScaleTuyaPairTitle),
+                  ),
+              ]
               else if (devices.isEmpty)
                 _message(gc, t.bleScaleSearching, PhosphorIconsRegular.broadcast, waiting: true)
               else
@@ -234,8 +253,12 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
   Widget _candidateCard(GymColors gc, BleScaleCandidate candidate) {
     final active = _connecting?.address == candidate.address;
     return Pressable(
-      scale: candidate.driver != 'unsupported' && candidate.connectable ? 0.98 : 1,
-      onTap: candidate.driver != 'unsupported' && candidate.connectable ? () => _connect(candidate) : null,
+      scale: candidate.paired || (candidate.driver != 'unsupported' && candidate.connectable) ? 0.98 : 1,
+      onTap: candidate.paired && !candidate.connectable
+          ? _start
+          : candidate.driver != 'unsupported' && candidate.connectable
+          ? () => _connect(candidate)
+          : null,
       child: SoftCard(
         radius: 18,
         padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
@@ -260,7 +283,9 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        candidate.driver == 'standard'
+                        candidate.paired && !candidate.connectable
+                            ? t.bleScaleWakePaired
+                            : candidate.driver == 'standard'
                             ? t.bleScaleStandard
                             : candidate.driver == 'silvergear-tuya'
                             ? t.bleScaleTuyaDriver
@@ -283,7 +308,7 @@ class _BleScaleSheetState extends State<_BleScaleSheet> {
                   Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
               ],
             ),
-            if (candidate.driver == 'silvergear-tuya' && candidate.connectable)
+            if (candidate.driver == 'silvergear-tuya' && candidate.connectable && !candidate.paired)
               TextButton(
                 onPressed: active ? null : () => _connect(candidate, pairAgain: true),
                 child: Text(t.bleScaleTuyaPairTitle),

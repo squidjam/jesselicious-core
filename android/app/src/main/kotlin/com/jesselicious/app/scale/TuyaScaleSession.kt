@@ -22,24 +22,34 @@ internal data class WeightSample(
     val kg: Double,
     val receivedAtMillis: Long,
     val timestampSeconds: Long,
+    val hasDeviceTimestamp: Boolean = true,
 ) {
     val hasCurrentTimestamp: Boolean
         get() = timestampSeconds in
             (receivedAtMillis / 1000 - TIMESTAMP_TOLERANCE_SECONDS)..
             (receivedAtMillis / 1000 + TIMESTAMP_TOLERANCE_SECONDS)
+    val hasRecentDeviceTimestamp: Boolean
+        get() = hasDeviceTimestamp && hasCurrentTimestamp
 }
 
 // Prefer a recent device timestamp; some scales also repeat data with an unset clock.
 internal fun selectWeightSample(samples: Collection<WeightSample>): WeightSample? =
     samples.maxWithOrNull(compareBy<WeightSample> { it.hasCurrentTimestamp }.thenBy { it.receivedAtMillis })
 
+internal fun selectFreshWeightSample(samples: Collection<WeightSample>, nowMillis: Long): WeightSample? {
+    val nowSeconds = nowMillis / 1000
+    return selectWeightSample(samples.filter {
+        it.hasDeviceTimestamp && it.timestampSeconds in (nowSeconds - 30)..(nowSeconds + 30)
+    })
+}
+
 class TuyaScaleSession(
     private val credentials: TuyaScaleCredentials,
     private val handler: Handler,
     private val writePackets: (List<ByteArray>) -> Unit,
-    private val measurement: (Double, Double?) -> Unit,
+    private val measurement: (Double, Double?, Boolean, Long) -> Unit,
     private val state: (String) -> Unit,
-    private val error: (String) -> Unit,
+    private val error: (String, Boolean) -> Unit,
 ) {
     private val security = try {
         require(credentials.securityLevel == 0 || credentials.securityLevel == 2) {
@@ -47,7 +57,7 @@ class TuyaScaleSession(
         }
         TuyaSecurity(credentials.localKey, credentials.secKey, credentials.securityLevel == 2)
     } catch (exception: IllegalArgumentException) {
-        error(exception.message ?: "Invalid Tuya credentials")
+        error(exception.message ?: "Invalid Tuya credentials", false)
         null
     }
     private val reassembler = TuyaBleProtocol.FrameReassembler()
@@ -99,7 +109,7 @@ class TuyaScaleSession(
             reassembler.feed(data) ?: return
         } catch (exception: TuyaBleProtocolException) {
             reassembler.reset()
-            error("Bad Tuya packet: ${exception.message}")
+            error("Bad Tuya packet: ${exception.message}", false)
             return
         }
         val frame = try {
@@ -108,7 +118,7 @@ class TuyaScaleSession(
                 TuyaBleProtocol.keyLookup(security, sessionKey, authKey),
             )
         } catch (exception: Exception) {
-            error("Could not decrypt Tuya packet: ${exception.message}")
+            error("Could not decrypt Tuya packet: ${exception.message}", false)
             return
         }
         dispatch(frame)
@@ -130,7 +140,7 @@ class TuyaScaleSession(
             fatal = true,
         ) { result ->
             if (result != 0 && result != TuyaBleProtocol.PAIR_ALREADY_PAIRED) {
-                fail("Tuya pairing was rejected ($result)")
+                fail("Tuya pairing was rejected ($result)", pairingRejected = true)
                 return@sendRequest
             }
             state("waiting")
@@ -178,16 +188,16 @@ class TuyaScaleSession(
         if (data.size < 3) return
         val responseTo = (data[0].toInt() and 0xFF shl 8) or (data[1].toInt() and 0xFF)
         val flags = data[2].toInt() and 0xFF
-        val start = if (timed) {
+        val timestamp = if (timed) {
             try {
-                TuyaBleProtocol.parseTimestamp(data, 3).second
+                TuyaBleProtocol.parseTimestamp(data, 3)
             } catch (_: TuyaBleProtocolException) {
                 return
             }
         } else {
-            3
+            null
         }
-        handleDatapoints(data, start, 1, flags)
+        handleDatapoints(data, timestamp?.second ?: 3, 1, flags, timestamp?.first)
         val response = byteArrayOf(
             ((responseTo ushr 8) and 0xFF).toByte(),
             (responseTo and 0xFF).toByte(),
@@ -239,7 +249,8 @@ class TuyaScaleSession(
             when (point.id) {
                 1, 9 -> {
                     val value = (point.value as? Number)?.toDouble()?.div(100.0) ?: continue
-                    val previous = weights.put(point.id, WeightSample(value, now, point.timestampSeconds))?.kg
+                    val sample = WeightSample(value, now, point.timestampSeconds, timestamp != null)
+                    val previous = weights.put(point.id, sample)?.kg
                     if (previous == null) {
                         if (value >= MIN_WEIGHT_KG) {
                             changed.set(true)
@@ -270,8 +281,7 @@ class TuyaScaleSession(
             if (changed.get() && now >= startedAt.get() + ARM_DELAY_MS) {
                 val reference = maxOf(lastChange.get(), startedAt.get() + ARM_DELAY_MS)
                 if (now - reference >= STABLE_AFTER_MS) {
-                    publishStable()
-                    return
+                    if (publishStable(now)) return
                 }
             }
             handler.postDelayed(this, STABILITY_TICK_MS)
@@ -292,16 +302,15 @@ class TuyaScaleSession(
         }
     }
 
-    private fun publishStable() {
-        if (!published.compareAndSet(false, true)) return
-        val kg = selectWeightSample(weights.values)?.kg ?: return
-        if (kg < MIN_WEIGHT_KG) {
-            published.set(false)
-            return
-        }
+    private fun publishStable(now: Long): Boolean {
+        val sample = selectFreshWeightSample(weights.values, now) ?: return false
+        val kg = sample.kg
+        if (kg < MIN_WEIGHT_KG) return false
+        if (!published.compareAndSet(false, true)) return true
         val impedance = impedanceTimes.entries.maxByOrNull { it.value }?.key?.let(impedances::get)
             ?: earlyImpedanceTimes.entries.maxByOrNull { it.value }?.key?.let(earlyImpedances::get)
-        measurement(kg, impedance?.takeIf { it > 0 })
+        measurement(kg, impedance?.takeIf { it > 0 }, sample.hasRecentDeviceTimestamp, sample.timestampSeconds)
+        return true
     }
 
     private fun sendRequest(
@@ -384,9 +393,9 @@ class TuyaScaleSession(
     private fun timezoneUnits(): Int =
         TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 36_000
 
-    private fun fail(message: String) {
+    private fun fail(message: String, pairingRejected: Boolean = false) {
         if (!active.getAndSet(false)) return
-        error(message)
+        error(message, pairingRejected)
     }
 
     private data class PendingRequest(val timeout: Runnable, val complete: (Int) -> Unit)

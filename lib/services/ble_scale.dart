@@ -11,6 +11,7 @@ class BleScaleStatus {
     required this.scanGranted,
     required this.connectGranted,
     required this.scanning,
+    required this.pairedAddresses,
   });
 
   const BleScaleStatus.unavailable()
@@ -18,7 +19,8 @@ class BleScaleStatus {
       enabled = false,
       scanGranted = false,
       connectGranted = false,
-      scanning = false;
+      scanning = false,
+      pairedAddresses = const [];
 
   factory BleScaleStatus.from(Map<dynamic, dynamic> value) => BleScaleStatus(
     supported: value['supported'] == true,
@@ -26,6 +28,7 @@ class BleScaleStatus {
     scanGranted: value['scanGranted'] == true,
     connectGranted: value['connectGranted'] == true,
     scanning: value['scanning'] == true,
+    pairedAddresses: [for (final address in (value['pairedAddresses'] as List?) ?? const []) '$address'],
   );
 
   final bool supported;
@@ -33,6 +36,8 @@ class BleScaleStatus {
   final bool scanGranted;
   final bool connectGranted;
   final bool scanning;
+  final List<String> pairedAddresses;
+  bool get hasPairedDevices => pairedAddresses.isNotEmpty;
 }
 
 class BleScaleCandidate {
@@ -44,6 +49,7 @@ class BleScaleCandidate {
     required this.driver,
     required this.connectable,
     required this.services,
+    this.paired = false,
     this.manufacturerData = const [],
     this.serviceData = const [],
   });
@@ -57,6 +63,7 @@ class BleScaleCandidate {
     standard: value['standard'] == true,
     driver: value['driver'] as String? ?? 'unsupported',
     connectable: value['connectable'] == true,
+    paired: value['paired'] == true,
     services: [for (final item in (value['serviceUuids'] as List?) ?? const []) '$item'],
     manufacturerData: [for (final item in (value['manufacturerData'] as List?) ?? const []) '$item'],
     serviceData: [for (final item in (value['serviceData'] as List?) ?? const []) '$item'],
@@ -68,9 +75,18 @@ class BleScaleCandidate {
   final bool standard;
   final String driver;
   final bool connectable;
+  final bool paired;
   final List<String> services;
   final List<String> manufacturerData;
   final List<String> serviceData;
+}
+
+int compareBleScaleCandidates(BleScaleCandidate a, BleScaleCandidate b) {
+  if (a.paired != b.paired) return a.paired ? -1 : 1;
+  if (a.paired) return a.address.compareTo(b.address);
+  if (a.standard != b.standard) return a.standard ? -1 : 1;
+  final signal = b.rssi.compareTo(a.rssi);
+  return signal != 0 ? signal : a.address.compareTo(b.address);
 }
 
 class BleScaleMeasurement {
@@ -79,6 +95,8 @@ class BleScaleMeasurement {
     required this.source,
     required this.at,
     required this.address,
+    this.currentTimestamp = false,
+    this.sampleAt,
   });
 
   factory BleScaleMeasurement.from(Map<dynamic, dynamic> value) => BleScaleMeasurement(
@@ -88,12 +106,18 @@ class BleScaleMeasurement {
       (value['at'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
     ),
     address: value['address'] as String? ?? '',
+    currentTimestamp: value['currentTimestamp'] == true,
+    sampleAt: value['sampleTimestamp'] is num
+        ? DateTime.fromMillisecondsSinceEpoch((value['sampleTimestamp'] as num).toInt())
+        : null,
   );
 
   final double weightKg;
   final String source;
   final DateTime at;
   final String address;
+  final bool currentTimestamp;
+  final DateTime? sampleAt;
 }
 
 class TuyaProvisioningStatus {
@@ -122,7 +146,18 @@ class TuyaHome {
   final String name;
 }
 
-class BleScaleService {
+abstract interface class BleScaleTransport {
+  Stream<BleScaleCandidate> get candidates;
+  Stream<BleScaleMeasurement> get measurements;
+  Stream<Map<String, dynamic>> get states;
+  Future<BleScaleStatus> status();
+  Future<bool> startScan({bool diagnostics = false, bool automatic = false});
+  Future<void> stopScan();
+  Future<String> connect(String address);
+  Future<void> disconnect();
+}
+
+class BleScaleService implements BleScaleTransport {
   BleScaleService._() {
     _channel.setMethodCallHandler(_onNative);
   }
@@ -133,10 +168,14 @@ class BleScaleService {
   final _measurements = StreamController<BleScaleMeasurement>.broadcast();
   final _states = StreamController<Map<String, dynamic>>.broadcast();
 
+  @override
   Stream<BleScaleCandidate> get candidates => _candidates.stream;
+  @override
   Stream<BleScaleMeasurement> get measurements => _measurements.stream;
+  @override
   Stream<Map<String, dynamic>> get states => _states.stream;
 
+  @override
   Future<BleScaleStatus> status() async {
     if (!onAndroid) return const BleScaleStatus.unavailable();
     try {
@@ -160,10 +199,15 @@ class BleScaleService {
     }
   }
 
-  Future<bool> startScan({bool diagnostics = false}) async {
+  @override
+  Future<bool> startScan({bool diagnostics = false, bool automatic = false}) async {
     if (!onAndroid) return false;
     try {
-      return await _channel.invokeMethod<bool>('startScan', {'diagnostics': diagnostics}) ?? false;
+      return await _channel.invokeMethod<bool>('startScan', {
+            'diagnostics': diagnostics,
+            'automatic': automatic,
+          }) ??
+          false;
     } on PlatformException {
       return false;
     } on MissingPluginException {
@@ -171,6 +215,7 @@ class BleScaleService {
     }
   }
 
+  @override
   Future<void> stopScan() async {
     if (!onAndroid) return;
     try {
@@ -182,6 +227,7 @@ class BleScaleService {
     }
   }
 
+  @override
   Future<String> connect(String address) async {
     if (!onAndroid || address.isEmpty) return 'failed';
     try {
@@ -320,6 +366,7 @@ class BleScaleService {
     }
   }
 
+  @override
   Future<void> disconnect() async {
     if (!onAndroid) return;
     try {
@@ -343,7 +390,11 @@ class BleScaleService {
       case 'status':
         _states.add({for (final entry in args.entries) '${entry.key}': entry.value});
       case 'error':
-        _states.add({'state': 'error', 'message': '${args['message'] ?? ''}'});
+        _states.add({
+          'state': 'error',
+          'message': '${args['message'] ?? ''}',
+          'pairingRejected': args['pairingRejected'] == true,
+        });
     }
   }
 }

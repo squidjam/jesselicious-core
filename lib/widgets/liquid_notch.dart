@@ -311,6 +311,7 @@ Future<void> showNotchToast(
   VoidCallback? onTap,
   Duration? duration,
   bool sound = true,
+  int maxSubtitleLines = 3,
 }) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   final words = '$title ${subtitle ?? ''}'.trim().split(RegExp(r'\s+')).length;
@@ -325,6 +326,7 @@ Future<void> showNotchToast(
     duration: duration ?? Duration(milliseconds: math.max(2200, 900 + words * 330)),
     themes: InheritedTheme.capture(from: context, to: overlay.context),
     reducedMotion: MediaQuery.maybeOf(context)?.disableAnimations ?? false,
+    maxSubtitleLines: maxSubtitleLines,
   );
   final session = _sessions[overlay] ??= _ToastSession(overlay);
   session.show(request);
@@ -343,6 +345,7 @@ class _ToastRequest {
     required this.duration,
     required this.themes,
     required this.reducedMotion,
+    required this.maxSubtitleLines,
   });
   final String title;
   final String? subtitle;
@@ -353,6 +356,7 @@ class _ToastRequest {
   final Duration duration;
   final CapturedThemes themes;
   final bool reducedMotion;
+  final int maxSubtitleLines;
   final done = Completer<void>();
 
   void complete() {
@@ -462,16 +466,36 @@ class _ToastHostState extends State<_ToastHost> {
     super.dispose();
   }
 
-  static double _extraFor(_ToastRequest r) {
+  static double _extraFor(_ToastRequest r, double width, TextScaler scaler, TextDirection direction) {
     final sub = r.subtitle;
     if (sub == null || sub.isEmpty) return 0;
+    if (r.maxSubtitleLines > 3) {
+      final scale = (width / 390).clamp(.5, 1.2);
+      final room = 307 * scale - 26 - (r.icon == null ? 0 : 46) - (r.action == null ? 0 : 60);
+      final title = TextPainter(
+        text: TextSpan(text: r.title, style: AppTheme.f(14, weight: FontWeight.w800, color: Colors.white, height: 1.1)),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout(maxWidth: room);
+      final subtitle = TextPainter(
+        text: TextSpan(text: sub, style: _ToastContent.subStyle),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: r.maxSubtitleLines,
+      )..layout(maxWidth: room);
+      final height = 18 + title.height + 3 + subtitle.height;
+      title.dispose();
+      subtitle.dispose();
+      return math.max(0, height / scale - 53);
+    }
     final room = 307 - 26 - (r.icon == null ? 0 : 46) - (r.action == null ? 0 : 60);
     final painter = TextPainter(
       text: TextSpan(text: sub, style: _ToastContent.subStyle),
       textDirection: TextDirection.ltr,
-      maxLines: 3,
+      maxLines: r.maxSubtitleLines,
     )..layout(maxWidth: room.toDouble());
-    final lines = painter.computeLineMetrics().length.clamp(1, 3);
+    final lines = painter.computeLineMetrics().length.clamp(1, r.maxSubtitleLines);
     painter.dispose();
     return (lines - 1) * 14.0;
   }
@@ -507,7 +531,12 @@ class _ToastHostState extends State<_ToastHost> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final source = sourceFor(media, constraints.maxWidth);
-              final extra = _extraFor(widget.request);
+              final extra = _extraFor(
+                widget.request,
+                constraints.maxWidth,
+                media.textScaler,
+                Directionality.of(context),
+              );
               return Align(
                 alignment: Alignment.topCenter,
                 child: SizedBox(
@@ -572,7 +601,7 @@ class _ToastContent extends StatelessWidget {
                       style: AppTheme.f(14, weight: FontWeight.w800, color: Colors.white, height: 1.1)),
                   if (request.subtitle != null && request.subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 3),
-                    Text(request.subtitle!, maxLines: 3, overflow: TextOverflow.ellipsis, style: subStyle),
+                    Text(request.subtitle!, maxLines: request.maxSubtitleLines, overflow: TextOverflow.ellipsis, style: subStyle),
                   ],
                 ],
               ),

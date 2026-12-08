@@ -30,6 +30,8 @@ privacy behavior, and UI are implemented natively in Jesselicious.
 
 - `supportFor` requires exact `TY` plus `FD50`, not just the displayed name.
 - Stable publication rejects weight below 5 kg.
+- Tuya readings must carry a device timestamp within 30 seconds of publication;
+  older or untimed datapoints remain unreported while the session waits.
 - Credentials are not hard-coded or included in fixtures.
 - The target's advertising service must be captured before the driver is considered
   applicable.
@@ -73,6 +75,18 @@ security key alone does not imply the newer mode. Existing credentials without
 that mode are updated after a bound-device SDK scan, without resetting or
 re-pairing the scale. Devices requiring a security upgrade are not yet supported
 by the native session.
+
+When the app is in the foreground and Bluetooth permission is available, it scans
+for saved Tuya scales and connects without reopening the scale sheet. Automatic
+logging accepts only plausible readings with a recent device timestamp. Matching
+bodyweight entries within two minutes are not added again; another automatic
+connection to the same scale is delayed for two minutes after a reading. Manual
+weight entry pauses automatic scanning until the sheet is closed. Background or
+closed-app logging is not supported.
+
+Saved devices remain at the top of the manual scan list even while asleep. The
+pairing action is hidden for a saved device; if the scale explicitly rejects the
+saved pairing, the app offers pairing again without first deleting its old keys.
 
 No real credentials, account session, raw account device list, or body data is stored
 in this ledger.

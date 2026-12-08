@@ -136,6 +136,27 @@ class TuyaBleProtocolTest {
     }
 
     @Test
+    fun `an arrival timestamp is not a recent device timestamp`() {
+        val now = 1_700_000_000_000L
+        val untimed = WeightSample(80.0, now, now / 1000, hasDeviceTimestamp = false)
+        assertEquals(true, untimed.hasCurrentTimestamp)
+        assertEquals(false, untimed.hasRecentDeviceTimestamp)
+        assertEquals(true, untimed.copy(hasDeviceTimestamp = true).hasRecentDeviceTimestamp)
+    }
+
+    @Test
+    fun `only recent device readings are eligible for publication`() {
+        val now = 1_700_000_000_000L
+        val stale = WeightSample(15.0, now, now / 1000 - 31)
+        val untimed = WeightSample(80.0, now, now / 1000, hasDeviceTimestamp = false)
+        val current = WeightSample(82.0, now, now / 1000)
+        assertEquals(null, selectFreshWeightSample(listOf(stale, untimed), now))
+        assertEquals(current, selectFreshWeightSample(listOf(stale, untimed, current), now))
+        assertEquals(current, selectFreshWeightSample(listOf(current), now + 30_000))
+        assertEquals(null, selectFreshWeightSample(listOf(current), now + 31_000))
+    }
+
+    @Test
     fun `selects latest arrival when timestamps have equal reliability`() {
         val now = 1_700_000_000_000L
         val first = WeightSample(80.0, now, 0)

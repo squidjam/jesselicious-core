@@ -19,8 +19,18 @@ data class TuyaScaleCredentials(
     val securityLevel: Int? = null,
 )
 
+internal fun savedScaleAddress(key: String): String? {
+    val suffix = key.removePrefix("tuya_")
+    if (!key.startsWith("tuya_") || !suffix.matches(Regex("[0-9A-F]{12}"))) return null
+    return suffix.chunked(2).joinToString(":")
+}
+
 class ScaleCredentialStore(context: Context) {
     private val prefs = context.getSharedPreferences("jesselicious_scale_credentials", Context.MODE_PRIVATE)
+
+    fun contains(address: String): Boolean = prefs.contains(key(address))
+
+    fun savedAddresses(): List<String> = prefs.all.keys.mapNotNull(::savedScaleAddress).sorted()
 
     fun save(address: String, credentials: TuyaScaleCredentials) {
         require(credentials.deviceId.isNotBlank()) { "device_id is required" }

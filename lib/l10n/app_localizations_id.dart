@@ -476,7 +476,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bleScaleTitle => 'Connect a scale';
 
   @override
-  String get bleScaleSubtitle => 'Bluetooth stays local. Review a reading before it is saved.';
+  String get bleScaleSubtitle => 'Bluetooth stays local. Review manual readings before saving.';
 
   @override
   String get bleScaleConnect => 'Read from a Bluetooth scale';
@@ -496,6 +496,22 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get bleScaleConnectFailed =>
       'The scale could not be connected. Bring the app close and wake the scale.';
+
+  @override
+  String get bleScaleAutoSaveFailed => 'The automatic scale reading could not be saved.';
+
+  @override
+  String get bleScaleAutoStaleReading =>
+      'The scale reading could not be verified as current, so it was not saved.';
+
+  @override
+  String get bleScaleAutoTimeout => 'No scale reading arrived. Automatic scanning will retry.';
+
+  @override
+  String get bleScaleAutoReceived => 'Scale reading received. Check your weight history.';
+
+  @override
+  String get bleScaleWakePaired => 'Saved scale. Wake it and tap here to scan again.';
 
   @override
   String get bleScaleSearching => 'Scanning nearby scales…';

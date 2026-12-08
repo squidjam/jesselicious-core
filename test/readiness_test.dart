@@ -77,4 +77,70 @@ void main() {
     fit.toggleAskCheckIn();
     expect(fit.askCheckIn, false);
   });
+
+  test('routine readiness flags stale exact exercises but not new movements', () {
+    fit.sessions.clear();
+    fit.sessions.add(
+      LoggedSession(
+        DateTime.now().subtract(const Duration(days: 60)),
+        3600,
+        [LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(5, 80)])],
+      ),
+    );
+    final stale = Routine(
+      'stale',
+      'Stale',
+      ['EIeI8Vf'],
+      sets: {'EIeI8Vf': 3},
+    );
+    final fresh = Routine('new', 'New', ['new-exercise']);
+
+    final advice = fit.readinessForRoutine(stale);
+    expect(advice.needsReview, isTrue);
+    expect(advice.staleExercises, 1);
+    expect(advice.longestGapDays, greaterThanOrEqualTo(59));
+    expect(fit.readinessForRoutine(fresh).needsReview, isFalse);
+  });
+
+  test('low recent sleep or energy requests a readiness review', () {
+    final routine = Routine(
+      'routine',
+      'Routine',
+      ['EIeI8Vf'],
+      sets: {'EIeI8Vf': 3},
+    );
+    final session = bench(1, 80);
+    fit.rateSession(session, sleep: true, value: 2);
+    fit.rateSession(session, sleep: false, value: 4);
+
+    final advice = fit.readinessForRoutine(routine);
+    expect(advice.needsReview, isTrue);
+    expect(advice.sleep, 2);
+    expect(advice.energy, 4);
+  });
+
+  test('conservative routine start lightens session without changing routine', () {
+    final bench = fit.exerciseById('EIeI8Vf')!;
+    final routine = Routine(
+      'routine',
+      'Routine',
+      [bench.id],
+      sets: {bench.id: 4},
+    );
+    fit.sessions.add(
+      LoggedSession(
+        DateTime.now().subtract(const Duration(days: 10)),
+        3600,
+        [LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 100)])],
+      ),
+    );
+
+    fit.startRoutine(routine, conservative: true);
+
+    final working = fit.session!.exercises.single.sets.where((set) => set.kind != SetKind.warmup);
+    expect(fit.session!.lightened, isTrue);
+    expect(working.length, 2);
+    expect(working.first.weight, 90);
+    expect(fit.routines, isEmpty);
+  });
 }

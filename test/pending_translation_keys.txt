@@ -99,3 +99,10 @@ backupPreflightFiles
 backupPreflightExpanded
 backupPreflightUnknown
 backupPreflightReplace
+readinessExerciseGap
+readinessLowSleep
+readinessLowEnergy
+readinessBeforeStartTitle
+readinessBeforeStartHint
+readinessStartPlanned
+readinessStartConservative

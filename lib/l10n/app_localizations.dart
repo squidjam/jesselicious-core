@@ -16409,6 +16409,78 @@ abstract class AppLocalizations {
   /// **'Get GymMane Scanner'**
   String get scannerGet;
 
+  /// No description provided for @backupPreflightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review backup before replacing data'**
+  String get backupPreflightTitle;
+
+  /// No description provided for @backupPreflightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changes until you confirm. Review the contents and any warnings below.'**
+  String get backupPreflightSubtitle;
+
+  /// No description provided for @backupPreflightInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup cannot be imported'**
+  String get backupPreflightInvalidTitle;
+
+  /// No description provided for @backupPreflightInvalidSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The archive was inspected without changing your current data.'**
+  String get backupPreflightInvalidSubtitle;
+
+  /// No description provided for @backupPreflightSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get backupPreflightSessions;
+
+  /// No description provided for @backupPreflightRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get backupPreflightRoutines;
+
+  /// No description provided for @backupPreflightNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get backupPreflightNotes;
+
+  /// No description provided for @backupPreflightMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Referenced media'**
+  String get backupPreflightMedia;
+
+  /// No description provided for @backupPreflightFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get backupPreflightFiles;
+
+  /// No description provided for @backupPreflightExpanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded size'**
+  String get backupPreflightExpanded;
+
+  /// No description provided for @backupPreflightUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get backupPreflightUnknown;
+
+  /// No description provided for @backupPreflightReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace current data'**
+  String get backupPreflightReplace;
+
   /// No description provided for @aboutBasedOn.
   ///
   /// In en, this message translates to:

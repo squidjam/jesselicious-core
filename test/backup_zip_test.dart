@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/models/exercise.dart';
 import 'package:jesselicious/models/note.dart';
+import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/backup_zip.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/media_store.dart';
@@ -211,6 +212,45 @@ void main() {
   test('looksLikeZip only accepts a real zip header', () {
     expect(looksLikeZip(Uint8List.fromList([0x50, 0x4B, 0x03, 0x04, 0])), true);
     expect(looksLikeZip(Uint8List.fromList(utf8.encode('{"profile":{}}'))), false);
+  });
+
+  test('preflight reports contents and missing media without restoring', () {
+    fit.sessions.add(LoggedSession(DateTime(2026, 12, 1), 3600, const []));
+    final data = fit.toJson()
+      ..['media'] = {'exercise': 'media/images/missing.jpg'};
+    final archive = Archive()
+      ..addFile(ArchiveFile.string(kBackupJsonEntry, jsonEncode(data)));
+
+    final preflight = inspectBackupBytes(ZipEncoder().encodeBytes(archive));
+
+    expect(preflight.safe, isTrue);
+    expect(preflight.sessions, 1);
+    expect(preflight.media, 1);
+    expect(preflight.missingMedia, 1);
+    expect(fit.sessions, hasLength(1));
+  });
+
+  test('preflight rejects unsafe paths and duplicate normalized entries', () {
+    final unsafe = Archive()
+      ..addFile(ArchiveFile.string('../outside.json', jsonEncode({'profile': {}})));
+    expect(inspectBackupBytes(ZipEncoder().encodeBytes(unsafe)).safe, isFalse);
+
+    final duplicate = Archive()
+      ..addFile(ArchiveFile.string(kBackupJsonEntry, jsonEncode({'profile': {}})))
+      ..addFile(ArchiveFile.string(kBackupJsonEntry, 'duplicate'));
+    expect(inspectBackupBytes(ZipEncoder().encodeBytes(duplicate)).safe, isFalse);
+  });
+
+  test('preflight accepts legacy JSON and distinguishes missing counts', () {
+    final preflight = inspectBackupBytes(Uint8List.fromList(utf8.encode(jsonEncode({
+      'profile': {'name': 'Alex'},
+      'routines': [],
+    }))));
+
+    expect(preflight.safe, isTrue);
+    expect(preflight.isZip, isFalse);
+    expect(preflight.routines, 0);
+    expect(preflight.sessions, isNull);
   });
 
   test('la foto propia de un suplemento entra en la copia y vuelve al restaurar', () async {

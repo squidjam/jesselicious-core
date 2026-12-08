@@ -69,6 +69,7 @@ import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
 import 'about_screen.dart';
+import 'backup_preflight_sheet.dart';
 import 'food_privacy_sheet.dart';
 
 const _kRepoUrl = 'https://github.com/InlitX/jesselicious-core';
@@ -1754,7 +1755,10 @@ class SettingsScreen extends StatelessWidget {
       _snack(context, t.backupFailed);
       return;
     }
-    final success = looksLikeZip(bytes)
+    final preflight = inspectBackupBytes(bytes);
+    final approved = await showBackupPreflight(context, preflight);
+    if (!approved || !context.mounted) return;
+    final success = preflight.isZip
         ? await restoreBackupZip(bytes)
         : fit.importJson(utf8.decode(bytes, allowMalformed: true));
     if (context.mounted) {

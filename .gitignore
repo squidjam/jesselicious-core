@@ -49,6 +49,7 @@ app.*.map.json
 /android/build/
 /android/.gradle/
 /android/local.properties
+/android/app/libs/*.aar
 
 # Python tooling
 __pycache__/

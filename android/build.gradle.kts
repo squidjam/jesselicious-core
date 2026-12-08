@@ -2,6 +2,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven("https://maven-other.tuya.com/repository/maven-releases/")
+        maven("https://maven-other.tuya.com/repository/maven-commercial-releases/")
+        maven("https://maven.aliyun.com/repository/public")
     }
 }
 

@@ -58,10 +58,8 @@ class HomeScreen extends StatelessWidget {
               _homeInsight(context, gc, insight),
               const SizedBox(height: 14),
             ],
-            if (fit.moodTrackingEnabled || fit.periodTrackingEnabled) ...[
-              _trackerCheckins(gc),
-              const SizedBox(height: 14),
-            ],
+            _trackerCheckins(context, gc),
+            const SizedBox(height: 14),
             if (fit.takeItSlowerHint case final hint?) ...[
               _slowerHint(gc, hint),
               const SizedBox(height: 14),
@@ -95,6 +93,7 @@ class HomeScreen extends StatelessWidget {
     if (fit.homeInsight case final insight?) {
       add(_homeInsight(context, gc, insight), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     }
+    add(_trackerCheckins(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -798,34 +797,50 @@ class HomeScreen extends StatelessWidget {
     ]),
   );
 
-  Widget _trackerCheckins(GymColors gc) => SoftCard(
+  Widget _trackerCheckins(BuildContext context, GymColors gc) => SoftCard(
     radius: 18,
     padding: const EdgeInsets.all(8),
-    child: Row(children: [
-      if (fit.moodTrackingEnabled)
-        Expanded(child: _trackerAction(
-          gc,
-          PhosphorIconsRegular.smiley,
-          'Mood',
-          fit.todayMood == null ? 'Check in today' : 'Logged today',
-          'mood',
-        )),
-      if (fit.moodTrackingEnabled && fit.periodTrackingEnabled)
-        const SizedBox(width: 8),
-      if (fit.periodTrackingEnabled)
-        Expanded(child: _trackerAction(
-          gc,
-          PhosphorIconsRegular.drop,
-          'Period',
-          fit.isPeriodDay(DateTime.now()) ? 'Period today' : (fit.lastPeriod == null ? 'Add cycle' : 'View log'),
-          'period',
-        )),
+    child: Column(children: [
+      _trackerAction(
+        gc,
+        PhosphorIconsRegular.scales,
+        sentenceCase(t.logBodyweight),
+        t.trackWeight,
+        () => showLogBodyweightSheet(context),
+        key: const ValueKey('home-log-weight'),
+      ),
+      if (fit.moodTrackingEnabled || fit.periodTrackingEnabled) ...[
+        const SizedBox(height: 8),
+        Row(children: [
+          if (fit.moodTrackingEnabled)
+            Expanded(child: _trackerAction(
+              gc,
+              PhosphorIconsRegular.smiley,
+              'Mood',
+              fit.todayMood == null ? 'Check in today' : 'Logged today',
+              () => fit.pushRoute('mood'),
+              key: const ValueKey('home-log-mood'),
+            )),
+          if (fit.moodTrackingEnabled && fit.periodTrackingEnabled)
+            const SizedBox(width: 8),
+          if (fit.periodTrackingEnabled)
+            Expanded(child: _trackerAction(
+              gc,
+              PhosphorIconsRegular.drop,
+              'Period',
+              fit.isPeriodDay(DateTime.now()) ? 'Period today' : (fit.lastPeriod == null ? 'Add cycle' : 'View log'),
+              () => fit.pushRoute('period'),
+              key: const ValueKey('home-log-period'),
+            )),
+        ]),
+      ],
     ]),
   );
 
-  Widget _trackerAction(GymColors gc, IconData icon, String title, String detail, String route) => GestureDetector(
+  Widget _trackerAction(GymColors gc, IconData icon, String title, String detail, VoidCallback onTap, {Key? key}) => GestureDetector(
+    key: key,
     behavior: HitTestBehavior.opaque,
-    onTap: () => fit.pushRoute(route),
+    onTap: onTap,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),

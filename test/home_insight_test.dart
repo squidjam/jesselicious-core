@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/app/desktop.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
@@ -24,6 +25,37 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('home-insight')), findsNothing);
   });
+
+  for (final (name, size, desktop, trackersEnabled) in [
+    ('mobile with optional trackers disabled', const Size(390, 844), false, false),
+    ('mobile with optional trackers enabled', const Size(390, 844), false, true),
+    ('desktop with optional trackers enabled', const Size(1280, 900), true, true),
+  ]) {
+    testWidgets('opens weight logging on $name', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      DesktopScope.forceWide = desktop;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(() => DesktopScope.forceWide = false);
+      fit.moodTrackingEnabled = trackersEnabled;
+      fit.periodTrackingEnabled = trackersEnabled;
+      await tester.pumpWidget(const JesseliciousApp());
+      await tester.pump(const Duration(seconds: 1));
+
+      final weight = find.byKey(const ValueKey('home-log-weight'));
+      expect(weight, findsOneWidget);
+      expect(find.byKey(const ValueKey('home-log-mood')), trackersEnabled ? findsOneWidget : findsNothing);
+      expect(find.byKey(const ValueKey('home-log-period')), trackersEnabled ? findsOneWidget : findsNothing);
+      await tester.ensureVisible(weight);
+      await tester.tap(weight);
+      await tester.pumpAndSettle();
+      expect(find.text('Read from a Bluetooth scale'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
+    });
+  }
 
   Future<void> checkInsight(WidgetTester tester, Size size) async {
     tester.view.physicalSize = size;

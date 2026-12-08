@@ -1,11 +1,13 @@
 package com.jesselicious.app
 
 import android.app.Application
+import com.jesselicious.app.scale.TuyaScaleSdk
 import io.flutter.FlutterInjector
 
 class JesseliciousApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        TuyaScaleSdk.initialize(this)
         GraphicsMode.judgeLastLaunch(this)
         if (!GraphicsMode.compat(this)) return
         try {

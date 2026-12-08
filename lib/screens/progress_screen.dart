@@ -33,6 +33,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
+import 'ble_scale_sheet.dart';
 import 'coaching_evidence_sheet.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
@@ -54,10 +55,12 @@ class ProgressScreen extends StatelessWidget {
     final header = Row(
       children: [
         Expanded(
-          child: Text(t.progressTitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+          child: Text(
+            t.progressTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1),
+          ),
         ),
         const SizedBox(width: 12),
         _headerActions(context, gc),
@@ -79,11 +82,14 @@ class ProgressScreen extends StatelessWidget {
         child: SingleChildScrollView(
           clipBehavior: Clip.none,
           padding: const EdgeInsets.fromLTRB(32, 30, 32, 48),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Rise(index: 0, child: header),
-            const SizedBox(height: 24),
-            CardFlow(minColumn: 360, gap: 18, children: riseAll(cards, from: 1)),
-          ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Rise(index: 0, child: header),
+              const SizedBox(height: 24),
+              CardFlow(minColumn: 360, gap: 18, children: riseAll(cards, from: 1)),
+            ],
+          ),
         ),
       );
     }
@@ -91,28 +97,33 @@ class ProgressScreen extends StatelessWidget {
     return RiseScope(
       id: 'progress',
       child: SafeArea(
-      bottom: false,
-      child: ListView(
-        clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
-        children: riseAll([
+        bottom: false,
+        child: ListView(
+          clipBehavior: Clip.none,
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
+          children: riseAll([
             Row(
               children: [
                 Expanded(
-                  child: Text(t.progressTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+                  child: Text(
+                    t.progressTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(
+                      30,
+                      weight: FontWeight.w800,
+                      color: gc.text,
+                      letterSpacing: -0.8,
+                      height: 1.1,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 _headerActions(context, gc),
               ],
             ),
             const SizedBox(height: 20),
-            if (fit.sessions.isEmpty) ...[
-              _setupCard(context, gc),
-              const SizedBox(height: 12),
-            ],
+            if (fit.sessions.isEmpty) ...[_setupCard(context, gc), const SizedBox(height: 12)],
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
             _consistency(context, gc),
@@ -120,37 +131,31 @@ class ProgressScreen extends StatelessWidget {
             _totals(gc),
             const SizedBox(height: 12),
             const _MuscleMapCard(),
-            if (fit.sessions.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              const MuscleRadarCard(),
-            ],
-            for (final block in _blocks(context, gc, bw, split, prs)) ...[
-              const SizedBox(height: 12),
-              block,
-            ],
+            if (fit.sessions.isNotEmpty) ...[const SizedBox(height: 12), const MuscleRadarCard()],
+            for (final block in _blocks(context, gc, bw, split, prs)) ...[const SizedBox(height: 12), block],
             if (fit.sessions.isNotEmpty && _missing.isNotEmpty) ...[
               const SizedBox(height: 12),
               _setupCard(context, gc),
             ],
           ]),
-      ),
+        ),
       ),
     );
   }
 
   Widget _headerActions(BuildContext context, GymColors gc) {
     Widget half(String label, VoidCallback onTap, List<Widget> children, EdgeInsets pad) => Semantics(
-          button: true,
-          label: label,
-          child: Pressable(
-            scale: 0.92,
-            onTap: onTap,
-            child: Padding(
-              padding: pad,
-              child: Row(mainAxisSize: MainAxisSize.min, children: children),
-            ),
-          ),
-        );
+      button: true,
+      label: label,
+      child: Pressable(
+        scale: 0.92,
+        onTap: onTap,
+        child: Padding(
+          padding: pad,
+          child: Row(mainAxisSize: MainAxisSize.min, children: children),
+        ),
+      ),
+    );
     return Container(
       height: 40,
       decoration: BoxDecoration(
@@ -158,23 +163,29 @@ class ProgressScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         border: Border.all(color: gc.border.withValues(alpha: 0.6)),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (fit.sessions.isNotEmpty) ...[
-          half(sentenceCase(t.historyTitle), fit.goHistory, [
-            Icon(PhosphorIconsBold.clockCounterClockwise, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(14, 0, 12, 0)),
-          Container(width: 1, height: 18, color: gc.border),
-          half(t.reportTitle, () => showReportSheet(context), [
-            Icon(PhosphorIconsBold.fileText, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(12, 0, 12, 0)),
-          Container(width: 1, height: 18, color: gc.border),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (fit.sessions.isNotEmpty) ...[
+            half(sentenceCase(t.historyTitle), fit.goHistory, [
+              Icon(PhosphorIconsBold.clockCounterClockwise, size: 16, color: gc.textSecondary),
+            ], const EdgeInsets.fromLTRB(14, 0, 12, 0)),
+            Container(width: 1, height: 18, color: gc.border),
+            half(t.reportTitle, () => showReportSheet(context), [
+              Icon(PhosphorIconsBold.fileText, size: 16, color: gc.textSecondary),
+            ], const EdgeInsets.fromLTRB(12, 0, 12, 0)),
+            Container(width: 1, height: 18, color: gc.border),
+          ],
+          half(t.share, () => showShareSheet(context), [
+            Icon(PhosphorIconsBold.export, size: 15, color: gc.teal),
+            const SizedBox(width: 7),
+            Text(
+              sentenceCase(t.share),
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+            ),
+          ], EdgeInsets.fromLTRB(fit.sessions.isNotEmpty ? 12 : 14, 0, 16, 0)),
         ],
-        half(t.share, () => showShareSheet(context), [
-          Icon(PhosphorIconsBold.export, size: 15, color: gc.teal),
-          const SizedBox(width: 7),
-          Text(sentenceCase(t.share), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-        ], EdgeInsets.fromLTRB(fit.sessions.isNotEmpty ? 12 : 14, 0, 16, 0)),
-      ]),
+      ),
     );
   }
 
@@ -192,47 +203,63 @@ class ProgressScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Expanded(
-              child: FitText(label.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-            ),
-            ?badge,
-          ]),
-          const SizedBox(height: 10),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Ltr(child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                RollIn(value, style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text)),
-                if (unit.isNotEmpty) ...[
-                  const SizedBox(width: 5),
-                  Text(unit, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
-                ],
+                Expanded(
+                  child: FitText(
+                    label.toUpperCase(),
+                    style: AppTheme.f(
+                      10.5,
+                      weight: FontWeight.w700,
+                      color: gc.textTertiary,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                ),
+                ?badge,
               ],
-            )),
-          ),
-          if (note != null) ...[
-            const SizedBox(height: 4),
-            Text(note,
+            ),
+            const SizedBox(height: 10),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Ltr(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    RollIn(
+                      value,
+                      style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text),
+                    ),
+                    if (unit.isNotEmpty) ...[
+                      const SizedBox(width: 5),
+                      Text(
+                        unit,
+                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            if (note != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                note,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+              ),
+            ],
+            if (chart != null) ...[const SizedBox(height: 12), chart],
           ],
-          if (chart != null) ...[
-            const SizedBox(height: 12),
-            chart,
-          ],
-        ],
-      ),
+        ),
       ),
     );
   }
@@ -240,11 +267,17 @@ class ProgressScreen extends StatelessWidget {
   Widget _delta(GymColors gc, int pct) {
     final up = pct >= 0;
     final color = up ? gc.lavender : gc.teal;
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(up ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown, size: 11, color: color),
-      const SizedBox(width: 3),
-      Text('${pct.abs()}%', style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
-    ]);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(up ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown, size: 11, color: color),
+        const SizedBox(width: 3),
+        Text(
+          '${pct.abs()}%',
+          style: AppTheme.f(11, weight: FontWeight.w700, color: color),
+        ),
+      ],
+    );
   }
 
   Widget _heroRow(BuildContext context, GymColors gc, int? change, List<double> bw) {
@@ -273,11 +306,13 @@ class ProgressScreen extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: weight == null
-                ? _tile(gc,
+                ? _tile(
+                    gc,
                     label: t.weightLabel,
                     value: '—',
                     note: t.tileAddWeight,
-                    onTap: () => _logBodyweight(context))
+                    onTap: () => _logBodyweight(context),
+                  )
                 : _tile(
                     gc,
                     label: t.weightLabel,
@@ -309,8 +344,10 @@ class ProgressScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(t.consistency.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              Text(
+                t.consistency.toUpperCase(),
+                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+              ),
               const Spacer(),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -318,18 +355,19 @@ class ProgressScreen extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: t.heatToneTitle,
-                  child: Row(children: [
-                    for (final c in heatRamp(gc, fit.heatTone).skip(1))
-                      Container(
-                        width: 9,
-                        height: 9,
-                        margin: const EdgeInsetsDirectional.only(start: 3),
-                        decoration:
-                            BoxDecoration(color: c, borderRadius: BorderRadius.circular(3)),
-                      ),
-                    const SizedBox(width: 7),
-                    Icon(PhosphorIconsRegular.caretDown, size: 11, color: gc.textTertiary),
-                  ]),
+                  child: Row(
+                    children: [
+                      for (final c in heatRamp(gc, fit.heatTone).skip(1))
+                        Container(
+                          width: 9,
+                          height: 9,
+                          margin: const EdgeInsetsDirectional.only(start: 3),
+                          decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(3)),
+                        ),
+                      const SizedBox(width: 7),
+                      Icon(PhosphorIconsRegular.caretDown, size: 11, color: gc.textTertiary),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -350,28 +388,36 @@ class ProgressScreen extends StatelessWidget {
               onTapDay: (i) => _showDay(context, i),
             ),
           const SizedBox(height: 14),
-          Row(children: [
-            Icon(PhosphorIconsFill.fire, size: 14, color: gc.teal),
-            const SizedBox(width: 7),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(t.streakDays(fit.currentStreak),
-                    maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
+          Row(
+            children: [
+              Icon(PhosphorIconsFill.fire, size: 14, color: gc.teal),
+              const SizedBox(width: 7),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    t.streakDays(fit.currentStreak),
+                    maxLines: 1,
+                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            const Spacer(),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget),
-                    maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+              const SizedBox(width: 12),
+              const Spacer(),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget),
+                    maxLines: 1,
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
+                  ),
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
         ],
       ),
     );
@@ -386,21 +432,23 @@ class ProgressScreen extends StatelessWidget {
       (
         t.allTimeTime,
         hours >= 1 ? groupedInt(hours) : '${fit.totalTime.inMinutes}',
-        hours >= 1 ? t.unitHours : 'min'
+        hours >= 1 ? t.unitHours : 'min',
       ),
       (t.allTimeLifted, lifted.$1, lifted.$2),
     ];
     Widget row(int from) => IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var i = from; i < from + 2; i++) ...[
-                Expanded(child: _tile(gc, label: cells[i].$1, value: cells[i].$2, unit: cells[i].$3)),
-                if (i == from) const SizedBox(width: 12),
-              ],
-            ],
-          ),
-        );
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = from; i < from + 2; i++) ...[
+            Expanded(
+              child: _tile(gc, label: cells[i].$1, value: cells[i].$2, unit: cells[i].$3),
+            ),
+            if (i == from) const SizedBox(width: 12),
+          ],
+        ],
+      ),
+    );
     return Column(children: [row(0), const SizedBox(height: 12), row(2)]);
   }
 
@@ -421,13 +469,19 @@ class ProgressScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Text(t.thisWeekTitle.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-            const Spacer(),
-            Text(t.setsThisWeek(sets.fold(0, (a, b) => a + b)),
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
-          ]),
+          Row(
+            children: [
+              Text(
+                t.thisWeekTitle.toUpperCase(),
+                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+              ),
+              const Spacer(),
+              Text(
+                t.setsThisWeek(sets.fold(0, (a, b) => a + b)),
+                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+              ),
+            ],
+          ),
           const SizedBox(height: 18),
           SizedBox(
             height: 92,
@@ -439,10 +493,14 @@ class ProgressScreen extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(sets[i] > 0 ? '${sets[i]}' : '',
-                            style: AppTheme.f(11,
-                                weight: FontWeight.w700,
-                                color: i == todayIndex ? gc.text : gc.textSecondary)),
+                        Text(
+                          sets[i] > 0 ? '${sets[i]}' : '',
+                          style: AppTheme.f(
+                            11,
+                            weight: FontWeight.w700,
+                            color: i == todayIndex ? gc.text : gc.textSecondary,
+                          ),
+                        ),
                         const SizedBox(height: 6),
                         Container(
                           height: top == 0 ? 6 : (8 + 52 * sets[i] / top),
@@ -469,9 +527,11 @@ class ProgressScreen extends StatelessWidget {
                   child: Text(
                     t.weekdayInitial(fit.weekdayAt(i)),
                     textAlign: TextAlign.center,
-                    style: AppTheme.f(11,
-                        weight: i == todayIndex ? FontWeight.w700 : FontWeight.w500,
-                        color: i == todayIndex ? gc.text : gc.textTertiary),
+                    style: AppTheme.f(
+                      11,
+                      weight: i == todayIndex ? FontWeight.w700 : FontWeight.w500,
+                      color: i == todayIndex ? gc.text : gc.textTertiary,
+                    ),
                   ),
                 ),
                 if (i < 6) const SizedBox(width: 8),
@@ -489,63 +549,70 @@ class ProgressScreen extends StatelessWidget {
 
   Widget _insight(GymColors gc, ({String kind, String text, String? exerciseId}) note) {
     final id = note.exerciseId;
-    final row = Row(children: [
-      Container(
-        width: 30,
-        height: 30,
-        decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.07), shape: BoxShape.circle),
-        child: Icon(
-          switch (note.kind) {
-            'load' => PhosphorIconsRegular.gauge,
-            'muscle' => PhosphorIconsRegular.clockCounterClockwise,
-            'balance' => PhosphorIconsRegular.scales,
-            _ => PhosphorIconsRegular.trendUp,
-          },
-          size: 15,
-          color: note.kind == 'up' ? gc.lavender : gc.textSecondary,
+    final row = Row(
+      children: [
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.07), shape: BoxShape.circle),
+          child: Icon(
+            switch (note.kind) {
+              'load' => PhosphorIconsRegular.gauge,
+              'muscle' => PhosphorIconsRegular.clockCounterClockwise,
+              'balance' => PhosphorIconsRegular.scales,
+              _ => PhosphorIconsRegular.trendUp,
+            },
+            size: 15,
+            color: note.kind == 'up' ? gc.lavender : gc.textSecondary,
+          ),
         ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(note.text, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.35)),
-            const SizedBox(height: 3),
-            Builder(
-              builder: (context) => TextButton.icon(
-                key: ValueKey('progress-evidence-${note.kind}'),
-                onPressed: () => showCoachingEvidenceSheet(context, note.kind),
-                icon: const Icon(PhosphorIconsRegular.bookOpen, size: 12),
-                label: Text(t.coachingEvidenceTitle),
-                style: TextButton.styleFrom(
-                  foregroundColor: gc.textTertiary,
-                  padding: EdgeInsets.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                note.text,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.35),
+              ),
+              const SizedBox(height: 3),
+              Builder(
+                builder: (context) => TextButton.icon(
+                  key: ValueKey('progress-evidence-${note.kind}'),
+                  onPressed: () => showCoachingEvidenceSheet(context, note.kind),
+                  icon: const Icon(PhosphorIconsRegular.bookOpen, size: 12),
+                  label: Text(t.coachingEvidenceTitle),
+                  style: TextButton.styleFrom(
+                    foregroundColor: gc.textTertiary,
+                    padding: EdgeInsets.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      if (id != null) ...[
-        const SizedBox(width: 8),
-        Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
+        if (id != null) ...[
+          const SizedBox(width: 8),
+          Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
+        ],
       ],
-    ]);
+    );
     if (id == null) return row;
     return GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => fit.openExercise(id), child: row);
   }
 
   List<({String label, bool done, String route})> _steps() => [
-        (label: t.setupWorkout, done: fit.sessions.isNotEmpty, route: 'train'),
-        (label: t.setupWeight, done: fit.bodyweight.isNotEmpty, route: 'weight'),
-        (label: t.setupMeasures, done: fit.measures.isNotEmpty, route: 'measures'),
-        (label: t.setupPhoto, done: fit.shotCount > 0, route: 'timeline'),
-      ];
+    (label: t.setupWorkout, done: fit.sessions.isNotEmpty, route: 'train'),
+    (label: t.setupWeight, done: fit.bodyweight.isNotEmpty, route: 'weight'),
+    (label: t.setupMeasures, done: fit.measures.isNotEmpty, route: 'measures'),
+    (label: t.setupPhoto, done: fit.shotCount > 0, route: 'timeline'),
+  ];
 
-  List<String> get _missing =>
-      [for (final s in _steps()) if (!s.done) s.label];
+  List<String> get _missing => [
+    for (final s in _steps())
+      if (!s.done) s.label,
+  ];
 
   void _goStep(BuildContext context, String route) {
     switch (route) {
@@ -573,8 +640,10 @@ class ProgressScreen extends StatelessWidget {
         children: [
           Text(t.setupTitle, style: AppTheme.f(15.5, color: gc.text)),
           const SizedBox(height: 4),
-          Text(t.setupHint,
-              style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+          Text(
+            t.setupHint,
+            style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4),
+          ),
           const SizedBox(height: 14),
           for (final step in _steps())
             GestureDetector(
@@ -582,22 +651,27 @@ class ProgressScreen extends StatelessWidget {
               onTap: step.done ? null : () => _goStep(context, step.route),
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 13),
-                child: Row(children: [
-                  Icon(
-                    step.done ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circleDashed,
-                    size: 17,
-                    color: step.done ? gc.lavender : gc.textTertiary,
-                  ),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Text(step.label,
-                        style: AppTheme.f(13,
-                            weight: FontWeight.w500,
-                            color: step.done ? gc.textTertiary : gc.text)),
-                  ),
-                  if (!step.done)
-                    Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-                ]),
+                child: Row(
+                  children: [
+                    Icon(
+                      step.done ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circleDashed,
+                      size: 17,
+                      color: step.done ? gc.lavender : gc.textTertiary,
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Text(
+                        step.label,
+                        style: AppTheme.f(
+                          13,
+                          weight: FontWeight.w500,
+                          color: step.done ? gc.textTertiary : gc.text,
+                        ),
+                      ),
+                    ),
+                    if (!step.done) Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+                  ],
+                ),
               ),
             ),
         ],
@@ -652,16 +726,22 @@ class ProgressScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(t.timeline,
-                          style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                      Text(
+                        t.timeline,
+                        style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                      ),
                       if (last != null && left != null) ...[
                         const SizedBox(height: 3),
-                        Text(fit.photoDue ? t.photoDueNow : t.photoNextIn(left),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.s(11.5,
-                                weight: FontWeight.w600,
-                                color: fit.photoDue ? gc.teal : gc.textTertiary)),
+                        Text(
+                          fit.photoDue ? t.photoDueNow : t.photoNextIn(left),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.s(
+                            11.5,
+                            weight: FontWeight.w600,
+                            color: fit.photoDue ? gc.teal : gc.textTertiary,
+                          ),
+                        ),
                       ],
                     ],
                   ),
@@ -719,30 +799,39 @@ class ProgressScreen extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: 66,
-                    child: Text(t.shortDate((pair?.from ?? last).date),
-                        textAlign: TextAlign.center,
-                        style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                    child: Text(
+                      t.shortDate((pair?.from ?? last).date),
+                      textAlign: TextAlign.center,
+                      style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+                    ),
                   ),
                   Expanded(
                     child: pair == null
-                        ? Column(mainAxisSize: MainAxisSize.min, children: [
-                            Text(t.compareNeedTwo,
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                t.compareNeedTwo,
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary)),
-                            const SizedBox(height: 4),
-                            _hideShotsBtn(gc),
-                          ])
+                                style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary),
+                              ),
+                              const SizedBox(height: 4),
+                              _hideShotsBtn(gc),
+                            ],
+                          )
                         : _hideShotsBtn(gc),
                   ),
                   SizedBox(
                     width: 66,
                     child: pair == null
                         ? null
-                        : Text(t.shortDate(pair.to.date),
+                        : Text(
+                            t.shortDate(pair.to.date),
                             textAlign: TextAlign.center,
-                            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+                          ),
                   ),
                 ],
               ),
@@ -763,10 +852,12 @@ class ProgressScreen extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (label != null) ...[
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.d(13.5, weight: FontWeight.w700, color: gc.text)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.d(13.5, weight: FontWeight.w700, color: gc.text),
+          ),
           const SizedBox(height: 8),
         ],
         SizedBox(
@@ -797,14 +888,19 @@ class ProgressScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(hidden ? PhosphorIconsRegular.eyeSlash : PhosphorIconsRegular.eye,
-                  size: 15, color: hidden ? gc.teal : gc.textTertiary),
+              Icon(
+                hidden ? PhosphorIconsRegular.eyeSlash : PhosphorIconsRegular.eye,
+                size: 15,
+                color: hidden ? gc.teal : gc.textTertiary,
+              ),
               const SizedBox(width: 6),
               Flexible(
-                child: Text(t.photoCount(fit.shotCount),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary)),
+                child: Text(
+                  t.photoCount(fit.shotCount),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary),
+                ),
               ),
             ],
           ),
@@ -819,10 +915,7 @@ class ProgressScreen extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 0.78,
       child: Container(
-        decoration: BoxDecoration(
-          color: gc.bgRaised2,
-          borderRadius: BorderRadius.circular(12),
-        ),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         foregroundDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: gc.border),
@@ -845,12 +938,18 @@ class ProgressScreen extends StatelessWidget {
                       bottom: -28 * v,
                       child: ImageFiltered(
                         enabled: v > 0.01,
-                        imageFilter: ui.ImageFilter.blur(sigmaX: 14 * v, sigmaY: 14 * v, tileMode: TileMode.mirror),
+                        imageFilter: ui.ImageFilter.blur(
+                          sigmaX: 14 * v,
+                          sigmaY: 14 * v,
+                          tileMode: TileMode.mirror,
+                        ),
                         child: Transform.scale(
                           scale: 1 + 0.8 * v,
-                          child: FileThumb(path,
-                              errorBuilder: (_, _, _) =>
-                                  Icon(PhosphorIconsRegular.imageSquare, size: 16, color: gc.textTertiary)),
+                          child: FileThumb(
+                            path,
+                            errorBuilder: (_, _, _) =>
+                                Icon(PhosphorIconsRegular.imageSquare, size: 16, color: gc.textTertiary),
+                          ),
                         ),
                       ),
                     ),
@@ -882,8 +981,15 @@ class ProgressScreen extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(t.measures.toUpperCase(),
-                      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  child: Text(
+                    t.measures.toUpperCase(),
+                    style: AppTheme.f(
+                      10.5,
+                      weight: FontWeight.w700,
+                      color: gc.textTertiary,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
                 ),
                 Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
               ],
@@ -895,9 +1001,7 @@ class ProgressScreen extends StatelessWidget {
               Wrap(
                 spacing: 10,
                 runSpacing: 10,
-                children: [
-                  for (final key in tracked.take(6)) _measureChip(gc, key),
-                ],
+                children: [for (final key in tracked.take(6)) _measureChip(gc, key)],
               ),
           ],
         ),
@@ -909,20 +1013,23 @@ class ProgressScreen extends StatelessWidget {
     final latest = fit.latestMeasure(key)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      decoration: BoxDecoration(
-        color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(fit.measureTitle(key),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.s(10.5, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(
+            fit.measureTitle(key),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTheme.s(10.5, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
           const SizedBox(height: 3),
-          Text(fit.isPressure(key) ? '${fit.measureHeadline(latest)} ${fit.measureUnit(key)}' : fit.measureLabel(key, latest.value),
-              style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+          Text(
+            fit.isPressure(key)
+                ? '${fit.measureHeadline(latest)} ${fit.measureUnit(key)}'
+                : fit.measureLabel(key, latest.value),
+            style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text),
+          ),
         ],
       ),
     );
@@ -944,11 +1051,11 @@ void showLogBodyweightSheet(BuildContext context) {
 }
 
 void showBodyweightSheet(BuildContext context) => showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _BodyweightSheet(),
-    );
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => const _BodyweightSheet(),
+);
 
 class _BodyweightSheet extends StatefulWidget {
   const _BodyweightSheet();
@@ -972,9 +1079,19 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
     fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
   }
 
-  String _signed(double kg) => '${kg > 0 ? '+' : kg < 0 ? '−' : ''}${fit.weightLabel(kg.abs())}';
+  String _signed(double kg) =>
+      '${kg > 0
+          ? '+'
+          : kg < 0
+          ? '−'
+          : ''}${fit.weightLabel(kg.abs())}';
 
-  String _pct(double v) => '${v > 0 ? '+' : v < 0 ? '−' : ''}${decimalText(v.abs().toStringAsFixed(2))} %';
+  String _pct(double v) =>
+      '${v > 0
+          ? '+'
+          : v < 0
+          ? '−'
+          : ''}${decimalText(v.abs().toStringAsFixed(2))} %';
 
   Future<void> _pickAim() async {
     final gc = context.gc;
@@ -984,27 +1101,33 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       builder: (sheet) => Container(
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SheetHandle(),
-          const SizedBox(height: 16),
-          SheetTitle(t.paceAimTitle, subtitle: t.paceAimHint),
-          const SizedBox(height: 14),
-          OptionGroup([
-            for (final (aim, label, detail) in [
-              ('lose', t.paceLose, t.paceLoseRange),
-              ('hold', t.paceHold, t.paceHoldRange),
-              ('gain', t.paceGain, t.paceGainRange),
-              ('', t.paceAuto, t.paceAutoHint),
-            ])
-              OptionItem(label,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            SheetTitle(t.paceAimTitle, subtitle: t.paceAimHint),
+            const SizedBox(height: 14),
+            OptionGroup([
+              for (final (aim, label, detail) in [
+                ('lose', t.paceLose, t.paceLoseRange),
+                ('hold', t.paceHold, t.paceHoldRange),
+                ('gain', t.paceGain, t.paceGainRange),
+                ('', t.paceAuto, t.paceAutoHint),
+              ])
+                OptionItem(
+                  label,
                   detail: detail,
                   selected: fit.weightAim == aim,
                   onTap: () {
                     fit.setWeightAim(aim);
                     Navigator.pop(sheet);
-                  }),
-          ]),
-        ]),
+                  },
+                ),
+            ]),
+          ],
+        ),
       ),
     );
   }
@@ -1030,95 +1153,119 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       child: SoftCard(
         radius: 22,
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${_signed(pace.kgPerWeek)}/${t.weekShort}',
-                style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text)),
-            const SizedBox(width: 8),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 3),
-              child: Text(_pct(pace.pctPerWeek),
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
-            ),
-            const Spacer(),
-            Icon(PhosphorIconsRegular.slidersHorizontal, size: 16, color: gc.textTertiary),
-          ]),
-          const SizedBox(height: 14),
-          LayoutBuilder(builder: (context, box) {
-            final w = box.maxWidth;
-            return SizedBox(
-              height: 16,
-              child: Stack(clipBehavior: Clip.none, children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 5,
-                  height: 6,
-                  child: DecoratedBox(
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(3))),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '${_signed(pace.kgPerWeek)}/${t.weekShort}',
+                  style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text),
                 ),
-                if (band != null)
-                  Positioned(
-                    left: w * at(band.$1),
-                    width: w * (at(band.$2) - at(band.$1)),
-                    top: 5,
-                    height: 6,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                          color: gc.lavender.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(3)),
-                    ),
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Text(
+                    _pct(pace.pctPerWeek),
+                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary),
                   ),
-                Positioned(
-                  left: w / 2 - 0.75,
-                  top: 2,
-                  width: 1.5,
-                  height: 12,
-                  child: ColoredBox(color: gc.textTertiary.withValues(alpha: 0.5)),
                 ),
-                TweenAnimationBuilder<double>(
-                  tween: Tween(end: at(pace.pctPerWeek)),
-                  duration: const Duration(milliseconds: 520),
-                  curve: Curves.easeOutCubic,
-                  builder: (_, v, _) => Positioned(
-                    left: (w * v - 8).clamp(0.0, w - 16),
-                    top: 0,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: gc.bgRaised, width: 3),
+                const Spacer(),
+                Icon(PhosphorIconsRegular.slidersHorizontal, size: 16, color: gc.textTertiary),
+              ],
+            ),
+            const SizedBox(height: 14),
+            LayoutBuilder(
+              builder: (context, box) {
+                final w = box.maxWidth;
+                return SizedBox(
+                  height: 16,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 5,
+                        height: 6,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: gc.bgRaised2,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                        ),
                       ),
-                    ),
+                      if (band != null)
+                        Positioned(
+                          left: w * at(band.$1),
+                          width: w * (at(band.$2) - at(band.$1)),
+                          top: 5,
+                          height: 6,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: gc.lavender.withValues(alpha: 0.45),
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                        ),
+                      Positioned(
+                        left: w / 2 - 0.75,
+                        top: 2,
+                        width: 1.5,
+                        height: 12,
+                        child: ColoredBox(color: gc.textTertiary.withValues(alpha: 0.5)),
+                      ),
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(end: at(pace.pctPerWeek)),
+                        duration: const Duration(milliseconds: 520),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, v, _) => Positioned(
+                          left: (w * v - 8).clamp(0.0, w - 16),
+                          top: 0,
+                          child: Container(
+                            width: 16,
+                            height: 16,
+                            decoration: BoxDecoration(
+                              color: color,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: gc.bgRaised, width: 3),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    text,
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
                   ),
                 ),
-              ]),
-            );
-          }),
-          const SizedBox(height: 12),
-          Row(children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(text, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-            ),
-            Text(
-                switch (aim) {
+                Text(switch (aim) {
                   'lose' => t.paceLose,
                   'gain' => t.paceGain,
                   'hold' => t.paceHold,
                   _ => '',
-                },
-                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
-          ]),
-          const SizedBox(height: 4),
-          Text(t.paceBasis, style: AppTheme.s(11.5, color: gc.textTertiary)),
-        ]),
+                }, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(t.paceBasis, style: AppTheme.s(11.5, color: gc.textTertiary)),
+          ],
+        ),
       ),
     );
   }
@@ -1136,10 +1283,12 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
   }
 
   Widget _kicker(GymColors gc, String text) => Padding(
-        padding: const EdgeInsets.only(left: 4, top: 22, bottom: 10),
-        child: Text(text.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-      );
+    padding: const EdgeInsets.only(left: 4, top: 22, bottom: 10),
+    child: Text(
+      text.toUpperCase(),
+      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -1172,17 +1321,24 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 SheetTitle(t.bodyweightLabel, subtitle: latest == null ? null : t.shortDateYear(latest.date)),
                 const SizedBox(height: 14),
                 Center(
-                  child: Ltr(child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      RollingText(kg > 0 ? decimalText(fit.weightValue(kg)) : '—',
-                          style: AppTheme.f(46, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-                      const SizedBox(width: 6),
-                      Text(fit.units, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary)),
-                    ],
-                  )),
+                  child: Ltr(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        RollingText(
+                          kg > 0 ? decimalText(fit.weightValue(kg)) : '—',
+                          style: AppTheme.f(46, weight: FontWeight.w800, color: gc.text, height: 1.1),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          fit.units,
+                          style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 if (trendShown.length >= 2) ...[
                   const SizedBox(height: 4),
@@ -1216,8 +1372,11 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 else
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 18),
-                    child: Text(t.trackWeight,
-                        textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary)),
+                    child: Text(
+                      t.trackWeight,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.s(13, color: gc.textSecondary),
+                    ),
                   ),
                 const SizedBox(height: 16),
                 ToolGroup([
@@ -1226,12 +1385,17 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     control: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: _editGoal,
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Text(goal > 0 ? fit.weightLabel(goal) : '—',
-                            style: AppTheme.f(14, weight: FontWeight.w800, color: gc.teal)),
-                        const SizedBox(width: 6),
-                        Icon(PhosphorIconsBold.pencilSimple, size: 13, color: gc.teal),
-                      ]),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            goal > 0 ? fit.weightLabel(goal) : '—',
+                            style: AppTheme.f(14, weight: FontWeight.w800, color: gc.teal),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsBold.pencilSimple, size: 13, color: gc.teal),
+                        ],
+                      ),
                     ),
                   ),
                 ]),
@@ -1241,16 +1405,17 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     diff.abs() < 0.05
                         ? t.weightGoalReached
                         : diff < 0
-                            ? t.weightToLose(fit.weightLabel(-diff))
-                            : t.weightToGain(fit.weightLabel(diff)),
+                        ? t.weightToLose(fit.weightLabel(-diff))
+                        : t.weightToGain(fit.weightLabel(diff)),
                     textAlign: TextAlign.center,
-                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: diff.abs() < 0.05 ? gc.lavender : gc.textSecondary),
+                    style: AppTheme.f(
+                      12.5,
+                      weight: FontWeight.w700,
+                      color: diff.abs() < 0.05 ? gc.lavender : gc.textSecondary,
+                    ),
                   ),
                 ],
-                if (fit.weightPace != null) ...[
-                  _kicker(gc, t.paceTitle),
-                  _paceCard(gc),
-                ],
+                if (fit.weightPace != null) ...[_kicker(gc, t.paceTitle), _paceCard(gc)],
                 if (recentWeeks.length >= 2) ...[
                   _kicker(gc, t.weeklyAvgTitle),
                   SoftCard(
@@ -1270,30 +1435,42 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   SoftCard(
                     radius: 22,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    child: Column(children: [
-                      for (var i = recentWeeks.length - 1; i >= 0; i--)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Row(children: [
-                            Expanded(
-                              child: Text(t.weekOfDate(t.shortDate(recentWeeks[i].$1)),
-                                  style: AppTheme.s(12.5, color: gc.textSecondary)),
+                    child: Column(
+                      children: [
+                        for (var i = recentWeeks.length - 1; i >= 0; i--)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    t.weekOfDate(t.shortDate(recentWeeks[i].$1)),
+                                    style: AppTheme.s(12.5, color: gc.textSecondary),
+                                  ),
+                                ),
+                                Text(
+                                  fit.weightLabel(recentWeeks[i].$2),
+                                  style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text),
+                                ),
+                                SizedBox(
+                                  width: 74,
+                                  child: i == 0
+                                      ? const SizedBox.shrink()
+                                      : Text(
+                                          _signed(recentWeeks[i].$2 - recentWeeks[i - 1].$2),
+                                          textAlign: TextAlign.right,
+                                          style: AppTheme.f(
+                                            12,
+                                            weight: FontWeight.w700,
+                                            color: gc.textTertiary,
+                                          ),
+                                        ),
+                                ),
+                              ],
                             ),
-                            Text(fit.weightLabel(recentWeeks[i].$2),
-                                style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
-                            SizedBox(
-                              width: 74,
-                              child: i == 0
-                                  ? const SizedBox.shrink()
-                                  : Text(
-                                      _signed(recentWeeks[i].$2 - recentWeeks[i - 1].$2),
-                                      textAlign: TextAlign.right,
-                                      style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary),
-                                    ),
-                            ),
-                          ]),
-                        ),
-                    ]),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
                 if (all.isNotEmpty) ...[
@@ -1301,45 +1478,60 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   SoftCard(
                     radius: 22,
                     padding: const EdgeInsets.only(left: 16),
-                    child: Column(children: [
-                      for (final e in all.reversed.take(30))
-                        Row(children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(t.shortDateYear(e.date), style: AppTheme.s(12.5, color: gc.textSecondary)),
-                                if (e.note.isNotEmpty)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 2, bottom: 6, right: 8),
-                                    child: Text(e.note,
-                                        maxLines: 3,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          Text(fit.weightLabel(e.kg), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-                          Semantics(
-                            button: true,
-                            label: '${t.delete} ${fit.weightLabel(e.kg)}',
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => fit.deleteBodyweight(e),
-                              child: SizedBox(
-                                width: 46,
-                                height: 42,
-                                child: Icon(PhosphorIconsRegular.trash, size: 14, color: gc.textTertiary),
+                    child: Column(
+                      children: [
+                        for (final e in all.reversed.take(30))
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      t.shortDateYear(e.date),
+                                      style: AppTheme.s(12.5, color: gc.textSecondary),
+                                    ),
+                                    if (e.note.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 2, bottom: 6, right: 8),
+                                        child: Text(
+                                          e.note,
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTheme.f(
+                                            12,
+                                            weight: FontWeight.w500,
+                                            color: gc.textTertiary,
+                                            height: 1.3,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
-                            ),
+                              Text(
+                                fit.weightLabel(e.kg),
+                                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text),
+                              ),
+                              Semantics(
+                                button: true,
+                                label: '${t.delete} ${fit.weightLabel(e.kg)}',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () => fit.deleteBodyweight(e),
+                                  child: SizedBox(
+                                    width: 46,
+                                    height: 42,
+                                    child: Icon(PhosphorIconsRegular.trash, size: 14, color: gc.textTertiary),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ]),
-                    ]),
+                      ],
+                    ),
                   ),
                 ],
-                const SizedBox(height: 18),
-                PrimaryButton(label: sentenceCase(t.logBodyweight), onTap: () => showLogBodyweightSheet(context)),
               ],
             ),
           ),
@@ -1362,9 +1554,9 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
   bool _list = false;
 
   void _setDays(int d) => setState(() {
-        _days = d;
-        _focus = null;
-      });
+    _days = d;
+    _focus = null;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1391,24 +1583,26 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             onTap: (id) => setState(() => _focus = focus == id ? null : id),
           ),
           const SizedBox(height: 16),
-          Row(children: [
-            Text(t.heatLow, style: AppTheme.s(11, color: gc.textTertiary)),
-            const SizedBox(width: 8),
-            for (int i = 0; i <= heatLevels; i++) ...[
-              if (i > 0) const SizedBox(width: 3),
-              Expanded(
-                child: Container(
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: heatLevelColor(gc, i),
-                    borderRadius: BorderRadius.circular(2),
+          Row(
+            children: [
+              Text(t.heatLow, style: AppTheme.s(11, color: gc.textTertiary)),
+              const SizedBox(width: 8),
+              for (int i = 0; i <= heatLevels; i++) ...[
+                if (i > 0) const SizedBox(width: 3),
+                Expanded(
+                  child: Container(
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: heatLevelColor(gc, i),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
+              ],
+              const SizedBox(width: 8),
+              Text(t.heatHigh, style: AppTheme.s(11, color: gc.textTertiary)),
             ],
-            const SizedBox(width: 8),
-            Text(t.heatHigh, style: AppTheme.s(11, color: gc.textTertiary)),
-          ]),
+          ),
           const SizedBox(height: 14),
           Container(
             constraints: const BoxConstraints(minHeight: 36),
@@ -1419,8 +1613,8 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                     sets.isEmpty
                         ? t.muscleMapEmpty
                         : behind.isEmpty
-                            ? t.muscleMapHint
-                            : t.muscleMapBehind(behind.map(t.muscle).join(' · ')),
+                        ? t.muscleMapHint
+                        : t.muscleMapBehind(behind.map(t.muscle).join(' · ')),
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
@@ -1443,26 +1637,36 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         onTap: () => setState(() => _list = !_list),
         child: SizedBox(
           height: 50,
-          child: Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(t.muscleSetsList,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
-                if (goals.isNotEmpty)
-                  Text(t.muscleGoalsMet(met, goals.length),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      t.muscleSetsList,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-              ]),
-            ),
-            AnimatedRotation(
-              turns: _list ? 0.5 : 0,
-              duration: const Duration(milliseconds: 200),
-              child: Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textTertiary),
-            ),
-          ]),
+                      style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
+                    ),
+                    if (goals.isNotEmpty)
+                      Text(
+                        t.muscleGoalsMet(met, goals.length),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+                      ),
+                  ],
+                ),
+              ),
+              AnimatedRotation(
+                turns: _list ? 0.5 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textTertiary),
+              ),
+            ],
+          ),
         ),
       ),
       AnimatedSize(
@@ -1471,112 +1675,144 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         alignment: Alignment.topCenter,
         child: !_list
             ? const SizedBox(width: double.infinity)
-            : Column(children: [
-                for (final (:id, :sets, :target) in rows)
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => setState(() => _focus = _focus == id ? null : id),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: Row(children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(color: heatColor(gc, heat[id] ?? 0), shape: BoxShape.circle),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(t.muscle(id),
-                              style: AppTheme.f(14,
-                                  weight: _focus == id ? FontWeight.w800 : FontWeight.w600, color: gc.text)),
-                        ),
-                        SizedBox(
-                          width: 56,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(100),
-                            child: LinearProgressIndicator(
-                              value: target <= 0 ? 0 : (sets / target).clamp(0.0, 1.0),
-                              minHeight: 5,
-                              color: heatColor(gc, heat[id] ?? 0),
-                              backgroundColor: gc.bgRaised2,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 66,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: Ltr(
-                              child: Text.rich(
-                                TextSpan(children: [
-                                  TextSpan(
-                                      text: n(sets),
-                                      style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
-                                  if (target > 0)
-                                    TextSpan(
-                                        text: ' / ${n(target)}',
-                                        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
-                                ]),
+            : Column(
+                children: [
+                  for (final (:id, :sets, :target) in rows)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => setState(() => _focus = _focus == id ? null : id),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 7),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 10,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: heatColor(gc, heat[id] ?? 0),
+                                shape: BoxShape.circle,
                               ),
                             ),
-                          ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                t.muscle(id),
+                                style: AppTheme.f(
+                                  14,
+                                  weight: _focus == id ? FontWeight.w800 : FontWeight.w600,
+                                  color: gc.text,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 56,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(100),
+                                child: LinearProgressIndicator(
+                                  value: target <= 0 ? 0 : (sets / target).clamp(0.0, 1.0),
+                                  minHeight: 5,
+                                  color: heatColor(gc, heat[id] ?? 0),
+                                  backgroundColor: gc.bgRaised2,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 66,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Ltr(
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: n(sets),
+                                          style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text),
+                                        ),
+                                        if (target > 0)
+                                          TextSpan(
+                                            text: ' / ${n(target)}',
+                                            style: AppTheme.f(
+                                              12,
+                                              weight: FontWeight.w600,
+                                              color: gc.textTertiary,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ]),
+                      ),
                     ),
-                  ),
-              ]),
+                ],
+              ),
       ),
     ];
   }
 
   Widget _header(GymColors gc) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
         children: [
-          Row(children: [
-            Expanded(
-              child: Text(t.muscleMap,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          Expanded(
+            child: Text(
+              t.muscleMap,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
             ),
-            Pressable(
-              scale: 0.94,
-              onTap: () => _days == 0 ? showMuscleRecoverySheet(context) : showMuscleGoalsSheet(context),
-              child: Container(
-                height: 30,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(15)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(_days == 0 ? PhosphorIconsRegular.slidersHorizontal : PhosphorIconsRegular.target,
-                      size: 14, color: gc.text),
+          ),
+          Pressable(
+            scale: 0.94,
+            onTap: () => _days == 0 ? showMuscleRecoverySheet(context) : showMuscleGoalsSheet(context),
+            child: Container(
+              height: 30,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(15)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    _days == 0 ? PhosphorIconsRegular.slidersHorizontal : PhosphorIconsRegular.target,
+                    size: 14,
+                    color: gc.text,
+                  ),
                   const SizedBox(width: 5),
-                  Text(_days == 0 ? t.recoveryAdjust : t.muscleGoalsEdit,
-                      style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
-                ]),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: SegToggle(
-                [
-                  SegOption(t.weekTab, _days == 7, () => _setDays(7)),
-                  SegOption(t.days30, _days == 30, () => _setDays(30)),
-                  SegOption(t.recoveryTab, _days == 0, () => _setDays(0)),
-                  SegOption(t.untrainedTab, _days < 0, () => _setDays(-1)),
+                  Text(
+                    _days == 0 ? t.recoveryAdjust : t.muscleGoalsEdit,
+                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+                  ),
                 ],
-                hPad: 10,
-                vPad: 5,
-                fontSize: 11,
               ),
             ),
           ),
         ],
-      );
+      ),
+      const SizedBox(height: 10),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SegToggle(
+            [
+              SegOption(t.weekTab, _days == 7, () => _setDays(7)),
+              SegOption(t.days30, _days == 30, () => _setDays(30)),
+              SegOption(t.recoveryTab, _days == 0, () => _setDays(0)),
+              SegOption(t.untrainedTab, _days < 0, () => _setDays(-1)),
+            ],
+            hPad: 10,
+            vPad: 5,
+            fontSize: 11,
+          ),
+        ),
+      ),
+    ],
+  );
 
   Widget _untrainedCard(GymColors gc) {
     final days = fit.daysSinceTrained();
@@ -1597,49 +1833,61 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             onTap: (id) => setState(() => _focus = focus == id ? null : id),
           ),
           const SizedBox(height: 16),
-          Row(children: [
-            Text(t.untrainedRecent, style: AppTheme.s(11, color: gc.textTertiary)),
-            const SizedBox(width: 8),
-            for (final (i, d) in const [1, 5, 9, 15].indexed) ...[
-              if (i > 0) const SizedBox(width: 3),
-              Expanded(
-                child: Container(
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: untrainedColor(gc, d),
-                    borderRadius: BorderRadius.circular(2),
+          Row(
+            children: [
+              Text(t.untrainedRecent, style: AppTheme.s(11, color: gc.textTertiary)),
+              const SizedBox(width: 8),
+              for (final (i, d) in const [1, 5, 9, 15].indexed) ...[
+                if (i > 0) const SizedBox(width: 3),
+                Expanded(
+                  child: Container(
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: untrainedColor(gc, d),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
+              ],
+              const SizedBox(width: 8),
+              Text(t.untrainedLong, style: AppTheme.s(11, color: gc.textTertiary)),
             ],
-            const SizedBox(width: 8),
-            Text(t.untrainedLong, style: AppTheme.s(11, color: gc.textTertiary)),
-          ]),
+          ),
           const SizedBox(height: 14),
           Container(
             constraints: const BoxConstraints(minHeight: 36),
             alignment: Alignment.centerLeft,
             child: focus != null
-                ? Row(children: [
-                    Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(color: untrainedColor(gc, days[focus]), shape: BoxShape.circle),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(t.muscle(focus), style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
-                          style: AppTheme.s(13, color: gc.textSecondary)),
-                    ),
-                  ])
+                ? Row(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: untrainedColor(gc, days[focus]),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        t.muscle(focus),
+                        style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
+                          style: AppTheme.s(13, color: gc.textSecondary),
+                        ),
+                      ),
+                    ],
+                  )
                 : Text(
                     empty
                         ? t.muscleMapEmpty
                         : waiting.isEmpty
-                            ? t.untrainedAllRecent
-                            : t.untrainedWaiting(waiting.map(t.muscle).join(' · ')),
+                        ? t.untrainedAllRecent
+                        : t.untrainedWaiting(waiting.map(t.muscle).join(' · ')),
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
@@ -1661,39 +1909,53 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         children: [
           _header(gc),
           const SizedBox(height: 14),
-          Row(children: [
-            SizedBox(
-              width: 46,
-              height: 46,
-              child: Stack(alignment: Alignment.center, children: [
-                SizedBox.expand(
-                  child: CircularProgressIndicator(
-                    value: overall / 100,
-                    strokeWidth: 4.5,
-                    strokeCap: StrokeCap.round,
-                    backgroundColor: gc.bgRaised2,
-                    color: recoveryColor(gc, overall / 100),
-                  ),
+          Row(
+            children: [
+              SizedBox(
+                width: 46,
+                height: 46,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox.expand(
+                      child: CircularProgressIndicator(
+                        value: overall / 100,
+                        strokeWidth: 4.5,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: gc.bgRaised2,
+                        color: recoveryColor(gc, overall / 100),
+                      ),
+                    ),
+                    Text(
+                      '$overall',
+                      style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text),
+                    ),
+                  ],
                 ),
-                Text('$overall', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-              ]),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.recoveryOverall(overall),
-                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                  const SizedBox(height: 2),
-                  Text(tired.isEmpty ? t.recoveryAllFresh : t.recoveryStill(tired.take(3).map(t.muscle).join(' · ')),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.recoveryOverall(overall),
+                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      tired.isEmpty
+                          ? t.recoveryAllFresh
+                          : t.recoveryStill(tired.take(3).map(t.muscle).join(' · ')),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.s(12, color: gc.textSecondary)),
-                ],
+                      style: AppTheme.s(12, color: gc.textSecondary),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
           const SizedBox(height: 16),
           BodyRecoveryMap(
             recovery: recovery,
@@ -1701,24 +1963,26 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             onTap: (id) => setState(() => _focus = focus == id ? null : id),
           ),
           const SizedBox(height: 16),
-          Row(children: [
-            Text(t.recoveryTired, style: AppTheme.s(11, color: gc.textTertiary)),
-            const SizedBox(width: 8),
-            for (var i = 0; i <= 4; i++) ...[
-              if (i > 0) const SizedBox(width: 3),
-              Expanded(
-                child: Container(
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: recoveryColor(gc, i / 4),
-                    borderRadius: BorderRadius.circular(2),
+          Row(
+            children: [
+              Text(t.recoveryTired, style: AppTheme.s(11, color: gc.textTertiary)),
+              const SizedBox(width: 8),
+              for (var i = 0; i <= 4; i++) ...[
+                if (i > 0) const SizedBox(width: 3),
+                Expanded(
+                  child: Container(
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: recoveryColor(gc, i / 4),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
+              ],
+              const SizedBox(width: 8),
+              Text(t.recoveryFresh, style: AppTheme.s(11, color: gc.textTertiary)),
             ],
-            const SizedBox(width: 8),
-            Text(t.recoveryFresh, style: AppTheme.s(11, color: gc.textTertiary)),
-          ]),
+          ),
           const SizedBox(height: 14),
           AnimatedSize(
             duration: const Duration(milliseconds: 260),
@@ -1743,87 +2007,119 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final (label, color) = value < 0.5
         ? (t.recoveryTired, gc.danger)
         : value < 0.8
-            ? (t.recoveryStateMid, gc.warn)
-            : (t.recoveryStateReady, gc.lavender);
+        ? (t.recoveryStateMid, gc.warn)
+        : (t.recoveryStateReady, gc.lavender);
     String when(int h) => h < 48 ? '$h h' : '${(h / 24).round()} ${t.unitDays}';
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        Text(t.muscle(id), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(100)),
-          child: Text(label, style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Text(
+              t.muscle(id),
+              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Text(
+                label,
+                style: AppTheme.f(11, weight: FontWeight.w700, color: color),
+              ),
+            ),
+            const Spacer(),
+            Text(
+              '${(value * 100).round()}%',
+              style: AppTheme.d(20, weight: FontWeight.w800, color: gc.text),
+            ),
+          ],
         ),
-        const Spacer(),
-        Text('${(value * 100).round()}%', style: AppTheme.d(20, weight: FontWeight.w800, color: gc.text)),
-      ]),
-      const SizedBox(height: 10),
-      LayoutBuilder(builder: (context, box) {
-        final w = box.maxWidth;
-        Widget zone(double from, double to, Color c) => Positioned(
+        const SizedBox(height: 10),
+        LayoutBuilder(
+          builder: (context, box) {
+            final w = box.maxWidth;
+            Widget zone(double from, double to, Color c) => Positioned(
               left: w * from + (from > 0 ? 2 : 0),
               width: w * (to - from) - (from > 0 ? 2 : 0),
               top: 3,
               height: 8,
               child: DecoratedBox(
-                decoration: BoxDecoration(color: c.withValues(alpha: 0.28), borderRadius: BorderRadius.circular(4)),
-              ),
-            );
-        return SizedBox(
-          height: 14,
-          child: Stack(clipBehavior: Clip.none, children: [
-            zone(0, 0.5, gc.danger),
-            zone(0.5, 0.8, gc.warn),
-            zone(0.8, 1, gc.lavender),
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: value.clamp(0.0, 1.0)),
-              duration: const Duration(milliseconds: 420),
-              curve: Curves.easeOutCubic,
-              builder: (_, v, _) => Positioned(
-                left: (w * v - 7).clamp(0.0, w - 14),
-                top: 0,
-                child: Container(
-                  width: 14,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: recoveryColor(gc, v),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: gc.bgRaised, width: 2.5),
-                  ),
+                decoration: BoxDecoration(
+                  color: c.withValues(alpha: 0.28),
+                  borderRadius: BorderRadius.circular(4),
                 ),
               ),
-            ),
-          ]),
-        );
-      }),
-      const SizedBox(height: 10),
-      Text(
-        [
-          if (toMid != null) t.recoveringIn(when(toMid)),
-          if (toReady != null) t.readyIn(when(toReady)),
-          if (toReady == null) t.recoveryReadyNow,
-        ].join(' · '),
-        style: AppTheme.s(12.5, color: gc.textSecondary),
-      ),
-    ]);
+            );
+            return SizedBox(
+              height: 14,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  zone(0, 0.5, gc.danger),
+                  zone(0.5, 0.8, gc.warn),
+                  zone(0.8, 1, gc.lavender),
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: value.clamp(0.0, 1.0)),
+                    duration: const Duration(milliseconds: 420),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, v, _) => Positioned(
+                      left: (w * v - 7).clamp(0.0, w - 14),
+                      top: 0,
+                      child: Container(
+                        width: 14,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          color: recoveryColor(gc, v),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: gc.bgRaised, width: 2.5),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 10),
+        Text(
+          [
+            if (toMid != null) t.recoveringIn(when(toMid)),
+            if (toReady != null) t.readyIn(when(toReady)),
+            if (toReady == null) t.recoveryReadyNow,
+          ].join(' · '),
+          style: AppTheme.s(12.5, color: gc.textSecondary),
+        ),
+      ],
+    );
   }
 
   Widget _readout(GymColors gc, String id, double sets, double heat) {
-    return Row(children: [
-      Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: heatColor(gc, heat), shape: BoxShape.circle),
-      ),
-      const SizedBox(width: 8),
-      Text(t.muscle(id), style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Text('${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
-            style: AppTheme.s(13, color: gc.textSecondary)),
-      ),
-    ]);
+    return Row(
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: heatColor(gc, heat), shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          t.muscle(id),
+          style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            '${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
+            style: AppTheme.s(13, color: gc.textSecondary),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -1841,8 +2137,10 @@ class _StrengthCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.strength1rm,
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          Text(
+            t.strength1rm,
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+          ),
           const SizedBox(height: 14),
           if (id == null)
             Text(t.strengthEmpty, style: AppTheme.s(13, color: gc.textSecondary))
@@ -1879,10 +2177,12 @@ class _StrengthCard extends StatelessWidget {
               _PrThumb(id: id, size: 40),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(t.catalogName(id, name),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                child: Text(
+                  t.catalogName(id, name),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                ),
               ),
               if (pickable) ...[
                 const SizedBox(width: 8),
@@ -1907,8 +2207,9 @@ class _StrengthCard extends StatelessWidget {
               style: AppTheme.d(34, weight: FontWeight.w800, color: gc.text),
               children: [
                 TextSpan(
-                    text: ' ${fit.units}',
-                    style: AppTheme.d(15, weight: FontWeight.w700, color: gc.textSecondary)),
+                  text: ' ${fit.units}',
+                  style: AppTheme.d(15, weight: FontWeight.w700, color: gc.textSecondary),
+                ),
               ],
             ),
           ),
@@ -1919,40 +2220,56 @@ class _StrengthCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                 decoration: BoxDecoration(
-                    color: up ? gc.lavenderSoft : gc.tealSoft, borderRadius: BorderRadius.circular(100)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(up ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown,
-                      size: 12, color: up ? gc.lavender : gc.teal),
-                  const SizedBox(width: 4),
-                  Text('${up ? '+' : ''}${fit.weightLabel(delta)}',
-                      style: AppTheme.s(11.5, weight: FontWeight.w700, color: up ? gc.lavender : gc.teal)),
-                ]),
+                  color: up ? gc.lavenderSoft : gc.tealSoft,
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      up ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown,
+                      size: 12,
+                      color: up ? gc.lavender : gc.teal,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${up ? '+' : ''}${fit.weightLabel(delta)}',
+                      style: AppTheme.s(11.5, weight: FontWeight.w700, color: up ? gc.lavender : gc.teal),
+                    ),
+                  ],
+                ),
               ),
             ),
         ],
       ),
-      if (fit.relativeStrength(id) case final rel?) ...[
-        const SizedBox(height: 10),
-        _relative(gc, rel),
-      ],
+      if (fit.relativeStrength(id) case final rel?) ...[const SizedBox(height: 10), _relative(gc, rel)],
       const SizedBox(height: 12),
       GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => openTrendScreen(context,
-            title: fit.exerciseById(id) == null ? '' : exerciseName(fit.exerciseById(id)!), series: exerciseTrendSeries(id)),
+        onTap: () => openTrendScreen(
+          context,
+          title: fit.exerciseById(id) == null ? '' : exerciseName(fit.exerciseById(id)!),
+          series: exerciseTrendSeries(id),
+        ),
         child: TrendChart(values: [for (final v in series) fit.toDisplayWeight(v)], height: 96, scale: fmt),
       ),
       const SizedBox(height: 8),
       Row(
         children: [
-          Text(t.shortDate(recent.first.date),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(
+            t.shortDate(recent.first.date),
+            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
           const Spacer(),
-          Text(t.sessionCount(series.length),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(
+            t.sessionCount(series.length),
+            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
           const Spacer(),
-          Text(t.shortDate(recent.last.date),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(
+            t.shortDate(recent.last.date),
+            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
         ],
       ),
     ];
@@ -1960,45 +2277,54 @@ class _StrengthCard extends StatelessWidget {
 
   Widget _relative(GymColors gc, ({double ratio, int level, double toNext}) rel) {
     return Semantics(
-      label: '${t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2)))} · ${t.dotsLevelName(rel.level)}',
+      label:
+          '${t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2)))} · ${t.dotsLevelName(rel.level)}',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(children: [
-            Expanded(
-              child: Text(t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2))),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2))),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-            ),
-            const SizedBox(width: 8),
-            Text(t.dotsLevelName(rel.level),
-                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.marigold)),
-          ]),
+                  style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                t.dotsLevelName(rel.level),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.marigold),
+              ),
+            ],
+          ),
           const SizedBox(height: 7),
-          Row(children: [
-            for (var i = 0; i < 5; i++) ...[
-              if (i > 0) const SizedBox(width: 3),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
-                  child: SizedBox(
-                    height: 4,
-                    child: ColoredBox(
-                      color: gc.bgRaised2,
-                      child: FractionallySizedBox(
-                        alignment: AlignmentDirectional.centerStart,
-                        widthFactor: i < rel.level ? 1 : (i == rel.level ? rel.toNext : 0),
-                        heightFactor: 1,
-                        child: ColoredBox(color: gc.marigold),
+          Row(
+            children: [
+              for (var i = 0; i < 5; i++) ...[
+                if (i > 0) const SizedBox(width: 3),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: SizedBox(
+                      height: 4,
+                      child: ColoredBox(
+                        color: gc.bgRaised2,
+                        child: FractionallySizedBox(
+                          alignment: AlignmentDirectional.centerStart,
+                          widthFactor: i < rel.level ? 1 : (i == rel.level ? rel.toNext : 0),
+                          heightFactor: 1,
+                          child: ColoredBox(color: gc.marigold),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ],
-          ]),
+          ),
         ],
       ),
     );
@@ -2024,22 +2350,19 @@ class _StrengthCard extends StatelessWidget {
               SheetTitle(sentenceCase(t.strength1rm)),
               const SizedBox(height: 14),
               Flexible(
-                child: OptionGroup(
-                  [
-                    for (final e in tracked)
-                      OptionItem(
-                        t.catalogName(e.id, e.name),
-                        leading: _PrThumb(id: e.id, size: 34),
-                        detail: t.sessionCount(e.sessions),
-                        selected: e.id == current,
-                        onTap: () {
-                          fit.setStrengthExercise(e.id);
-                          Navigator.of(sheet).pop();
-                        },
-                      ),
-                  ],
-                  scroll: true,
-                ),
+                child: OptionGroup([
+                  for (final e in tracked)
+                    OptionItem(
+                      t.catalogName(e.id, e.name),
+                      leading: _PrThumb(id: e.id, size: 34),
+                      detail: t.sessionCount(e.sessions),
+                      selected: e.id == current,
+                      onTap: () {
+                        fit.setStrengthExercise(e.id);
+                        Navigator.of(sheet).pop();
+                      },
+                    ),
+                ], scroll: true),
               ),
             ],
           ),
@@ -2064,7 +2387,10 @@ class _PrThumb extends StatelessWidget {
       height: size,
       child: ex == null
           ? Container(
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(size * 0.28)),
+              decoration: BoxDecoration(
+                color: gc.bgRaised2,
+                borderRadius: BorderRadius.circular(size * 0.28),
+              ),
               child: Icon(PhosphorIconsRegular.barbell, size: size * 0.45, color: gc.textTertiary),
             )
           : ExerciseMedia(ex: ex, height: size, radius: size * 0.28, bordered: false),
@@ -2100,7 +2426,10 @@ class _PrCardState extends State<_PrCard> {
     final q = foldText(_query.trim());
     final found = !_all || q.isEmpty
         ? prs
-        : [for (final pr in prs) if (foldText(t.catalogName(pr.id, pr.name)).contains(q)) pr];
+        : [
+            for (final pr in prs)
+              if (foldText(t.catalogName(pr.id, pr.name)).contains(q)) pr,
+          ];
     final rows = _all ? found : prs.take(_shown).toList();
     final hidden = prs.length - (_all ? prs.length : rows.length);
     return SoftCard(
@@ -2110,15 +2439,27 @@ class _PrCardState extends State<_PrCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Icon(PhosphorIconsFill.trophy, size: 14, color: gc.teal),
-            const SizedBox(width: 7),
-            Expanded(
-              child: Text(t.personalRecords,
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-            ),
-            Text('${prs.length}', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
-          ]),
+          Row(
+            children: [
+              Icon(PhosphorIconsFill.trophy, size: 14, color: gc.teal),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  t.personalRecords,
+                  style: AppTheme.f(
+                    10.5,
+                    weight: FontWeight.w700,
+                    color: gc.textTertiary,
+                    letterSpacing: 1.4,
+                  ),
+                ),
+              ),
+              Text(
+                '${prs.length}',
+                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           AnimatedSize(
             duration: const Duration(milliseconds: 280),
@@ -2154,17 +2495,22 @@ class _PrCardState extends State<_PrCard> {
                 }),
                 child: SizedBox(
                   height: 44,
-                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    if (!_all)
-                      Text('+$hidden',
-                          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
-                    const SizedBox(width: 6),
-                    AnimatedRotation(
-                      turns: _all ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 240),
-                      child: Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textSecondary),
-                    ),
-                  ]),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (!_all)
+                        Text(
+                          '+$hidden',
+                          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary),
+                        ),
+                      const SizedBox(width: 6),
+                      AnimatedRotation(
+                        turns: _all ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 240),
+                        child: Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textSecondary),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -2179,68 +2525,78 @@ class _PrCardState extends State<_PrCard> {
       onTap: () => showExerciseHistorySheet(context, pr.id),
       scale: 0.98,
       child: Container(
-      padding: const EdgeInsets.symmetric(vertical: 11),
-      decoration: BoxDecoration(
-        border: border ? Border(bottom: BorderSide(color: gc.border.withValues(alpha: 0.6))) : null,
-      ),
-      child: Row(
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              _PrThumb(id: pr.id),
-              if (medal != null)
-                Positioned(
-                  right: -4,
-                  top: -4,
-                  child: Container(
-                    width: 18,
-                    height: 18,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: medal,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: gc.bgRaised, width: 2),
-                    ),
-                    child: Text('${rank + 1}', style: AppTheme.f(9, weight: FontWeight.w800, color: gc.bgRaised)),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(width: 13),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: BoxDecoration(
+          border: border ? Border(bottom: BorderSide(color: gc.border.withValues(alpha: 0.6))) : null,
+        ),
+        child: Row(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
               children: [
-                Text(t.catalogName(pr.id, pr.name),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.s(14, weight: FontWeight.w600, color: gc.text, height: 1.25)),
-                const SizedBox(height: 3),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(fit.recordDetail(pr),
-                      maxLines: 1,
-                      style: AppTheme.s(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-                ),
+                _PrThumb(id: pr.id),
+                if (medal != null)
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      width: 18,
+                      height: 18,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: medal,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: gc.bgRaised, width: 2),
+                      ),
+                      child: Text(
+                        '${rank + 1}',
+                        style: AppTheme.f(9, weight: FontWeight.w800, color: gc.bgRaised),
+                      ),
+                    ),
+                  ),
               ],
             ),
-          ),
-          const SizedBox(width: 12),
-          Text(fit.recordLabel(pr), style: AppTheme.d(19, weight: FontWeight.w800, color: gc.text)),
-        ],
-      ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t.catalogName(pr.id, pr.name),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.s(14, weight: FontWeight.w600, color: gc.text, height: 1.25),
+                  ),
+                  const SizedBox(height: 3),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      fit.recordDetail(pr),
+                      maxLines: 1,
+                      style: AppTheme.s(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              fit.recordLabel(pr),
+              style: AppTheme.d(19, weight: FontWeight.w800, color: gc.text),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 void showDaySheet(BuildContext context, DateTime date) => showAppSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _DaySheet(date: date),
-    );
+  context: context,
+  backgroundColor: Colors.transparent,
+  builder: (_) => _DaySheet(date: date),
+);
 
 class _DaySheet extends StatelessWidget {
   const _DaySheet({required this.date});
@@ -2266,31 +2622,37 @@ class _DaySheet extends StatelessWidget {
           children: [
             const SheetHandle(),
             const SizedBox(height: 18),
-            Text(t.longDate(date),
-                style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
+            Text(
+              t.longDate(date),
+              style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text),
+            ),
             const SizedBox(height: 14),
             if (s == null)
               Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary))
             else ...[
-              Row(children: [
-                Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
-                const SizedBox(width: 10),
-                Expanded(child: _stat(gc, t.setsCaps, '${s.sets}')),
-                const SizedBox(width: 10),
-                Expanded(child: _stat(gc, t.volume, fit.volumeLabel(s.volume))),
-                if (s.durationSec > 0 || fit.sessionsOn(date).length == 1) ...[
+              Row(
+                children: [
+                  Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                   const SizedBox(width: 10),
-                  Expanded(
-                    child: _stat(
-                      gc,
-                      t.timeCaps,
-                      s.durationSec > 0 ? '${s.durationSec ~/ 60}m' : '–',
-                      hint: t.editDuration,
-                      onTap: fit.sessionsOn(date).length == 1 ? () => _editDuration(context, fit.sessionsOn(date).single) : null,
+                  Expanded(child: _stat(gc, t.setsCaps, '${s.sets}')),
+                  const SizedBox(width: 10),
+                  Expanded(child: _stat(gc, t.volume, fit.volumeLabel(s.volume))),
+                  if (s.durationSec > 0 || fit.sessionsOn(date).length == 1) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _stat(
+                        gc,
+                        t.timeCaps,
+                        s.durationSec > 0 ? '${s.durationSec ~/ 60}m' : '–',
+                        hint: t.editDuration,
+                        onTap: fit.sessionsOn(date).length == 1
+                            ? () => _editDuration(context, fit.sessionsOn(date).single)
+                            : null,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ]),
+              ),
               const SizedBox(height: 16),
               Text(t.dayTapHint, style: AppTheme.s(11.5, color: gc.textTertiary)),
               const SizedBox(height: 10),
@@ -2325,59 +2687,60 @@ class _DaySheet extends StatelessWidget {
   Widget _sessionHeader(BuildContext context, GymColors gc, LoggedSession s) {
     final title = fit.sessionTitle(s);
     Widget icon(String label, IconData glyph, VoidCallback onTap) => Semantics(
-          button: true,
-          label: label,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: SizedBox(width: 40, height: 40, child: Icon(glyph, size: 18, color: gc.textSecondary)),
-          ),
-        );
+      button: true,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(width: 40, height: 40, child: Icon(glyph, size: 18, color: gc.textSecondary)),
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(children: [
-          Expanded(
-            child: Semantics(
-              button: true,
-              label: t.sessionName,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _renameSession(context, s),
-                child: Row(children: [
-                  Flexible(
-                    child: Text(
-                      title ?? t.nameWorkout,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: title == null
-                          ? AppTheme.f(15, weight: FontWeight.w600, color: gc.textTertiary)
-                          : AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
-                    ),
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: t.sessionName,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _renameSession(context, s),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          title ?? t.nameWorkout,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: title == null
+                              ? AppTheme.f(15, weight: FontWeight.w600, color: gc.textTertiary)
+                              : AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Icon(PhosphorIconsRegular.pencilSimple, size: 13, color: gc.textTertiary),
+                    ],
                   ),
-                  const SizedBox(width: 6),
-                  Icon(PhosphorIconsRegular.pencilSimple, size: 13, color: gc.textTertiary),
-                ]),
+                ),
               ),
             ),
-          ),
-          if (fit.askCheckIn || s.sleep != null || s.energy != null) ...[
-            const SizedBox(width: 8),
-            _checkInPill(context, gc, s),
-            const SizedBox(width: 4),
+            if (fit.askCheckIn || s.sleep != null || s.energy != null) ...[
+              const SizedBox(width: 8),
+              _checkInPill(context, gc, s),
+              const SizedBox(width: 4),
+            ],
+            icon(t.moreOptions, PhosphorIconsRegular.dotsThree, () => _sessionMenu(context, s)),
+            icon(t.workoutFullView, PhosphorIconsRegular.arrowsOut, () {
+              Navigator.of(context).pop();
+              fit.openWorkout(s);
+            }),
           ],
-          icon(t.moreOptions, PhosphorIconsRegular.dotsThree, () => _sessionMenu(context, s)),
-          icon(t.workoutFullView, PhosphorIconsRegular.arrowsOut, () {
-            Navigator.of(context).pop();
-            fit.openWorkout(s);
-          }),
-        ]),
+        ),
         if (fit.sessionsOn(date).length > 1) _sessionMeta(gc, s) else const SizedBox(height: 8),
         if (fit.momentsOf(s).isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 2, bottom: 12),
-            child: SessionPhotos(s, framed: false),
-          ),
+          Padding(padding: const EdgeInsets.only(top: 2, bottom: 12), child: SessionPhotos(s, framed: false)),
       ],
     );
   }
@@ -2395,63 +2758,91 @@ class _DaySheet extends StatelessWidget {
       builder: (sheet) => Container(
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SheetHandle(),
-          const SizedBox(height: 16),
-          SheetTitle(fit.sessionTitle(s) ?? t.longDate(s.day)),
-          const SizedBox(height: 14),
-          OptionGroup([
-            if (!fit.isSessionActive)
-              OptionItem(t.continueWorkout,
-                  icon: PhosphorIconsRegular.play, onTap: () => go(sheet, () => _confirmResume(context, s))),
-            OptionItem(t.stickerOpen,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            SheetTitle(fit.sessionTitle(s) ?? t.longDate(s.day)),
+            const SizedBox(height: 14),
+            OptionGroup([
+              if (!fit.isSessionActive)
+                OptionItem(
+                  t.continueWorkout,
+                  icon: PhosphorIconsRegular.play,
+                  onTap: () => go(sheet, () => _confirmResume(context, s)),
+                ),
+              OptionItem(
+                t.stickerOpen,
                 icon: PhosphorIconsRegular.imageSquare,
-                onTap: () => go(sheet, () => showStickerEditor(context, s, prs: fit.recordsIn(s)))),
-            OptionItem(t.copyWorkout, icon: PhosphorIconsRegular.copy, onTap: () {
-              go(sheet, () {
-                Clipboard.setData(ClipboardData(text: fit.workoutText(s)));
-                showNotchToast(context, t.copiedDone, icon: PhosphorIconsRegular.copy, accent: gc.teal);
-              });
-            }),
-            OptionItem(t.editDuration,
-                icon: PhosphorIconsRegular.timer, onTap: () => go(sheet, () => _editDuration(context, s))),
-            OptionItem(t.deleteWorkout,
+                onTap: () => go(sheet, () => showStickerEditor(context, s, prs: fit.recordsIn(s))),
+              ),
+              OptionItem(
+                t.copyWorkout,
+                icon: PhosphorIconsRegular.copy,
+                onTap: () {
+                  go(sheet, () {
+                    Clipboard.setData(ClipboardData(text: fit.workoutText(s)));
+                    showNotchToast(context, t.copiedDone, icon: PhosphorIconsRegular.copy, accent: gc.teal);
+                  });
+                },
+              ),
+              OptionItem(
+                t.editDuration,
+                icon: PhosphorIconsRegular.timer,
+                onTap: () => go(sheet, () => _editDuration(context, s)),
+              ),
+              OptionItem(
+                t.deleteWorkout,
                 icon: PhosphorIconsRegular.trash,
                 danger: true,
-                onTap: () => go(sheet, () => _confirmDeleteWorkout(context, s))),
-          ]),
-        ]),
+                onTap: () => go(sheet, () => _confirmDeleteWorkout(context, s)),
+              ),
+            ]),
+          ],
+        ),
       ),
     );
   }
 
   void _showCheckIn(BuildContext context, LoggedSession s) => showAppSheet<void>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        builder: (sheetCtx) {
-          final gc = sheetCtx.gc;
-          return Container(
-            decoration: sheetDecoration(gc),
-            padding: sheetPad(sheetCtx),
-            child: AnimatedBuilder(
-              animation: fit,
-              builder: (_, _) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const SheetHandle(),
-                const SizedBox(height: 18),
-                CheckInCard(s, flat: true),
-                const SizedBox(height: 8),
-              ]),
-            ),
-          );
-        },
+    context: context,
+    backgroundColor: Colors.transparent,
+    builder: (sheetCtx) {
+      final gc = sheetCtx.gc;
+      return Container(
+        decoration: sheetDecoration(gc),
+        padding: sheetPad(sheetCtx),
+        child: AnimatedBuilder(
+          animation: fit,
+          builder: (_, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SheetHandle(),
+              const SizedBox(height: 18),
+              CheckInCard(s, flat: true),
+              const SizedBox(height: 8),
+            ],
+          ),
+        ),
       );
+    },
+  );
 
   Widget _checkInPill(BuildContext context, GymColors gc, LoggedSession s) {
-    Widget part(IconData icon, int? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 12, color: v == null ? gc.textTertiary : color),
-          const SizedBox(width: 4),
-          Text(v == null ? '–' : '$v', style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
-        ]);
+    Widget part(IconData icon, int? v, Color color) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 12, color: v == null ? gc.textTertiary : color),
+        const SizedBox(width: 4),
+        Text(
+          v == null ? '–' : '$v',
+          style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary),
+        ),
+      ],
+    );
     return Semantics(
       button: true,
       label: t.checkInTitle,
@@ -2461,11 +2852,14 @@ class _DaySheet extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            part(PhosphorIconsRegular.moon, s.sleep, gc.lavender),
-            const SizedBox(width: 8),
-            part(PhosphorIconsRegular.lightning, s.energy, gc.marigold),
-          ]),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              part(PhosphorIconsRegular.moon, s.sleep, gc.lavender),
+              const SizedBox(width: 8),
+              part(PhosphorIconsRegular.lightning, s.energy, gc.marigold),
+            ],
+          ),
         ),
       ),
     );
@@ -2485,10 +2879,12 @@ class _DaySheet extends StatelessWidget {
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Text(parts.join(' · '),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+      child: Text(
+        parts.join(' · '),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+      ),
     );
   }
 
@@ -2534,77 +2930,94 @@ class _DaySheet extends StatelessWidget {
     final detail = fit.setsSummary(e.sets);
     final kcal = fit.cardioKcal(s, e);
     final records = fit.recordSets;
-    final broke = [for (final st in e.workingSets) if (records.contains(st)) st];
+    final broke = [
+      for (final st in e.workingSets)
+        if (records.contains(st)) st,
+    ];
     return Semantics(
       button: true,
       label: '${t.editEntry} ${t.catalogName(e.id, e.name)}',
       child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => showEditLoggedSheet(context, s, e),
-      child: Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Container(
-              width: 5,
-              height: 5,
-              decoration: BoxDecoration(color: gc.teal, shape: BoxShape.circle),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(t.catalogName(e.id, e.name), style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
-                const SizedBox(height: 2),
-                Text(detail, style: AppTheme.s(11, color: gc.textSecondary)),
-                if (broke.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Row(children: [
-                    RecordBadge(label: sentenceCase(t.personalRecord), size: 16),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(broke.map(fit.loggedSetLabel).join(' · '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.s(11, weight: FontWeight.w700, color: gc.marigold)),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showEditLoggedSheet(context, s, e),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Container(
+                  width: 5,
+                  height: 5,
+                  decoration: BoxDecoration(color: gc.teal, shape: BoxShape.circle),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.catalogName(e.id, e.name),
+                      style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
                     ),
-                  ]),
-                ],
-                if (kcal != null) ...[
-                  const SizedBox(height: 2),
-                  Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
-                      style: AppTheme.s(11, weight: FontWeight.w600, color: gc.warn)),
-                ],
-                for (var i = 0; i < e.sets.length; i++)
-                  if (e.sets[i].note.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 1),
-                        child: Icon(PhosphorIconsFill.notePencil, size: 11, color: gc.textTertiary),
+                    const SizedBox(height: 2),
+                    Text(detail, style: AppTheme.s(11, color: gc.textSecondary)),
+                    if (broke.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          RecordBadge(label: sentenceCase(t.personalRecord), size: 16),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              broke.map(fit.loggedSetLabel).join(' · '),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.s(11, weight: FontWeight.w700, color: gc.marigold),
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 5),
-                      Expanded(
-                        child: Text(t.setNoteLine(i + 1, e.sets[i].note),
-                            style: AppTheme.s(11, color: gc.textSecondary, height: 1.3)),
+                    ],
+                    if (kcal != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
+                        style: AppTheme.s(11, weight: FontWeight.w600, color: gc.warn),
                       ),
-                    ]),
+                    ],
+                    for (var i = 0; i < e.sets.length; i++)
+                      if (e.sets[i].note.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1),
+                              child: Icon(PhosphorIconsFill.notePencil, size: 11, color: gc.textTertiary),
+                            ),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: Text(
+                                t.setNoteLine(i + 1, e.sets[i].note),
+                                style: AppTheme.s(11, color: gc.textSecondary, height: 1.3),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                   ],
-              ],
-            ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8, top: 2),
+                child: Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+              ),
+            ],
           ),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 8, top: 2),
-            child: Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
-          ),
-        ],
-      ),
-      ),
+        ),
       ),
     );
   }
@@ -2618,19 +3031,32 @@ class _DaySheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          fit1(Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(label,
-                maxLines: 1,
-                softWrap: false,
-                style: AppTheme.s(9, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
-            if (onTap != null) ...[
-              const SizedBox(width: 4),
-              Icon(PhosphorIconsRegular.pencilSimple, size: 10, color: gc.textSecondary),
-            ],
-          ])),
+          fit1(
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTheme.s(9, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1),
+                ),
+                if (onTap != null) ...[
+                  const SizedBox(width: 4),
+                  Icon(PhosphorIconsRegular.pencilSimple, size: 10, color: gc.textSecondary),
+                ],
+              ],
+            ),
+          ),
           const SizedBox(height: 4),
-          fit1(Text(value,
-              maxLines: 1, softWrap: false, style: AppTheme.d(17, weight: FontWeight.w700, color: gc.text))),
+          fit1(
+            Text(
+              value,
+              maxLines: 1,
+              softWrap: false,
+              style: AppTheme.d(17, weight: FontWeight.w700, color: gc.text),
+            ),
+          ),
         ],
       ),
     );
@@ -2660,33 +3086,55 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
     super.dispose();
   }
 
+  Future<void> _readScale() async {
+    final kg = await showBleScaleSheet(context);
+    if (!mounted || kg == null) return;
+    setState(() => _shown = (fit.toDisplayWeight(kg) * 10).round() / 10);
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Container(
-      padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        12,
+        20,
+        20 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.paddingOf(context).bottom,
+      ),
       decoration: sheetDecoration(gc),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SheetHandle(),
           const SizedBox(height: 18),
-          Text(t.logBodyweight,
-              style: AppTheme.d(14, weight: FontWeight.w600, color: gc.text, letterSpacing: 2)),
+          Text(
+            t.logBodyweight,
+            style: AppTheme.d(14, weight: FontWeight.w600, color: gc.text, letterSpacing: 2),
+          ),
           const SizedBox(height: 4),
           Text(t.trackWeight, style: AppTheme.s(13, color: gc.textSecondary)),
           const SizedBox(height: 18),
-          Ltr(child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              RollingText(decimalText(_shown.toStringAsFixed(1)),
-                  style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-              const SizedBox(width: 6),
-              Text(fit.units, style: AppTheme.f(18, weight: FontWeight.w700, color: gc.textSecondary)),
-            ],
-          )),
+          GhostButton(label: t.bleScaleConnect, icon: PhosphorIconsRegular.bluetooth, onTap: _readScale),
+          const SizedBox(height: 14),
+          Ltr(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                RollingText(
+                  decimalText(_shown.toStringAsFixed(1)),
+                  style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1.1),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  fit.units,
+                  style: AppTheme.f(18, weight: FontWeight.w700, color: gc.textSecondary),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           RulerPicker(
             value: _shown,
@@ -2701,29 +3149,31 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.notePencil, size: 16, color: gc.textTertiary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: _note,
-                  maxLines: 3,
-                  minLines: 1,
-                  maxLength: 200,
-                  textCapitalization: TextCapitalization.sentences,
-                  cursorColor: gc.teal,
-                  style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    counterText: '',
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                    hintText: t.bodyweightNoteHint,
-                    hintStyle: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textTertiary),
+            child: Row(
+              children: [
+                Icon(PhosphorIconsRegular.notePencil, size: 16, color: gc.textTertiary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: _note,
+                    maxLines: 3,
+                    minLines: 1,
+                    maxLength: 200,
+                    textCapitalization: TextCapitalization.sentences,
+                    cursorColor: gc.teal,
+                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      counterText: '',
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                      hintText: t.bodyweightNoteHint,
+                      hintStyle: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textTertiary),
+                    ),
                   ),
                 ),
-              ),
-            ]),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           PrimaryButton(
@@ -2737,7 +3187,6 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
       ),
     );
   }
-
 }
 
 void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e) {
@@ -2767,7 +3216,10 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
                 children: [
                   const SheetHandle(),
                   const SizedBox(height: 18),
-                  Text(t.catalogName(e.id, e.name), style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
+                  Text(
+                    t.catalogName(e.id, e.name),
+                    style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text),
+                  ),
                   const SizedBox(height: 4),
                   Text(t.editEntryHint, style: AppTheme.s(12, color: gc.textSecondary)),
                   const SizedBox(height: 16),
@@ -2786,9 +3238,15 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
                         border: Border.all(color: gc.border),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(t.addSet,
-                          style: AppTheme.s(13,
-                              weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
+                      child: Text(
+                        t.addSet,
+                        style: AppTheme.s(
+                          13,
+                          weight: FontWeight.w600,
+                          color: gc.textSecondary,
+                          letterSpacing: 1,
+                        ),
+                      ),
                     ),
                   ),
                   if (fit.loggedDistance(e) && fit.walksOrRuns(e)) ...[
@@ -2814,8 +3272,10 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
                       child: SizedBox(
                         height: 44,
                         child: Center(
-                          child: Text(t.dropExerciseAction,
-                              style: AppTheme.f(14, weight: FontWeight.w700, color: gc.danger)),
+                          child: Text(
+                            t.dropExerciseAction,
+                            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.danger),
+                          ),
                         ),
                       ),
                     ),
@@ -2834,13 +3294,16 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
   final kcal = fit.cardioKcal(s, e);
   final incline = e.incline ?? 0;
   Widget link(String label, VoidCallback onTap) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(label, style: AppTheme.s(13, weight: FontWeight.w600, color: gc.teal)),
-        ),
-      );
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Text(
+        label,
+        style: AppTheme.s(13, weight: FontWeight.w600, color: gc.teal),
+      ),
+    ),
+  );
   return Container(
     padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
@@ -2853,35 +3316,53 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
             Icon(PhosphorIconsFill.fire, size: 18, color: gc.warn),
             const SizedBox(width: 8),
             if (kcal == null)
-              Expanded(child: Text(t.kcalNeedsData, style: AppTheme.s(13, color: gc.textSecondary)))
+              Expanded(
+                child: Text(t.kcalNeedsData, style: AppTheme.s(13, color: gc.textSecondary)),
+              )
             else ...[
-              Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit}',
-                  style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
+              Text(
+                '${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit}',
+                style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text),
+              ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text('${t.kcalActive} · ${kcal.own ? t.kcalYours : t.kcalEstimated}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.s(12, color: gc.textSecondary)),
+                child: Text(
+                  '${t.kcalActive} · ${kcal.own ? t.kcalYours : t.kcalEstimated}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.s(12, color: gc.textSecondary),
+                ),
               ),
             ],
           ],
         ),
         if (kcal != null) ...[
           const SizedBox(height: 4),
-          Text(t.kcalTotalRest('${fit.energyOf(kcal.total)} ${fit.energyUnit}'),
-              style: AppTheme.s(11.5, color: gc.textTertiary)),
+          Text(
+            t.kcalTotalRest('${fit.energyOf(kcal.total)} ${fit.energyUnit}'),
+            style: AppTheme.s(11.5, color: gc.textTertiary),
+          ),
         ],
         const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(child: Text(t.inclineLabel, style: AppTheme.s(13, weight: FontWeight.w500, color: gc.text))),
+            Expanded(
+              child: Text(
+                t.inclineLabel,
+                style: AppTheme.s(13, weight: FontWeight.w500, color: gc.text),
+              ),
+            ),
             StepperControl(
               value: '${fmt(incline)} %',
               onDec: () => fit.setLoggedIncline(e, incline - 0.5),
               onInc: () => fit.setLoggedIncline(e, incline + 0.5),
               onEdit: () async {
-                final v = await askNumber(context, title: t.inclineLabel, initial: fmt(incline), decimal: true);
+                final v = await askNumber(
+                  context,
+                  title: t.inclineLabel,
+                  initial: fmt(incline),
+                  decimal: true,
+                );
                 if (v != null) fit.setLoggedIncline(e, v);
               },
               minWidth: 52,
@@ -2898,8 +3379,12 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
         Row(
           children: [
             link(t.kcalUseOwn, () async {
-              final v = await askNumber(context,
-                  title: t.kcalOwnTitle, initial: kcal == null ? '' : '${fit.energyOf(kcal.active)}', decimal: false);
+              final v = await askNumber(
+                context,
+                title: t.kcalOwnTitle,
+                initial: kcal == null ? '' : '${fit.energyOf(kcal.active)}',
+                decimal: false,
+              );
               if (v != null) fit.setLoggedKcal(e, fit.kcalFromShown(v).round());
             }),
             if (e.kcal != null) ...[
@@ -2917,36 +3402,47 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
   final set = e.sets[i];
   final distance = fit.loggedDistance(e);
   final timed = !distance && fit.loggedTimed(e);
-  Widget cell(String label, String value, VoidCallback onDec, VoidCallback onInc,
-          {double minWidth = 30, Future<void> Function(BuildContext)? edit}) =>
-      Expanded(
-        child: Column(
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(label,
-                  maxLines: 1,
-                  style: AppTheme.s(9.5, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 1)),
-            ),
-            const SizedBox(height: 2),
-            Builder(
-              builder: (ctx) => StepperControl(
-                value: value,
-                onDec: onDec,
-                onInc: onInc,
-                onEdit: edit == null ? null : () => edit(ctx),
-                minWidth: minWidth,
-                btnSize: 26,
-                gap: 8,
-                fontSize: 14,
-              ),
-            ),
-          ],
+  Widget cell(
+    String label,
+    String value,
+    VoidCallback onDec,
+    VoidCallback onInc, {
+    double minWidth = 30,
+    Future<void> Function(BuildContext)? edit,
+  }) => Expanded(
+    child: Column(
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: AppTheme.s(9.5, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 1),
+          ),
         ),
-      );
-  final time = cell(t.timeCol, durationLabel(set.sec ?? 0), () => fit.bumpLoggedSec(e, i, -1),
-      () => fit.bumpLoggedSec(e, i, 1),
-      minWidth: 40);
+        const SizedBox(height: 2),
+        Builder(
+          builder: (ctx) => StepperControl(
+            value: value,
+            onDec: onDec,
+            onInc: onInc,
+            onEdit: edit == null ? null : () => edit(ctx),
+            minWidth: minWidth,
+            btnSize: 26,
+            gap: 8,
+            fontSize: 14,
+          ),
+        ),
+      ],
+    ),
+  );
+  final time = cell(
+    t.timeCol,
+    durationLabel(set.sec ?? 0),
+    () => fit.bumpLoggedSec(e, i, -1),
+    () => fit.bumpLoggedSec(e, i, 1),
+    minWidth: 40,
+  );
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
@@ -2954,51 +3450,89 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
       children: [
         SizedBox(
           width: 22,
-          child: Text('${i + 1}', style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
+          child: Text(
+            '${i + 1}',
+            style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text),
+          ),
         ),
         if (distance) ...[
-          cell(t.distanceCol(fit.distanceUnitFor(e.id)).replaceAll(RegExp(r'\s*\(.*\)'), ''), fit.distanceValueFor(e.id, set.km ?? 0),
-              () => fit.bumpLoggedKm(e, i, -1), () => fit.bumpLoggedKm(e, i, 1),
-              minWidth: 36, edit: (ctx) async {
-            final v = await askNumber(ctx,
+          cell(
+            t.distanceCol(fit.distanceUnitFor(e.id)).replaceAll(RegExp(r'\s*\(.*\)'), ''),
+            fit.distanceValueFor(e.id, set.km ?? 0),
+            () => fit.bumpLoggedKm(e, i, -1),
+            () => fit.bumpLoggedKm(e, i, 1),
+            minWidth: 36,
+            edit: (ctx) async {
+              final v = await askNumber(
+                ctx,
                 title: t.distanceCol(fit.distanceUnitFor(e.id)).replaceAll(RegExp(r'\s*\(.*\)'), ''),
                 initial: fit.distanceValueFor(e.id, set.km ?? 0),
-                decimal: true);
-            if (v != null) fit.setLoggedKmShown(e, i, v);
-          }),
+                decimal: true,
+              );
+              if (v != null) fit.setLoggedKmShown(e, i, v);
+            },
+          ),
           time,
         ] else ...[
           if (timed)
             time
           else if (set.sided) ...[
-            cell(t.repsLeftCol, '${set.left}', () => fit.bumpLoggedSide(e, i, true, -1),
-                () => fit.bumpLoggedSide(e, i, true, 1),
-                minWidth: 22, edit: (ctx) async {
-              final v = await askNumber(ctx, title: t.repsLeftCol, initial: '${set.left}', decimal: false);
-              if (v != null) fit.setLoggedSide(e, i, true, v.round());
-            }),
-            cell(t.repsRightCol, '${set.right}', () => fit.bumpLoggedSide(e, i, false, -1),
-                () => fit.bumpLoggedSide(e, i, false, 1),
-                minWidth: 22, edit: (ctx) async {
-              final v = await askNumber(ctx, title: t.repsRightCol, initial: '${set.right}', decimal: false);
-              if (v != null) fit.setLoggedSide(e, i, false, v.round());
-            }),
+            cell(
+              t.repsLeftCol,
+              '${set.left}',
+              () => fit.bumpLoggedSide(e, i, true, -1),
+              () => fit.bumpLoggedSide(e, i, true, 1),
+              minWidth: 22,
+              edit: (ctx) async {
+                final v = await askNumber(ctx, title: t.repsLeftCol, initial: '${set.left}', decimal: false);
+                if (v != null) fit.setLoggedSide(e, i, true, v.round());
+              },
+            ),
+            cell(
+              t.repsRightCol,
+              '${set.right}',
+              () => fit.bumpLoggedSide(e, i, false, -1),
+              () => fit.bumpLoggedSide(e, i, false, 1),
+              minWidth: 22,
+              edit: (ctx) async {
+                final v = await askNumber(
+                  ctx,
+                  title: t.repsRightCol,
+                  initial: '${set.right}',
+                  decimal: false,
+                );
+                if (v != null) fit.setLoggedSide(e, i, false, v.round());
+              },
+            ),
           ] else
-            cell(t.repsCol, '${set.reps}', () => fit.bumpLoggedReps(e, i, -1), () => fit.bumpLoggedReps(e, i, 1),
-                edit: (ctx) async {
-              final v = await askNumber(ctx, title: t.repsCol, initial: '${set.reps}', decimal: false);
-              if (v != null) fit.setLoggedReps(e, i, v.round());
-            }),
+            cell(
+              t.repsCol,
+              '${set.reps}',
+              () => fit.bumpLoggedReps(e, i, -1),
+              () => fit.bumpLoggedReps(e, i, 1),
+              edit: (ctx) async {
+                final v = await askNumber(ctx, title: t.repsCol, initial: '${set.reps}', decimal: false);
+                if (v != null) fit.setLoggedReps(e, i, v.round());
+              },
+            ),
           if (!repsOnly && (!timed || set.weight > 0))
-            cell(t.weightCol(fit.units.toUpperCase()), fmt((fit.toDisplayWeight(set.weight) * 100).round() / 100),
-                () => fit.bumpLoggedWeight(e, i, -1),
-                () => fit.bumpLoggedWeight(e, i, 1),
-                minWidth: 34, edit: (ctx) async {
-              final shown = (fit.toDisplayWeight(set.weight) * 100).round() / 100;
-              final v = await askNumber(ctx,
-                  title: t.weightCol(fit.units.toUpperCase()), initial: fmt(shown), decimal: true);
-              if (v != null) fit.setLoggedWeightShown(e, i, v);
-            }),
+            cell(
+              t.weightCol(fit.units.toUpperCase()),
+              fmt((fit.toDisplayWeight(set.weight) * 100).round() / 100),
+              () => fit.bumpLoggedWeight(e, i, -1),
+              () => fit.bumpLoggedWeight(e, i, 1),
+              minWidth: 34,
+              edit: (ctx) async {
+                final shown = (fit.toDisplayWeight(set.weight) * 100).round() / 100;
+                final v = await askNumber(
+                  ctx,
+                  title: t.weightCol(fit.units.toUpperCase()),
+                  initial: fmt(shown),
+                  decimal: true,
+                );
+                if (v != null) fit.setLoggedWeightShown(e, i, v);
+              },
+            ),
         ],
         Semantics(
           button: true,
@@ -3047,9 +3581,11 @@ class _HeatToneSheetState extends State<_HeatToneSheet> {
           const SizedBox(height: 16),
           Text(t.heatToneTitle, style: AppTheme.f(19, color: gc.text)),
           const SizedBox(height: 8),
-          Text(t.heatToneHint,
-              textAlign: TextAlign.center,
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+          Text(
+            t.heatToneHint,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary),
+          ),
           const SizedBox(height: 20),
           for (final tone in kHeatTones)
             GestureDetector(
@@ -3061,24 +3597,27 @@ class _HeatToneSheetState extends State<_HeatToneSheet> {
                 decoration: BoxDecoration(
                   color: gc.bgRaised2,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                      color: fit.heatTone == tone ? gc.text : Colors.transparent, width: 1.4),
+                  border: Border.all(color: fit.heatTone == tone ? gc.text : Colors.transparent, width: 1.4),
                 ),
-                child: Row(children: [
-                  for (final c in heatRamp(gc, tone))
-                    Container(
-                      width: 20,
-                      height: 20,
-                      margin: const EdgeInsetsDirectional.only(end: 6),
-                      decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(6)),
+                child: Row(
+                  children: [
+                    for (final c in heatRamp(gc, tone))
+                      Container(
+                        width: 20,
+                        height: 20,
+                        margin: const EdgeInsetsDirectional.only(end: 6),
+                        decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(6)),
+                      ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        t.heatToneName(tone),
+                        style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                      ),
                     ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(t.heatToneName(tone),
-                        style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                  ),
-                  if (fit.heatTone == tone) Icon(PhosphorIconsBold.check, size: 16, color: gc.text),
-                ]),
+                    if (fit.heatTone == tone) Icon(PhosphorIconsBold.check, size: 16, color: gc.text),
+                  ],
+                ),
               ),
             ),
         ],
@@ -3116,8 +3655,9 @@ class _TrackPainter extends CustomPainter {
       Offset(inset, y),
       Offset(inset + w, y),
       Paint()
-        ..shader = LinearGradient(colors: [color.withValues(alpha: 0.25), color])
-            .createShader(Rect.fromLTWH(0, 0, size.width, size.height))
+        ..shader = LinearGradient(
+          colors: [color.withValues(alpha: 0.25), color],
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
         ..strokeWidth = 2
         ..strokeCap = StrokeCap.round,
     );
@@ -3126,12 +3666,13 @@ class _TrackPainter extends CustomPainter {
       final edge = s <= 0.001 || s >= 0.999;
       canvas.drawCircle(c, edge ? 5 : 3.5, Paint()..color = bg);
       canvas.drawCircle(
-          c,
-          edge ? 5 : 3.5,
-          Paint()
-            ..color = edge ? color : color.withValues(alpha: 0.7)
-            ..style = edge ? PaintingStyle.fill : PaintingStyle.stroke
-            ..strokeWidth = 2);
+        c,
+        edge ? 5 : 3.5,
+        Paint()
+          ..color = edge ? color : color.withValues(alpha: 0.7)
+          ..style = edge ? PaintingStyle.fill : PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
     }
   }
 
@@ -3166,44 +3707,65 @@ class _ReadinessCard extends StatelessWidget {
       headline = effect.sleep ? t.readinessSleepMore(effect.pct) : t.readinessEnergyMore(effect.pct);
     }
     Widget avg(IconData icon, String label, double? v, Color color) => Expanded(
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
-            child: Row(children: [
-              Icon(icon, size: 15, color: v == null ? gc.textTertiary : color),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+        child: Row(
+          children: [
+            Icon(icon, size: 15, color: v == null ? gc.textTertiary : color),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
               ),
-              Text(v == null ? '–' : checkInWord(v.round()),
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: v == null ? gc.textTertiary : gc.text)),
-            ]),
-          ),
-        );
+            ),
+            Text(
+              v == null ? '–' : checkInWord(v.round()),
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: v == null ? gc.textTertiary : gc.text),
+            ),
+          ],
+        ),
+      ),
+    );
     return SoftCard(
       radius: 22,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.readinessTitle.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-        const SizedBox(height: 8),
-        Text(headline, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3)),
-        const SizedBox(height: 4),
-        Text(effect == null ? t.readinessWaitingHint : t.readinessHint,
-            style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
-        const SizedBox(height: 14),
-        Text(t.readinessLast30, style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
-        const SizedBox(height: 8),
-        Row(children: [
-          avg(PhosphorIconsRegular.moon, t.checkInSleep, recent.sleep, gc.lavender),
-          const SizedBox(width: 8),
-          avg(PhosphorIconsRegular.lightning, t.checkInEnergy, recent.energy, gc.marigold),
-        ]),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            t.readinessTitle.toUpperCase(),
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            headline,
+            style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            effect == null ? t.readinessWaitingHint : t.readinessHint,
+            style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            t.readinessLast30,
+            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              avg(PhosphorIconsRegular.moon, t.checkInSleep, recent.sleep, gc.lavender),
+              const SizedBox(width: 8),
+              avg(PhosphorIconsRegular.lightning, t.checkInEnergy, recent.energy, gc.marigold),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -3226,134 +3788,182 @@ class _BalanceCardState extends State<_BalanceCard> {
       radius: 22,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Expanded(
-            child: Text(t.balanceTitle.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-          ),
-          Semantics(
-            button: true,
-            label: t.balanceWhy,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => setState(() => _why = !_why),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: Icon(_why ? PhosphorIconsFill.info : PhosphorIconsRegular.info, size: 17, color: gc.textSecondary),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  t.balanceTitle.toUpperCase(),
+                  style: AppTheme.f(
+                    10.5,
+                    weight: FontWeight.w700,
+                    color: gc.textTertiary,
+                    letterSpacing: 1.4,
+                  ),
+                ),
               ),
-            ),
+              Semantics(
+                button: true,
+                label: t.balanceWhy,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _why = !_why),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(
+                      _why ? PhosphorIconsFill.info : PhosphorIconsRegular.info,
+                      size: 17,
+                      color: gc.textSecondary,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ]),
-        const SizedBox(height: 8),
-        Text(
-          behind == null
-              ? t.balanceGood
-              : t.balanceBehind(_name(behind),
-                  fit.weightLabel(data.lifts.firstWhere((l) => l.id == behind).target - data.lifts.firstWhere((l) => l.id == behind).kg)),
-          style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3),
-        ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 260),
-          curve: Curves.easeOutCubic,
-          alignment: Alignment.topCenter,
-          child: _why
-              ? Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(t.balanceHint, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-        const SizedBox(height: 14),
-        for (final l in data.lifts) _row(gc, l, l.id == behind),
-        const SizedBox(height: 4),
-        Row(children: [
-          Text(t.balanceBehindShort, style: AppTheme.s(11, color: gc.textTertiary)),
-          const Spacer(),
-          Text(t.balanceAheadShort, style: AppTheme.s(11, color: gc.textTertiary)),
-        ]),
-      ]),
+          const SizedBox(height: 8),
+          Text(
+            behind == null
+                ? t.balanceGood
+                : t.balanceBehind(
+                    _name(behind),
+                    fit.weightLabel(
+                      data.lifts.firstWhere((l) => l.id == behind).target -
+                          data.lifts.firstWhere((l) => l.id == behind).kg,
+                    ),
+                  ),
+            style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _why
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(t.balanceHint, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+          const SizedBox(height: 14),
+          for (final l in data.lifts) _row(gc, l, l.id == behind),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Text(t.balanceBehindShort, style: AppTheme.s(11, color: gc.textTertiary)),
+              const Spacer(),
+              Text(t.balanceAheadShort, style: AppTheme.s(11, color: gc.textTertiary)),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
   Widget _row(GymColors gc, ({String id, double kg, double target, double score}) l, bool behind) {
     final gap = l.target - l.kg;
     final even = l.score >= 0.95 && l.score <= 1.05;
-    final color = behind ? gc.warn : (l.score < 0.95 ? Color.lerp(gc.textSecondary, gc.warn, 0.4)! : gc.lavender);
+    final color = behind
+        ? gc.warn
+        : (l.score < 0.95 ? Color.lerp(gc.textSecondary, gc.warn, 0.4)! : gc.lavender);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Expanded(
-            child: Text(_name(l.id),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _name(l.id),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                even
+                    ? t.balanceEven
+                    : gap > 0
+                    ? '−${fit.weightLabel(gap)}'
+                    : '+${fit.weightLabel(-gap)}',
+                style: AppTheme.f(12, weight: FontWeight.w700, color: even ? gc.textSecondary : color),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Text(
-              even
-                  ? t.balanceEven
-                  : gap > 0
-                      ? '−${fit.weightLabel(gap)}'
-                      : '+${fit.weightLabel(-gap)}',
-              style: AppTheme.f(12, weight: FontWeight.w700, color: even ? gc.textSecondary : color)),
-        ]),
-        const SizedBox(height: 6),
-        LayoutBuilder(builder: (context, box) {
-          final w = box.maxWidth;
-          final pos = ((l.score - 0.6) / 0.8).clamp(0.0, 1.0);
-          return SizedBox(
-            height: 12,
-            child: Stack(clipBehavior: Clip.none, children: [
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 4,
-                height: 4,
-                child: DecoratedBox(
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(2))),
-              ),
-              Positioned(
-                left: w / 2 - 1,
-                top: 0,
-                width: 2,
+          const SizedBox(height: 6),
+          LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth;
+              final pos = ((l.score - 0.6) / 0.8).clamp(0.0, 1.0);
+              return SizedBox(
                 height: 12,
-                child: ColoredBox(color: gc.textTertiary.withValues(alpha: 0.6)),
-              ),
-              TweenAnimationBuilder<double>(
-                tween: Tween(end: pos),
-                duration: const Duration(milliseconds: 520),
-                curve: Curves.easeOutCubic,
-                builder: (_, v, _) {
-                  final x = w * v, mid = w / 2;
-                  return Positioned(
-                    left: x < mid ? x : mid,
-                    width: (x - mid).abs(),
-                    top: 4,
-                    height: 4,
-                    child: DecoratedBox(decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
-                  );
-                },
-              ),
-            ]),
-          );
-        }),
-      ]),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 4,
+                      height: 4,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: gc.bgRaised2,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: w / 2 - 1,
+                      top: 0,
+                      width: 2,
+                      height: 12,
+                      child: ColoredBox(color: gc.textTertiary.withValues(alpha: 0.6)),
+                    ),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(end: pos),
+                      duration: const Duration(milliseconds: 520),
+                      curve: Curves.easeOutCubic,
+                      builder: (_, v, _) {
+                        final x = w * v, mid = w / 2;
+                        return Positioned(
+                          left: x < mid ? x : mid,
+                          width: (x - mid).abs(),
+                          top: 4,
+                          height: 4,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }
 
 void openBodyweightTrend(BuildContext context) {
   final list = [...fit.bodyweight]..sort((a, b) => a.date.compareTo(b.date));
-  openTrendScreen(context, title: titleCase(t.bodyweight), series: [
-    TrendSeries(
-      name: titleCase(t.bodyweight),
-      unit: fit.units,
-      points: [for (final e in list) (date: e.date, value: fit.toDisplayWeight(e.kg))],
-      format: (v) => fmt((v * 10).round() / 10),
-      judged: false,
-      color: context.gc.info,
-    ),
-  ]);
+  openTrendScreen(
+    context,
+    title: titleCase(t.bodyweight),
+    series: [
+      TrendSeries(
+        name: titleCase(t.bodyweight),
+        unit: fit.units,
+        points: [for (final e in list) (date: e.date, value: fit.toDisplayWeight(e.kg))],
+        format: (v) => fmt((v * 10).round() / 10),
+        judged: false,
+        color: context.gc.info,
+      ),
+    ],
+  );
 }

@@ -977,6 +977,258 @@ abstract class AppLocalizations {
   /// **'Track your weight over time'**
   String get trackWeight;
 
+  /// No description provided for @bleScaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a scale'**
+  String get bleScaleTitle;
+
+  /// No description provided for @bleScaleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth stays local. Review a reading before it is saved.'**
+  String get bleScaleSubtitle;
+
+  /// No description provided for @bleScaleConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from a Bluetooth scale'**
+  String get bleScaleConnect;
+
+  /// No description provided for @bleScaleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth Low Energy is not available on this device.'**
+  String get bleScaleUnavailable;
+
+  /// No description provided for @bleScaleBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Bluetooth on to find a scale.'**
+  String get bleScaleBluetoothOff;
+
+  /// No description provided for @bleScalePermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth permission is needed only to find nearby scales.'**
+  String get bleScalePermissionRequired;
+
+  /// No description provided for @bleScaleScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The Bluetooth scan could not start. Try again.'**
+  String get bleScaleScanFailed;
+
+  /// No description provided for @bleScaleConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The scale could not be connected. Bring the app close and wake the scale.'**
+  String get bleScaleConnectFailed;
+
+  /// No description provided for @bleScaleSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning nearby scales…'**
+  String get bleScaleSearching;
+
+  /// No description provided for @bleScaleStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard weight scale'**
+  String get bleScaleStandard;
+
+  /// No description provided for @bleScaleDriverNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Found, but a specific driver is needed'**
+  String get bleScaleDriverNeeded;
+
+  /// No description provided for @bleScaleDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Show scan diagnostics'**
+  String get bleScaleDiagnostics;
+
+  /// No description provided for @bleScaleDiagnosticsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide scan diagnostics'**
+  String get bleScaleDiagnosticsOn;
+
+  /// No description provided for @bleScaleDiagnosticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics stay on this phone for this scan and are never saved or uploaded.'**
+  String get bleScaleDiagnosticsHint;
+
+  /// No description provided for @bleScaleReadingReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the value, then save it to your bodyweight history.'**
+  String get bleScaleReadingReady;
+
+  /// No description provided for @bleScaleUseReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this reading'**
+  String get bleScaleUseReading;
+
+  /// No description provided for @bleScaleScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get bleScaleScanAgain;
+
+  /// No description provided for @bleScaleTuyaDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silvergear Tuya scale'**
+  String get bleScaleTuyaDriver;
+
+  /// No description provided for @bleScaleTuyaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale credentials'**
+  String get bleScaleTuyaTitle;
+
+  /// No description provided for @bleScaleTuyaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a user-authorized Smart Life/Tuya QR export. Enter only this scale\'s values; Jesselicious does not read another app\'s private storage.'**
+  String get bleScaleTuyaHint;
+
+  /// No description provided for @bleScaleTuyaDeviceId.
+  ///
+  /// In en, this message translates to:
+  /// **'Device ID'**
+  String get bleScaleTuyaDeviceId;
+
+  /// No description provided for @bleScaleTuyaUuid.
+  ///
+  /// In en, this message translates to:
+  /// **'UUID'**
+  String get bleScaleTuyaUuid;
+
+  /// No description provided for @bleScaleTuyaLocalKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Local key'**
+  String get bleScaleTuyaLocalKey;
+
+  /// No description provided for @bleScaleTuyaSecKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Security key (optional)'**
+  String get bleScaleTuyaSecKey;
+
+  /// No description provided for @bleScaleTuyaSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'These values are encrypted by Android Keystore and stay on this phone. They are not included in backups or server sync.'**
+  String get bleScaleTuyaSecurity;
+
+  /// No description provided for @bleScaleTuyaInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the device ID, UUID, and local key. The security key must be empty or 16 characters.'**
+  String get bleScaleTuyaInvalid;
+
+  /// No description provided for @bleScaleTuyaSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save credentials and connect'**
+  String get bleScaleTuyaSave;
+
+  /// No description provided for @bleScaleTuyaPairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair with this app'**
+  String get bleScaleTuyaPairTitle;
+
+  /// No description provided for @bleScaleTuyaPairHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a private Tuya pairing session owned by Jesselicious. This does not require or reuse your Smart Life account.'**
+  String get bleScaleTuyaPairHint;
+
+  /// No description provided for @bleScaleTuyaConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to Tuya\'s service agreement and privacy policy for device pairing.'**
+  String get bleScaleTuyaConsent;
+
+  /// No description provided for @bleScaleTuyaPairAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create private pairing account'**
+  String get bleScaleTuyaPairAccount;
+
+  /// No description provided for @bleScaleTuyaEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Life email'**
+  String get bleScaleTuyaEmail;
+
+  /// No description provided for @bleScaleTuyaCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country calling code'**
+  String get bleScaleTuyaCountry;
+
+  /// No description provided for @bleScaleTuyaSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification code'**
+  String get bleScaleTuyaSendCode;
+
+  /// No description provided for @bleScaleTuyaPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Life password'**
+  String get bleScaleTuyaPassword;
+
+  /// No description provided for @bleScaleTuyaLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in and load homes'**
+  String get bleScaleTuyaLogin;
+
+  /// No description provided for @bleScaleTuyaHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Life home'**
+  String get bleScaleTuyaHome;
+
+  /// No description provided for @bleScaleTuyaResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When prompted below, reset the scale into pairing mode. Keep it awake and close to the phone. Your existing Smart Life binding may be replaced.'**
+  String get bleScaleTuyaResetHint;
+
+  /// No description provided for @bleScaleTuyaStartPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset scale and start pairing'**
+  String get bleScaleTuyaStartPair;
+
+  /// No description provided for @bleScaleTuyaPairing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing with Tuya… Keep the scale awake.'**
+  String get bleScaleTuyaPairing;
+
+  /// No description provided for @bleScaleTuyaPairFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuya sign-in could not be completed. Check the email, country code, and password.'**
+  String get bleScaleTuyaPairFailed;
+
+  /// No description provided for @bleScaleTuyaManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter existing credentials instead'**
+  String get bleScaleTuyaManual;
+
   /// No description provided for @muscleMap.
   ///
   /// In en, this message translates to:

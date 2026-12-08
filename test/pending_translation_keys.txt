@@ -80,3 +80,10 @@ weeklyDebriefDraftDisclaimer
 weeklyDebriefEmpty
 weeklyDebriefNoSignals
 weeklyDebriefSignals
+scannerLookupTimeout
+scannerLookupNetwork
+scannerCameraPermissionTitle
+scannerCameraPermissionBody
+scannerCameraOpenSettings
+scannerCameraUnavailableTitle
+scannerCameraUnavailable

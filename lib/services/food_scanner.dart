@@ -12,6 +12,14 @@ import 'meal_ai.dart';
 
 const _historyKey = 'food_scanner_history';
 
+enum ScannerLookupFailure { timeout, network, invalidData }
+
+class ScannerLookupException implements Exception {
+  const ScannerLookupException(this.failure);
+
+  final ScannerLookupFailure failure;
+}
+
 class ScannerProduct {
   const ScannerProduct({
     required this.barcode,
@@ -165,7 +173,7 @@ class FoodScannerService {
   final Future<Directory> Function() _imageCacheDirectory;
 
   static Future<Directory> _defaultImageCacheDirectory() async {
-    return Directory('${(await getApplicationCacheDirectory()).path}/food-products');
+    return Directory('${(await getApplicationCacheDirectory()).path}${Platform.pathSeparator}food-products');
   }
 
   List<ScannerProduct> history() {
@@ -174,10 +182,25 @@ class FoodScannerService {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! List) return const [];
-      return [
+      final products = [
         for (final item in decoded)
           if (item is Map) ScannerProduct.fromJson(item.cast<String, dynamic>()),
       ]..sort((a, b) => b.fetchedAt.compareTo(a.fetchedAt));
+      var changed = false;
+      final repaired = <ScannerProduct>[];
+      for (final product in products) {
+        if (product.imageCache.isNotEmpty &&
+            (!_looksLikeProductCachePath(product) || !File(product.imageCache).existsSync())) {
+          changed = true;
+          repaired.add(_withImageCache(product, ''));
+        } else {
+          repaired.add(product);
+        }
+      }
+      if (changed) {
+        Store.instance.setNote(_historyKey, jsonEncode([for (final product in repaired) product.toJson()]));
+      }
+      return repaired;
     } catch (_) {
       return const [];
     }
@@ -195,11 +218,16 @@ class FoodScannerService {
     allowImages = allowImages && allowOnline;
     final barcode = normalizeBarcode(input);
     if (barcode == null) throw const FormatException('Enter a valid EAN or UPC barcode.');
-    final cached = history().where((p) => p.barcode == barcode).firstOrNull;
+    var cached = history().where((p) => p.barcode == barcode).firstOrNull;
     if (cached != null && !force) {
       if (!allowImages) return cached;
-      final cacheExists = cached.imageCache.isNotEmpty && await File(cached.imageCache).exists();
+      final cacheExists =
+          cached.imageCache.isNotEmpty && await (await _safeCacheFile(cached.imageCache)).exists();
       if (cacheExists) return cached;
+      if (cached.imageCache.isNotEmpty) {
+        cached = _withImageCache(cached, '');
+        _save(cached);
+      }
       if (cached.imageUrl.isNotEmpty) {
         final enriched = await _cacheImage(cached);
         if (enriched.imageCache.isNotEmpty) _save(enriched);
@@ -226,15 +254,24 @@ class FoodScannerService {
         if (allowImages) 'image_front_small_url',
       ].join(','),
     });
-    final response = await _client
-        .get(
-          uri,
-          headers: {
-            'Accept': 'application/json',
-            'User-Agent': 'Jesselicious/2.5 (offline-first nutrition tracker; product barcode lookup)',
-          },
-        )
-        .timeout(const Duration(seconds: 15));
+    late final http.Response response;
+    try {
+      response = await _client
+          .get(
+            uri,
+            headers: {
+              'Accept': 'application/json',
+              'User-Agent': 'Jesselicious/2.5 (offline-first nutrition tracker; product barcode lookup)',
+            },
+          )
+          .timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      throw const ScannerLookupException(ScannerLookupFailure.timeout);
+    } on http.ClientException {
+      throw const ScannerLookupException(ScannerLookupFailure.network);
+    } on SocketException {
+      throw const ScannerLookupException(ScannerLookupFailure.network);
+    }
     if (response.statusCode == 404) throw StateError('Product not found.');
     if (response.statusCode == 429) throw StateError('Too many requests. Try again in a minute.');
     if (response.statusCode < 200 || response.statusCode >= 300) {
@@ -243,7 +280,12 @@ class FoodScannerService {
     if (response.bodyBytes.length > 2 * 1024 * 1024) {
       throw const FormatException('Product response is too large.');
     }
-    final root = jsonDecode(response.body);
+    Object? root;
+    try {
+      root = jsonDecode(response.body);
+    } on FormatException {
+      throw const ScannerLookupException(ScannerLookupFailure.invalidData);
+    }
     if (root is! Map || root['status'] != 1 || root['product'] is! Map) {
       throw StateError('Product not found. You can enter it manually.');
     }
@@ -284,11 +326,20 @@ class FoodScannerService {
   }
 
   Future<void> _deleteCachedImage(String path) async {
-    final file = File(path);
+    File? file;
     try {
-      if (await file.exists()) await file.delete();
+      file = await _safeCacheFile(path);
+      final dir = file.parent;
+      final name = file.uri.pathSegments.last;
+      await for (final entity in dir.list(followLinks: false)) {
+        if (entity is File && entity.uri.pathSegments.last == name) {
+          file = entity;
+          await entity.delete();
+          return;
+        }
+      }
     } on FileSystemException catch (error) {
-      debugPrint('Unable to remove scanner image ${file.path}: $error');
+      debugPrint('Unable to remove scanner image ${file?.path ?? path}: $error');
     }
   }
 
@@ -343,7 +394,7 @@ class FoodScannerService {
           await entity.delete();
         }
       }
-      final file = File('${dir.path}/${product.barcode}.$ext');
+      final file = File('${dir.path}${Platform.pathSeparator}${product.barcode}.$ext');
       await file.writeAsBytes(bytes, flush: true);
       return ScannerProduct(
         barcode: product.barcode,
@@ -388,23 +439,38 @@ class FoodScannerService {
   }
 
   void _clearImagePaths() {
-    final next = history()
-        .map(
-          (product) => ScannerProduct(
-            barcode: product.barcode,
-            name: product.name,
-            brand: product.brand,
-            serving: product.serving,
-            grams: product.grams,
-            liquid: product.liquid,
-            per100: product.per100,
-            fetchedAt: product.fetchedAt,
-            imageUrl: product.imageUrl,
-          ),
-        )
-        .toList();
+    final next = [for (final product in history()) _withImageCache(product, '')];
     Store.instance.setNote(_historyKey, jsonEncode([for (final product in next) product.toJson()]));
   }
+
+  Future<File> _safeCacheFile(String path) async {
+    final dir = await _imageCacheDirectory();
+    final file = File(path);
+    String normalized(String value) => value.replaceAll('\\', '/').replaceFirst(RegExp(r'/+$'), '');
+    if (normalized(file.parent.path) != normalized(dir.path)) {
+      return File('${dir.path}${Platform.pathSeparator}.invalid');
+    }
+    return File('${dir.path}${Platform.pathSeparator}${file.uri.pathSegments.last}');
+  }
+
+  bool _looksLikeProductCachePath(ScannerProduct product) {
+    final parts = product.imageCache.replaceAll('\\', '/').split('/');
+    if (parts.length < 2 || parts[parts.length - 2] != 'food-products') return false;
+    return parts.last.startsWith('${product.barcode}.');
+  }
+
+  ScannerProduct _withImageCache(ScannerProduct product, String imageCache) => ScannerProduct(
+    barcode: product.barcode,
+    name: product.name,
+    brand: product.brand,
+    serving: product.serving,
+    grams: product.grams,
+    liquid: product.liquid,
+    per100: product.per100,
+    fetchedAt: product.fetchedAt,
+    imageUrl: product.imageUrl,
+    imageCache: imageCache,
+  );
 }
 
 String? _imageExtension(String contentType) {
@@ -502,6 +568,12 @@ double? _number(Object? value) {
 
 double? parseScannerServingAmount(String text) {
   final cleaned = text.replaceAll(RegExp(r'\s+'), ' ').trim().toLowerCase();
+  if (cleaned.contains(' per 100 ') ||
+      cleaned.startsWith('per 100 ') ||
+      RegExp(r'\b\d+(?:[.,]\d+)?\s*(?:-|–|to)\s*\d').hasMatch(cleaned) ||
+      RegExp(r'\bor\b').hasMatch(cleaned)) {
+    return null;
+  }
   double? matchUnit(String unit) {
     final match = RegExp('(\\d+(?:[.,]\\d+)?)\\s*$unit\\b').firstMatch(cleaned);
     return match == null ? null : _number(match.group(1));

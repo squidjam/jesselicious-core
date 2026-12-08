@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -81,6 +82,10 @@ void main() {
     expect(parseScannerServingAmount('1 cup'), isNull);
     expect(parseScannerServingAmount('1 slice'), isNull);
     expect(parseScannerServingAmount('1 cup (240 ml / 120 g)'), 120);
+    expect(parseScannerServingAmount('100 g / 100 ml'), 100);
+    expect(parseScannerServingAmount('30-40 g'), isNull);
+    expect(parseScannerServingAmount('30 g or 40 ml'), isNull);
+    expect(parseScannerServingAmount('per 100 g'), isNull);
   });
 
   test('requests product images only after separate image consent', () async {
@@ -207,10 +212,41 @@ void main() {
     expect(cache.listSync(), isEmpty);
   });
 
+  test('lookup reports timeout and network failures distinctly', () async {
+    final timeoutService = FoodScannerService(
+      client: MockClient((_) async => throw TimeoutException('timeout')),
+    );
+    await expectLater(
+      timeoutService.lookup('4006381333931', allowOnline: true, force: true),
+      throwsA(
+        isA<ScannerLookupException>().having(
+          (error) => error.failure,
+          'failure',
+          ScannerLookupFailure.timeout,
+        ),
+      ),
+    );
+
+    final networkService = FoodScannerService(
+      client: MockClient((_) async => throw http.ClientException('offline')),
+    );
+    await expectLater(
+      networkService.lookup('4006381333931', allowOnline: true, force: true),
+      throwsA(
+        isA<ScannerLookupException>().having(
+          (error) => error.failure,
+          'failure',
+          ScannerLookupFailure.network,
+        ),
+      ),
+    );
+  });
+
   test('clear removes cached files and stale history references', () async {
-    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    final root = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    final cache = Directory('${root.path}${Platform.pathSeparator}food-products')..createSync();
     addTearDown(() {
-      if (cache.existsSync()) cache.deleteSync(recursive: true);
+      if (root.existsSync()) root.deleteSync(recursive: true);
     });
     final service = FoodScannerService(
       imageCacheDirectory: () async => cache,
@@ -241,17 +277,48 @@ void main() {
     expect(service.history().single.imageCache, isEmpty);
   });
 
-  test('history pruning removes the oldest cached image file', () async {
-    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+  test('history repairs missing and unsafe cached image paths', () {
+    final outside = File('${Directory.systemTemp.path}/outside-product.jpg')..writeAsBytesSync([1, 2, 3]);
     addTearDown(() {
-      if (cache.existsSync()) cache.deleteSync(recursive: true);
+      if (outside.existsSync()) outside.deleteSync();
+    });
+    Store.instance.setNote(
+      'food_scanner_history',
+      jsonEncode([
+        ScannerProduct(
+          barcode: '4006381333931',
+          name: 'Missing',
+          imageCache: '${Directory.systemTemp.path}/food-products/4006381333931.jpg',
+        ).toJson(),
+        ScannerProduct(barcode: '036000291452', name: 'Unsafe', imageCache: outside.path).toJson(),
+      ]),
+    );
+
+    final products = FoodScannerService().history();
+
+    expect(products.every((product) => product.imageCache.isEmpty), isTrue);
+    expect(outside.existsSync(), isTrue);
+    expect(
+      (jsonDecode(Store.instance.note('food_scanner_history')!) as List).every(
+        (item) => !(item as Map).containsKey('imageCache'),
+      ),
+      isTrue,
+    );
+  });
+
+  test('history pruning removes the oldest cached image file', () async {
+    final root = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    final cache = Directory('${root.path}${Platform.pathSeparator}food-products')..createSync();
+    addTearDown(() {
+      if (root.existsSync()) root.deleteSync(recursive: true);
     });
     final products = <ScannerProduct>[];
     for (var index = 0; index < 40; index++) {
-      final file = File('${cache.path}/old-$index.jpg');
+      final barcode = '400638133${index.toString().padLeft(4, '0')}';
+      final file = File('${cache.path}${Platform.pathSeparator}$barcode.jpg');
       await file.writeAsBytes([index]);
       products.add(
-        ScannerProduct(barcode: 'old-$index', name: 'Old $index', imageCache: file.path, fetchedAt: index),
+        ScannerProduct(barcode: barcode, name: 'Old $index', imageCache: file.path, fetchedAt: index),
       );
     }
     Store.instance.setNote(
@@ -261,7 +328,7 @@ void main() {
     final service = FoodScannerService(imageCacheDirectory: () async => cache);
 
     service.manual(barcode: '4006381333931', name: 'Newest');
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
 
     expect(service.history(), hasLength(40));
     expect(File(products.first.imageCache).existsSync(), isFalse);

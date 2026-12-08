@@ -17,6 +17,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/graphics_mode.dart';
+import '../services/exercise_artwork.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
@@ -154,6 +155,21 @@ class SettingsScreen extends StatelessWidget {
       case 'general':
         return [
           _card(gc, [
+            _choiceRow(
+              context,
+              gc,
+              PhosphorIconsRegular.images,
+              'Exercise artwork',
+              [
+                for (final provider in ExerciseArtworkProvider.values)
+                  (provider.id, provider.label, PhosphorIconsRegular.image),
+              ],
+              () => fit.artworkProvider.id,
+              fit.setArtworkProvider,
+              hint:
+                  'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.',
+              rowHint: 'Original / Still / WebP / Flow',
+            ),
             _choiceRow(
               context,
               gc,
@@ -1206,6 +1222,7 @@ class SettingsScreen extends StatelessWidget {
     const r = PhosphorIconsRegular.gearSix;
     return [
       _Category('general', PhosphorIconsRegular.slidersHorizontal, _sectionTitle('general'), [
+        ('Exercise artwork', PhosphorIconsRegular.images),
         (t.theme, PhosphorIconsRegular.moon),
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),

@@ -1,34 +1,37 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
+import '../services/exercise_artwork.dart';
 import '../theme/app_colors.dart';
 import 'shimmer.dart';
 
 IconData? sportIcon(String id) => switch (kSportIcons[id]) {
-      'soccerBall' => PhosphorIconsRegular.soccerBall,
-      'basketball' => PhosphorIconsRegular.basketball,
-      'volleyball' => PhosphorIconsRegular.volleyball,
-      'tennisBall' => PhosphorIconsRegular.tennisBall,
-      'racquet' => PhosphorIconsRegular.racquet,
-      'pingPong' => PhosphorIconsRegular.pingPong,
-      'personSimpleThrow' => PhosphorIconsRegular.personSimpleThrow,
-      'football' => PhosphorIconsRegular.football,
-      'boxingGlove' => PhosphorIconsRegular.boxingGlove,
-      'handFist' => PhosphorIconsRegular.handFist,
-      'mountains' => PhosphorIconsRegular.mountains,
-      'personSimpleSki' => PhosphorIconsRegular.personSimpleSki,
-      'waves' => PhosphorIconsRegular.waves,
-      'musicNotes' => PhosphorIconsRegular.musicNotes,
-      'golf' => PhosphorIconsRegular.golf,
-      _ => null,
-    };
+  'soccerBall' => PhosphorIconsRegular.soccerBall,
+  'basketball' => PhosphorIconsRegular.basketball,
+  'volleyball' => PhosphorIconsRegular.volleyball,
+  'tennisBall' => PhosphorIconsRegular.tennisBall,
+  'racquet' => PhosphorIconsRegular.racquet,
+  'pingPong' => PhosphorIconsRegular.pingPong,
+  'personSimpleThrow' => PhosphorIconsRegular.personSimpleThrow,
+  'football' => PhosphorIconsRegular.football,
+  'boxingGlove' => PhosphorIconsRegular.boxingGlove,
+  'handFist' => PhosphorIconsRegular.handFist,
+  'mountains' => PhosphorIconsRegular.mountains,
+  'personSimpleSki' => PhosphorIconsRegular.personSimpleSki,
+  'waves' => PhosphorIconsRegular.waves,
+  'musicNotes' => PhosphorIconsRegular.musicNotes,
+  'golf' => PhosphorIconsRegular.golf,
+  _ => null,
+};
 
 class ExerciseArtData {
   const ExerciseArtData(this.frames, this.bounds);
@@ -96,6 +99,351 @@ class ExerciseArt extends StatefulWidget {
   const ExerciseArt({
     super.key,
     required this.slug,
+    required this.exerciseId,
+    this.provider = ExerciseArtworkProvider.original,
+    this.height = 210,
+    this.radius = 20,
+    this.live = false,
+    this.bordered = true,
+    this.loops,
+    this.icon,
+    this.reducedMotion = false,
+  });
+
+  final String slug;
+  final String exerciseId;
+  final ExerciseArtworkProvider provider;
+  final IconData? icon;
+  final double height;
+  final double radius;
+  final bool live;
+  final bool bordered;
+  final int? loops;
+  final bool reducedMotion;
+
+  @override
+  State<ExerciseArt> createState() => _ExerciseArtState();
+}
+
+class _ExerciseArtState extends State<ExerciseArt> {
+  ExerciseArtworkProvider? _failedProvider;
+
+  @override
+  void didUpdateWidget(ExerciseArt oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.exerciseId != widget.exerciseId || oldWidget.provider != widget.provider) {
+      _failedProvider = null;
+    }
+  }
+
+  void _fallbackToOriginal() {
+    if (!mounted || _failedProvider == widget.provider) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _failedProvider != widget.provider) {
+        setState(() => _failedProvider = widget.provider);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.provider == ExerciseArtworkProvider.original || _failedProvider == widget.provider) {
+      return _original();
+    }
+    return FutureBuilder<ExerciseArtworkManifest>(
+      future: ExerciseArtworkManifest.load(),
+      builder: (context, snapshot) {
+        final mapping = snapshot.data?.mappingFor(widget.exerciseId, widget.provider);
+        if (snapshot.hasError || mapping == null) return _original();
+        return switch (mapping.format) {
+          'png' => _externalFrame(
+            context,
+            Image.asset(
+              mapping.assets.first,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) {
+                _fallbackToOriginal();
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+          'webp' => _WebpArt(
+            key: ValueKey(mapping),
+            mapping: mapping,
+            height: widget.height,
+            radius: widget.radius,
+            bordered: widget.bordered,
+            live: widget.live && !widget.reducedMotion,
+            loops: widget.loops,
+            onError: _fallbackToOriginal,
+          ),
+          'svg-sequence' => _FlowArt(
+            key: ValueKey(mapping),
+            mapping: mapping,
+            height: widget.height,
+            radius: widget.radius,
+            bordered: widget.bordered,
+            live: widget.live && !widget.reducedMotion,
+            loops: widget.loops,
+            onError: _fallbackToOriginal,
+          ),
+          _ => _original(),
+        };
+      },
+    );
+  }
+
+  Widget _original() => _OriginalExerciseArt(
+    slug: widget.slug,
+    icon: widget.icon,
+    height: widget.height,
+    radius: widget.radius,
+    live: widget.live && !widget.reducedMotion,
+    bordered: widget.bordered,
+    loops: widget.loops,
+  );
+
+  Widget _externalFrame(BuildContext context, Widget child) {
+    final gc = context.gc;
+    return Container(
+      height: widget.height,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(widget.radius),
+        border: widget.bordered ? Border.all(color: gc.border) : null,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
+
+class _WebpArt extends StatefulWidget {
+  const _WebpArt({
+    super.key,
+    required this.mapping,
+    required this.height,
+    required this.radius,
+    required this.bordered,
+    required this.live,
+    required this.loops,
+    required this.onError,
+  });
+
+  final ExerciseArtworkMapping mapping;
+  final double height;
+  final double radius;
+  final bool bordered;
+  final bool live;
+  final int? loops;
+  final VoidCallback onError;
+
+  @override
+  State<_WebpArt> createState() => _WebpArtState();
+}
+
+class _WebpArtState extends State<_WebpArt> {
+  ui.Codec? _codec;
+  ui.Image? _image;
+  Timer? _timer;
+  int _frame = 0;
+  int _cycles = 0;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(_WebpArt oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.live != widget.live || oldWidget.loops != widget.loops) {
+      _timer?.cancel();
+      if (widget.live && mounted && _codec != null) _advance();
+    }
+  }
+
+  Future<void> _load() async {
+    try {
+      final bytes = await rootBundle.load(widget.mapping.assets.first);
+      final codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List());
+      if (!mounted) {
+        codec.dispose();
+        return;
+      }
+      _codec = codec;
+      await _advance();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _failed = true);
+      widget.onError();
+    }
+  }
+
+  Future<void> _advance() async {
+    final codec = _codec;
+    if (codec == null || !mounted) return;
+    final info = await codec.getNextFrame();
+    if (!mounted) {
+      info.image.dispose();
+      return;
+    }
+    _image?.dispose();
+    _image = info.image;
+    setState(() {});
+    if (!widget.live) return;
+    final last = _frame + 1 >= codec.frameCount;
+    _frame = last ? 0 : _frame + 1;
+    if (last) _cycles += 1;
+    if (last && widget.loops != null && _cycles >= widget.loops!) return;
+    _timer = Timer(info.duration, () => _advance());
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _image?.dispose();
+    _codec?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    Widget child;
+    if (_image != null) {
+      child = RawImage(image: _image, fit: BoxFit.contain);
+    } else if (_failed) {
+      child = const SizedBox.shrink();
+    } else {
+      child = Shimmer(radius: widget.radius);
+    }
+    return Container(
+      height: widget.height,
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(widget.radius),
+        border: widget.bordered ? Border.all(color: gc.border) : null,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
+
+class _FlowArt extends StatefulWidget {
+  const _FlowArt({
+    super.key,
+    required this.mapping,
+    required this.height,
+    required this.radius,
+    required this.bordered,
+    required this.live,
+    required this.loops,
+    required this.onError,
+  });
+
+  final ExerciseArtworkMapping mapping;
+  final double height;
+  final double radius;
+  final bool bordered;
+  final bool live;
+  final int? loops;
+  final VoidCallback onError;
+
+  @override
+  State<_FlowArt> createState() => _FlowArtState();
+}
+
+class _FlowArtState extends State<_FlowArt> {
+  List<String>? _frames;
+  Timer? _timer;
+  int _sequence = 0;
+  int _cycles = 0;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(_FlowArt oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.live != widget.live || oldWidget.loops != widget.loops) {
+      _timer?.cancel();
+      if (widget.live && _frames != null) _schedule();
+    }
+  }
+
+  Future<void> _load() async {
+    try {
+      final frames = await Future.wait(widget.mapping.assets.map(rootBundle.loadString));
+      if (!mounted) return;
+      _frames = frames;
+      setState(() {});
+      if (widget.live && frames.length > 1) _schedule();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _failed = true);
+      widget.onError();
+    }
+  }
+
+  void _schedule() {
+    _timer = Timer(widget.mapping.frameDuration, () {
+      if (!mounted) return;
+      final last = _sequence + 1 >= widget.mapping.sequence.length;
+      if (last) _cycles += 1;
+      setState(() => _sequence = last ? 0 : _sequence + 1);
+      if (last && widget.loops != null && _cycles >= widget.loops!) return;
+      _schedule();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final frames = _frames;
+    Widget child;
+    if (frames == null) {
+      child = _failed ? const SizedBox.shrink() : Shimmer(radius: widget.radius);
+    } else {
+      final frame = widget.mapping.sequence[_sequence];
+      if (frame < 0 || frame >= frames.length) {
+        widget.onError();
+        child = const SizedBox.shrink();
+      } else {
+        child = SvgPicture.string(frames[frame], fit: BoxFit.contain);
+      }
+    }
+    return Container(
+      height: widget.height,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(widget.radius),
+        border: widget.bordered ? Border.all(color: gc.border) : null,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
+
+class _OriginalExerciseArt extends StatefulWidget {
+  const _OriginalExerciseArt({
+    required this.slug,
     this.height = 210,
     this.radius = 20,
     this.live = false,
@@ -113,10 +461,10 @@ class ExerciseArt extends StatefulWidget {
   final int? loops;
 
   @override
-  State<ExerciseArt> createState() => _ExerciseArtState();
+  State<_OriginalExerciseArt> createState() => _OriginalExerciseArtState();
 }
 
-class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStateMixin {
+class _OriginalExerciseArtState extends State<_OriginalExerciseArt> with SingleTickerProviderStateMixin {
   static const _cycle = Duration(milliseconds: 1560);
 
   AnimationController? _c;
@@ -130,7 +478,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
   }
 
   @override
-  void didUpdateWidget(ExerciseArt old) {
+  void didUpdateWidget(_OriginalExerciseArt old) {
     super.didUpdateWidget(old);
     if (old.slug != widget.slug || old.loops != widget.loops) {
       _c?.reset();
@@ -192,21 +540,20 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     } else if (widget.live && art.frames.length > 1 && _c != null) {
       final c = _c!;
       child = RepaintBoundary(
-        child: CustomPaint(
-          painter: _ArtPainter(art, gc.text, c),
-          size: Size.infinite,
-        ),
+        child: CustomPaint(painter: _ArtPainter(art, gc.text, c), size: Size.infinite),
       );
     } else {
-      child = LayoutBuilder(builder: (context, box) {
-        final size = box.biggest;
-        if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
-        return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), gc.text).clone(),
-          width: size.width,
-          height: size.height,
-        );
-      });
+      child = LayoutBuilder(
+        builder: (context, box) {
+          final size = box.biggest;
+          if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
+          return RawImage(
+            image: _still(art, size, MediaQuery.devicePixelRatioOf(context), gc.text).clone(),
+            width: size.width,
+            height: size.height,
+          );
+        },
+      );
     }
 
     return Container(
@@ -222,9 +569,22 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
   }
 
   Widget _fallback(GymColors gc, double height) => Center(
-        child: Icon(widget.icon ?? PhosphorIconsRegular.barbell,
-            size: height * (widget.icon == null ? 0.32 : 0.4), color: widget.icon == null ? gc.textTertiary : gc.textSecondary),
-      );
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          widget.icon ?? PhosphorIconsRegular.barbell,
+          size: height * (widget.icon == null ? 0.26 : 0.32),
+          color: widget.icon == null ? gc.textTertiary : gc.textSecondary,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Image missing',
+          style: TextStyle(color: gc.textTertiary, fontSize: 12, fontWeight: FontWeight.w600),
+        ),
+      ],
+    ),
+  );
 }
 
 class _ArtPainter extends CustomPainter {
@@ -274,6 +634,5 @@ class _ArtPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ArtPainter old) =>
-      old.art != art || old.color != color || old.anim != anim;
+  bool shouldRepaint(_ArtPainter old) => old.art != art || old.color != color || old.anim != anim;
 }

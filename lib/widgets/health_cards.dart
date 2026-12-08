@@ -24,15 +24,20 @@ String healthName(HealthMetric m) => switch (m) {
       HealthMetric.restingHr => t.healthRestingHr,
       HealthMetric.heartRate => t.healthHeartRate,
       HealthMetric.hrv => t.healthHrv,
+      HealthMetric.vo2Max => t.healthVo2Max,
       HealthMetric.spo2 => t.healthSpo2,
       HealthMetric.respiration => t.healthRespiration,
       HealthMetric.bloodPressure => t.healthBloodPressure,
       HealthMetric.temperature => t.healthTemperature,
+      HealthMetric.skinTemperatureDelta => t.healthSkinTemperatureDelta,
       HealthMetric.sleep => t.healthSleep,
+      HealthMetric.deepSleep => t.healthDeepSleep,
+      HealthMetric.remSleep => t.healthRemSleep,
       HealthMetric.distance => t.healthDistance,
       HealthMetric.floors => t.healthFloors,
       HealthMetric.elevation => t.healthElevation,
       HealthMetric.activeKcal => t.healthActiveKcal,
+      HealthMetric.totalKcal => t.healthTotalKcal,
     };
 
 String healthGroupName(HealthGroup g) => switch (g) {
@@ -46,15 +51,20 @@ IconData healthIcon(HealthMetric m) => switch (m) {
       HealthMetric.restingHr => PhosphorIconsRegular.heart,
       HealthMetric.heartRate => PhosphorIconsRegular.heartbeat,
       HealthMetric.hrv => PhosphorIconsRegular.waveform,
+      HealthMetric.vo2Max => PhosphorIconsRegular.gauge,
       HealthMetric.spo2 => PhosphorIconsRegular.drop,
       HealthMetric.respiration => PhosphorIconsRegular.wind,
       HealthMetric.bloodPressure => PhosphorIconsRegular.gauge,
       HealthMetric.temperature => PhosphorIconsRegular.thermometer,
+      HealthMetric.skinTemperatureDelta => PhosphorIconsRegular.thermometerSimple,
       HealthMetric.sleep => PhosphorIconsRegular.moonStars,
+      HealthMetric.deepSleep => PhosphorIconsRegular.moon,
+      HealthMetric.remSleep => PhosphorIconsRegular.sparkle,
       HealthMetric.distance => PhosphorIconsRegular.path,
       HealthMetric.floors => PhosphorIconsRegular.stairs,
       HealthMetric.elevation => PhosphorIconsRegular.mountains,
       HealthMetric.activeKcal => PhosphorIconsRegular.fire,
+      HealthMetric.totalKcal => PhosphorIconsRegular.flame,
     };
 
 Color healthTone(GymColors gc, HealthGroup g) => switch (g) {
@@ -66,18 +76,24 @@ Color healthTone(GymColors gc, HealthGroup g) => switch (g) {
 
 double healthShown(HealthMetric m, double v) => switch (m) {
       HealthMetric.temperature => fit.isLb ? v * 9 / 5 + 32 : v,
+      HealthMetric.skinTemperatureDelta => fit.isLb ? v * 9 / 5 : v,
       HealthMetric.distance => fit.toDisplayKm(v / 1000),
       HealthMetric.elevation => fit.isLb ? v * 3.28084 : v,
-      HealthMetric.sleep => v / 60,
+      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => v / 60,
       _ => v,
     };
 
 String healthNumber(HealthMetric m, double v) {
   final shown = healthShown(m, v);
   return switch (m) {
-    HealthMetric.sleep => '${v.round() ~/ 60}:${(v.round() % 60).toString().padLeft(2, '0')}',
+    HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep =>
+      '${v.round() ~/ 60}:${(v.round() % 60).toString().padLeft(2, '0')}',
     HealthMetric.distance => fmt((shown * 100).round() / 100),
-    HealthMetric.spo2 || HealthMetric.respiration || HealthMetric.temperature => fmt((shown * 10).round() / 10),
+    HealthMetric.spo2 ||
+    HealthMetric.respiration ||
+    HealthMetric.temperature ||
+    HealthMetric.skinTemperatureDelta =>
+      fmt((shown * 10).round() / 10),
     _ => '${shown.round()}',
   };
 }
@@ -89,14 +105,16 @@ String healthValue(HealthMetric m, List<double> v) => m == HealthMetric.bloodPre
 String healthUnit(HealthMetric m) => switch (m) {
       HealthMetric.restingHr || HealthMetric.heartRate => t.healthBpm,
       HealthMetric.hrv => 'ms',
+      HealthMetric.vo2Max => 'mL/kg/min',
       HealthMetric.spo2 => '%',
       HealthMetric.respiration => t.healthBreaths,
       HealthMetric.bloodPressure => 'mmHg',
       HealthMetric.temperature => fit.isLb ? '°F' : '°C',
-      HealthMetric.sleep => t.unitHours,
+      HealthMetric.skinTemperatureDelta => fit.isLb ? '°F' : '°C',
+      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => t.unitHours,
       HealthMetric.distance => fit.distanceUnit,
       HealthMetric.elevation => fit.isLb ? 'ft' : 'm',
-      HealthMetric.activeKcal => 'kcal',
+      HealthMetric.activeKcal || HealthMetric.totalKcal => 'kcal',
       HealthMetric.floors => '',
     };
 
@@ -531,7 +549,7 @@ void showHealthPicker(BuildContext context) {
                   textAlign: TextAlign.center,
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
               const SizedBox(height: 16),
-              if (fit.healthShown.length < HealthMetric.values.length)
+              if (fit.healthShown.length < HealthMetrics.available.length)
                 Center(
                   child: Pressable(
                     onTap: () async {
@@ -599,7 +617,7 @@ void showHealthPicker(BuildContext context) {
                               _stepsPickRow(gc),
                               Divider(height: 1, thickness: 1, color: gc.border),
                             ],
-                            for (final (i, m) in HealthMetric.values.where((m) => m.group == g).indexed) ...[
+                            for (final (i, m) in HealthMetrics.available.where((m) => m.group == g).indexed) ...[
                               if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
                               _pickRow(gc, m),
                             ],
@@ -656,9 +674,13 @@ Widget _pickRow(GymColors gc, HealthMetric m) {
 }
 
 String _trendNumber(HealthMetric m, double v) => switch (m) {
-      HealthMetric.sleep => healthNumber(m, v * 60),
+      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => healthNumber(m, v * 60),
       HealthMetric.distance => fmt((v * 100).round() / 100),
-      HealthMetric.spo2 || HealthMetric.respiration || HealthMetric.temperature => fmt((v * 10).round() / 10),
+      HealthMetric.spo2 ||
+      HealthMetric.respiration ||
+      HealthMetric.temperature ||
+      HealthMetric.skinTemperatureDelta =>
+        fmt((v * 10).round() / 10),
       _ => '${v.round()}',
     };
 
@@ -788,10 +810,12 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
                     ]
                   : null,
               format: (v) => switch (metric) {
-                HealthMetric.sleep => healthNumber(metric, v * 60),
+                HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep =>
+                  healthNumber(metric, v * 60),
                 HealthMetric.spo2 ||
                 HealthMetric.respiration ||
                 HealthMetric.temperature ||
+                HealthMetric.skinTemperatureDelta ||
                 HealthMetric.distance =>
                   fmt((v * 10).round() / 10),
                 _ => '${v.round()}',

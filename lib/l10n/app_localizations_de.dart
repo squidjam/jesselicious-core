@@ -5920,6 +5920,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthHrv => 'Herzfrequenzvariabilität';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Blutsauerstoff';
 
   @override
@@ -5932,7 +5935,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthTemperature => 'Körpertemperatur';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Schlaf';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Distanz';
@@ -5945,6 +5957,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Aktive Kalorien';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Noch keine Daten';

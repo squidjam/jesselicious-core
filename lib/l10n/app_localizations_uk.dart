@@ -5960,6 +5960,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthHrv => 'Варіабельність пульсу';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Кисень у крові';
 
   @override
@@ -5972,7 +5975,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthTemperature => 'Температура тіла';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Сон';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Дистанція';
@@ -5985,6 +5997,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Активні калорії';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Поки немає даних';

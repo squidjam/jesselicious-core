@@ -5844,7 +5844,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read, and it never leaves your phone.';
+      'Pick what to bring from Health Connect. Android asks once for each one. Values are device estimates, are only read, and never leave your phone.';
 
   @override
   String get healthGroupHeart => 'Heart';
@@ -5865,6 +5865,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthHrv => 'Heart rate variability';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Blood oxygen';
 
   @override
@@ -5877,7 +5880,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthTemperature => 'Body temperature';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Sleep';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Distance';
@@ -5890,6 +5902,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Active calories';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'No data yet';

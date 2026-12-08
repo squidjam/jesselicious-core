@@ -5734,6 +5734,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthHrv => '심박 변이도';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => '혈중 산소';
 
   @override
@@ -5746,7 +5749,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthTemperature => '체온';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => '수면';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => '거리';
@@ -5759,6 +5771,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get healthActiveKcal => '활동 칼로리';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => '아직 데이터가 없어요';

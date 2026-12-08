@@ -10454,7 +10454,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthPickHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read, and it never leaves your phone.'**
+  /// **'Pick what to bring from Health Connect. Android asks once for each one. Values are device estimates, are only read, and never leave your phone.'**
   String get healthPickHint;
 
   /// No description provided for @healthGroupHeart.
@@ -10493,6 +10493,12 @@ abstract class AppLocalizations {
   /// **'Heart rate variability'**
   String get healthHrv;
 
+  /// No description provided for @healthVo2Max.
+  ///
+  /// In en, this message translates to:
+  /// **'VO₂ max'**
+  String get healthVo2Max;
+
   /// No description provided for @healthSpo2.
   ///
   /// In en, this message translates to:
@@ -10517,11 +10523,29 @@ abstract class AppLocalizations {
   /// **'Body temperature'**
   String get healthTemperature;
 
+  /// No description provided for @healthSkinTemperatureDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin temperature change'**
+  String get healthSkinTemperatureDelta;
+
   /// No description provided for @healthSleep.
   ///
   /// In en, this message translates to:
   /// **'Sleep'**
   String get healthSleep;
+
+  /// No description provided for @healthDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep sleep'**
+  String get healthDeepSleep;
+
+  /// No description provided for @healthRemSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'REM sleep'**
+  String get healthRemSleep;
 
   /// No description provided for @healthDistance.
   ///
@@ -10546,6 +10570,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active calories'**
   String get healthActiveKcal;
+
+  /// No description provided for @healthTotalKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total calories'**
+  String get healthTotalKcal;
 
   /// No description provided for @healthNoData.
   ///

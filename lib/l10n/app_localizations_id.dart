@@ -5778,6 +5778,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get healthHrv => 'Variabilitas detak jantung';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => 'Oksigen darah';
 
   @override
@@ -5790,7 +5793,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get healthTemperature => 'Suhu tubuh';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => 'Tidur';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => 'Jarak';
@@ -5803,6 +5815,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get healthActiveKcal => 'Kalori aktif';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => 'Belum ada data';

@@ -8,27 +8,39 @@ enum HealthMetric {
   restingHr(HealthGroup.heart),
   heartRate(HealthGroup.heart),
   hrv(HealthGroup.heart),
+  vo2Max(HealthGroup.heart),
   spo2(HealthGroup.vitals),
   respiration(HealthGroup.vitals),
   bloodPressure(HealthGroup.vitals),
   temperature(HealthGroup.vitals),
+  skinTemperatureDelta(HealthGroup.vitals),
   sleep(HealthGroup.sleep),
+  deepSleep(HealthGroup.sleep),
+  remSleep(HealthGroup.sleep),
   distance(HealthGroup.activity),
   floors(HealthGroup.activity),
   elevation(HealthGroup.activity),
-  activeKcal(HealthGroup.activity);
+  activeKcal(HealthGroup.activity),
+  totalKcal(HealthGroup.activity);
 
   const HealthMetric(this.group);
 
   final HealthGroup group;
 
+  bool get availableOnThisPlatform =>
+      onAndroid ||
+      switch (this) {
+        vo2Max || skinTemperatureDelta || deepSleep || remSleep || totalKcal => false,
+        _ => true,
+      };
+
   bool get daily => switch (this) {
-        restingHr || heartRate || distance || floors || elevation || activeKcal => true,
+        restingHr || heartRate || distance || floors || elevation || activeKcal || totalKcal => true,
         _ => false,
       };
 
   bool get summed => switch (this) {
-        sleep || distance || floors || elevation || activeKcal => true,
+        sleep || deepSleep || remSleep || distance || floors || elevation || activeKcal || totalKcal => true,
         _ => false,
       };
 }
@@ -37,6 +49,8 @@ class HealthMetrics {
   const HealthMetrics._();
 
   static const _channel = MethodChannel('jesselicious/health');
+  static List<HealthMetric> get available =>
+      [for (final metric in HealthMetric.values) if (metric.availableOnThisPlatform) metric];
 
   static Future<Set<HealthMetric>> granted() async {
     if (!onMobile) return {};
@@ -167,7 +181,11 @@ class HealthMetrics {
   }
 
   static Map<String, List<double>> byDay(HealthMetric metric, List<List<double>> rows) {
-    if (metric == HealthMetric.sleep) rows = mergeSleep(rows);
+    if (metric == HealthMetric.sleep ||
+        metric == HealthMetric.deepSleep ||
+        metric == HealthMetric.remSleep) {
+      rows = mergeSleep(rows);
+    }
     final sums = <String, List<double>>{};
     final counts = <String, int>{};
     for (final r in rows) {

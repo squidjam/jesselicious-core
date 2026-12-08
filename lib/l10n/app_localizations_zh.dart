@@ -5670,6 +5670,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthHrv => '心率变异性';
 
   @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
   String get healthSpo2 => '血氧';
 
   @override
@@ -5682,7 +5685,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthTemperature => '体温';
 
   @override
+  String get healthSkinTemperatureDelta => 'Skin temperature change';
+
+  @override
   String get healthSleep => '睡眠';
+
+  @override
+  String get healthDeepSleep => 'Deep sleep';
+
+  @override
+  String get healthRemSleep => 'REM sleep';
 
   @override
   String get healthDistance => '距离';
@@ -5695,6 +5707,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthActiveKcal => '活动热量';
+
+  @override
+  String get healthTotalKcal => 'Total calories';
 
   @override
   String get healthNoData => '暂无数据';

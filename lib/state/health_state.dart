@@ -172,10 +172,11 @@ mixin HealthState on FitCore {
     notifyListeners();
   }
 
-  List<HealthMetric> get healthMetrics => [for (final m in HealthMetric.values) if (healthShown.contains(m)) m];
+  List<HealthMetric> get healthMetrics =>
+      [for (final m in HealthMetrics.available) if (healthShown.contains(m)) m];
 
   List<HealthMetric> get healthTop {
-    final pinned = [for (final m in healthPinned) if (healthShown.contains(m)) m];
+    final pinned = [for (final m in healthPinned) if (healthMetrics.contains(m)) m];
     if (pinned.isNotEmpty) return pinned;
     const preferred = [HealthMetric.sleep, HealthMetric.restingHr, HealthMetric.activeKcal];
     return [
@@ -200,14 +201,15 @@ mixin HealthState on FitCore {
   }
 
   Future<bool> allowAllHealth() async {
-    final missing = [for (final m in HealthMetric.values) if (!healthGranted.contains(m)) m.name];
+    final available = HealthMetrics.available;
+    final missing = [for (final m in available) if (!healthGranted.contains(m)) m.name];
     if (!(await HealthMetrics.grantedKeys()).contains('steps')) missing.add('steps');
     if (missing.isNotEmpty) {
       await HealthMetrics.requestKeys(missing);
       healthGranted = await HealthMetrics.granted();
     }
     if ((await HealthMetrics.grantedKeys()).contains('steps')) await stepsAllowed();
-    final now = [for (final m in HealthMetric.values) if (healthGranted.contains(m)) m];
+    final now = [for (final m in available) if (healthGranted.contains(m)) m];
     if (now.isEmpty) {
       notifyListeners();
       return false;
@@ -217,7 +219,7 @@ mixin HealthState on FitCore {
     notifyListeners();
     await _healthRunning;
     await refreshHealth();
-    return now.length == HealthMetric.values.length;
+    return now.length == available.length;
   }
 
   void loadHealth(Map<String, dynamic>? j) {
@@ -331,6 +333,7 @@ mixin HealthState on FitCore {
   }
 
   Future<bool> setHealthMetric(HealthMetric m, bool on) async {
+    if (!m.availableOnThisPlatform) return false;
     if (on && !healthGranted.contains(m)) {
       final ok = await HealthMetrics.request([m]);
       healthGranted = await HealthMetrics.granted();

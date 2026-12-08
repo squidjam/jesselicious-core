@@ -86,6 +86,12 @@ void main() {
     expect(parseScannerServingAmount('30-40 g'), isNull);
     expect(parseScannerServingAmount('30 g or 40 ml'), isNull);
     expect(parseScannerServingAmount('per 100 g'), isNull);
+    expect(parseScannerServingAmount('per 100g'), isNull);
+    expect(parseScannerServingAmount('1 bottle (0,33 l)'), 330);
+    expect(parseScannerServingAmount('1 bowl (250 milliliters)'), 250);
+    expect(parseScannerServingAmount('1 porción (40 gramos)'), 40);
+    expect(parseScannerServingIsLiquid('1 bottle (0.33 l)'), isTrue);
+    expect(parseScannerServingIsLiquid('40 g'), isFalse);
   });
 
   test('requests product images only after separate image consent', () async {
@@ -117,7 +123,11 @@ void main() {
             headers: {'content-type': 'application/json'},
           );
         }
-        return http.Response.bytes([1, 2, 3], 200, headers: {'content-type': 'image/webp'});
+        return http.Response.bytes(
+          [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50],
+          200,
+          headers: {'content-type': 'image/webp'},
+        );
       }),
     );
 
@@ -179,6 +189,53 @@ void main() {
       expect(product.imageCache, isEmpty);
     }
     expect(cache.listSync(), isEmpty);
+  });
+
+  test('rejects image data whose bytes do not match its declared type', () async {
+    final cache = Directory.systemTemp.createTempSync('jesselicious_food_images');
+    addTearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+    final service = FoodScannerService(
+      imageCacheDirectory: () async => cache,
+      client: MockClient((request) async {
+        if (request.url.host == 'world.openfoodfacts.org') {
+          return http.Response(
+            jsonEncode({
+              'status': 1,
+              'product': {
+                'product_name': 'Forged image',
+                'image_front_small_url': 'https://images.example/product.jpg',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return http.Response.bytes(
+          utf8.encode('<html>not an image</html>'),
+          200,
+          headers: {'content-type': 'image/jpeg'},
+        );
+      }),
+    );
+
+    final product = await service.lookup('4006381333931', allowOnline: true, allowImages: true, force: true);
+
+    expect(product.imageCache, isEmpty);
+    expect(cache.listSync(), isEmpty);
+  });
+
+  test('manual metric volumes remain marked as liquid', () {
+    final product = FoodScannerService.instance.manual(
+      barcode: '4006381333931',
+      name: 'Milk',
+      serving: '250 ml',
+      grams: 250,
+    );
+
+    expect(product.liquid, isTrue);
+    expect(product.toPick().liquid, isTrue);
   });
 
   test('image consent cannot bypass disabled online lookup', () async {
@@ -264,7 +321,7 @@ void main() {
             headers: {'content-type': 'application/json'},
           );
         }
-        return http.Response.bytes([1, 2, 3], 200, headers: {'content-type': 'image/jpeg'});
+        return http.Response.bytes([0xff, 0xd8, 0xff, 0xe0], 200, headers: {'content-type': 'image/jpeg'});
       }),
     );
 

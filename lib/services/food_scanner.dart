@@ -355,6 +355,7 @@ class FoodScannerService {
       name: name.trim(),
       serving: serving.trim(),
       grams: grams,
+      liquid: parseScannerServingIsLiquid(serving),
       per100: nutrients,
       fetchedAt: DateTime.now().millisecondsSinceEpoch,
     );
@@ -386,7 +387,7 @@ class FoodScannerService {
         bytes.addAll(chunk);
         if (bytes.length > _maxImageBytes) return product;
       }
-      if (bytes.isEmpty) return product;
+      if (!_hasValidImageSignature(bytes, ext)) return product;
       final dir = await _imageCacheDirectory();
       if (!await dir.exists()) await dir.create(recursive: true);
       await for (final entity in dir.list()) {
@@ -509,7 +510,7 @@ ScannerProduct parseOpenFoodFactsProduct(
     brand: text('brands'),
     serving: serving,
     grams: grams,
-    liquid: serving.toLowerCase().contains('ml'),
+    liquid: parseScannerServingIsLiquid(serving),
     imageUrl: text('image_front_small_url'),
     per100: ScannerNutrients(
       kcal: kcal,
@@ -568,18 +569,41 @@ double? _number(Object? value) {
 
 double? parseScannerServingAmount(String text) {
   final cleaned = text.replaceAll(RegExp(r'\s+'), ' ').trim().toLowerCase();
-  if (cleaned.contains(' per 100 ') ||
-      cleaned.startsWith('per 100 ') ||
+  if (RegExp(r'\bper\s*100\s*(?:g|ml|l)\b').hasMatch(cleaned) ||
       RegExp(r'\b\d+(?:[.,]\d+)?\s*(?:-|–|to)\s*\d').hasMatch(cleaned) ||
       RegExp(r'\bor\b').hasMatch(cleaned)) {
     return null;
   }
-  double? matchUnit(String unit) {
-    final match = RegExp('(\\d+(?:[.,]\\d+)?)\\s*$unit\\b').firstMatch(cleaned);
-    return match == null ? null : _number(match.group(1));
+  double? matchUnit(String units, [double factor = 1]) {
+    final match = RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:$units)\\b').firstMatch(cleaned);
+    final value = _number(match?.group(1));
+    return value == null ? null : value * factor;
   }
 
-  return matchUnit('g') ?? matchUnit('ml');
+  return matchUnit(r'g|gr|gram|grams|gramme|grammes|gramo|gramos|gramm') ??
+      matchUnit(r'ml|milliliter|milliliters|millilitre|millilitres') ??
+      matchUnit(r'cl|centiliter|centiliters|centilitre|centilitres', 10) ??
+      matchUnit(r'l|liter|liters|litre|litres', 1000);
+}
+
+bool parseScannerServingIsLiquid(String text) => RegExp(
+  r'(?<![a-z])(?:ml|cl|millil(?:iter|itre)s?|centil(?:iter|itre)s?|l|lit(?:er|re)s?)\b',
+  caseSensitive: false,
+).hasMatch(text);
+
+bool _hasValidImageSignature(List<int> bytes, String extension) {
+  bool beginsWith(List<int> prefix) =>
+      bytes.length >= prefix.length && prefix.indexed.every((item) => bytes[item.$1] == item.$2);
+  return switch (extension) {
+    'jpg' => beginsWith(const [0xff, 0xd8, 0xff]),
+    'png' => beginsWith(const [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    'gif' => beginsWith(const [0x47, 0x49, 0x46, 0x38]),
+    'webp' =>
+      bytes.length >= 12 &&
+          beginsWith(const [0x52, 0x49, 0x46, 0x46]) &&
+          bytes.sublist(8, 12).indexed.every((item) => item.$2 == const [0x57, 0x45, 0x42, 0x50][item.$1]),
+    _ => false,
+  };
 }
 
 extension<T> on T? {

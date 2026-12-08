@@ -62,8 +62,8 @@ void main() {
     fit.dotsDeadlift = 200;
     expect(fit.dotsScore, greaterThan(0));
     final neutral = fit.dotsScore;
-    for (final sex in ['male', 'female', 'both', 'none']) {
-      fit.setDotsSex(sex);
+    for (final gender in ['male', 'female', 'both', 'none']) {
+      fit.setDotsGender(gender);
       expect(fit.dotsScore, neutral);
     }
   });
@@ -74,7 +74,7 @@ void main() {
     fit.dotsBench = 60;
     fit.dotsDeadlift = 120;
     final score = fit.dotsScore;
-    fit.setDotsSex('female');
+    fit.setDotsGender('female');
     expect(fit.dotsScore, score);
   });
 

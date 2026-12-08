@@ -68,7 +68,7 @@ void main() {
     }
     fit.sessions.sort((a, b) => a.date.compareTo(b.date));
 
-    fit.updateProfile(name: 'InlitX', sex: 'male', ageDelta: 3, weeklyGoalDelta: 1);
+    fit.updateProfile(name: 'InlitX', gender: 'male', ageDelta: 3, weeklyGoalDelta: 1);
     fit.setUnits('lb');
     fit.setThemeLight();
     fit.setBgDim(0.72);

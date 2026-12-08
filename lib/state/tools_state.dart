@@ -10,10 +10,10 @@ mixin ToolsState on FitCore {
   int calAge = 28;
   double calHeight = 175;
   double calWeight = 75;
-  String calSex = 'male';
+  String calGender = 'male';
   double calActivity = 1.55;
   String calGoal = 'hold';
-  String bfSex = 'male';
+  String bfGender = 'male';
   double bfHeight = 175;
   int bfAge = 28;
   double bfWeight = 75;
@@ -28,13 +28,13 @@ mixin ToolsState on FitCore {
   double rpeRpe = 8;
   int rpeTargetReps = 3;
   double rpeTargetRpe = 9;
-  String dotsSex = 'male';
+  String dotsGender = 'male';
   double dotsBody = 80;
   double dotsSquat = 140;
   double dotsBench = 100;
   double dotsDeadlift = 180;
   bool _dotsSeeded = false;
-  String ffmiSex = 'male';
+  String ffmiGender = 'male';
   double ffmiHeight = 175;
   double ffmiWeight = 75;
   double ffmiBf = 15;
@@ -272,13 +272,13 @@ mixin ToolsState on FitCore {
 
   void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, 30, 250); notifyListeners(); }
 
-  void setCalSex(String s) { calSex = s; notifyListeners(); }
+  void setCalGender(String gender) { calGender = gender; notifyListeners(); }
 
-  void setBfSex(String s) { bfSex = s; notifyListeners(); }
+  void setBfGender(String gender) { bfGender = gender; notifyListeners(); }
 
-  void setDotsSex(String s) { dotsSex = s; notifyListeners(); }
+  void setDotsGender(String gender) { dotsGender = gender; notifyListeners(); }
 
-  void setFfmiSex(String s) { ffmiSex = s; notifyListeners(); }
+  void setFfmiGender(String gender) { ffmiGender = gender; notifyListeners(); }
 
   void setCalActivity(double a) { calActivity = a; notifyListeners(); }
 

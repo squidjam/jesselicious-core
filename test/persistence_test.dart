@@ -36,7 +36,7 @@ void main() {
   });
 
   void fillEverything() {
-    fit.updateProfile(name: 'Alex', sex: 'male');
+    fit.updateProfile(name: 'Alex', gender: 'male');
     fit.setRestSeconds(120);
     fit.setUnits('lb');
     fit.setLanguage('es');

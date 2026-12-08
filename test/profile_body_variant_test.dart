@@ -3,37 +3,39 @@ import 'package:jesselicious/models/profile.dart';
 import 'package:jesselicious/state/fit_state.dart';
 
 void main() {
-  test('legacy profiles keep their previous artwork by sex', () {
-    expect(Profile(sex: 'female').bodyVariant, 'a');
+  test('legacy profiles keep their previous artwork by gender', () {
+    expect(Profile(gender: 'female').bodyVariant, 'a');
     expect(Profile().bodyVariant, 'c');
-    expect(Profile(sex: 'male').bodyVariant, 'c');
-    expect(Profile(sex: 'neither').bodyVariant, 'b');
-    expect(Profile(sex: 'both').bodyVariant, 'b');
-    expect(Profile(sex: 'none').bodyVariant, 'b');
-    expect(Profile.fromJson({'sex': 'female'}).bodyVariant, 'a');
-    expect(Profile.fromJson({'sex': 'male'}).bodyVariant, 'c');
-    expect(Profile.fromJson({'sex': 'other'}).bodyVariant, 'b');
+    expect(Profile(gender: 'male').bodyVariant, 'c');
+    expect(Profile(gender: 'neither').bodyVariant, 'b');
+    expect(Profile(gender: 'both').bodyVariant, 'b');
+    expect(Profile(gender: 'none').bodyVariant, 'b');
+    expect(Profile.fromJson({'gender': 'female'}).bodyVariant, 'a');
+    expect(Profile.fromJson({'gender': 'male'}).bodyVariant, 'c');
+    expect(Profile.fromJson({'gender': 'other'}).bodyVariant, 'b');
+    expect(Profile.fromJson({'sex': 'female'}).gender, 'female');
   });
 
   test('explicit variants round trip independently of gender', () {
     for (final variant in ['a', 'b', 'c', 'd']) {
-      final profile = Profile(sex: 'female', bodyVariant: variant);
-      profile.sex = 'male';
+      final profile = Profile(gender: 'female', bodyVariant: variant);
+      profile.gender = 'male';
       final restored = Profile.fromJson(profile.toJson());
       expect(restored.bodyVariant, variant);
-      expect(restored.sex, 'male');
+      expect(restored.gender, 'male');
+      expect(profile.toJson().containsKey('sex'), isFalse);
     }
   });
 
   test('profile updates persist variant without seeding calculator gender', () {
     final state = FitState();
-    state.updateProfile(sex: 'female', bodyVariant: 'b');
+    state.updateProfile(gender: 'female', bodyVariant: 'b');
     expect(state.profile.bodyVariant, 'b');
-    expect(state.profile.sex, 'female');
-    final compatibilitySex = state.calSex;
-    state.updateProfile(sex: 'male');
+    expect(state.profile.gender, 'female');
+    final compatibilityGender = state.calGender;
+    state.updateProfile(gender: 'male');
     expect(state.profile.bodyVariant, 'b');
-    expect(state.calSex, compatibilitySex);
+    expect(state.calGender, compatibilityGender);
     state.updateProfile(bodyVariant: 'd');
     expect(state.profile.bodyVariant, 'd');
     expect(Profile.fromJson(state.profile.toJson()).bodyVariant, 'd');

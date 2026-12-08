@@ -1480,7 +1480,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nameLabel => 'ІМ’Я';
 
   @override
-  String get sexLabel => 'СТАТЬ';
+  String get genderLabel => 'ГЕНДЕР';
 
   @override
   String get macroProtein => 'БІЛОК';
@@ -3303,8 +3303,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get planAboutMe => 'Про мене:';
 
   @override
-  String planBody(String sex, int age, String height, String weight) {
-    return '$sex, $age років, зріст $height, вага $weight.';
+  String planBody(String gender, int age, String height, String weight) {
+    return '$gender, $age років, зріст $height, вага $weight.';
   }
 
   @override
@@ -4819,6 +4819,183 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nutritionBetaHint => 'Їжа, вода й добавки';
 
   @override
+  String get foodOnlineLookupTitle => 'Online food lookup';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'Optional online food lookup';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'The barcode scanner works with local history and manual entry. Online product lookup is optional.';
+
+  @override
+  String get foodProductImagesTitle => 'Product images';
+
+  @override
+  String get foodProductImagesHint =>
+      'Download the product image from Open Food Facts and keep it in app-private cache.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'Food lookup privacy';
+
+  @override
+  String get foodLookupPrivacyHint => 'Review what barcode and product-image lookups disclose.';
+
+  @override
+  String get foodPrivacySheetTitle => 'Food lookup and privacy';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'Choose each online feature separately. Jesselicious stays usable offline.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'Barcode lookup';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'Without this option, you can still use the camera and manual entry with locally stored history.';
+
+  @override
+  String get foodPrivacyImageTitle => 'Product images';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'Retention and removal';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'The operating system may clear private cache files automatically to recover space.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.';
+
+  @override
+  String get scannerLookupTitle => 'Look this product up online?';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.';
+
+  @override
+  String get scannerLookupAllow => 'Allow lookup';
+
+  @override
+  String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
+
+  @override
+  String get scannerHistoryTooltip => 'Scan history';
+
+  @override
+  String get scannerFlashTooltip => 'Toggle flash';
+
+  @override
+  String get scannerAimBarcode => 'Aim the barcode inside the frame';
+
+  @override
+  String get scannerEnterManually => 'Enter a product manually';
+
+  @override
+  String get scannerCameraLocal => 'Camera processing stays on this device. Online lookup is optional.';
+
+  @override
+  String get scannerEnergy => 'Energy';
+
+  @override
+  String get scannerProtein => 'Protein';
+
+  @override
+  String get scannerCarbohydrates => 'Carbohydrates';
+
+  @override
+  String get scannerFat => 'Fat';
+
+  @override
+  String get scannerFiber => 'Fiber';
+
+  @override
+  String get scannerSugar => 'Sugar';
+
+  @override
+  String get scannerSodium => 'Sodium';
+
+  @override
+  String get scannerImageCached => 'Product image cached on this device.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'Serving: $serving';
+  }
+
+  @override
+  String get scannerNoValues => 'No nutrition values were listed. You can enter them in the food editor.';
+
+  @override
+  String get scannerSource =>
+      'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.';
+
+  @override
+  String get scannerUseValues => 'Use these values';
+
+  @override
+  String get scannerClearTitle => 'Clear scan history?';
+
+  @override
+  String get scannerClearBody => 'This removes locally saved scanner products from this device.';
+
+  @override
+  String get scannerClearConfirm => 'Clear history';
+
+  @override
+  String get scannerHistoryTitle => 'Scan history';
+
+  @override
+  String get scannerHistorySubtitle => 'Stored locally for offline reuse';
+
+  @override
+  String get scannerHistoryEmpty => 'No scanned products yet';
+
+  @override
+  String get scannerManualInvalid => 'Enter a valid EAN/UPC barcode and product name.';
+
+  @override
+  String get scannerManualTitle => 'Enter a product manually';
+
+  @override
+  String get scannerManualSubtitle => 'No camera or online listing needed';
+
+  @override
+  String get scannerBarcode => 'Barcode';
+
+  @override
+  String get scannerProductName => 'Product name';
+
+  @override
+  String get scannerServingLabel => 'Serving';
+
+  @override
+  String get scannerServingExample => 'e.g. 30 g or 250 ml';
+
+  @override
   String get nutritionAboutTitle => 'Про харчування';
 
   @override
@@ -4832,11 +5009,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. Jesselicious, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
 
   @override
-  String get nutritionAboutScanTitle => 'Без сканера, ніколи';
+  String get nutritionAboutScanTitle => 'Scanning is your choice';
 
   @override
   String get nutritionAboutScan =>
-      'Відсканувати штрихкод і отримати все заповненим було б зручно. Але для цього потрібні інтернет і величезна онлайн-база продуктів, а те, що ти їси, опиняється на чужих серверах. Ці дані показують, коли ти їси, що ти їси і як дбаєш про своє тіло, і їх можуть використати для реклами або передати великим компаніям. Тому сканера немає і не буде.';
+      'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.';
 
   @override
   String get nutritionAboutLocalTitle => 'Усе на твоєму телефоні';

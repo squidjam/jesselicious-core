@@ -69,6 +69,7 @@ import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
 import 'about_screen.dart';
+import 'food_privacy_sheet.dart';
 
 const _kRepoUrl = 'https://github.com/InlitX/jesselicious-core';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
@@ -918,38 +919,83 @@ class SettingsScreen extends StatelessWidget {
             if (!kIsWeb)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => fit.setFoodOnlineLookup(!fit.foodOnlineLookup),
+                onTap: () async => fit.setFoodOnlineLookup(!fit.foodOnlineLookup),
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.barcode,
-                  'Online food lookup',
+                  t.foodOnlineLookupTitle,
                   TinySwitch(on: fit.foodOnlineLookup),
-                  hint:
-                      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.',
+                  hint: t.foodOnlineLookupHint,
                 ),
               ),
             if (!kIsWeb && fit.foodOnlineLookup)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => fit.setFoodProductImages(!fit.foodProductImages),
+                onTap: () async => fit.setFoodProductImages(!fit.foodProductImages),
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.image,
-                  'Product images',
+                  t.foodProductImagesTitle,
                   TinySwitch(on: fit.foodProductImages),
-                  hint: 'Download the product image from Open Food Facts and keep it in app-private cache.',
+                  hint: t.foodProductImagesHint,
                 ),
               ),
             if (!kIsWeb)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _showFoodPrivacyExplainer(context),
+                onTap: () => showFoodPrivacyExplainer(context),
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.shieldCheck,
-                  'Food lookup privacy',
+                  t.foodLookupPrivacyTitle,
                   const Icon(PhosphorIconsBold.caretRight),
-                  hint: 'Review what barcode and product-image lookups disclose.',
+                  hint: t.foodLookupPrivacyHint,
+                ),
+              ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled),
+              child: _prefRow(
+                gc,
+                PhosphorIconsRegular.smiley,
+                'Mood tracking',
+                TinySwitch(on: fit.moodTrackingEnabled),
+                hint: 'Store daily mood and wellbeing scores locally.',
+              ),
+            ),
+            if (fit.moodTrackingEnabled)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.pushRoute('mood'),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.smiley,
+                  'Open mood check-in',
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: fit.todayMood == null ? 'No entry for today.' : 'Today is logged.',
+                ),
+              ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
+              child: _prefRow(
+                gc,
+                PhosphorIconsRegular.drop,
+                'Period tracking',
+                TinySwitch(on: fit.periodTrackingEnabled),
+                hint: 'Store cycle dates and symptoms on this device only.',
+              ),
+            ),
+            if (fit.periodTrackingEnabled)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.pushRoute('period'),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.drop,
+                  'Open period log',
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: fit.lastPeriod == null ? 'No cycle recorded.' : 'Cycle history is available locally.',
                 ),
               ),
           ]),
@@ -1612,7 +1658,7 @@ class SettingsScreen extends StatelessWidget {
                                 ),
                               ),
                             ],
-                          },
+                          ],
                         ),
                       ),
                       Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
@@ -2793,12 +2839,12 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               ),
               _row(
                 gc,
-                t.sexLabel,
+                t.genderLabel,
                 SegToggle([
-                  SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-                  SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
-                  SegOption('Both', p.sex == 'both', () => _up(() => fit.updateProfile(sex: 'both'))),
-                  SegOption('None', p.sex == 'none', () => _up(() => fit.updateProfile(sex: 'none'))),
+                  SegOption(t.male, p.gender == 'male', () => _up(() => fit.updateProfile(gender: 'male'))),
+                  SegOption(t.female, p.gender == 'female', () => _up(() => fit.updateProfile(gender: 'female'))),
+                  SegOption('Both', p.gender == 'both', () => _up(() => fit.updateProfile(gender: 'both'))),
+                  SegOption('None', p.gender == 'none', () => _up(() => fit.updateProfile(gender: 'none'))),
                 ], hPad: 6),
                 responsive: true,
               ),
@@ -3730,32 +3776,6 @@ class _SettingsHomeState extends State<_SettingsHome> {
           _helpGroup(gc, cats, asked),
         ],
       ],
-    );
-  }
-}
-
-class EdgeBlur extends StatelessWidget {
-  const EdgeBlur({super.key, required this.height, required this.sigma});
-
-  final double height;
-  final double sigma;
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            gc.bg.withValues(alpha: 0),
-            gc.bg,
-          ],
-          stops: const [0.0, 1.0],
-        ),
-      ),
     );
   }
 }

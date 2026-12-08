@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -152,9 +155,18 @@ class ScannerNutrients {
 }
 
 class FoodScannerService {
-  FoodScannerService._();
-  static final instance = FoodScannerService._();
-  final http.Client _client = http.Client();
+  FoodScannerService({http.Client? client, Future<Directory> Function()? imageCacheDirectory})
+    : _client = client ?? http.Client(),
+      _imageCacheDirectory = imageCacheDirectory ?? _defaultImageCacheDirectory;
+
+  static final instance = FoodScannerService();
+  static const _maxImageBytes = 2 * 1024 * 1024;
+  final http.Client _client;
+  final Future<Directory> Function() _imageCacheDirectory;
+
+  static Future<Directory> _defaultImageCacheDirectory() async {
+    return Directory('${(await getApplicationCacheDirectory()).path}/food-products');
+  }
 
   List<ScannerProduct> history() {
     final raw = Store.instance.note(_historyKey);
@@ -171,12 +183,30 @@ class FoodScannerService {
     }
   }
 
-  Future<ScannerProduct> lookup(String input,
-      {bool force = false, bool allowOnline = false, bool allowImages = false, String language = 'en'}) async {
+  bool get hasCachedImages => history().any((product) => product.imageCache.isNotEmpty);
+
+  Future<ScannerProduct> lookup(
+    String input, {
+    bool force = false,
+    bool allowOnline = false,
+    bool allowImages = false,
+    String language = 'en',
+  }) async {
+    allowImages = allowImages && allowOnline;
     final barcode = normalizeBarcode(input);
     if (barcode == null) throw const FormatException('Enter a valid EAN or UPC barcode.');
     final cached = history().where((p) => p.barcode == barcode).firstOrNull;
-    if (cached != null && !force) return cached;
+    if (cached != null && !force) {
+      if (!allowImages) return cached;
+      final cacheExists = cached.imageCache.isNotEmpty && await File(cached.imageCache).exists();
+      if (cacheExists) return cached;
+      if (cached.imageUrl.isNotEmpty) {
+        final enriched = await _cacheImage(cached);
+        if (enriched.imageCache.isNotEmpty) _save(enriched);
+        return enriched;
+      }
+      if (!allowOnline) return cached;
+    }
     if (!allowOnline) {
       if (cached != null) return cached;
       throw StateError('Online product lookup is disabled.');
@@ -227,11 +257,10 @@ class FoodScannerService {
     return withImage;
   }
 
-  void remove(String barcode) {
+  Future<void> remove(String barcode) async {
     final product = history().where((p) => p.barcode == barcode).firstOrNull;
     if (product?.imageCache.isNotEmpty == true) {
-      final file = File(product!.imageCache);
-      file.exists().then((exists) { if (exists) file.delete(); });
+      await _deleteCachedImage(product!.imageCache);
     }
     final next = history().where((p) => p.barcode != barcode).take(40).toList();
     Store.instance.setNote(_historyKey, jsonEncode([for (final p in next) p.toJson()]));
@@ -243,8 +272,24 @@ class FoodScannerService {
   }
 
   void _save(ScannerProduct product) {
-    final next = [product, ...history().where((p) => p.barcode != product.barcode)].take(40).toList();
+    final previous = history();
+    final next = [product, ...previous.where((p) => p.barcode != product.barcode)].take(40).toList();
+    final retained = next.map((item) => item.barcode).toSet();
+    for (final removed in previous.where((item) => !retained.contains(item.barcode))) {
+      if (removed.imageCache.isNotEmpty) {
+        unawaited(_deleteCachedImage(removed.imageCache));
+      }
+    }
     Store.instance.setNote(_historyKey, jsonEncode([for (final p in next) p.toJson()]));
+  }
+
+  Future<void> _deleteCachedImage(String path) async {
+    final file = File(path);
+    try {
+      if (await file.exists()) await file.delete();
+    } on FileSystemException catch (error) {
+      debugPrint('Unable to remove scanner image ${file.path}: $error');
+    }
   }
 
   ScannerProduct manual({
@@ -267,36 +312,108 @@ class FoodScannerService {
   }
 
   Future<ScannerProduct> _cacheImage(ScannerProduct product) async {
+    final barcode = normalizeBarcode(product.barcode);
     final uri = Uri.tryParse(product.imageUrl);
-    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return product;
+    if (barcode == null ||
+        barcode != product.barcode ||
+        uri == null ||
+        uri.scheme != 'https' ||
+        uri.host.isEmpty) {
+      return product;
+    }
     try {
-      final response = await _client.get(uri).timeout(const Duration(seconds: 15));
-      if (response.statusCode < 200 || response.statusCode >= 300 || response.bodyBytes.isEmpty) return product;
-      if (response.bodyBytes.length > 2 * 1024 * 1024) return product;
+      final request = http.Request('GET', uri)..followRedirects = false;
+      final response = await _client.send(request).timeout(const Duration(seconds: 15));
+      final contentLength = response.contentLength;
+      if (contentLength != null && contentLength > _maxImageBytes) return product;
+      if (response.statusCode < 200 || response.statusCode >= 300) return product;
       final contentType = response.headers['content-type'] ?? '';
-      if (!contentType.startsWith('image/')) return product;
-      final dir = Directory('${(await getApplicationCacheDirectory()).path}/food-products');
+      final ext = _imageExtension(contentType);
+      if (ext == null) return product;
+      final bytes = <int>[];
+      await for (final chunk in response.stream) {
+        bytes.addAll(chunk);
+        if (bytes.length > _maxImageBytes) return product;
+      }
+      if (bytes.isEmpty) return product;
+      final dir = await _imageCacheDirectory();
       if (!await dir.exists()) await dir.create(recursive: true);
-      final ext = contentType.contains('png') ? 'png' : 'jpg';
+      await for (final entity in dir.list()) {
+        if (entity is File && entity.uri.pathSegments.last.startsWith('$barcode.')) {
+          await entity.delete();
+        }
+      }
       final file = File('${dir.path}/${product.barcode}.$ext');
-      await file.writeAsBytes(response.bodyBytes, flush: true);
+      await file.writeAsBytes(bytes, flush: true);
       return ScannerProduct(
-        barcode: product.barcode, name: product.name, brand: product.brand,
-        serving: product.serving, grams: product.grams, liquid: product.liquid,
-        per100: product.per100, fetchedAt: product.fetchedAt,
-        imageUrl: product.imageUrl, imageCache: file.path,
+        barcode: product.barcode,
+        name: product.name,
+        brand: product.brand,
+        serving: product.serving,
+        grams: product.grams,
+        liquid: product.liquid,
+        per100: product.per100,
+        fetchedAt: product.fetchedAt,
+        imageUrl: product.imageUrl,
+        imageCache: file.path,
       );
-    } catch (_) {
+    } on TimeoutException catch (error) {
+      debugPrint('Scanner image request timed out: $error');
+      return product;
+    } on http.ClientException catch (error) {
+      debugPrint('Scanner image request failed: $error');
+      return product;
+    } on SocketException catch (error) {
+      debugPrint('Scanner image request failed: $error');
+      return product;
+    } on FileSystemException catch (error) {
+      debugPrint('Scanner image cache write failed: $error');
       return product;
     }
   }
 
   Future<void> clearImageCache() async {
+    _clearImagePaths();
     try {
-      final dir = Directory('${(await getApplicationCacheDirectory()).path}/food-products');
+      final dir = await _imageCacheDirectory();
       if (await dir.exists()) await dir.delete(recursive: true);
-    } catch (_) {}
+    } on MissingPluginException catch (error) {
+      debugPrint('Scanner image cache is unavailable on this platform: $error');
+    } on FileSystemException catch (error) {
+      debugPrint('Unable to clear scanner image cache: $error');
+      rethrow;
+    }
   }
+
+  void _clearImagePaths() {
+    final next = history()
+        .map(
+          (product) => ScannerProduct(
+            barcode: product.barcode,
+            name: product.name,
+            brand: product.brand,
+            serving: product.serving,
+            grams: product.grams,
+            liquid: product.liquid,
+            per100: product.per100,
+            fetchedAt: product.fetchedAt,
+            imageUrl: product.imageUrl,
+          ),
+        )
+        .toList();
+    Store.instance.setNote(_historyKey, jsonEncode([for (final product in next) product.toJson()]));
+  }
+}
+
+String? _imageExtension(String contentType) {
+  final mime = contentType.split(';').first.trim().toLowerCase();
+  return switch (mime) {
+    'image/jpeg' => 'jpg',
+    'image/png' => 'png',
+    'image/webp' => 'webp',
+    'image/gif' => 'gif',
+    _ => null,
+  };
 }
 
 ScannerProduct parseOpenFoodFactsProduct(
@@ -387,6 +504,7 @@ double? parseScannerServingAmount(String text) {
     final match = RegExp('(\\d+(?:[.,]\\d+)?)\\s*$unit\\b').firstMatch(cleaned);
     return match == null ? null : _number(match.group(1));
   }
+
   return matchUnit('g') ?? matchUnit('ml');
 }
 

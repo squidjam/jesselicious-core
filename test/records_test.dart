@@ -137,7 +137,7 @@ void main() {
       final rel = fit.relativeStrength(id)!;
       expect(rel.ratio, closeTo(1.03, 0.01));
       expect(rel.level, 1);
-      fit.profile = Profile(weightKg: 80, sex: 'female');
+      fit.profile = Profile(weightKg: 80, gender: 'female');
       expect(fit.relativeStrength(id)!.level, 3);
     });
 

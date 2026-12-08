@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher;
@@ -159,6 +159,9 @@ class FitState extends FitCore
       onboarded = data['onboarded'] as bool? ?? false;
       foodOnlineLookup = data['foodOnlineLookup'] as bool? ?? false;
       foodProductImages = foodOnlineLookup && (data['foodProductImages'] as bool? ?? false);
+      if (!foodProductImages && FoodScannerService.instance.hasCachedImages) {
+        unawaited(FoodScannerService.instance.clearImageCache());
+      }
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -804,7 +807,7 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     loadNutrition(null);
-    FoodScannerService.instance.clearHistory();
+    unawaited(FoodScannerService.instance.clearHistory());
     loadSteps(null);
     loadRecovery(null);
     loadMood(null);
@@ -987,7 +990,10 @@ class FitState extends FitCore
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     foodOnlineLookup = map['foodOnlineLookup'] as bool? ?? foodOnlineLookup;
-    foodProductImages = foodOnlineLookup && (map['foodProductImages'] as bool? ?? foodProductImages);
+    foodProductImages = foodOnlineLookup && (map['foodProductImages'] as bool? ?? false);
+    if (!foodProductImages && FoodScannerService.instance.hasCachedImages) {
+      unawaited(FoodScannerService.instance.clearImageCache());
+    }
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));

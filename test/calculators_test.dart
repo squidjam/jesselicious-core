@@ -19,8 +19,8 @@ void main() {
       fit.dotsBench = 100;
       fit.dotsDeadlift = 160;
       final scores = <double>[];
-      for (final sex in ['male', 'female', 'both', 'none']) {
-        fit.setDotsSex(sex);
+      for (final gender in ['male', 'female', 'both', 'none']) {
+        fit.setDotsGender(gender);
         scores.add(fit.wilksScore);
       }
       expect(scores.toSet(), hasLength(1));
@@ -36,8 +36,8 @@ void main() {
       expect(fit.ffmiLean, closeTo(63.75, 0.01));
       expect(fit.ffmiScore, closeTo(21.1, 0.05));
       final level = fit.ffmiLevel;
-      for (final sex in ['male', 'female', 'both', 'none']) {
-        fit.setFfmiSex(sex);
+      for (final gender in ['male', 'female', 'both', 'none']) {
+        fit.setFfmiGender(gender);
         expect(fit.ffmiLevel, level);
       }
     });
@@ -89,8 +89,8 @@ void main() {
 
     test('maintenance ignores selected gender', () {
       final values = <int>[];
-      for (final sex in ['male', 'female', 'both', 'none']) {
-        fit.setCalSex(sex);
+      for (final gender in ['male', 'female', 'both', 'none']) {
+        fit.setCalGender(gender);
         values.add(fit.tdee);
       }
       expect(values.toSet(), hasLength(1));
@@ -125,13 +125,13 @@ void main() {
   });
 
   group('Body fat (neutral estimate)', () {
-    test('uses height, weight and age without a sex selector', () {
+    test('uses height, weight and age without a gender selector', () {
       fit.bfHeight = 175;
       fit.bfWeight = 75;
       fit.bfAge = 28;
       final value = fit.bfVal;
-      for (final sex in ['male', 'female', 'both', 'none']) {
-        fit.setBfSex(sex);
+      for (final gender in ['male', 'female', 'both', 'none']) {
+        fit.setBfGender(gender);
         expect(fit.bfVal, value);
       }
     });
@@ -191,12 +191,12 @@ void main() {
   });
 
   test('the profile feeds calculators with body and activity data, not gender', () {
-    fit.updateProfile(name: 'Test', sex: 'female');
-    final compatibilitySex = fit.calSex;
+    fit.updateProfile(name: 'Test', gender: 'female');
+    final compatibilityGender = fit.calGender;
     expect(fit.calHeight, fit.profile.heightCm);
     expect(fit.bmiWeight, fit.profile.weightKg);
-    fit.updateProfile(sex: 'male');
-    expect(fit.calSex, compatibilitySex);
+    fit.updateProfile(gender: 'male');
+    expect(fit.calGender, compatibilityGender);
   });
 
   test('protein and water follow weight, goal and training', () {

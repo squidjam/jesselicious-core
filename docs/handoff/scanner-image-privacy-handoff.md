@@ -3,7 +3,7 @@
 **Branch:** `feat/scanner-image-privacy`
 **Base:** `37af7e6` (`fix: parse explicit scanner serving amounts`)
 **Prepared:** 2026-12-07
-**Status:** INCOMPLETE AND INTENTIONALLY COMMITTED AS-IS. The branch does not build.
+**Status:** IMPLEMENTED ON 2026-12-08. Focused tests and the Android debug build pass. Manual on-device camera and UI review remains pending.
 
 ## Why This Branch Exists
 
@@ -135,6 +135,21 @@ Run on 2026-12-07 from this branch:
   - Only `material_ui` deprecations are non-blocking.
 - No APK was built from this incomplete branch.
 - Do not merge this branch into `main` yet.
+
+## Windows Completion Verification (2026-12-08)
+
+- Restored the unrelated Settings syntax and Beta rows while retaining the intended scanner controls.
+- Added the missing `foodProductImages` state and dependent consent setters.
+- Wired and localized the privacy explainer, Settings rows, onboarding copy, and scanner UI.
+- Added opt-in image fields, safe cached-product enrichment, streaming 2 MiB enforcement, HTTPS/no-redirect fetching, supported image type checks, stale-file cleanup, and a 40-product cache bound.
+- Added cache cleanup on product-image revocation, online-lookup revocation, history removal/clear, backup restore, and reset.
+- Added tests for consent dependency, old backups, image opt-in, cached enrichment, content type/size/redirect rejection, stale references, cache cleanup, and history pruning.
+- `flutter test test/food_scanner_test.dart test/settings_test.dart`: **27 tests passed**.
+- Scoped analyzer: no errors or warnings; only existing `material_ui` deprecation info remains.
+- `git diff --check`: passed.
+- `flutter build apk --debug`: passed and produced `build/app/outputs/flutter-apk/app-debug.apk`.
+- The full repository test suite still has unrelated failures outside this scanner scope, including pre-existing backup/health/i18n/import coverage. Run the repository-wide gate separately before merge.
+- No Android device was connected, so the manual camera, Settings, history, opt-out, and preview walkthrough was not run on this machine.
 
 ## Safe Recovery Plan for the Next Machine
 

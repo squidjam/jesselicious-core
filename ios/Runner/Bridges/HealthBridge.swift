@@ -100,8 +100,6 @@ enum HealthBridge {
 
   private static func readTypes(for key: String) -> [HKObjectType] {
     switch key {
-    case "restingHr": return [HKQuantityType(.restingHeartRate)]
-    case "heartRate", "workoutHr": return [HKQuantityType(.heartRate)]
     case "hrv": return [HKQuantityType(.heartRateVariabilitySDNN)]
     case "spo2": return [HKQuantityType(.oxygenSaturation)]
     case "respiration": return [HKQuantityType(.respiratoryRate)]
@@ -163,10 +161,6 @@ enum HealthBridge {
       return
     }
     switch key {
-    case "restingHr":
-      daily(HKQuantityType(.restingHeartRate), unit: perMinute, average: true, from: from, to: to, result)
-    case "heartRate":
-      daily(HKQuantityType(.heartRate), unit: perMinute, average: true, from: from, to: to, result)
     case "distance":
       daily(HKQuantityType(.distanceWalkingRunning), unit: .meter(), average: false, from: from, to: to, result)
     case "floors":
@@ -181,8 +175,6 @@ enum HealthBridge {
       points(HKQuantityType(.respiratoryRate), unit: perMinute, scale: 1, from: from, to: to, result)
     case "temperature":
       points(HKQuantityType(.bodyTemperature), unit: .degreeCelsius(), scale: 1, from: from, to: to, result)
-    case "workoutHr":
-      points(HKQuantityType(.heartRate), unit: perMinute, scale: 1, from: from, to: to, result)
     case "weight":
       points(HKQuantityType(.bodyMass), unit: .gramUnit(with: .kilo), scale: 1, from: from, to: to, result)
     case "bloodPressure":

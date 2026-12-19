@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Explore a Code Area
 
-Use the indexed graph to orient the user in an unfamiliar project area before broad source browsing. The default project is `home-rebecca-Projects-jesselicious-core`.
+Use the indexed graph to orient the user in an unfamiliar project area before broad source browsing. Resolve the default project from the active jesselicious-core workspace root using `list_projects`.
 
 ## Procedure
 

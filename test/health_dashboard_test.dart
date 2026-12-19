@@ -60,17 +60,18 @@ void main() {
     await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: HealthScreen())));
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ValueLineChart), findsNothing);
-    expect(find.text(t.healthAllow), findsNWidgets(2));
+    expect(find.text(t.healthAllow), findsOneWidget);
     expect(find.text(t.healthNoData), findsNWidgets(2));
-    expect(find.text(t.healthHeartPermission), findsOneWidget);
+    expect(find.text(t.healthHeartPermission), findsNothing);
   });
 
-  testWidgets('heart permission action hides after access is enabled', (tester) async {
+  testWidgets('saved heart data does not re-enable heart permission', (tester) async {
     fit.healthShown.add(HealthMetric.heartRate);
-    fit.healthGranted.add(HealthMetric.heartRate);
+    fit.healthByDay[HealthMetric.heartRate] = {HealthMetrics.dayKey(day(0)): [80]};
     await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: HealthScreen())));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(t.healthHeartPermission), findsNothing);
+    expect(tester.widgetList<ValueLineChart>(find.byType(ValueLineChart)).single.values.last, 80);
   });
 
   testWidgets('revoked permission hides cached health and failed reads are visible', (tester) async {

@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Review Code Changes
 
-Review the requested changes with graph context first, then verify concrete findings against the diff and source. The default project is `home-rebecca-Projects-jesselicious-core`.
+Review the requested changes with graph context first, then verify concrete findings against the diff and source. Resolve the default project from the active jesselicious-core workspace root using `list_projects`.
 
 ## Procedure
 

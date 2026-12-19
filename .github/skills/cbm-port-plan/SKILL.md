@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Plan a Cross-Repository Port
 
-Produce an evidence-backed plan for adapting a feature from a source repository to a target repository. Known workspace roots are `/home/rebecca/Projects/jesselicious-core`, `/home/rebecca/Projects/jesselicious-food-scanner`, and `/home/rebecca/Projects/GymMane`.
+Produce an evidence-backed plan for adapting a feature from a source repository to a target repository. Resolve workspace repository paths from the active workspace, including `jesselicious-core`, `jesselicious-food-scanner`, and `GymMane`.
 
 ## Procedure
 

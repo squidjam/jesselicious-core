@@ -78,6 +78,8 @@ const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
 const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
 
+enum _ExportDestination { device, share }
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.section});
 
@@ -1132,6 +1134,7 @@ class SettingsScreen extends StatelessWidget {
             (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
             (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
             (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
+            (PhosphorIconsRegular.fileZip, t.exportGymMane, () => _exportBackup(context, gymMane: true)),
             (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
             (PhosphorIconsRegular.arrowSquareIn, t.importGymMane, () => _importBackup(context, gymMane: true)),
             if (AutoBackup.instance.supported)
@@ -1141,7 +1144,7 @@ class SettingsScreen extends StatelessWidget {
             (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
             (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
             (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: (AutoBackup.instance.supported ? 7 : 6) + (WatchLink.instance.available ? 1 : 0)),
         ];
       default:
         return [
@@ -1294,6 +1297,7 @@ class SettingsScreen extends StatelessWidget {
         (t.exportCsv, PhosphorIconsRegular.fileCsv),
         (t.reportTitle, PhosphorIconsRegular.fileText),
         (t.exportBackup, PhosphorIconsRegular.fileZip),
+        (t.exportGymMane, PhosphorIconsRegular.fileZip),
         (t.importBackup, PhosphorIconsRegular.downloadSimple),
         (t.importGymMane, PhosphorIconsRegular.arrowSquareIn),
         (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
@@ -1696,11 +1700,13 @@ class SettingsScreen extends StatelessWidget {
       _snack(context, t.nothingToExport);
       return;
     }
+    final destination = await _chooseExportDestination(context);
+    if (destination == null || !context.mounted) return;
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    await shareFile(
-      'jesselicious-workouts-$stamp.csv',
-      utf8Bytes(fit.exportCsv()),
-      mime: 'text/csv',
+    await _exportFile(
+      context,
+      destination,
+      () async => ShareItem('jesselicious-workouts-$stamp.csv', utf8Bytes(fit.exportCsv()), mime: 'text/csv'),
       subject: 'Jesselicious workouts',
     );
   }
@@ -1733,16 +1739,57 @@ class SettingsScreen extends StatelessWidget {
     if (context.mounted) _snack(context, t.resetDone);
   }
 
-  Future<void> _exportBackup(BuildContext context) async {
+  Future<void> _exportBackup(BuildContext context, {bool gymMane = false}) async {
+    final destination = await _chooseExportDestination(context);
+    if (destination == null || !context.mounted) return;
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    final zip = await buildBackupZip();
-    if (!context.mounted) return;
-    await shareFile(
-      'jesselicious-backup-$stamp.zip',
-      zip,
-      mime: 'application/zip',
-      subject: 'Jesselicious backup',
+    await _exportFile(
+      context,
+      destination,
+      () async => ShareItem(
+          '${gymMane ? 'gymmane' : 'jesselicious'}-backup-$stamp.zip',
+          await buildBackupZip(gymManeCompatible: gymMane),
+          mime: 'application/zip'),
+      subject: gymMane ? 'GymMane backup' : 'Jesselicious backup',
     );
+  }
+
+  Future<_ExportDestination?> _chooseExportDestination(BuildContext context) => showAppSheet<_ExportDestination>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        builder: (sheet) => AppSheet(children: [
+          OptionGroup([
+            OptionItem(t.saveToDevice,
+                icon: PhosphorIconsRegular.downloadSimple,
+                onTap: () => Navigator.pop(sheet, _ExportDestination.device)),
+            OptionItem(t.shareAsFile,
+                icon: PhosphorIconsRegular.shareNetwork,
+                onTap: () => Navigator.pop(sheet, _ExportDestination.share)),
+          ]),
+        ]),
+      );
+
+  Future<void> _exportFile(
+    BuildContext context,
+    _ExportDestination destination,
+    Future<ShareItem> Function() build, {
+    required String subject,
+  }) async {
+    try {
+      final item = await build();
+      if (!context.mounted) return;
+      if (destination == _ExportDestination.share) {
+        await shareFiles([item], subject: subject);
+      } else {
+        final result = await saveFile(item);
+        if (context.mounted && result == SaveFileResult.saved) _snack(context, t.fileSaved);
+      }
+    } catch (error, stack) {
+      debugPrint('File export failed: $error\n$stack');
+      if (context.mounted) {
+        showNotchToast(context, t.fileSaveFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
+    }
   }
 
   Future<void> _importBackup(BuildContext context, {bool gymMane = false}) async {
@@ -1884,6 +1931,7 @@ class SettingsScreen extends StatelessWidget {
                         ('JEFIT', '.csv'),
                         ('StrongLifts', '.csv'),
                         ('FitNotes', '.fitnotes'),
+                        ('GymMane', '.json · .zip'),
                         ('openGym', '.json · .zip'),
                         ('Garmin', '.fit · .zip'),
                         ('CSV', ''),
@@ -1924,9 +1972,12 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       Icon(PhosphorIconsRegular.githubLogo, size: 15, color: gc.teal),
                       const SizedBox(width: 8),
-                      Text(
-                        t.importAskApp,
-                        style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal),
+                      Flexible(
+                        child: Text(
+                          t.importAskApp,
+                          textAlign: TextAlign.center,
+                          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal),
+                        ),
                       ),
                     ],
                   ),
@@ -1984,6 +2035,20 @@ class SettingsScreen extends StatelessWidget {
       bytes = null;
     }
     if (!context.mounted) return;
+    if (bytes != null && fits.isEmpty && looksLikeGymManeBackup(bytes)) {
+      final ok = await askConfirm(
+        context,
+        title: t.importBackup,
+        body: t.importHint,
+        confirmLabel: t.import,
+      );
+      if (!ok || !context.mounted) return;
+      final success = looksLikeZip(bytes)
+          ? await restoreBackupZip(bytes)
+          : fit.importJson(utf8.decode(bytes));
+      if (context.mounted) _snack(context, success ? t.backupImported : t.backupFailed);
+      return;
+    }
     if (bytes != null && fits.isEmpty && bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
       fits.addAll(fitFilesFromZip(bytes));
     }

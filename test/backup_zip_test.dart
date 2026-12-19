@@ -62,6 +62,35 @@ void main() {
     expect((data['media'] as Map)[pushUp.id], 'media/images/${slugify(exerciseName(pushUp))}.png');
   });
 
+  test('GymMane export uses its backup entry and preserves data and media', () async {
+    fit.updateProfile(name: 'Alex');
+    await fit.attachExerciseMedia(pushUp.id, await source('photo.png', png));
+    final zip = await buildBackupZip(gymManeCompatible: true);
+    final archive = ZipDecoder().decodeBytes(zip);
+    expect(archive.findFile(kLegacyBackupJsonEntry), isNotNull);
+    expect(archive.findFile(kBackupJsonEntry), isNull);
+    final data = jsonDecode(utf8.decode(archive.findFile(kLegacyBackupJsonEntry)!.readBytes()!)) as Map;
+    expect((data['profile'] as Map)['name'], 'Alex');
+    final mediaPath = (data['media'] as Map)[pushUp.id] as String;
+    expect(archive.findFile(mediaPath)!.readBytes(), png);
+    expect(looksLikeGymManeBackup(zip), isTrue);
+    fit.resetAllData();
+    expect(await restoreBackupZip(zip), isTrue);
+    expect(fit.profile.name, 'Alex');
+    expect(await MediaStore.readBytes(fit.mediaFor(pushUp.id)), png);
+  });
+
+  test('detects legacy JSON backups without confusing other JSON or ZIP files', () async {
+    final raw = Uint8List.fromList(utf8.encode(fit.exportJson()));
+    expect(looksLikeGymManeBackup(raw), isTrue);
+    expect(looksLikeGymManeBackup(Uint8List.fromList(utf8.encode('{"profile":{}}'))), isFalse);
+    final oldArchive = Archive()
+      ..addFile(ArchiveFile.string('gymmane.json', '{"profile":{"name":"Alex"}}'));
+    expect(looksLikeGymManeBackup(ZipEncoder().encodeBytes(oldArchive)), isTrue);
+    expect(looksLikeGymManeBackup(await buildBackupZip()), isFalse);
+    expect(looksLikeGymManeBackup(Uint8List.fromList([0x50, 0x4b, 3, 4, 0])), isFalse);
+  });
+
   test('two exercises with the same name do not overwrite each other', () async {
     final id = fit.addCustomExercise(
         name: exerciseName(pushUp), primary: 'chest', equipment: 'Bodyweight');

@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/services/health_metrics.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/health_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -182,32 +184,37 @@ void main() {
       expect(fit.bodyweight.length, 1);
     });
 
-    test('el pulso del entreno sale de las muestras de su hora', () {
+    test('previously recorded workout heart rates survive serialization', () {
       final end = DateTime(2026, 10, 20, 19);
-      final s = LoggedSession(end, 3600, const []);
-      final inside = end.subtract(const Duration(minutes: 30)).millisecondsSinceEpoch.toDouble();
-      final rows = <List<double>>[
-        [inside, 120.0],
-        [inside + 60000, 150.0],
-        [inside + 120000, 165.0],
-        [end.add(const Duration(hours: 1)).millisecondsSinceEpoch.toDouble(), 70.0],
-      ];
-      expect(fit.applyWorkoutHeart(s, rows), isTrue);
-      expect((s.hrAvg, s.hrMax), (145, 165));
+      final s = LoggedSession(end, 3600, const [])..hrAvg = 145..hrMax = 165;
       final back = LoggedSession.fromJson(s.toJson());
       expect((back.hrAvg, back.hrMax), (145, 165));
-      expect(fit.applyWorkoutHeart(LoggedSession(end, 60, const []), rows.take(1).toList()), isFalse);
     });
 
-    test('los interruptores se guardan', () {
-      fit.hcHeart = true;
+    test('other health settings are retained while the old heart sync is removed', () {
+      fit.hcWeights = true;
       fit.hcSeenWeights.add(42);
       final j = fit.healthJson();
+      j['hr'] = true;
       fit.loadHealth(null);
-      expect(fit.hcHeart, isFalse);
+      expect(fit.hcWeights, isFalse);
       fit.loadHealth(j);
-      expect((fit.hcHeart, fit.hcWeights), (true, false));
+      expect(fit.hcWeights, isTrue);
       expect(fit.hcSeenWeights, {42});
+      expect(fit.healthJson(), isNot(contains('hr')));
+    });
+
+    test('heart-rate imports are unavailable but saved readings are preserved', () async {
+      fit.loadHealth({
+        'on': ['restingHr', 'heartRate', 'hrv'],
+        'days': {'restingHr': {'2026-10-20': [58]}, 'hrv': {'2026-10-20': [42]}},
+      });
+      expect(HealthMetric.restingHr.available, isFalse);
+      expect(HealthMetric.heartRate.available, isFalse);
+      expect(HealthMetric.hrv.available, isTrue);
+      expect(await fit.setHealthMetric(HealthMetric.heartRate, true), isFalse);
+      expect((fit.healthJson()['days'] as Map)['restingHr'], {'2026-10-20': [58.0]});
+      expect((fit.healthJson()['days'] as Map)['hrv'], {'2026-10-20': [42.0]});
     });
   
     test('un entreno guardado en Salud lleva un id fijo y el tipo que toca', () {
@@ -234,5 +241,26 @@ void main() {
       fit.loadHealth(j);
       expect(fit.hcWrite, isTrue);
     });
+  });
+
+  testWidgets('health picker excludes heart-rate imports but keeps other options', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () => showHealthPicker(context),
+        child: const Text('Open health'),
+      ))),
+    ));
+    await tester.tap(find.text('Open health'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Resting heart rate'), findsNothing);
+    expect(find.text('Average heart rate'), findsNothing);
+    expect(find.text('Heart rate from your watch'), findsNothing);
+    expect(find.text('Heart rate variability'), findsOneWidget);
   });
 }

@@ -6,6 +6,7 @@ import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/ruler_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -50,7 +51,8 @@ void main() {
       await tester.ensureVisible(weight);
       await tester.tap(weight);
       await tester.pumpAndSettle();
-      expect(find.text('Read from a Bluetooth scale'), findsOneWidget);
+      expect(find.byType(RulerPicker), findsOneWidget);
+      expect(find.text('Read from a Bluetooth scale'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 4));

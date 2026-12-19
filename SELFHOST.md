@@ -15,7 +15,9 @@ Your data stays in one folder on your machine. No account, no cloud.
 2. **Open the address** it gives you, like `http://192.168.1.20:8080`, from any browser at home.
 3. **Optional:** share data with the Jesselicious phone app through Syncthing ([how](#phone-app)).
 
-The phone app stays exactly as it is, with no internet permission at all.
+The phone app's self-hosted mode can be used independently. Jesselicious's connected features remain separate,
+explicit opt-ins: users can keep the core trainer and log available without enabling them, or choose self-hosted/cloud/BYOK
+services with the disclosures shown in the app.
 
 ## Pick your setup
 

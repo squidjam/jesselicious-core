@@ -33,7 +33,7 @@ class RoutineEditScreen extends StatefulWidget {
 }
 
 class _RoutineEditScreenState extends State<RoutineEditScreen> {
-  late final String _id = fit.activeRoutineId!;
+  late final String _id = fit.activeRoutineId ?? '';
   late final TextEditingController _name =
       TextEditingController(text: fit.activeRoutine?.name ?? '');
   final TextEditingController _search = TextEditingController();
@@ -95,11 +95,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               slivers: [
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                  sliver: SliverToBoxAdapter(child: _header(gc, routine.exerciseIds.length)),
+                  sliver: SliverToBoxAdapter(child: _header(gc, routine)),
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: _chosenList(gc),
+                  sliver: _chosenList(gc, routine),
                 ),
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(20, 0, 20, start ? 104 : 20),
@@ -202,8 +202,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _header(GymColors gc, int count) {
-    final routine = fit.activeRoutine!;
+  Widget _header(GymColors gc, Routine routine) {
+    final count = routine.exerciseIds.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -320,8 +320,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
       );
 
-  Widget _chosenList(GymColors gc) {
-    final routine = fit.activeRoutine!;
+  Widget _chosenList(GymColors gc, Routine routine) {
     final chosen = fit.routineSlots(routine);
     return SliverReorderableList(
       itemCount: chosen.length,

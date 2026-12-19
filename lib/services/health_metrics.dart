@@ -27,12 +27,15 @@ enum HealthMetric {
 
   final HealthGroup group;
 
+  bool get available => this != restingHr && this != heartRate;
+
   bool get availableOnThisPlatform =>
-      onAndroid ||
-      switch (this) {
-        vo2Max || skinTemperatureDelta || deepSleep || remSleep || totalKcal => false,
-        _ => true,
-      };
+      available &&
+      (onAndroid ||
+          switch (this) {
+            vo2Max || skinTemperatureDelta || deepSleep || remSleep || totalKcal => false,
+            _ => true,
+          });
 
   bool get daily => switch (this) {
         restingHr || heartRate || distance || floors || elevation || activeKcal || totalKcal => true,
@@ -57,7 +60,7 @@ class HealthMetrics {
     try {
       final keys = await _channel.invokeListMethod<String>('metricsGranted') ?? const [];
       final byName = HealthMetric.values.asNameMap();
-      return {for (final k in keys) ?byName[k]};
+      return {for (final k in keys) if (byName[k] case final m? when m.availableOnThisPlatform) m};
     } on PlatformException {
       return {};
     } on MissingPluginException {

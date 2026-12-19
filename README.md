@@ -10,7 +10,7 @@
 
 > **Based on [GymMane](https://github.com/InlitX/GymMane) by InlitX**
 
-A free, offline-first gym log for Android and iOS.<br/>
+A free, offline-capable gym log for Android and iOS with optional opt-in connected features.<br/>
 Tap the muscles you want to train, log your sets and watch your numbers go up.
 
 <br/>
@@ -28,7 +28,8 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 
 Jesselicious is a fork of [GymMane](https://github.com/InlitX/GymMane) by [InlitX](https://github.com/InlitX).
 The original app is excellent — this fork extends it with a trainer marketplace, AI coaching, and optional
-cloud features while keeping the core experience offline-first and privacy-respecting.
+cloud features while keeping the core experience usable offline and private. Connected AI, camera intelligence,
+sync, and other network-enabled capabilities are separate opt-ins with clear disclosure rather than hidden dependencies.
 
 Full attribution details are in [ATTRIBUTION.md](ATTRIBUTION.md). The code is licensed under
 [GPL-3.0](LICENSE) with an [additional term](ADDITIONAL_TERMS.md) requiring this credit. Third-party
@@ -60,7 +61,7 @@ asset licenses are listed in [CREDITS.md](CREDITS.md).
 - An **activity heatmap** and a muscle map of what you trained
 - **Your month, recapped**, as a story and a card to share
 - **Progress photos** on a timeline
-- Bodyweight, **ten body measurements**, steps, sleep and heart rate
+- Bodyweight, **ten body measurements**, steps, sleep and heart-rate variability
 - Levels, **medals** and a sticker to share your workout
 
 </td>
@@ -83,6 +84,7 @@ asset licenses are listed in [CREDITS.md](CREDITS.md).
 ### Your data
 
 - **CSV** export and a full **ZIP backup**
+- Save backups and workout CSV files directly to a chosen location on your device, or share them
 - Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
 - **Import from GymMane** — bring your existing GymMane backup into Jesselicious
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
@@ -109,8 +111,8 @@ Jesselicious as a new food.
 
 ## Planned features
 
-Jesselicious will grow beyond the original GymMane with optional cloud features.
-The app remains **offline-first** — these features require an optional account
+Jesselicious will grow beyond the original GymMane with optional cloud and connected features.
+The core training log remains usable without opting in; connected features require an explicit choice and applicable consent
 at [jesselicious.com](https://jesselicious.com).
 
 - **Trainer marketplace** — browse certified trainers, read reviews and testimonials, and hire coaching
@@ -131,7 +133,10 @@ If you're migrating from GymMane, Jesselicious can import your existing backup:
 4. Select the backup and check its contents and any missing-media warnings
 5. Confirm **Replace current data** to restore the backup, including media. This replaces existing Jesselicious data, so export a Jesselicious backup first if you need to keep it.
 
-On the profile health dashboard, use **Allow heart rate access** to request heart-rate permission from Health Connect (or Apple Health on iOS).
+You can also select a GymMane ZIP or older JSON backup under **Import from another app**.
+Importing a backup replaces the current data. To move in the other direction, use
+**Export to GymMane**, then import the resulting ZIP in GymMane. Data specific to
+Jesselicious may not be supported by GymMane.
 
 ## Download
 
@@ -162,9 +167,9 @@ with the phone through Syncthing, is in [SELFHOST.md](SELFHOST.md).
 ## Privacy
 
 Training data is stored locally by default. Android includes internet permission
-for network features, including optional cloud sync and Tuya scale activation.
-Health Connect access is opt-in. Other permissions support features such as
-Bluetooth scales, media capture, rest-timer notifications, and widgets.
+for network features, including optional cloud sync. Health Connect access is
+opt-in. Other permissions support features such as media capture, rest-timer
+notifications, and widgets.
 
 ## Contributing
 
@@ -178,13 +183,6 @@ cd jesselicious-core
 flutter pub get
 flutter build apk --release
 ```
-
-Android release builds use the shrinker rules in `android/app/proguard-rules.pro`
-to preserve Tuya reflection/JNI entry points and account for unused optional SDK
-modules. Native Tuya activation additionally requires the app-specific
-`security-algorithm` AAR in `android/app/libs` and `tuya.appKey` / `tuya.appSecret`
-in local `android/local.properties`. These private files must not be committed;
-builds without credentials leave SDK activation unavailable.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
 

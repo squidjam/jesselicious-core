@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -13,6 +14,17 @@ class ShareItem {
   final String name;
   final Uint8List bytes;
   final String? mime;
+}
+
+enum SaveFileResult { saved, cancelled, downloadStarted }
+
+Future<SaveFileResult> saveFile(ShareItem item) async {
+  if (kIsWeb) {
+    net.download(item.name, item.bytes, item.mime ?? 'application/octet-stream');
+    return SaveFileResult.downloadStarted;
+  }
+  final path = await FilePicker.platform.saveFile(fileName: item.name, bytes: item.bytes);
+  return path == null ? SaveFileResult.cancelled : SaveFileResult.saved;
 }
 
 Future<void> shareFiles(List<ShareItem> items, {String? subject, String? text}) async {

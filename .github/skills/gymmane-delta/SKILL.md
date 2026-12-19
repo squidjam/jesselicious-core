@@ -12,7 +12,7 @@ Find upstream capabilities that may be useful to Jesselicious, distinguishing ne
 
 ## Procedure
 
-1. Resolve GymMane at `/home/rebecca/Projects/GymMane` and Jesselicious targets at `/home/rebecca/Projects/jesselicious-core` and, when relevant, `/home/rebecca/Projects/jesselicious-food-scanner`. Confirm project IDs by root path with `list_projects` and verify readiness with `index_status`.
+1. Resolve `GymMane`, `jesselicious-core`, and, when relevant, `jesselicious-food-scanner` from the active workspace. Confirm project IDs by root path with `list_projects` and verify readiness with `index_status`.
 2. If either required index is missing or not ready, report which one blocks the comparison. For an explicit scan request, index the known local repo in full mode and confirm readiness; otherwise ask before indexing. Never interpret missing graph results as proof that a feature is absent.
 3. For a focused feature, query both projects independently with `search_graph`, `search_code`, and `trace_path`. For a broad scan, compare architecture/package areas first, then investigate likely source-only capabilities. Use `compare_graphs` only as structural evidence, not proof of feature equivalence.
 4. Verify candidate deltas in relevant implementation and test files. Classify them as already compatible, adapted with Jesselicious changes, new candidate, intentionally divergent, or uncertain. Keep evidence attributed to each repo and note index timestamp/coverage limits.

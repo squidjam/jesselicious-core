@@ -248,7 +248,7 @@ int _missingMedia(Map<String, dynamic> data, Set<String> files) {
 bool looksLikeZip(Uint8List b) =>
     b.length >= 4 && b[0] == 0x50 && b[1] == 0x4B && (b[2] == 0x03 || b[2] == 0x05 || b[2] == 0x07);
 
-Future<Uint8List> buildBackupZip() async {
+Future<Uint8List> buildBackupZip({bool gymManeCompatible = false}) async {
   final data = fit.toJson();
   final archive = Archive();
   final used = <String>{};
@@ -347,9 +347,28 @@ Future<Uint8List> buildBackupZip() async {
   }
 
   archive.addFile(
-    ArchiveFile.string(kBackupJsonEntry, const JsonEncoder.withIndent('  ').convert(Store.finite(data))),
+    ArchiveFile.string(
+      gymManeCompatible ? kLegacyBackupJsonEntry : kBackupJsonEntry,
+      const JsonEncoder.withIndent('  ').convert(Store.finite(data)),
+    ),
   );
   return ZipEncoder().encodeBytes(archive);
+}
+
+bool looksLikeGymManeBackup(Uint8List bytes) {
+  try {
+    final isZip = looksLikeZip(bytes);
+    final jsonBytes = isZip
+        ? ZipDecoder().decodeBytes(bytes).findFile(kLegacyBackupJsonEntry)?.readBytes()
+        : bytes;
+    if (jsonBytes == null) return false;
+    final data = jsonDecode(utf8.decode(jsonBytes));
+    return data is Map<String, dynamic> &&
+        (isZip ||
+            (data['profile'] is Map && (data['routines'] is List || data['sessions'] is List)));
+  } on FormatException {
+    return false;
+  }
 }
 
 bool isValidBackupZip(Uint8List zipBytes) {

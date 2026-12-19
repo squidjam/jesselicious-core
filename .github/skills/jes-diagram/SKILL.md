@@ -12,9 +12,9 @@ Create a validated Archify artifact for the requested Jesselicious subject. This
 
 ## Procedure
 
-1. Resolve the requested repository: `jesselicious-core` (`/home/rebecca/Projects/jesselicious-core`), `jesselicious-food-scanner` (`/home/rebecca/Projects/jesselicious-food-scanner`), or `GymMane` (`/home/rebecca/Projects/GymMane`). If the subject spans projects, use all relevant indexes.
+1. Resolve the requested repository from the active workspace: `jesselicious-core`, `jesselicious-food-scanner`, or `GymMane`. If the subject spans projects, use all relevant indexes.
 2. Before reading source, use `list_projects` and `index_status` to resolve and check the relevant codebase-memory indexes. Query the graph for the requested symbols and flow; inspect only graph-identified files needed to verify behavior.
-3. Use the installed global Archify skill at `/home/rebecca/.agents/skills/archify/SKILL.md` as the authoring authority. Select a native diagram type or Explainer from the user's request; do not generate a generic diagram when the user requested analysis only.
+3. Use the installed global Archify skill as the authoring authority, resolving its location on the current machine. If it is unavailable, report the missing prerequisite. Select a native diagram type or Explainer from the user's request; do not generate a generic diagram when the user requested analysis only.
 4. Preserve source evidence, Jesselicious-specific design and terminology, and clearly label assumptions or illustrative values. Never copy GymMane presentation or branding into Jesselicious diagrams unless explicitly requested.
 5. Save the artifact under `.archify/<type>-<slug>-<timestamp>/` in the selected project's working directory unless the user names another location. Follow Archify's required authoring references, schemas, `finalize`, and repair process.
 6. Link the final HTML (or requested export) and state any coverage or automated/perceptual review limitation. Do not claim visual inspection unless it was performed.

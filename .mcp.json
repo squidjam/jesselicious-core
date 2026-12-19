@@ -2,7 +2,7 @@
   "mcpServers": {
     "codebaseMemory": {
       "type": "stdio",
-      "command": "/home/rebecca/.local/bin/codebase-memory-mcp",
+      "command": "codebase-memory-mcp",
       "args": [],
       "tools": [
         "list_projects",

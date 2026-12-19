@@ -279,18 +279,6 @@ class HealthScreen extends StatelessWidget {
                   style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.9, height: 1.05)),
               const SizedBox(height: 4),
               Text(t.healthDashboardHint, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
-              if (!fit.healthShown.contains(HealthMetric.heartRate) || !fit.healthGranted.contains(HealthMetric.heartRate)) ...[
-                const SizedBox(height: 12),
-                GhostButton(
-                  label: health(t.healthHeartPermission),
-                  icon: PhosphorIconsRegular.heartbeat,
-                  onTap: () async {
-                    if (await fit.setHealthMetric(HealthMetric.heartRate, true)) return;
-                    if (await HealthSteps.openSettings()) return;
-                    if (context.mounted) showNotchToast(context, health(t.healthLinkDenied));
-                  },
-                ),
-              ],
               const SizedBox(height: 20),
               const _HealthHistoryCharts(),
               for (final g in HealthGroup.values)
@@ -371,7 +359,7 @@ class _HealthHistoryCharts extends StatelessWidget {
 
     Widget healthChart(HealthMetric metric, Color color) {
       final enabled = fit.healthShown.contains(metric);
-      final granted = fit.healthGranted.contains(metric);
+      final granted = !metric.available || fit.healthGranted.contains(metric);
       final latest = enabled && granted ? fit.healthLatest(metric) : null;
       final values = [
         for (final day in days)
@@ -421,8 +409,10 @@ class _HealthHistoryCharts extends StatelessWidget {
       ),
       const SizedBox(height: 12),
       healthChart(HealthMetric.sleep, gc.lavender),
-      const SizedBox(height: 12),
-      healthChart(HealthMetric.heartRate, gc.danger),
+      if (fit.healthShown.contains(HealthMetric.heartRate)) ...[
+        const SizedBox(height: 12),
+        healthChart(HealthMetric.heartRate, gc.danger),
+      ],
       const SizedBox(height: 12),
       _HistoryChart(
         title: t.healthStress,
@@ -580,7 +570,7 @@ class HealthTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final tone = healthTone(gc, metric.group);
-    final granted = fit.healthGranted.contains(metric);
+    final granted = !metric.available || fit.healthGranted.contains(metric);
     final latest = granted ? fit.healthLatest(metric) : null;
     final series = [
       if (granted)
@@ -724,7 +714,7 @@ void showHealthPicker(BuildContext context) {
                   textAlign: TextAlign.center,
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
               const SizedBox(height: 16),
-              if (fit.healthShown.length < HealthMetrics.available.length)
+              if (HealthMetrics.available.any((m) => !fit.healthShown.contains(m)))
                 Center(
                   child: Pressable(
                     onTap: () async {
@@ -1102,8 +1092,6 @@ class _HealthLinksState extends State<_HealthLinks> {
       Container(
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
         child: Column(children: [
-          row(PhosphorIconsRegular.heartbeat, t.healthLinkHeart, t.healthLinkHeartHint, fit.hcHeart, fit.setHcHeart),
-          Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.scales, t.healthLinkWeight, t.healthLinkWeightHint, fit.hcWeights, fit.setHcWeights),
           Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
           row(PhosphorIconsRegular.barbell, t.healthLinkWrite, health(t.healthLinkWriteHint), fit.hcWrite, fit.setHcWrite),

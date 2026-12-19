@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Compare Cross-Repository Contracts
 
-Use indexed repositories to compare the source behavior or contract with the target implementation. Workspace roots include `/home/rebecca/Projects/jesselicious-core`, `/home/rebecca/Projects/jesselicious-food-scanner`, and `/home/rebecca/Projects/GymMane`.
+Use indexed repositories to compare the source behavior or contract with the target implementation. Workspace repositories include `jesselicious-core`, `jesselicious-food-scanner`, and `GymMane`; resolve their paths from the active workspace.
 
 ## Procedure
 

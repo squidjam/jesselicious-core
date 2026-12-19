@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -12,7 +11,6 @@ import '../models/progress_shot.dart';
 import '../models/exercise.dart' show exerciseName;
 import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
-import '../services/auto_scale_logging.dart';
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -35,7 +33,6 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/ui_kit.dart';
-import 'ble_scale_sheet.dart';
 import 'coaching_evidence_sheet.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
@@ -3081,32 +3078,11 @@ class _LogBodyweightSheet extends StatefulWidget {
 class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
   late double _shown = ((fit.toDisplayWeight(widget.start)) * 10).round() / 10;
   final _note = TextEditingController();
-  late final Future<void> _automaticPause;
-
-  @override
-  void initState() {
-    super.initState();
-    _automaticPause = AutoScaleLogging.instance.beginManual();
-  }
 
   @override
   void dispose() {
-    unawaited(_resumeAutomaticLogging());
     _note.dispose();
     super.dispose();
-  }
-
-  Future<void> _resumeAutomaticLogging() async {
-    await _automaticPause;
-    await AutoScaleLogging.instance.endManual();
-  }
-
-  Future<void> _readScale() async {
-    await _automaticPause;
-    if (!mounted) return;
-    final kg = await showBleScaleSheet(context);
-    if (!mounted || kg == null) return;
-    setState(() => _shown = (fit.toDisplayWeight(kg) * 10).round() / 10);
   }
 
   @override
@@ -3132,8 +3108,6 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           const SizedBox(height: 4),
           Text(t.trackWeight, style: AppTheme.s(13, color: gc.textSecondary)),
           const SizedBox(height: 18),
-          GhostButton(label: t.bleScaleConnect, icon: PhosphorIconsRegular.bluetooth, onTap: _readScale),
-          const SizedBox(height: 14),
           Ltr(
             child: Row(
               mainAxisSize: MainAxisSize.min,

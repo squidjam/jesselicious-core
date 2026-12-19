@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Manage Architecture Decisions
 
-Use architecture context and the project's ADR tools to inspect or record decisions. The default project is `home-rebecca-Projects-jesselicious-core`.
+Use architecture context and the project's ADR tools to inspect or record decisions. Resolve the default project from the active jesselicious-core workspace root using `list_projects`.
 
 ## Procedure
 

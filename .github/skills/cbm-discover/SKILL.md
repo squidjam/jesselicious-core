@@ -10,7 +10,7 @@ disable-model-invocation: false
 
 Find Git repositories in the current VS Code workspace, identify which already have codebase-memory indexes, and offer to index the missing ones. Discovery is read-only; do not start indexing until the user selects repositories or explicitly asks to index all.
 
-Known workspace repository: `/home/rebecca/Projects/GymMane` (upstream `https://github.com/InlitX/GymMane.git`). Still enumerate the active workspace rather than assuming this list is complete.
+Known workspace repository: `GymMane` (upstream `https://github.com/InlitX/GymMane.git`). Resolve its path from the active workspace and enumerate the workspace rather than assuming this list is complete.
 
 ## Procedure
 

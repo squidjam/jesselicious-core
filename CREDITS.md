@@ -1,5 +1,13 @@
 # Credits
 
+## Flutter and Dart skills
+
+The `flutter-dart-*` skills are adapted from
+[Flutter-Skills](https://github.com/zakariaf/Flutter-Skills), except the code
+review skill, which is adapted from [ECC](https://github.com/affaan-m/ECC).
+Their MIT license notices are in
+[THIRD_PARTY_LICENSES](.github/skills/THIRD_PARTY_LICENSES).
+
 ## Exercise illustrations
 
 The exercise art in `assets/art/` comes from

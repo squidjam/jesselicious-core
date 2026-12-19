@@ -2,7 +2,7 @@
 
 ## Overview
 
-New PHP/MariaDB server for jesselicious.com — a replacement for the Dart-based self-hosted server. The app remains **offline-first**; the server is optional and provides cloud sync, trainer marketplace, AI coaching, and social features.
+New PHP/MariaDB server for jesselicious.com — a replacement for the Dart-based self-hosted server. The app's core remains usable offline; the server and connected features are optional, separately disclosed opt-ins for cloud sync, trainer marketplace, AI coaching, camera intelligence, and social features.
 
 ## Technology Stack
 
@@ -292,7 +292,7 @@ CREATE TABLE workout_sync (
 3. App stores tokens securely (Android Keystore / iOS Keychain)
 4. API requests include `Authorization: Bearer <token>`
 5. On token expiry, app uses refresh token to get new access token
-6. Server remains optional — app works fully offline
+6. Server remains optional — core app logging works without it; each connected feature has its own opt-in and disclosure
 
 ## AI Integration
 

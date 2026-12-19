@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Query Across Repositories
 
-Answer cross-repository questions using the codebase-memory project registry and graph tools. Known workspace roots include `/home/rebecca/Projects/jesselicious-core`, `/home/rebecca/Projects/jesselicious-food-scanner`, and `/home/rebecca/Projects/GymMane`.
+Answer cross-repository questions using the codebase-memory project registry and graph tools. Workspace repositories include `jesselicious-core`, `jesselicious-food-scanner`, and `GymMane`; resolve their paths from the active workspace.
 
 ## Procedure
 

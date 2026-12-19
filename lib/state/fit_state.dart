@@ -37,7 +37,6 @@ import '../services/food_library.dart';
 import '../services/food_scanner.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
-import '../services/heart_rate_zones.dart';
 import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';

@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Check Index Coverage
 
-Use `check_index_coverage` to determine whether the graph can support a requested codebase query. The default project is `home-rebecca-Projects-jesselicious-core`.
+Use `check_index_coverage` to determine whether the graph can support a requested codebase query. Resolve the default project from the active jesselicious-core workspace root using `list_projects`.
 
 ## Procedure
 

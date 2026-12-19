@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Analyze Change Impact
 
-Use the indexed graph to map a proposed or existing code change to affected code and tests. The default project is `home-rebecca-Projects-jesselicious-core`.
+Use the indexed graph to map a proposed or existing code change to affected code and tests. Resolve the default project from the active jesselicious-core workspace root using `list_projects`.
 
 ## Procedure
 

@@ -8,12 +8,14 @@ disable-model-invocation: false
 
 # Query Codebase Memory First
 
-Use the indexed code graph as the first step for code-related questions and tasks in this workspace. The indexed project is `/home/rebecca/Projects/jesselicious-core`, registered as `home-rebecca-Projects-jesselicious-core`.
+Use the indexed code graph as the first step for code-related questions and tasks in this workspace. Resolve `jesselicious-core` from the active workspace and match its canonical root with `list_projects`; project identifiers can differ between machines.
+
+The repository MCP configuration runs `codebase-memory-mcp` from `PATH`. Install it and make it available to VS Code on each machine; indexes are resolved per machine.
 
 ## Procedure
 
-1. Before searching or reading repository source files, call `index_status` for `home-rebecca-Projects-jesselicious-core` to confirm that its index is ready and note its `indexed_at` time.
-2. If the index is missing or not ready, call `index_repository` for `/home/rebecca/Projects/jesselicious-core` in `full` mode, then confirm readiness with `index_status`.
+1. Before searching or reading repository source files, call `list_projects`, then call `index_status` for the project matching the active `jesselicious-core` root to confirm that its index is ready and note its `indexed_at` time.
+2. If the index is missing or not ready, call `index_repository` for that current-machine root in `full` mode, then resolve the registered project and confirm readiness with `index_status`.
 3. If the user's question depends on recent edits or explicitly asks about the latest source state, refresh with `index_repository` before querying. Do not reindex for every ordinary question; the user can also request `/cbm-update` directly.
 4. Query the graph before any source browsing. Choose the most direct MCP tool:
    - `get_architecture` for system structure, packages, entry points, or an architectural overview.

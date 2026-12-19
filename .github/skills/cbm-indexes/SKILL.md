@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 # Check Workspace Indexes
 
-Report which workspace repositories have codebase-memory indexes and whether each index is ready. Known roots in this workspace are `/home/rebecca/Projects/jesselicious-core`, `/home/rebecca/Projects/jesselicious-food-scanner`, and `/home/rebecca/Projects/GymMane`.
+Report which workspace repositories have codebase-memory indexes and whether each index is ready. Resolve workspace roots from the active workspace, including `jesselicious-core`, `jesselicious-food-scanner`, and `GymMane`.
 
 ## Procedure
 

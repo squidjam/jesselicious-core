@@ -10,7 +10,6 @@ mixin HealthState on FitCore {
   final Map<HealthMetric, Map<String, List<double>>> healthByDay = {};
   Future<void>? _healthRunning;
   bool hcWeights = false;
-  bool hcHeart = false;
   bool hcWrite = false;
   final Set<int> hcSeenWeights = {};
 
@@ -108,21 +107,6 @@ mixin HealthState on FitCore {
     return true;
   }
 
-  Future<bool> setHcHeart(bool on) async {
-    if (on && !(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
-      await HealthMetrics.requestKeys(['workoutHr']);
-      if (!(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
-        notifyListeners();
-        return false;
-      }
-    }
-    hcHeart = on;
-    _persist();
-    notifyListeners();
-    if (on) refreshHealth();
-    return true;
-  }
-
   bool importWeighIns(List<List<double>> rows) {
     var added = false;
     for (final r in rows) {
@@ -139,20 +123,8 @@ mixin HealthState on FitCore {
     return added;
   }
 
-  bool applyWorkoutHeart(LoggedSession s, List<List<double>> samples) {
-    final start = s.day.millisecondsSinceEpoch, end = s.date.millisecondsSinceEpoch;
-    final bpm = [
-      for (final r in samples)
-        if (r[0] >= start && r[0] <= end && r[1] > 30 && r[1] < 240) r[1],
-    ];
-    if (bpm.length < 3) return false;
-    s.hrAvg = (bpm.reduce((a, b) => a + b) / bpm.length).round();
-    s.hrMax = bpm.reduce((a, b) => a > b ? a : b).round();
-    return true;
-  }
-
   Future<void> syncHealthExtras() async {
-    if (!hcWeights && !hcHeart) return;
+    if (!hcWeights) return;
     final keys = await HealthMetrics.grantedKeys();
     final now = DateTime.now();
     var dirty = false;
@@ -160,20 +132,13 @@ mixin HealthState on FitCore {
       final rows = await HealthMetrics.readKey('weight', now.subtract(const Duration(days: 30)), now);
       if (rows != null && importWeighIns(rows)) dirty = true;
     }
-    if (hcHeart && keys.contains('workoutHr')) {
-      final since = now.subtract(const Duration(days: 2));
-      for (final s in sessions.where((s) => s.hrAvg == null && s.date.isAfter(since)).toList()) {
-        final rows = await HealthMetrics.readKey('workoutHr', s.day, s.date);
-        if (rows != null && applyWorkoutHeart(s, rows)) dirty = true;
-      }
-    }
     if (!dirty) return;
     _persist();
     notifyListeners();
   }
 
   List<HealthMetric> get healthMetrics =>
-      [for (final m in HealthMetrics.available) if (healthShown.contains(m)) m];
+      [for (final m in HealthMetric.values) if (healthShown.contains(m) && (!m.available || m.availableOnThisPlatform)) m];
 
   List<HealthMetric> get healthTop {
     final pinned = [for (final m in healthPinned) if (healthMetrics.contains(m)) m];
@@ -224,7 +189,6 @@ mixin HealthState on FitCore {
 
   void loadHealth(Map<String, dynamic>? j) {
     hcWeights = j?['w'] == true;
-    hcHeart = j?['hr'] == true;
     hcWrite = j?['wo'] == true;
     hcSeenWeights
       ..clear()
@@ -249,7 +213,6 @@ mixin HealthState on FitCore {
         if (healthPinned.isNotEmpty) 'pin': [for (final m in healthPinned) m.name],
         if (healthByDay.isNotEmpty) 'days': {for (final e in healthByDay.entries) e.key.name: e.value},
         if (hcWeights) 'w': true,
-        if (hcHeart) 'hr': true,
         if (hcWrite) 'wo': true,
         if (hcSeenWeights.isNotEmpty) 'seen': [...hcSeenWeights.toList()..sort()].reversed.take(400).toList(),
       };
@@ -319,6 +282,7 @@ mixin HealthState on FitCore {
     final from = DateTime(now.year, now.month, now.day - healthDays + 1);
     final to = DateTime(now.year, now.month, now.day + 1);
     for (final m in healthMetrics) {
+      if (!m.available) continue;
       if (!granted.contains(m)) continue;
       final rows = await HealthMetrics.read(m, from, to);
       if (rows == null) {
@@ -346,7 +310,10 @@ mixin HealthState on FitCore {
   }
 
   Future<bool> setHealthMetric(HealthMetric m, bool on) async {
-    if (!m.availableOnThisPlatform) return false;
+    if (on && !m.availableOnThisPlatform) {
+      debugPrint('Health metric ${m.name} is no longer available for import');
+      return false;
+    }
     if (on && !healthGranted.contains(m)) {
       final ok = await HealthMetrics.request([m]);
       healthGranted = await HealthMetrics.granted();

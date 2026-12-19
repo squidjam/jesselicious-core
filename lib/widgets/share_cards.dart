@@ -45,10 +45,20 @@ class ShareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Jesselicious', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
-              const Spacer(),
-              Text(t.shortDateYear(DateTime.now()),
-                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              Expanded(
+                child: Text('Jesselicious',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(t.shortDateYear(DateTime.now()),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                    style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              ),
             ],
           ),
           Expanded(child: _body()),
@@ -134,29 +144,36 @@ class ShareCard extends StatelessWidget {
         const Spacer(flex: 3),
         _label(t.consistency),
         const SizedBox(height: 2),
-        Ltr(child: Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            ShaderMask(
-              blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [gc.teal, gc.marigold],
-              ).createShader(r),
-              child: Text('${fit.currentStreak}',
-                  style: AppTheme.f(104, weight: FontWeight.w800, color: gc.text, height: 1, letterSpacing: -5)
-                      .copyWith(fontFeatures: _tabular)),
+        Ltr(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                ShaderMask(
+                  blendMode: BlendMode.srcIn,
+                  shaderCallback: (r) => LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [gc.teal, gc.marigold],
+                  ).createShader(r),
+                  child: Text('${fit.currentStreak}',
+                      style: AppTheme.f(104, weight: FontWeight.w800, color: gc.text, height: 1, letterSpacing: -5)
+                          .copyWith(fontFeatures: _tabular)),
+                ),
+                const SizedBox(width: 12),
+                SizedBox(
+                  width: 120,
+                  child: Text(t.shareStreakLabel.toLowerCase(),
+                      maxLines: 2,
+                      style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary, height: 1.15)),
+                ),
+              ],
             ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(t.shareStreakLabel.toLowerCase(),
-                  maxLines: 2,
-                  style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary, height: 1.15)),
-            ),
-          ],
-        )),
+          ),
+        ),
         const Spacer(flex: 2),
         Heatmap(levels: fit.heatmapWeeksFor(20)),
         const Spacer(flex: 3),

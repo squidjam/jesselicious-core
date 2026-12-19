@@ -24,13 +24,11 @@ import android.health.connect.datatypes.ElevationGainedRecord
 import android.health.connect.datatypes.ExerciseSessionRecord
 import android.health.connect.datatypes.ExerciseSessionType
 import android.health.connect.datatypes.FloorsClimbedRecord
-import android.health.connect.datatypes.HeartRateRecord
 import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord
 import android.health.connect.datatypes.Metadata
 import android.health.connect.datatypes.OxygenSaturationRecord
 import android.health.connect.datatypes.Record
 import android.health.connect.datatypes.RespiratoryRateRecord
-import android.health.connect.datatypes.RestingHeartRateRecord
 import android.health.connect.datatypes.SleepSessionRecord
 import android.health.connect.datatypes.SkinTemperatureRecord
 import android.health.connect.datatypes.StepsRecord
@@ -59,8 +57,6 @@ object HealthBridge {
     private const val MAX_ROWS = 20000
 
     private val metrics = mapOf(
-        "restingHr" to "android.permission.health.READ_RESTING_HEART_RATE",
-        "heartRate" to "android.permission.health.READ_HEART_RATE",
         "hrv" to "android.permission.health.READ_HEART_RATE_VARIABILITY",
         "vo2Max" to "android.permission.health.READ_VO2_MAX",
         "spo2" to "android.permission.health.READ_OXYGEN_SATURATION",
@@ -76,8 +72,6 @@ object HealthBridge {
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
         "totalKcal" to "android.permission.health.READ_TOTAL_CALORIES_BURNED",
-        "workoutHr" to "android.permission.health.READ_HEART_RATE",
-        "workoutHrLive" to "android.permission.health.READ_HEART_RATE",
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
         "steps" to "android.permission.health.READ_STEPS",
@@ -285,8 +279,6 @@ object HealthBridge {
         }
         val reader = Reader(activity, manager, from, to, result)
         when (key) {
-            "restingHr" -> reader.daily(RestingHeartRateRecord.BPM_AVG) { it.toDouble() }
-            "heartRate" -> reader.daily(HeartRateRecord.BPM_AVG) { it.toDouble() }
             "vo2Max" -> reader.records(Vo2MaxRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.vo2MillilitersPerMinuteKilogram)
             }
@@ -316,10 +308,6 @@ object HealthBridge {
             "skinTemperatureDelta" -> reader.daily(SkinTemperatureRecord.SKIN_TEMPERATURE_DELTA_AVG) {
                 it.inCelsius
             }
-            "workoutHr" -> reader.flat(HeartRateRecord::class.java) { record ->
-                record.samples.map { listOf(it.time.toEpochMilli().toDouble(), it.beatsPerMinute.toDouble()) }
-            }
-            "workoutHrLive" -> reader.recentHeart()
             "weight" -> reader.records(WeightRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.weight.inGrams / 1000.0)
             }
@@ -394,41 +382,6 @@ object HealthBridge {
         }
 
         fun <T : Record> records(type: Class<T>, row: (T) -> List<Double>) = flat(type) { listOf(row(it)) }
-
-        fun recentHeart() {
-            val filter = TimeInstantRangeFilter.Builder()
-                .setStartTime(Instant.ofEpochMilli(from))
-                .setEndTime(Instant.ofEpochMilli(to))
-                .build()
-            val request = AggregateRecordsRequest.Builder<Long>(filter)
-                .addAggregationType(HeartRateRecord.BPM_AVG)
-                .addAggregationType(HeartRateRecord.BPM_MAX)
-                .addAggregationType(HeartRateRecord.HEART_MEASUREMENTS_COUNT)
-                .build()
-            try {
-                manager.aggregate(
-                    request,
-                    activity.mainExecutor,
-                    object : OutcomeReceiver<AggregateRecordsResponse<Long>, HealthConnectException> {
-                        override fun onResult(response: AggregateRecordsResponse<Long>) {
-                            val count = response.get(HeartRateRecord.HEART_MEASUREMENTS_COUNT) ?: 0
-                            val average = response.get(HeartRateRecord.BPM_AVG)
-                            val peak = response.get(HeartRateRecord.BPM_MAX)
-                            result.success(
-                                if (count <= 0 || average == null || peak == null) emptyList<List<Double>>()
-                                else listOf(listOf(to.toDouble(), average.toDouble(), peak.toDouble(), count.toDouble()))
-                            )
-                        }
-
-                        override fun onError(error: HealthConnectException) {
-                            result.success(null)
-                        }
-                    },
-                )
-            } catch (e: Exception) {
-                result.success(null)
-            }
-        }
 
         fun <T : Record> flat(type: Class<T>, rowsOf: (T) -> List<List<Double>>) {
             val filter = TimeInstantRangeFilter.Builder()

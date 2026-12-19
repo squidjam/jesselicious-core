@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # Explain Jesselicious Self-Hosting
 
-Create a source-grounded deployment view or runbook for Jesselicious self-hosting. Default to `/home/rebecca/Projects/jesselicious-core` and the deployment target named by the user.
+Create a source-grounded deployment view or runbook for Jesselicious self-hosting. Default to the `jesselicious-core` root in the active workspace and the deployment target named by the user.
 
 ## Procedure
 

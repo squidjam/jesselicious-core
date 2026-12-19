@@ -283,6 +283,51 @@ void main() {
         expect(fit.currentStreak, 2);
       });
     });
+
+    group('weekly goal streak', () {
+      DateTime on(int week, int day) {
+        final start = fit.weekStartDate;
+        return DateTime(start.year, start.month, start.day + week * 7 + day, 18);
+      }
+
+      void train(int week, List<int> days) {
+        for (final day in days) {
+          fit.sessions.add(logged(on(week, day), [LoggedSet(5, 60)]));
+        }
+      }
+
+      setUp(() {
+        fit.updateProfile(weeklyGoalDelta: 3 - fit.profile.weeklyGoal);
+        fit.toggleStreakByGoal();
+      });
+
+      test('counts completed weeks, exempting the first and the current week', () {
+        train(-2, [6]);
+        train(-1, [0, 2, 4]);
+        fit.sessions.add(logged(DateTime.now(), [LoggedSet(5, 60)]));
+        expect(fit.currentStreak, 5);
+      });
+
+      test('a missed goal breaks the streak unless a day off reduces it', () {
+        train(-3, [0, 1, 2]);
+        train(-2, [0, 1]);
+        train(-1, [0, 1, 2]);
+        expect(fit.currentStreak, 3);
+        fit.setDayOff(on(-2, 4), 'sick');
+        expect(fit.currentStreak, 8);
+      });
+
+      test('check-ins count once per day and the chosen week start is respected', () {
+        fit.setWeekStart(DateTime.monday);
+        train(-2, [0]);
+        train(-1, [5, 6]);
+        fit.setCheckedIn(on(-1, 5), true);
+        fit.setCheckedIn(on(-1, 0), true);
+        expect(fit.currentStreak, 4);
+        fit.setWeekStart(DateTime.sunday);
+        expect(fit.currentStreak, lessThan(4));
+      });
+    });
   });
 
   group('hábitos y ajustes de inicio', () {

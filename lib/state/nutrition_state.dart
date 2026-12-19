@@ -550,6 +550,44 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return e;
   }
 
+  FoodItem promoteEntry(String id) {
+    final index = foodLog.indexWhere((e) => e.id == id);
+    if (index < 0) throw StateError('Food entry no longer exists: $id');
+    final entry = foodLog[index];
+    final name = entry.name.trim();
+    if (entry.foodId.isNotEmpty || name.isEmpty || entry.per.isEmpty) {
+      throw StateError('Food entry cannot be saved as a new food: $id');
+    }
+    final key = name.toLowerCase();
+    final nutrients = jsonEncode(entry.per.toJson());
+    bool sameFood(FoodItem food) =>
+        food.name.trim().toLowerCase() == key &&
+        food.grams == entry.grams &&
+        food.liquid == entry.liquid &&
+        food.cookedYield == entry.cooked &&
+        food.water == entry.water &&
+        jsonEncode(food.macros.toJson()) == nutrients;
+    final food = foods.where(sameFood).firstOrNull ??
+        saveFood(name: name, grams: entry.grams, liquid: entry.liquid, cookedYield: entry.cooked,
+            macros: entry.per, water: entry.water);
+    for (var i = 0; i < foodLog.length; i++) {
+      final other = foodLog[i];
+      if (other.foodId.isEmpty &&
+          other.name.trim().toLowerCase() == key &&
+          other.grams == entry.grams &&
+          other.liquid == entry.liquid &&
+          other.cooked == entry.cooked &&
+          other.water == entry.water &&
+          jsonEncode(other.per.toJson()) == nutrients) {
+        foodLog[i] = other.copyWith(foodId: food.id);
+      }
+    }
+    _foodByDay = null;
+    _persist();
+    notifyListeners();
+    return food;
+  }
+
   void updateEntry(String id, {double? servings, Meal? meal}) {
     final i = foodLog.indexWhere((e) => e.id == id);
     if (i < 0) return;
@@ -1543,7 +1581,17 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       until: until,
       clearUntil: clearUntil,
     );
-    if (next.every > 1 && next.from == null) next = next.copyWith(from: _dayKey(DateTime.now()));
+    final today = _dayKey(DateTime.now());
+    if (next.every > 1 && next.from == null) next = next.copyWith(from: today);
+    if (next.days != old.days || next.every != old.every) {
+      final yesterday = shiftDays(today, -1);
+      if (old.past.isEmpty || old.past.last.until.isBefore(yesterday)) {
+        next = next.copyWith(past: [
+          ...old.past,
+          (until: yesterday, days: old.days, every: old.every, from: old.from),
+        ]);
+      }
+    }
     if (old.photo.isNotEmpty && old.photo != next.photo && !isAssetPhoto(old.photo)) MediaStore.delete(old.photo);
     supplements[i] = next;
     syncSupplementReminder();
@@ -1605,10 +1653,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       final d = DateTime.tryParse(e.key);
       if (d != null && (first == null || d.isBefore(first))) first = d;
     }
-    final from = s.from;
-    if (from == null) return first == null ? null : _dayKey(first);
-    if (first == null) return _dayKey(from);
-    return _dayKey(first.isBefore(from) ? first : from);
+    for (final from in [s.from, for (final era in s.past) if (era.from != null && !era.from!.isAfter(era.until)) era.from]) {
+      if (from != null && (first == null || from.isBefore(first))) first = from;
+    }
+    return first == null ? null : _dayKey(first);
   }
 
   List<Supplement> _suppScope(String? id) =>

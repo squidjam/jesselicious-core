@@ -15,6 +15,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/heart_monitor_scope.dart';
 import '../widgets/ui_kit.dart' show sentenceCase;
 import 'wear_sync.dart';
 
@@ -746,6 +747,29 @@ class WearRoutines extends StatelessWidget {
   }
 }
 
+Widget _wearSettingSwitch(GymColors gc, String label, bool on, VoidCallback onTap) => Semantics(
+      toggled: on,
+      button: true,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+          child: Row(children: [
+            Expanded(
+              child: Text(label,
+                  maxLines: 3,
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text, height: 1.2)),
+            ),
+            const SizedBox(width: 8),
+            _Switch(on: on),
+          ]),
+        ),
+      ),
+    );
+
 class WearSettings extends StatelessWidget {
   const WearSettings({super.key});
 
@@ -784,28 +808,16 @@ class WearSettings extends StatelessWidget {
         onInc: fit.profile.weeklyGoal < 7 ? () => fit.updateProfile(weeklyGoalDelta: 1) : null,
       ),
       const SizedBox(height: 12),
-      Semantics(
-        toggled: fit.keepScreenOn,
-        button: true,
-        label: t.keepScreenOn,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: fit.toggleKeepScreenOn,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
-            child: Row(children: [
-              Expanded(
-                child: Text(t.keepScreenOn,
-                    maxLines: 3,
-                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text, height: 1.2)),
-              ),
-              const SizedBox(width: 8),
-              _Switch(on: fit.keepScreenOn),
-            ]),
-          ),
-        ),
-      ),
+      _wearSettingSwitch(gc, t.keepScreenOn, fit.keepScreenOn, fit.toggleKeepScreenOn),
+      if (HeartMonitorScope.maybeOf(context) case final monitor?)
+        if (monitor.available) ...[
+          const SizedBox(height: 12),
+          _wearSettingSwitch(gc, t.healthLinkHeart, fit.wearHeart, () => fit.setWearHeart(!fit.wearHeart)),
+          if (monitor.canRetry) ...[
+            Text(t.healthReadFailed, style: AppTheme.f(12, color: gc.textSecondary)),
+            WearButton(label: t.nfcRetry, onTap: monitor.retry, height: 42),
+          ],
+        ],
       const SizedBox(height: 14),
       _label(gc, t.wearSyncTitle),
       ListenableBuilder(
@@ -959,10 +971,10 @@ class WearSession extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return fit.isSessionComplete ? _complete(gc) : _active(gc);
+    return fit.isSessionComplete ? _complete(gc) : _active(context, gc);
   }
 
-  Widget _active(GymColors gc) {
+  Widget _active(BuildContext context, GymColors gc) {
     final s = fit.session!;
     final ex = fit.currentExercise;
     final exIdx = s.currentIndex;
@@ -982,7 +994,7 @@ class WearSession extends StatelessWidget {
             onTap: fit.toggleSessionPause,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
+              child: Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 Text('${exIdx + 1}/${s.exercises.length}',
                     style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
                 Container(
@@ -997,6 +1009,24 @@ class WearSession extends StatelessWidget {
                 Text(fit.elapsedLabel,
                     style: AppTheme.f(12,
                         weight: FontWeight.w700, color: fit.sessionPaused ? gc.warn : gc.textSecondary)),
+                if (HeartMonitorScope.read(context) case final monitor?)
+                  ListenableBuilder(
+                    listenable: monitor,
+                    builder: (context, _) {
+                      final bpm = monitor.bpm;
+                      if (bpm == null) return const SizedBox.shrink();
+                      return Semantics(
+                        label: t.healthLinkHeart,
+                        value: '$bpm ${t.healthBpm}',
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const SizedBox(width: 8),
+                          Icon(PhosphorIconsFill.heart, size: 10, color: gc.textSecondary),
+                          const SizedBox(width: 3),
+                          Text('$bpm', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+                        ]),
+                      );
+                    },
+                  ),
               ]),
             ),
           ),

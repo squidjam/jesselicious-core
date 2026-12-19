@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -6,12 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/program_templates.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/heart_monitor.dart';
 import 'package:jesselicious/services/watch_link.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/wear/wear_app.dart';
 import 'package:jesselicious/wear/wear_shell.dart';
 import 'package:jesselicious/wear/wear_sync.dart';
 import 'package:jesselicious/widgets/ui_kit.dart' show sentenceCase;
+import 'package:jesselicious/widgets/heart_monitor_scope.dart';
 import 'package:sync/sync.dart';
 
 void _reset() {
@@ -22,16 +25,35 @@ void _reset() {
   fit.setUnits('kg');
   fit.setRestSeconds(90);
   fit.keepScreenOn = true;
+  fit.wearHeart = true;
   fit.startCountdown = true;
+}
+
+class _WatchHeartGateway implements HeartMonitorGateway {
+  final readings = StreamController<HeartMonitorEvent>.broadcast(sync: true);
+
+  @override
+  Stream<HeartMonitorEvent> get events => readings.stream;
+  @override
+  Future<HeartMonitorResult<bool>> available() async => const HeartMonitorSuccess(true);
+  @override
+  Future<HeartMonitorResult<void>> connect(String id) async => const HeartMonitorSuccess(null);
+  @override
+  Future<HeartMonitorResult<void>> stop() async => const HeartMonitorSuccess(null);
+  @override
+  Future<HeartMonitorResult<void>> forget(String id) async => const HeartMonitorFailure(HeartMonitorError.unsupported);
+  @override
+  Future<HeartMonitorResult<HeartMonitorDevice>> pair() async =>
+      const HeartMonitorFailure(HeartMonitorError.unsupported);
 }
 
 Finder _label(String text) => find.text(sentenceCase(text));
 
-Future<void> _pump(WidgetTester tester) async {
+Future<void> _pump(WidgetTester tester, {HeartMonitorController? monitor}) async {
   tester.view.physicalSize = const Size(454, 454);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(const WearApp());
+  await tester.pumpWidget(HeartMonitorScope(monitor: monitor, child: const WearApp()));
   await tester.pump();
 }
 
@@ -84,6 +106,35 @@ void main() {
     await _settle(tester);
     expect(fit.routines, isNotEmpty);
     expect(find.text(t.templates), findsNothing);
+  });
+
+  testWidgets('watch heart rate can be disabled and is shown during a workout', (tester) async {
+    final gateway = _WatchHeartGateway();
+    final monitor = HeartMonitorController(gateway);
+    await monitor.initialize();
+    _push();
+    await _pump(tester, monitor: monitor);
+    await _reveal(tester, _label(t.settings));
+    await tester.tap(_label(t.settings));
+    await _settle(tester);
+    await _reveal(tester, find.text(t.healthLinkHeart));
+    await tester.tap(find.text(t.healthLinkHeart));
+    await tester.pump();
+    expect(fit.wearHeart, isFalse);
+    await tester.tap(find.text(t.healthLinkHeart));
+    await tester.pump();
+    expect(fit.wearHeart, isTrue);
+    fit.popRoute();
+    await _settle(tester);
+    await _openSession(tester);
+    monitor.sync(owner: fit.session, live: true, deviceId: 'watch');
+    await tester.pump();
+    gateway.readings.add(const HeartMonitorReading(107));
+    await tester.pump();
+    expect(find.text('107'), findsOneWidget);
+    fit.saveAndExit();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await gateway.readings.close();
   });
 
   testWidgets('a routine runs on the wrist: sets, rest and finish', (tester) async {

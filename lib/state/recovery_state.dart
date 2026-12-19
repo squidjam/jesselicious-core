@@ -10,6 +10,73 @@ mixin RecoveryState on FitCore, StatsState {
   int coldGoalMin = defaultColdGoal;
   final List<RecoveryEntry> recovery = [];
   int _recoverySeq = 0;
+  RecoverySession? recoveryLive;
+
+  void restoreRecoveryLive(Object? raw) {
+    recoveryLive = raw is Map ? RecoverySession.fromJson(raw.cast<String, dynamic>()) : null;
+    if (raw != null && recoveryLive == null) debugPrint('Could not restore the active recovery timer');
+  }
+
+  void finishStaleRecovery() {
+    final clock = recoveryLive?.clock;
+    if (clock == null || DateTime.now().difference(clock.startedAt) <= const Duration(hours: 3)) return;
+    finishRecoveryLive(at: clock.end ?? clock.pausedAt);
+  }
+
+  void startRecoveryLive(String kind, List<(String, int)> plan, {double? tempC, String note = '', DateTime? at}) {
+    if (recoveryLive != null) throw StateError('A recovery timer is already active');
+    if (!kRecoveryKinds.contains(kind) || kind == 'breath' || plan.isEmpty ||
+        plan.length > 40 || plan.any((phase) => phase.$2 <= 0 || phase.$2 > 86400)) {
+      throw ArgumentError('Invalid recovery timer plan');
+    }
+    recoveryLive = RecoverySession.start(kind, plan, at ?? DateTime.now(), tempC: tempC, note: note.trim());
+    _recoveryLiveChanged();
+  }
+
+  void pauseRecoveryLive({DateTime? at}) => _moveRecoveryClock((clock, now) => clock.pause(now), at);
+  void resumeRecoveryLive({DateTime? at}) => _moveRecoveryClock((clock, now) => clock.resume(now), at);
+
+  void skipRecoveryPhase({DateTime? at}) {
+    final live = recoveryLive;
+    if (live == null) return;
+    final now = at ?? DateTime.now();
+    final phase = live.clock.phase(now);
+    if (phase.index >= live.clock.plan.length) return;
+    final skipped = Map<int, int>.of(live.skipped);
+    skipped[phase.index] = (skipped[phase.index] ?? 0) + phase.left;
+    recoveryLive = live.withClock(live.clock.skip(now), skipped: skipped);
+    _recoveryLiveChanged();
+  }
+
+  void _moveRecoveryClock(PhaseClock Function(PhaseClock, DateTime) move, DateTime? at) {
+    final live = recoveryLive;
+    if (live == null) return;
+    recoveryLive = live.withClock(move(live.clock, at ?? DateTime.now()));
+    _recoveryLiveChanged();
+  }
+
+  ({({int heat, int cold, int rest, int rounds}) done, RecoveryEntry? entry})? finishRecoveryLive({DateTime? at}) {
+    final live = recoveryLive;
+    if (live == null) return null;
+    var when = at ?? DateTime.now();
+    final end = live.clock.end;
+    if (!live.clock.openEnd && end != null && end.isBefore(when)) when = end;
+    final done = live.doneAt(when);
+    recoveryLive = null;
+    final sec = live.kind == 'cold' ? done.cold : done.heat;
+    final entry = sec < 10 ? null : addRecovery(
+      kind: live.kind, sec: sec, coldSec: live.kind == 'contrast' ? done.cold : 0,
+      restSec: done.rest, tempC: live.tempC, rounds: done.rounds, note: live.note, date: when,
+    );
+    _recoveryLiveChanged();
+    return (done: done, entry: entry);
+  }
+
+  void _recoveryLiveChanged() {
+    persistNow();
+    notifyListeners();
+    unawaited(RestAlarm.instance.syncRecovery(recoveryLive));
+  }
 
   void loadRecovery(Map<String, dynamic>? j) {
     recoveryOn = j?['on'] as bool? ?? false;
@@ -55,13 +122,18 @@ mixin RecoveryState on FitCore, StatsState {
     int restSec = 0,
     int? feel,
     List<int> holds = const [],
+    RecoveryEntry? replacing,
   }) {
     final when = date ?? DateTime.now();
+    final replaceIndex = replacing == null ? -1 : recovery.indexWhere((e) => e.id == replacing.id);
+    if (replacing != null && replaceIndex < 0) {
+      throw StateError('Recovery entry no longer exists: ${replacing.id}');
+    }
     final entry = RecoveryEntry(
-      id: 'r${when.microsecondsSinceEpoch}-${_recoverySeq++}',
+      id: replacing?.id ?? 'r${when.microsecondsSinceEpoch}-${_recoverySeq++}',
       kind: kind,
       date: when,
-      sec: sec.clamp(1, 24 * 3600),
+      sec: sec.clamp(replaceIndex >= 0 && recovery[replaceIndex].sec == 0 ? 0 : 1, 24 * 3600),
       coldSec: coldSec.clamp(0, 24 * 3600),
       tempC: tempC,
       coldTempC: coldTempC,
@@ -72,9 +144,12 @@ mixin RecoveryState on FitCore, StatsState {
       feel: feel,
       holds: holds,
     );
-    recovery
-      ..add(entry)
-      ..sort((a, b) => a.date.compareTo(b.date));
+    if (replaceIndex < 0) {
+      recovery.add(entry);
+    } else {
+      recovery[replaceIndex] = entry;
+    }
+    recovery.sort((a, b) => a.date.compareTo(b.date));
     _persist();
     notifyListeners();
     return entry;

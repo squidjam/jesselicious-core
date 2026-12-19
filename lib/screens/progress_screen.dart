@@ -2872,7 +2872,7 @@ class _DaySheet extends StatelessWidget {
 
   Widget _sessionMeta(GymColors gc, LoggedSession s) {
     final parts = [
-      t.setCount(s.setCount),
+      t.setCount(s.shownSetCount),
       if (s.volume > 0) fit.volumeLabel(s.volume),
       if (s.durationSec > 0) '${(s.durationSec / 60).round()} min',
     ];

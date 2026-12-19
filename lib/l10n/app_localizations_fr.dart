@@ -9,6 +9,35 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Fréquence cardiaque des AirPods avec LibrePods';
+
+  @override
+  String get librePodsHrmHint =>
+      'Nécessite LibrePods et l’accès à la fréquence cardiaque dans Health Connect.';
+
+  @override
+  String get librePodsHrmMissing =>
+      'Installez LibrePods pour mesurer votre fréquence cardiaque avec les AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Cardiofréquencemètre';
+
+  @override
+  String get hrStrapHint => 'Une ceinture ou une montre qui transmet la fréquence cardiaque par Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Connecter';
+
+  @override
+  String get hrStrapForgetTitle => 'Oublier ce cardiofréquencemètre ?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious ne lira plus cet appareil pendant les entraînements.';
+
+  @override
+  String get hrStrapForget => 'Oublier';
+
+  @override
   String get languageName => 'Français';
 
   @override
@@ -1521,6 +1550,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ageLabel => 'ÂGE';
+
+  @override
+  String get birthDate => 'Date de naissance';
 
   @override
   String get heightLabel => 'TAILLE';
@@ -3153,6 +3185,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get weekStartSetting => 'La semaine commence le';
 
   @override
+  String get streakByGoalSetting => 'Série selon l’objectif hebdomadaire';
+
+  @override
   String get stepOutOfWorkout => 'Mettre en pause et quitter';
 
   @override
@@ -4057,6 +4092,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myFoods => 'Mes aliments';
+
+  @override
+  String get saveToMyFoods => 'Enregistrer dans Mes aliments';
 
   @override
   String get newFood => 'Nouvel aliment';

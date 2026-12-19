@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/screens/plan_import_sheet.dart';
 import 'package:jesselicious/screens/routine_edit_screen.dart';
+import 'package:jesselicious/screens/routines_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
@@ -11,6 +12,42 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('rotation menu adds and removes individual repeated steps', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.onboarded = true;
+    setAppLanguage('en');
+    final id = fit.createRoutine('Rotation example');
+    fit.setRotation(true);
+    fit.toggleRotationRoutine(id);
+    await tester.binding.setSurfaceSize(const Size(400, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: AnimatedBuilder(
+        animation: fit,
+        builder: (_, _) => Scaffold(body: RoutinesScreen()),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey('rot-$id')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.routineAddAgain));
+    await tester.pumpAndSettle();
+    final repeat = fit.rotationSteps.last;
+    expect(repeat, isNot(id));
+    expect(find.byKey(ValueKey('rot-$repeat')), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey('rot-$id')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.rotationRemove));
+    await tester.pumpAndSettle();
+    expect(fit.rotationSteps, [repeat]);
+    expect(find.byKey(ValueKey('rot-$repeat')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    fit.resetAllData();
+  });
 
   group('routine notes in the UI', () {
     setUp(() async {

@@ -13,6 +13,7 @@ import '../widgets/health_cards.dart' show healthValue;
 import '../widgets/heart_rate_zone.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/route_trace.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/ui_kit.dart';
@@ -60,6 +61,10 @@ class WorkoutViewScreen extends StatelessWidget {
         ],
         children: [
           Rise(index: 0, child: _Totals(session: s, records: broke)),
+          if (s.route case final route?) ...[
+            const SizedBox(height: 12),
+            Rise(index: 1, child: RouteTrace(track: route)),
+          ],
           for (final (i, e) in s.exercises.indexed) ...[
             const SizedBox(height: 12),
             Rise(index: i + 1, child: _ExerciseCard(session: s, exercise: e, records: records)),
@@ -80,11 +85,16 @@ class _Totals extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final s = session;
-    final big = s.volume > 0 ? fit.volumeLabel(s.volume) : '${(s.durationSec / 60).round()} min';
+    final setsBig = s.volume <= 0 && s.durationSec < 60;
+    final big = s.volume > 0
+        ? fit.volumeLabel(s.volume)
+        : setsBig
+            ? '${s.shownSetCount}'
+            : '${(s.durationSec / 60).round()} min';
     final meta = [
       if (s.volume > 0 && s.durationSec >= 60) '${(s.durationSec / 60).round()} min',
       t.exerciseCount(s.exercises.length),
-      t.setCount(s.setCount),
+      if (!setsBig) t.setCount(s.shownSetCount),
       if (s.hrAvg != null) '♥ ${s.hrAvg}',
     ].join(' · ');
     final healthSleep = fit.healthOnDay(HealthMetric.sleep, s.day)?.firstOrNull;
@@ -94,7 +104,7 @@ class _Totals extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s.volume > 0 ? t.volume : t.timeCaps,
+              Text(s.volume > 0 ? t.volume : setsBig ? t.setsCaps : t.timeCaps,
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               const SizedBox(height: 6),
               FitText(big, style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -1, height: 1)),

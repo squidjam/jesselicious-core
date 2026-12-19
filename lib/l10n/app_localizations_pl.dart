@@ -9,6 +9,33 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Tętno z AirPods przez LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Wymaga LibrePods i dostępu do tętna w Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Zainstaluj LibrePods, aby mierzyć tętno przez AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Czujnik tętna';
+
+  @override
+  String get hrStrapHint => 'Pas lub zegarek przesyłający tętno przez Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Połącz';
+
+  @override
+  String get hrStrapForgetTitle => 'Zapomnieć ten czujnik?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious przestanie odczytywać ten czujnik podczas treningów.';
+
+  @override
+  String get hrStrapForget => 'Zapomnij';
+
+  @override
   String get languageName => 'Polski';
 
   @override
@@ -1516,6 +1543,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ageLabel => 'WIEK';
+
+  @override
+  String get birthDate => 'Data urodzenia';
 
   @override
   String get heightLabel => 'WZROST';
@@ -3143,6 +3173,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get weekStartSetting => 'Tydzień zaczyna się w';
 
   @override
+  String get streakByGoalSetting => 'Seria według celu tygodniowego';
+
+  @override
   String get stepOutOfWorkout => 'Wstrzymaj i wyjdź';
 
   @override
@@ -4045,6 +4078,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get myFoods => 'Moje produkty';
+
+  @override
+  String get saveToMyFoods => 'Zapisz w Moich produktach';
 
   @override
   String get newFood => 'Nowy produkt';

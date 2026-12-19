@@ -294,7 +294,7 @@ class WorkoutHistoryCard extends StatelessWidget {
                 Text(meta, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 6),
                 Text(
-                    [t.exerciseCount(s.exercises.length), t.setCount(s.setCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
+                    [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
                         .join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -336,7 +336,7 @@ class WorkoutHistoryCard extends StatelessWidget {
       child: Row(children: [
         SizedBox(
           width: 30,
-          child: Text('${e.workingSets.length}×',
+          child: Text('${e.shownSetCount}×',
               style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
         Expanded(

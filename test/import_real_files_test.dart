@@ -101,11 +101,11 @@ void main() {
       final csv = read('hevy_measurements.csv');
       final parsed = parseImport(csv);
 
-      expect(fit.importParsedWeights(parsed.weights), 1);
+      expect(fit.importParsedWeights(parsed.weights).weights, 1);
       expect(fit.bodyweight.length, 1);
       expect(fit.profile.weightKg, closeTo(68.039, 0.01));
 
-      expect(fit.importParsedWeights(parsed.weights), 0, reason: 'el mismo día no entra dos veces');
+      expect(fit.importParsedWeights(parsed.weights).weights, 0, reason: 'el mismo día no entra dos veces');
       expect(fit.bodyweight.length, 1);
     });
 

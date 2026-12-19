@@ -8,6 +8,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/l10n.dart';
+import '../models/recovery.dart';
 import 'headphones.dart';
 import 'supplement_reminder.dart';
 import 'host.dart';
@@ -104,6 +105,78 @@ class RestAlarm {
   bool _ready = false;
   bool _permissionAsked = false;
   int _generation = 0;
+  static const _recoveryFirstId = 1201;
+  static const _recoverySlots = 40;
+  Future<void> _recoveryQueue = Future<void>.value();
+  int _recoveryGeneration = 0;
+  bool _recoveryPermissionAsked = false;
+
+  Future<void> syncRecovery(RecoverySession? live) {
+    if (!_ready) return Future<void>.value();
+    final generation = ++_recoveryGeneration;
+    final next = _recoveryQueue.then((_) async {
+      if (generation != _recoveryGeneration) return;
+      final pending = await _plugin.pendingNotificationRequests();
+      for (final item in pending) {
+        if (item.id >= _recoveryFirstId && item.id < _recoveryFirstId + _recoverySlots) {
+          await _plugin.cancel(id: item.id);
+        }
+      }
+      if (generation != _recoveryGeneration || live == null || live.clock.paused) return;
+      if (!_recoveryPermissionAsked) {
+        _recoveryPermissionAsked = true;
+        final granted = onIOS
+            ? await _iosPlugin?.requestPermissions(alert: true, sound: true)
+            : await _androidPlugin?.requestNotificationsPermission();
+        if (granted == false) {
+          debugPrint('Recovery notifications are disabled');
+          return;
+        }
+      }
+      if (!await notificationsAllowed()) {
+        debugPrint('Recovery notifications are disabled');
+        return;
+      }
+      String phaseName(String phase) => switch (phase) {
+            'heat' => t.recoveryHeat,
+            'cold' => t.recoveryCold,
+            _ => t.recoveryRest,
+          };
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'recovery_timer',
+          t.recoveryTitle,
+          channelDescription: t.recoverySettingHint,
+          importance: Importance.high,
+          priority: Priority.high,
+          playSound: style != 'vibrate',
+          enableVibration: true,
+        ),
+        iOS: _darwin,
+      );
+      final plan = live.clock.plan;
+      final otherPending = pending.where((item) =>
+          item.id < _recoveryFirstId || item.id >= _recoveryFirstId + _recoverySlots).length;
+      final budget = onIOS ? (50 - otherPending).clamp(0, _recoverySlots) : _recoverySlots;
+      if (budget == 0) debugPrint('No remaining notification slots for recovery');
+      for (final end in live.clock.endsAt(DateTime.now()).take(budget)) {
+        if (generation != _recoveryGeneration) return;
+        final nextPhase = end.index + 1;
+        await _plugin.zonedSchedule(
+          id: _recoveryFirstId + end.index,
+          title: t.recoveryTitle,
+          body: nextPhase < plan.length ? phaseName(plan[nextPhase].$1) : t.breathDone,
+          scheduledDate: tz.TZDateTime.from(end.at, tz.local),
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
+    });
+    _recoveryQueue = next.catchError((Object error, StackTrace stack) {
+      debugPrint('Unable to synchronize recovery notifications: $error');
+    });
+    return _recoveryQueue;
+  }
 
   Future<void> init() async {
     if (_ready) return;

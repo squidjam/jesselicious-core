@@ -77,7 +77,7 @@ class RecoveryScreen extends StatelessWidget {
             children: [
               ScreenHeader(title: t.recoveryTitle, onBack: fit.popRoute, titleSize: 22),
               const SizedBox(height: 18),
-              const Rise(index: 0, child: _WeekCard()),
+              Rise(index: 0, child: _WeekCard()),
               const SizedBox(height: 26),
               Rise(index: 1, child: SectionLabel(t.recoveryLog)),
               const SizedBox(height: 12),
@@ -357,9 +357,8 @@ class _RecentRow extends StatelessWidget {
     return Semantics(
       button: true,
       label: '${recoveryKindName(e.kind)}, ${recoveryDetail(e)}',
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _delete(context),
+      child: Pressable(
+        onTap: () => showRecoverySheet(context, e.kind, entry: e),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(children: [
@@ -380,6 +379,12 @@ class _RecentRow extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text(t.shortDate(e.date), style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+            const SizedBox(width: 8),
+            RoundAction(
+              label: t.delete,
+              onTap: () => _delete(context),
+              child: Icon(PhosphorIconsRegular.trash, size: 15, color: gc.textTertiary),
+            ),
           ]),
         ),
       ),
@@ -387,11 +392,11 @@ class _RecentRow extends StatelessWidget {
   }
 }
 
-Future<void> showRecoverySheet(BuildContext context, String kind) => showAppSheet<void>(
+Future<void> showRecoverySheet(BuildContext context, String kind, {RecoveryEntry? entry}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _RecoverySheet(kind: kind),
+      builder: (_) => _RecoverySheet(kind: entry == null ? fit.recoveryLive?.kind ?? kind : kind, entry: entry),
     );
 
 class _Field {
@@ -405,25 +410,29 @@ class _Field {
   final double step;
   final int major;
   bool on;
+  bool changed = false;
 }
 
 enum _Mode { setup, running, done }
 
 class _RecoverySheet extends StatefulWidget {
-  const _RecoverySheet({required this.kind});
+  const _RecoverySheet({required this.kind, this.entry});
 
   final String kind;
+  final RecoveryEntry? entry;
 
   @override
   State<_RecoverySheet> createState() => _RecoverySheetState();
 }
 
 class _RecoverySheetState extends State<_RecoverySheet> {
-  final _note = TextEditingController();
+  late final _note = TextEditingController(text: widget.entry?.note);
   late final List<_Field> _fields = _build();
   var _active = 0;
-  var _mode = _Mode.setup;
-  int? _feel;
+  late var _mode = widget.entry == null && fit.recoveryLive != null ? _Mode.running : _Mode.setup;
+  late DateTime _at = widget.entry?.date ?? DateTime.now();
+  var _logging = false;
+  late int? _feel = widget.entry?.feel;
   String? _savedId;
   ({int heat, int cold, int rest, int rounds})? _done;
 
@@ -433,8 +442,11 @@ class _RecoverySheetState extends State<_RecoverySheet> {
 
   double _fromShown(double v) => fit.isLb ? (v - 32) * 5 / 9 : v;
 
+  bool get _form => widget.entry != null || _logging;
+
   List<_Field> _build() {
-    final last = fit.lastRecovery(_kind);
+    if (_kind == 'breath') return [];
+    final last = widget.entry ?? fit.lastRecovery(_kind);
     final lb = fit.isLb;
     final cold = _kind == 'cold';
     return [
@@ -494,6 +506,8 @@ class _RecoverySheetState extends State<_RecoverySheet> {
 
   String _show(_Field f) => f.step < 1 ? clockOf((f.value * 60).round()) : '${f.value.round()}';
 
+  String _label(_Field f) => f.id == 'min' && _kind == 'cold' && _form ? t.recoveryMinutes : f.label;
+
   String _unit(_Field f) => switch (f.id) {
         'temp' => fit.isLb ? '°F' : '°C',
         'rounds' => '',
@@ -501,17 +515,30 @@ class _RecoverySheetState extends State<_RecoverySheet> {
       };
 
   void _logNow() {
-    final rounds = _kind == 'cold' ? 1 : _rounds;
+    if (_at.isAfter(DateTime.now())) return;
+    final old = widget.entry;
+    bool changed(String id) => _byId(id)?.changed ?? false;
+    final roundsChanged = changed('rounds');
+    final rounds = old != null && !roundsChanged ? old.rounds : _kind == 'cold' ? 1 : _rounds;
     _savedId = fit
         .addRecovery(
           kind: _kind,
-          sec: math.max(1, _sec('min')) * (_kind == 'cold' ? 1 : rounds),
-          coldSec: _sec('cold') * rounds,
-          restSec: _kind == 'sauna' ? _sec('rest') * (rounds - 1) : 0,
-          tempC: _tempC,
+          sec: old != null && !changed('min') && !roundsChanged
+              ? old.sec
+              : math.max(1, _sec('min')) * (_kind == 'cold' ? 1 : rounds),
+          coldSec: old != null && !changed('cold') && !roundsChanged ? old.coldSec : _sec('cold') * rounds,
+          restSec: old != null && !changed('rest') && !roundsChanged
+              ? old.restSec
+              : _kind == 'sauna' ? _sec('rest') * (rounds - 1) : 0,
+          tempC: old != null && !changed('temp') ? old.tempC : _tempC,
+          coldTempC: old?.coldTempC,
           rounds: rounds,
+          pattern: old?.pattern,
+          holds: old?.holds ?? const [],
           feel: _feel,
           note: _note.text,
+          date: _at,
+          replacing: old,
         )
         .id;
     HapticFeedback.lightImpact();
@@ -522,26 +549,19 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     fit.seeRecoveryTip();
     FocusScope.of(context).unfocus();
     HapticFeedback.mediumImpact();
+    fit.startRecoveryLive(_kind, _plan, tempC: _tempC, note: _note.text);
     setState(() => _mode = _Mode.running);
   }
 
-  void _finished(({int heat, int cold, int rest, int rounds}) done) {
-    final sec = _kind == 'cold' ? done.cold : done.heat;
-    if (sec >= 10) {
-      _savedId = fit
-          .addRecovery(
-            kind: _kind,
-            sec: sec,
-            coldSec: _kind == 'contrast' ? done.cold : 0,
-            restSec: done.rest,
-            tempC: _tempC,
-            rounds: done.rounds,
-            note: _note.text,
-          )
-          .id;
+  void _finished() {
+    final result = fit.finishRecoveryLive();
+    if (result == null) {
+      Navigator.of(context).pop();
+      return;
     }
+    _savedId = result.entry?.id;
     setState(() {
-      _done = done;
+      _done = result.done;
       _mode = _Mode.done;
     });
   }
@@ -554,13 +574,14 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     return Semantics(
       button: true,
       selected: on,
-      label: f.label,
+      label: _label(f),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
           HapticFeedback.selectionClick();
           setState(() {
             _active = i;
+            if (!f.on) f.changed = true;
             f.on = true;
           });
         },
@@ -573,7 +594,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
             border: Border.all(color: on ? gc.teal.withValues(alpha: 0.5) : gc.border.withValues(alpha: 0.6)),
           ),
           child: Column(children: [
-            FitText(f.label.toUpperCase(),
+            FitText(_label(f).toUpperCase(),
                 style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
             const SizedBox(height: 4),
             SizedBox(
@@ -590,35 +611,89 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     );
   }
 
+  Future<void> _pickDate() async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final current = DateUtils.dateOnly(_at);
+    final floor = DateTime(1900);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: current.isAfter(today) ? today : current,
+      firstDate: current.isBefore(floor) ? current : floor,
+      lastDate: today,
+    );
+    if (!mounted || picked == null) return;
+    setState(() => _at = DateTime(picked.year, picked.month, picked.day, _at.hour, _at.minute, _at.second,
+        _at.millisecond, _at.microsecond));
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_at));
+    if (!mounted || picked == null) return;
+    setState(() => _at = DateTime(_at.year, _at.month, _at.day, picked.hour, picked.minute));
+  }
+
   Widget _setup(GymColors gc) {
-    final f = _fields[_active];
+    final f = _fields.isEmpty ? null : _fields[_active];
     final best = fit.bestColdSec;
+    final future = _form && _at.isAfter(DateTime.now());
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (!fit.recoveryTipSeen) ...[
+      if (_form) ...[
+        Text(t.suppWhen, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+        Wrap(spacing: 8, children: [
+          Tooltip(
+            message: t.stickerDate,
+            child: TextButton.icon(
+              key: const ValueKey('recovery-date'),
+              onPressed: _pickDate,
+              icon: const Icon(PhosphorIconsRegular.calendarBlank),
+              label: Text(t.shortDate(_at)),
+            ),
+          ),
+          Tooltip(
+            message: t.typeTime,
+            child: TextButton.icon(
+              key: const ValueKey('recovery-time'),
+              onPressed: _pickTime,
+              icon: const Icon(PhosphorIconsRegular.clock),
+              label: Text(t.clockTime(_at)),
+            ),
+          ),
+        ]),
+        if (future)
+          Semantics(
+            liveRegion: true,
+            child: Text(t.fastErrFuture, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.danger)),
+          ),
+        const SizedBox(height: 14),
+      ],
+      if (!fit.recoveryTipSeen && !_form) ...[
         const RecoveryTip(),
         const SizedBox(height: 14),
       ],
-      Row(children: [
-        for (var i = 0; i < _fields.length; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
-          Expanded(child: _tile(gc, i)),
-        ],
-      ]),
-      const SizedBox(height: 14),
-      RulerPicker(
-        key: ValueKey('$_active'),
-        value: f.value.clamp(f.lo, f.hi),
-        min: f.lo,
-        max: f.hi,
-        step: f.step,
-        majorEvery: f.major,
-        label: (v) => f.step < 1 ? '${v.round()}' : '${v.round()}',
-        onChanged: (v) => setState(() {
-          f.value = v;
-          f.on = true;
-        }),
-      ),
-      if (_kind == 'cold' && best > 0) ...[
+      if (f != null) ...[
+        Row(children: [
+          for (var i = 0; i < _fields.length; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(child: _tile(gc, i)),
+          ],
+        ]),
+        const SizedBox(height: 14),
+        RulerPicker(
+          key: ValueKey('$_active'),
+          value: f.value.clamp(f.lo, f.hi),
+          min: f.lo,
+          max: f.hi,
+          step: f.step,
+          majorEvery: f.major,
+          label: (v) => '${v.round()}',
+          onChanged: (v) => setState(() {
+            f.value = v;
+            f.on = true;
+            f.changed = true;
+          }),
+        ),
+      ],
+      if (_kind == 'cold' && best > 0 && !_form) ...[
         const SizedBox(height: 6),
         Center(
           child: Text(t.recoveryBestCold(clockOf(best)),
@@ -630,6 +705,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
         child: TextField(
+          key: const ValueKey('recovery-note'),
           controller: _note,
           maxLength: 200,
           textCapitalization: TextCapitalization.sentences,
@@ -643,15 +719,25 @@ class _RecoverySheetState extends State<_RecoverySheet> {
           ),
         ),
       ),
+      if (_form) ...[
+        const SizedBox(height: 18),
+        FeelPicker(value: _feel, onChanged: (v) => setState(() => _feel = v)),
+      ],
       const SizedBox(height: 16),
-      PrimaryButton(label: t.recoveryStart, onTap: _startTimer),
-      const SizedBox(height: 4),
-      Center(
-        child: TextButton(
-          onPressed: _logNow,
-          child: Text(t.recoveryJustLog, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
+      if (!_form) ...[
+        PrimaryButton(label: t.recoveryStart, onTap: _startTimer),
+        const SizedBox(height: 4),
+        Center(
+          child: TextButton(
+            onPressed: () => setState(() {
+              _logging = true;
+              _at = DateTime.now();
+            }),
+            child: Text(t.recoveryJustLog, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
+          ),
         ),
-      ),
+      ] else
+        PrimaryButton(label: t.save, onTap: future ? null : _logNow),
     ]);
   }
 
@@ -690,7 +776,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
     final gc = context.gc;
     final body = switch (_mode) {
       _Mode.setup => _setup(gc),
-      _Mode.running => GuidedTimer(kind: _kind, plan: _plan, onFinish: _finished),
+      _Mode.running => GuidedTimer(onFinish: _finished),
       _Mode.done => _summary(gc),
     };
     return PopScope(

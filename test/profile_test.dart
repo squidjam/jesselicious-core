@@ -1,9 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/nutrition.dart';
+import 'package:jesselicious/models/profile.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/screens/recap_screen.dart';
+import 'package:jesselicious/screens/settings_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -18,6 +23,60 @@ void main() {
     fit.profile.badge = '';
     fit.profile.handle = '';
     fit.profile.since = null;
+  });
+
+  test('legacy age migrates to a birth year and round-trips', () {
+    final year = DateTime.now().year;
+    final legacy = Profile.fromJson({'age': 30});
+    expect(legacy.age, 30);
+    expect(legacy.toJson()['born'], year - 30);
+    final saved = Profile.fromJson({'age': 30, 'born': year - 31});
+    expect(saved.age, 31);
+    saved.age = 25;
+    expect(Profile.fromJson(saved.toJson()).age, 25);
+  });
+
+  test('birthday determines exact age and survives changing the age', () {
+    final now = DateTime.now();
+    final p = Profile()..setBirthday(DateTime(now.year - 30, 12, 31));
+    expect(p.age, now.month == 12 && now.day == 31 ? 30 : 29);
+    final saved = Profile.fromJson(p.toJson());
+    expect(saved.birthday, p.birthday);
+    expect(saved.age, p.age);
+    final leap = Profile()..setBirthday(DateTime(2000, 2, 29));
+    leap.age = leap.age + 1;
+    expect(leap.birthday, DateTime(1999, 2, 28));
+  });
+
+  testWidgets('profile can set a birthday without removing age controls', (tester) async {
+    fit.resetAllData();
+    setAppLanguage('en');
+    final oldAge = fit.profile.age;
+    await tester.binding.setSurfaceSize(const Size(400, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (value) {
+        context = value;
+        return const SizedBox();
+      })),
+    ));
+    showProfileSheet(context);
+    await tester.pumpAndSettle();
+    expect(find.text(t.birthDate), findsOneWidget);
+    final label = find.text(t.birthDate);
+    await tester.ensureVisible(label);
+    await tester.tap(find.widgetWithText(TextButton, t.editEntry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('${fit.profile.born}').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(fit.profile.birthday, isNotNull);
+    expect(fit.profile.age, oldAge);
+    expect(find.text('Age'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   test('the handle falls back to the name until you set your own', () {

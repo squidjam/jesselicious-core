@@ -59,7 +59,9 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   DateTime get weekStartDate => _weekStart;
 
-  DateTime get _weekStart => shiftDays(_dayKey(DateTime.now()), -todayIndex);
+  DateTime weekStartOf(DateTime day) => shiftDays(_dayKey(day), -((day.weekday - weekStartDay + 7) % 7));
+
+  DateTime get _weekStart => weekStartOf(DateTime.now());
 
   Map<DateTime, List<LoggedSession>> get _byDay => _sessionDays;
 
@@ -728,6 +730,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final days = {..._byDay.keys, ..._checkinDays};
     if (days.isEmpty) return 0;
     final first = days.reduce((a, b) => a.isBefore(b) ? a : b);
+    if (streakByGoal) return _goalStreak(days, first);
     final loose = rotating;
     bool rest(DateTime d) =>
         daysOff.containsKey(_dayId(d)) || (!loose && weeklyPlan.isNotEmpty && !weeklyPlan.containsKey(d.weekday));
@@ -744,6 +747,20 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       cursor = shiftDays(cursor, -1);
     }
     return n;
+  }
+
+  int _goalStreak(Set<DateTime> days, DateTime first) {
+    Iterable<DateTime> week(DateTime start) => [for (var i = 0; i < 7; i++) shiftDays(start, i)];
+    int done(DateTime start) => week(start).where(days.contains).length;
+    int off(DateTime start) => week(start).where((d) => !days.contains(d) && daysOff.containsKey(_dayId(d))).length;
+    final firstWeek = weekStartOf(first);
+    var count = done(_weekStart);
+    for (var start = shiftDays(_weekStart, -7); !start.isBefore(firstWeek); start = shiftDays(start, -7)) {
+      final completed = done(start);
+      if (start != firstWeek && completed < (weeklyTarget - off(start)).clamp(0, 7)) break;
+      count += completed;
+    }
+    return count;
   }
 
   static const dayOffReasons = ['sick', 'travel', 'injury', 'rest'];

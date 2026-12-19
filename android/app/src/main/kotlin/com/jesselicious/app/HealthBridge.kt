@@ -24,6 +24,7 @@ import android.health.connect.datatypes.ElevationGainedRecord
 import android.health.connect.datatypes.ExerciseSessionRecord
 import android.health.connect.datatypes.ExerciseSessionType
 import android.health.connect.datatypes.FloorsClimbedRecord
+import android.health.connect.datatypes.HeartRateRecord
 import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord
 import android.health.connect.datatypes.Metadata
 import android.health.connect.datatypes.OxygenSaturationRecord
@@ -71,6 +72,7 @@ object HealthBridge {
         "floors" to "android.permission.health.READ_FLOORS_CLIMBED",
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "workoutHr" to "android.permission.health.READ_HEART_RATE",
         "totalKcal" to "android.permission.health.READ_TOTAL_CALORIES_BURNED",
         "weight" to "android.permission.health.READ_WEIGHT",
         "writeWorkouts" to "android.permission.health.WRITE_EXERCISE",
@@ -304,6 +306,9 @@ object HealthBridge {
             }
             "temperature" -> reader.records(BodyTemperatureRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.temperature.inCelsius)
+            }
+            "workoutHr" -> reader.flat(HeartRateRecord::class.java) { record ->
+                record.samples.map { listOf(it.time.toEpochMilli().toDouble(), it.beatsPerMinute.toDouble()) }
             }
             "skinTemperatureDelta" -> reader.daily(SkinTemperatureRecord.SKIN_TEMPERATURE_DELTA_AVG) {
                 it.inCelsius

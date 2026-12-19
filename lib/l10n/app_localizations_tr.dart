@@ -9,6 +9,33 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'LibrePods ile AirPods nabzı';
+
+  @override
+  String get librePodsHrmHint => 'LibrePods ve Health Connect nabız erişimi gerekir.';
+
+  @override
+  String get librePodsHrmMissing => 'AirPods ile nabız ölçmek için LibrePods yükleyin.';
+
+  @override
+  String get hrStrapSetting => 'Nabız ölçer';
+
+  @override
+  String get hrStrapHint => 'Nabzı Bluetooth üzerinden yayınlayan bir kayış veya saat';
+
+  @override
+  String get hrStrapConnect => 'Bağlan';
+
+  @override
+  String get hrStrapForgetTitle => 'Bu nabız ölçer unutulsun mu?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious antrenmanlarda bu cihazdan veri okumayı durduracak.';
+
+  @override
+  String get hrStrapForget => 'Unut';
+
+  @override
   String get languageName => 'Türkçe';
 
   @override
@@ -1516,6 +1543,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ageLabel => 'YAŞ';
+
+  @override
+  String get birthDate => 'Doğum tarihi';
 
   @override
   String get heightLabel => 'BOY';
@@ -3143,6 +3173,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weekStartSetting => 'Hafta başlangıcı';
 
   @override
+  String get streakByGoalSetting => 'Haftalık hedefe göre seri';
+
+  @override
   String get stepOutOfWorkout => 'Duraklat ve çık';
 
   @override
@@ -4031,6 +4064,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myFoods => 'Yiyeceklerim';
+
+  @override
+  String get saveToMyFoods => 'Yiyeceklerime kaydet';
 
   @override
   String get newFood => 'Yeni yiyecek';

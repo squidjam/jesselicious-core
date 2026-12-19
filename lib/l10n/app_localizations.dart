@@ -131,6 +131,60 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// Setting to control AirPods heart-rate monitoring through LibrePods.
+  ///
+  /// In en, this message translates to:
+  /// **'AirPods heart rate with LibrePods'**
+  String get librePodsHrmSetting;
+
+  /// Requirements for AirPods heart-rate monitoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires LibrePods and Health Connect heart-rate access.'**
+  String get librePodsHrmHint;
+
+  /// Shown when LibrePods is not installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Install LibrePods to use AirPods heart-rate monitoring.'**
+  String get librePodsHrmMissing;
+
+  /// Settings label for a Bluetooth heart rate monitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate monitor'**
+  String get hrStrapSetting;
+
+  /// No description provided for @hrStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A strap or watch that broadcasts heart rate over Bluetooth'**
+  String get hrStrapHint;
+
+  /// No description provided for @hrStrapConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get hrStrapConnect;
+
+  /// No description provided for @hrStrapForgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this monitor?'**
+  String get hrStrapForgetTitle;
+
+  /// No description provided for @hrStrapForgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious will stop reading this monitor during workouts.'**
+  String get hrStrapForgetBody;
+
+  /// No description provided for @hrStrapForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get hrStrapForget;
+
   /// This language, written in itself. Shown in the language picker.
   ///
   /// In en, this message translates to:
@@ -2770,6 +2824,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AGE'**
   String get ageLabel;
+
+  /// Label for the optional date of birth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get birthDate;
 
   /// No description provided for @heightLabel.
   ///
@@ -5693,6 +5753,12 @@ abstract class AppLocalizations {
   /// **'Week starts on'**
   String get weekStartSetting;
 
+  /// Setting to calculate workout streaks by the weekly training goal instead of scheduled days.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak follows weekly goal'**
+  String get streakByGoalSetting;
+
   /// No description provided for @stepOutOfWorkout.
   ///
   /// In en, this message translates to:
@@ -7282,6 +7348,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My foods'**
   String get myFoods;
+
+  /// Action to save a quick food entry to the user's food library.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to My foods'**
+  String get saveToMyFoods;
 
   /// No description provided for @newFood.
   ///

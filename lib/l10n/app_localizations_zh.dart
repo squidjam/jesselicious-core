@@ -9,6 +9,33 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => '通过 LibrePods 使用 AirPods 测量心率';
+
+  @override
+  String get librePodsHrmHint => '需要 LibrePods 和 Health Connect 心率访问权限。';
+
+  @override
+  String get librePodsHrmMissing => '请安装 LibrePods 以使用 AirPods 测量心率。';
+
+  @override
+  String get hrStrapSetting => '心率监测器';
+
+  @override
+  String get hrStrapHint => '通过蓝牙传输心率的胸带或手表';
+
+  @override
+  String get hrStrapConnect => '连接';
+
+  @override
+  String get hrStrapForgetTitle => '忘记此监测器？';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious 将停止在锻炼时读取此监测器。';
+
+  @override
+  String get hrStrapForget => '忘记';
+
+  @override
   String get languageName => '简体中文';
 
   @override
@@ -1449,6 +1476,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ageLabel => '年龄';
+
+  @override
+  String get birthDate => '出生日期';
 
   @override
   String get heightLabel => '身高';
@@ -3011,6 +3041,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weekStartSetting => '每周开始于';
 
   @override
+  String get streakByGoalSetting => '按每周目标计算连续记录';
+
+  @override
   String get stepOutOfWorkout => '暂停并离开';
 
   @override
@@ -3878,6 +3911,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myFoods => '我的食物';
+
+  @override
+  String get saveToMyFoods => '保存到我的食物';
 
   @override
   String get newFood => '新食物';
@@ -9342,6 +9378,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
+  String get librePodsHrmSetting => '透過 LibrePods 使用 AirPods 測量心率';
+
+  @override
+  String get librePodsHrmHint => '需要 LibrePods 和 Health Connect 心率存取權限。';
+
+  @override
+  String get librePodsHrmMissing => '請安裝 LibrePods 以使用 AirPods 測量心率。';
+
+  @override
+  String get hrStrapSetting => '心率監測器';
+
+  @override
+  String get hrStrapHint => '透過藍牙傳送心率的胸帶或手錶';
+
+  @override
+  String get hrStrapConnect => '連線';
+
+  @override
+  String get hrStrapForgetTitle => '忘記此監測器？';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious 將停止在運動時讀取此監測器。';
+
+  @override
+  String get hrStrapForget => '忘記';
+
+  @override
   String get languageName => '繁體中文';
 
   @override
@@ -10779,6 +10842,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ageLabel => '年齡';
+
+  @override
+  String get birthDate => '出生日期';
 
   @override
   String get heightLabel => '身高';
@@ -12348,6 +12414,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get weekStartSetting => '每週開始於';
 
   @override
+  String get streakByGoalSetting => '依每週目標計算連續紀錄';
+
+  @override
   String get stepOutOfWorkout => '暫停並離開';
 
   @override
@@ -13215,6 +13284,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myFoods => '我的食物';
+
+  @override
+  String get saveToMyFoods => '儲存到我的食物';
 
   @override
   String get newFood => '新食物';

@@ -9,6 +9,33 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Pulso de los AirPods con LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Requiere LibrePods y acceso al pulso en Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Instala LibrePods para medir el pulso con los AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Pulsómetro';
+
+  @override
+  String get hrStrapHint => 'Una banda o un reloj que emita tu pulso por Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Conectar';
+
+  @override
+  String get hrStrapForgetTitle => '¿Olvidar este pulsómetro?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious dejará de leer su pulso en los entrenos.';
+
+  @override
+  String get hrStrapForget => 'Olvidar';
+
+  @override
   String get languageName => 'Español';
 
   @override
@@ -1514,6 +1541,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ageLabel => 'EDAD';
+
+  @override
+  String get birthDate => 'Fecha de nacimiento';
 
   @override
   String get heightLabel => 'ALTURA';
@@ -3140,6 +3170,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weekStartSetting => 'La semana empieza el';
 
   @override
+  String get streakByGoalSetting => 'Racha según el objetivo semanal';
+
+  @override
   String get stepOutOfWorkout => 'Pausar y salir';
 
   @override
@@ -4027,6 +4060,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myFoods => 'Mis alimentos';
+
+  @override
+  String get saveToMyFoods => 'Guardar en Mis alimentos';
 
   @override
   String get newFood => 'Nuevo alimento';

@@ -1371,7 +1371,7 @@ class _EntrySheetState extends State<_EntrySheet> {
         },
       ),
       const SizedBox(height: 8),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Wrap(alignment: WrapAlignment.center, children: [
         TextButton(
           onPressed: () {
             final copy = fit.repeatEntry(e.copyWith(servings: _servings));
@@ -1380,6 +1380,17 @@ class _EntrySheetState extends State<_EntrySheet> {
           },
           child: Text(t.repeatEntry, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
         ),
+        if (e.foodId.isEmpty && e.name.trim().isNotEmpty && !e.per.isEmpty)
+          TextButton(
+            onPressed: () {
+              final food = fit.promoteEntry(e.id);
+              Navigator.of(context).pop();
+              HapticFeedback.lightImpact();
+              showNotchToast(context, t.myFoods,
+                  subtitle: food.name, icon: PhosphorIconsFill.bookmarkSimple, accent: gc.teal);
+            },
+            child: Text(t.saveToMyFoods, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
+          ),
         TextButton(
           onPressed: () {
             final gone = fit.removeEntry(e.id);

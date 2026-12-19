@@ -47,6 +47,7 @@ import '../services/health_steps.dart';
 import '../services/incoming_share.dart';
 import '../services/meal_ai.dart';
 import '../services/nutrition_widgets.dart';
+import '../services/rest_alarm.dart';
 import '../services/local_store.dart';
 import '../services/server/server_link.dart';
 import '../services/supplement_reminder.dart';
@@ -409,6 +410,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     if (state == AppLifecycleState.paused) AutoBackup.instance.onLeave();
     if (state == AppLifecycleState.resumed) {
+      unawaited(RestAlarm.instance.syncRecovery(fit.recoveryLive));
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();

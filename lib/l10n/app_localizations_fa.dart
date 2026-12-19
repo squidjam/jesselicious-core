@@ -9,6 +9,33 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'ضربان قلب AirPods با LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'به LibrePods و دسترسی ضربان قلب در Health Connect نیاز دارد.';
+
+  @override
+  String get librePodsHrmMissing => 'برای سنجش ضربان قلب با AirPods، LibrePods را نصب کنید.';
+
+  @override
+  String get hrStrapSetting => 'دستگاه سنجش ضربان قلب';
+
+  @override
+  String get hrStrapHint => 'بند یا ساعتی که ضربان قلب را از طریق بلوتوث ارسال می‌کند';
+
+  @override
+  String get hrStrapConnect => 'اتصال';
+
+  @override
+  String get hrStrapForgetTitle => 'این دستگاه فراموش شود؟';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious دیگر هنگام تمرین از این دستگاه اطلاعات نمی‌خواند.';
+
+  @override
+  String get hrStrapForget => 'فراموش کردن';
+
+  @override
   String get languageName => 'فارسی';
 
   @override
@@ -1507,6 +1534,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ageLabel => 'سن';
+
+  @override
+  String get birthDate => 'تاریخ تولد';
 
   @override
   String get heightLabel => 'قد';
@@ -3122,6 +3152,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get weekStartSetting => 'شروع هفته';
 
   @override
+  String get streakByGoalSetting => 'توالی بر اساس هدف هفتگی';
+
+  @override
   String get stepOutOfWorkout => 'مکث و خروج';
 
   @override
@@ -4011,6 +4044,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myFoods => 'غذاهای من';
+
+  @override
+  String get saveToMyFoods => 'ذخیره در غذاهای من';
 
   @override
   String get newFood => 'غذای جدید';

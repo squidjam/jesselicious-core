@@ -9,6 +9,33 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'LibrePods سے AirPods کی دل کی دھڑکن';
+
+  @override
+  String get librePodsHrmHint => 'LibrePods اور Health Connect میں دل کی دھڑکن کی اجازت ضروری ہے۔';
+
+  @override
+  String get librePodsHrmMissing => 'AirPods سے دل کی دھڑکن ناپنے کے لیے LibrePods انسٹال کریں۔';
+
+  @override
+  String get hrStrapSetting => 'دل کی دھڑکن کا مانیٹر';
+
+  @override
+  String get hrStrapHint => 'ایسا پٹا یا گھڑی جو بلوٹوتھ پر دل کی دھڑکن بھیجے';
+
+  @override
+  String get hrStrapConnect => 'منسلک کریں';
+
+  @override
+  String get hrStrapForgetTitle => 'اس مانیٹر کو بھول جائیں؟';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious ورزش کے دوران اس مانیٹر سے معلومات پڑھنا بند کر دے گا۔';
+
+  @override
+  String get hrStrapForget => 'بھول جائیں';
+
+  @override
   String get languageName => 'اردو';
 
   @override
@@ -1503,6 +1530,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get ageLabel => 'عمر';
+
+  @override
+  String get birthDate => 'تاریخ پیدائش';
 
   @override
   String get heightLabel => 'قد';
@@ -3120,6 +3150,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get weekStartSetting => 'ہفتہ شروع ہوتا ہے';
 
   @override
+  String get streakByGoalSetting => 'ہفتہ وار ہدف کے مطابق تسلسل';
+
+  @override
   String get stepOutOfWorkout => 'روکو اور نکلو';
 
   @override
@@ -4007,6 +4040,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get myFoods => 'میری غذائیں';
+
+  @override
+  String get saveToMyFoods => 'میری غذاؤں میں محفوظ کریں';
 
   @override
   String get newFood => 'نئی غذا';

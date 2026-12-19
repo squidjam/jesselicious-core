@@ -5,7 +5,9 @@ class Profile {
   Profile({
     this.name = kDefaultName,
     this.gender = 'male',
-    this.age = 28,
+    int age = 28,
+    int? born,
+    this.birthday,
     this.heightCm = 175,
     this.weightKg = 75,
     this.activity = 1.55,
@@ -17,13 +19,45 @@ class Profile {
     this.since,
     String? bodyVariant,
     List<String>? medals,
-  })  : bodyVariant = bodyVariant ?? (gender == 'female' ? 'a' : gender == 'male' ? 'c' : 'b'),
+  })  : born = birthday?.year ?? born ?? DateTime.now().year - age,
+        bodyVariant = bodyVariant ?? (gender == 'female' ? 'a' : gender == 'male' ? 'c' : 'b'),
         medals = medals ?? [];
 
   String name;
   String gender;
   String bodyVariant;
-  int age;
+  int born;
+  DateTime? birthday;
+  int get age {
+    final now = DateTime.now();
+    final date = birthday;
+    if (date == null) return now.year - born;
+    final before = now.month < date.month || (now.month == date.month && now.day < date.day);
+    return now.year - date.year - (before ? 1 : 0);
+  }
+
+  set age(int value) {
+    final date = birthday;
+    if (date == null) {
+      born = DateTime.now().year - value;
+      return;
+    }
+    final year = date.year + age - value;
+    final lastDay = DateTime(year, date.month + 1, 0).day;
+    setBirthday(DateTime(year, date.month, date.day > lastDay ? lastDay : date.day));
+  }
+
+  void setBirthday(DateTime value) {
+    birthday = DateTime(value.year, value.month, value.day);
+    born = value.year;
+  }
+
+  DateTime get birthdayOrGuess {
+    if (birthday case final date?) return date;
+    final now = DateTime.now();
+    final lastDay = DateTime(born, now.month + 1, 0).day;
+    return DateTime(born, now.month, now.day > lastDay ? lastDay : now.day);
+  }
   double heightCm;
   double weightKg;
   double activity;
@@ -40,6 +74,8 @@ class Profile {
         'gender': gender,
         'bodyVariant': bodyVariant,
         'age': age,
+        'born': born,
+        if (birthday != null) 'bday': birthday!.toIso8601String().substring(0, 10),
         'h': heightCm,
         'w': weightKg,
         'act': activity,
@@ -64,6 +100,8 @@ class Profile {
         },
         bodyVariant: j['bodyVariant'] as String?,
         age: (j['age'] as num?)?.toInt() ?? 28,
+        born: (j['born'] as num?)?.toInt(),
+        birthday: DateTime.tryParse((j['bday'] as String?) ?? ''),
         heightCm: (j['h'] as num?)?.toDouble() ?? 175,
         weightKg: (j['w'] as num?)?.toDouble() ?? 75,
         activity: (j['act'] as num?)?.toDouble() ?? 1.55,

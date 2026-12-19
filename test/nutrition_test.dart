@@ -1,15 +1,18 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/nutrition.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/nutrition_screen.dart';
 import 'package:jesselicious/services/food_library.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/supplement_reminder.dart';
 import 'package:jesselicious/services/sticker_cutout.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/services/nutrition_day_goals.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,6 +36,29 @@ void main() {
   const whey = Macros(kcal: 120, protein: 24, carbs: 3, fat: 1.5);
 
   group('comidas', () {
+    testWidgets('save a quick food from its entry sheet', (tester) async {
+      setAppLanguage('en');
+      final entry = fit.logQuick('Lunch', whey)!;
+      await tester.binding.setSurfaceSize(const Size(400, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      late BuildContext context;
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(body: Builder(builder: (value) {
+          context = value;
+          return const SizedBox();
+        })),
+      ));
+      showEntrySheet(context, entry);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(t.saveToMyFoods));
+      await tester.tap(find.text(t.saveToMyFoods));
+      await tester.pumpAndSettle();
+      expect(fit.foods.single.name, 'Lunch');
+      expect(fit.foodLog.single.foodId, fit.foods.single.id);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
     test('apuntar un alimento suma sus macros por ración', () {
       final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
       fit.logFood(food, servings: 1.5, meal: Meal.snacks);
@@ -47,6 +73,33 @@ void main() {
       final e = fit.logQuick('', const Macros(kcal: 500, protein: 30))!;
       expect(fit.totalOn(DateTime.now()).kcal, 500);
       expect(e.name, isEmpty);
+    });
+
+    test('saving a quick entry preserves nutrition and links only matching entries', () {
+      final first = fit.logQuick('Lunch', whey)!;
+      final duplicate = fit.logQuick(' lunch ', whey)!;
+      final different = fit.logQuick('Lunch', const Macros(kcal: 200))!;
+      final saved = fit.promoteEntry(first.id);
+      expect(saved.name, 'Lunch');
+      expect(saved.macros.protein, 24);
+      expect(fit.foodLog.firstWhere((e) => e.id == duplicate.id).foodId, saved.id);
+      expect(fit.foodLog.firstWhere((e) => e.id == different.id).foodId, isEmpty);
+      expect(fit.totalOn(DateTime.now()).kcal, 440);
+      final backup = fit.toJson();
+      fit.resetAllData();
+      fit.applyBackup(backup);
+      expect(fit.foods.single.id, saved.id);
+      expect(fit.foodLog.firstWhere((e) => e.id == first.id).foodId, saved.id);
+      expect(fit.totalOn(DateTime.now()).kcal, 440);
+    });
+
+    test('saving reuses an equivalent food but not a same-name different food', () {
+      fit.saveFood(name: 'Lunch', macros: const Macros(kcal: 200));
+      final equivalent = fit.saveFood(name: 'Lunch', macros: whey);
+      final entry = fit.logQuick('Lunch', whey)!;
+      expect(fit.promoteEntry(entry.id).id, equivalent.id);
+      expect(fit.foods.length, 2);
+      expect(() => fit.promoteEntry(entry.id), throwsStateError);
     });
 
     test('quitar y deshacer deja la comida como estaba', () {
@@ -134,6 +187,69 @@ void main() {
       fit.takeSupplementsOn(day, [a.id]);
       expect(fit.takenOn(day), {a.id, b.id});
       expect(fit.takenOn(DateTime.now()), isEmpty);
+    });
+
+    test('changing a schedule preserves past due days and survives backup', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = shiftDays(today, -1);
+      final supplement = fit.addSupplement('Example')!;
+      fit.updateSupplement(supplement.id, every: 2);
+      var edited = fit.supplements.single;
+      expect(edited.dueOn(yesterday), isTrue);
+      expect(edited.dueOn(today), isTrue);
+      expect(edited.dueOn(shiftDays(today, 1)), isFalse);
+      fit.updateSupplement(supplement.id, every: 3);
+      edited = fit.supplements.single;
+      expect(edited.past, hasLength(1), reason: 'multiple same-day edits must not replace the old schedule');
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.applyBackup(saved);
+      expect(fit.supplements.single.dueOn(yesterday), isTrue);
+      expect(fit.supplements.single.dueOn(shiftDays(today, 1)), isFalse);
+    });
+
+    test('past interval schedules keep their original starting date', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final oldStart = shiftDays(today, -10);
+      final supplement = fit.addSupplement('Example', every: 2, from: oldStart)!;
+      final previous = [for (var i = 1; i <= 12; i++) supplement.dueOn(shiftDays(today, -i))];
+      fit.updateSupplement(supplement.id, every: 3, from: today);
+      final restored = Supplement.fromJson(fit.supplements.single.toJson());
+      expect(fit.suppStart(fit.supplements.single), oldStart);
+      expect([for (var i = 1; i <= 12; i++) restored.dueOn(shiftDays(today, -i))], previous);
+      expect(restored.dueOn(today), isTrue);
+      expect(restored.dueOn(shiftDays(today, 2)), isFalse);
+    });
+
+    test('changing weekdays leaves previous due days on the old schedule', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = shiftDays(today, -1);
+      final supplement = fit.addSupplement('Example', days: 1 << yesterday.weekday)!;
+      fit.updateSupplement(supplement.id, days: 1 << today.weekday);
+      final restored = Supplement.fromJson(fit.supplements.single.toJson());
+      expect(restored.dueOn(yesterday), isTrue);
+      expect(restored.dueOn(shiftDays(yesterday, -1)), isFalse);
+      expect(restored.dueOn(today), isTrue);
+      expect(restored.dueOn(shiftDays(today, 1)), isFalse);
+    });
+
+    test('legacy schedule history uses its existing interval anchor', () {
+      final restored = Supplement.fromJson({
+        'id': 'example',
+        'n': 'Example',
+        'f': '2024-01-01',
+        'h': [
+          {'u': '2024-01-08', 'e': 2},
+        ],
+      });
+      expect(restored.dueOn(DateTime(2024, 1, 3)), isTrue);
+      expect(restored.dueOn(DateTime(2024, 1, 4)), isFalse);
+      final roundTrip = Supplement.fromJson(restored.toJson());
+      expect(roundTrip.dueOn(DateTime(2024, 1, 3)), isTrue);
+      expect(roundTrip.dueOn(DateTime(2024, 1, 4)), isFalse);
     });
 
     test('#439 racha, mes y constancia de los suplementos', () {

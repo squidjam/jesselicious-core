@@ -247,13 +247,31 @@ mixin RoutinesState on FitCore, LibraryState {
   @override
   bool get rotating => rotation && rotationRoutines.isNotEmpty;
 
-  List<Routine> get rotationRoutines => [for (final id in rotationIds) ?_routine(id)];
+  List<Routine> get rotationRoutines {
+    final result = <Routine>[];
+    for (final step in rotationIds) {
+      final routine = rotationStepRoutine(step);
+      if (routine != null && !result.contains(routine)) result.add(routine);
+    }
+    return result;
+  }
 
   static bool isRestStep(String id) => id.startsWith('rest-');
 
+  Routine? rotationStepRoutine(String step) {
+    if (isRestStep(step)) return null;
+    final exact = _routine(step);
+    if (exact != null) return exact;
+    final suffix = step.lastIndexOf('#');
+    if (suffix < 0 || (int.tryParse(step.substring(suffix + 1)) ?? 0) < 2) return null;
+    return _routine(step.substring(0, suffix));
+  }
+
+  bool inRotation(String routineId) => rotationIds.any((step) => rotationStepRoutine(step)?.id == routineId);
+
   List<String> get rotationSteps => [
         for (final id in rotationIds)
-          if (isRestStep(id) || _routine(id) != null) id,
+          if (isRestStep(id) || rotationStepRoutine(id) != null) id,
       ];
 
   ({int index, DateTime? rest}) get _rotationCursor {
@@ -274,7 +292,7 @@ mixin RoutinesState on FitCore, LibraryState {
   Routine? get rotationNext {
     if (rotationRoutines.isEmpty) return null;
     final c = _rotationCursor;
-    return c.rest == null ? _routine(rotationSteps[c.index]) : null;
+    return c.rest == null ? rotationStepRoutine(rotationSteps[c.index]) : null;
   }
 
   Routine? get rotationUpcoming {
@@ -284,7 +302,7 @@ mixin RoutinesState on FitCore, LibraryState {
     while (isRestStep(steps[i])) {
       i = (i + 1) % steps.length;
     }
-    return _routine(steps[i]);
+    return rotationStepRoutine(steps[i]);
   }
 
   int get rotationStep => rotationRoutines.isEmpty ? 0 : _rotationCursor.index;
@@ -319,20 +337,20 @@ mixin RoutinesState on FitCore, LibraryState {
     final today = _dayKey(DateTime.now());
     final done = [
       for (final s in _sessionsOnDay(key))
-        if (s.routineId != null && rotationIds.contains(s.routineId)) ?_routine(s.routineId!),
+        if (s.routineId != null && inRotation(s.routineId!)) ?_routine(s.routineId!),
     ];
     if (key.isBefore(today) || done.isNotEmpty) return done;
     final steps = rotationSteps;
     final c = _rotationCursor;
     var rest = c.rest;
-    if (rest == null) return [?_routine(steps[c.index])];
+    if (rest == null) return [?rotationStepRoutine(steps[c.index])];
     var i = c.index;
     while (isRestStep(steps[i])) {
       if (!key.isAfter(rest!)) return const [];
       i = (i + 1) % steps.length;
       rest = shiftDays(rest, 1);
     }
-    return [?_routine(steps[i])];
+    return [?rotationStepRoutine(steps[i])];
   }
 
   @override
@@ -390,11 +408,37 @@ mixin RoutinesState on FitCore, LibraryState {
   void toggleRotationRoutine(String id) {
     if (_routine(id) == null) return;
     _settleRotation();
-    if (rotationIds.remove(id)) {
-      if (rotationNextId == id) rotationNextId = '';
+    if (inRotation(id)) {
+      if (rotationStepRoutine(rotationNextId)?.id == id) rotationNextId = '';
+      rotationIds.removeWhere((step) => rotationStepRoutine(step)?.id == id);
     } else {
       rotationIds.add(id);
     }
+    _fixRotationNext();
+    _planChanged();
+  }
+
+  void repeatRotationStep(String step) {
+    if (!rotationIds.contains(step)) return;
+    final routine = rotationStepRoutine(step);
+    if (routine == null) return;
+    _settleRotation();
+    var n = 2;
+    while (rotationIds.contains('${routine.id}#$n') || _routine('${routine.id}#$n') != null) {
+      n++;
+    }
+    rotationIds.add('${routine.id}#$n');
+    _planChanged();
+  }
+
+  void removeRotationStep(String step) {
+    _settleRotation();
+    final steps = rotationSteps;
+    final index = steps.indexOf(step);
+    if (index < 0 || isRestStep(step)) return;
+    if (rotationNextId == step) _pointRotation(steps[(index + 1) % steps.length]);
+    rotationIds.remove(step);
+    if (rotationNextId == step) rotationNextId = '';
     _fixRotationNext();
     _planChanged();
   }
@@ -430,13 +474,16 @@ mixin RoutinesState on FitCore, LibraryState {
   void _advanceRotation(String? routineId, DateTime on) {
     if (!rotation || routineId == null) return;
     final steps = rotationSteps;
-    final i = steps.indexOf(routineId);
+    final current = steps.indexOf(rotationNextId);
+    final i = current >= 0 && rotationStepRoutine(steps[current])?.id == routineId
+        ? current
+        : steps.indexWhere((step) => rotationStepRoutine(step)?.id == routineId);
     if (i < 0) return;
     _pointRotation(steps[(i + 1) % steps.length], shiftDays(on, 1));
   }
 
   void _fixRotationNext() {
-    rotationIds.removeWhere((id) => !isRestStep(id) && _routine(id) == null);
+    rotationIds.removeWhere((id) => !isRestStep(id) && rotationStepRoutine(id) == null);
     if (rotationIds.contains(rotationNextId)) return;
     _pointRotation(rotationIds.isEmpty ? '' : rotationIds.first);
   }
@@ -680,11 +727,13 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _unplanRoutine(String id) {
-    final i = rotationIds.indexOf(id);
-    if (i >= 0) {
-      if (rotationNextId == id) _pointRotation(rotationIds[(i + 1) % rotationIds.length]);
-      rotationIds.removeAt(i);
+    bool matches(String step) => rotationStepRoutine(step)?.id == id;
+    if (matches(rotationNextId)) {
+      final index = rotationIds.indexOf(rotationNextId);
+      final after = [for (var k = 1; k <= rotationIds.length; k++) rotationIds[(index + k) % rotationIds.length]];
+      _pointRotation(after.firstWhere((step) => !matches(step), orElse: () => ''));
     }
+    rotationIds.removeWhere(matches);
     _fixRotationNext();
     weeklyPlan.removeWhere((_, v) => v == id);
     for (final extras in planExtras.values) {

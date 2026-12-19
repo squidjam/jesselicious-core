@@ -9,6 +9,33 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Nhịp tim AirPods qua LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Cần LibrePods và quyền truy cập nhịp tim trong Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Cài đặt LibrePods để đo nhịp tim bằng AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Thiết bị đo nhịp tim';
+
+  @override
+  String get hrStrapHint => 'Dây đeo hoặc đồng hồ phát nhịp tim qua Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Kết nối';
+
+  @override
+  String get hrStrapForgetTitle => 'Quên thiết bị này?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious sẽ ngừng đọc thiết bị này trong khi tập luyện.';
+
+  @override
+  String get hrStrapForget => 'Quên';
+
+  @override
   String get languageName => 'Tiếng Việt';
 
   @override
@@ -1469,6 +1496,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ageLabel => 'TUỔI';
+
+  @override
+  String get birthDate => 'Ngày sinh';
 
   @override
   String get heightLabel => 'CHIỀU CAO';
@@ -3075,6 +3105,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get weekStartSetting => 'Tuần bắt đầu vào';
 
   @override
+  String get streakByGoalSetting => 'Chuỗi theo mục tiêu hàng tuần';
+
+  @override
   String get stepOutOfWorkout => 'Tạm dừng và thoát';
 
   @override
@@ -3963,6 +3996,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myFoods => 'Thực phẩm của tôi';
+
+  @override
+  String get saveToMyFoods => 'Lưu vào Thực phẩm của tôi';
 
   @override
   String get newFood => 'Thực phẩm mới';

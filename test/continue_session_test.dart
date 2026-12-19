@@ -44,6 +44,31 @@ void main() {
     expect(sets[1].copy().goal, '8-12');
   });
 
+  test('routine opening weights retain heavier previous working sets, but not warm-ups', () {
+    final r = routine(['Barbell Bench Press']);
+    final bench = fit.matchExerciseByName('Barbell Bench Press')!.id;
+    fit.setPlannedSets(r.id, bench, const [
+      PlannedSet(reps: 10, weightKg: 20, kind: SetKind.warmup),
+      PlannedSet(reps: 8, weightKg: 50),
+      PlannedSet(reps: 8, weightKg: 60),
+    ]);
+    Routine fresh() => fit.routines.firstWhere((x) => x.id == r.id);
+    fit.startRoutine(fresh());
+    expect(fit.session!.exercises.first.sets.map((s) => s.weight), [20, 50, 60]);
+    fit.endCountdown();
+    for (final (i, kg) in [(0, 30.0), (1, 55.0), (2, 40.0)]) {
+      fit.setSessionWeight(0, i, kg);
+      fit.toggleSet(0, i);
+    }
+    fit.finishSession();
+    fit.saveAndExit();
+
+    fit.startRoutine(fresh());
+    final sets = fit.session!.exercises.first.sets;
+    expect(sets.map((s) => s.weight), [20, 55, 60]);
+    expect(sets.map((s) => s.reps), [10, 8, 8]);
+  });
+
   test('finishing by mistake can be undone and nothing is lost', () {
     fit.startRoutine(routine(['Barbell Bench Press', 'Barbell Squat']));
     fit.endCountdown();

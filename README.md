@@ -85,7 +85,8 @@ asset licenses are listed in [CREDITS.md](CREDITS.md).
 
 - **CSV** export and a full **ZIP backup**
 - Save backups and workout CSV files directly to a chosen location on your device, or share them
-- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
+- Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes**, **openGym**, **FIT** or **GPX**
+- Imported GPS routes are shown offline in workout details and included in backups
 - **Import from GymMane** — bring your existing GymMane backup into Jesselicious
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
 - **Profile health history** combines local and imported weigh-ins and self-reported stress with opted-in Health Connect sleep and heart-rate charts. Health Connect charts use the latest 30 days; exercise history labels available heart-rate averages as workout-wide, not exercise-specific.

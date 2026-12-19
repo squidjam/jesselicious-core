@@ -254,13 +254,22 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final out = <SessionSet>[];
     var w = 0;
     final hold = nextHoldSeconds(id, nth);
+    final known = modeOf(id).isEmpty && !isRepsOnly(id) && lastSetsFor(id, nth).any((l) => l.counts);
+    double weightFor(PlannedSet p, SessionSet b, bool warm) {
+      final set = p.weightKg;
+      if (set == null) return warm ? warmWeight : b.weight;
+      if (warm || !known) return set;
+      if (hasProgress(id)) return b.weight;
+      return math.max(set, b.weight);
+    }
+
     for (final p in planned) {
       final warm = p.kind == SetKind.warmup;
       final b = warm || base.isEmpty ? first : base[(w++).clamp(0, base.length - 1)];
       final own = !warm && _drivesReps(id);
       out.add(SessionSet(
         own ? b.reps : p.reps ?? (warm ? 10 : b.reps),
-        own ? b.weight : p.weightKg ?? (warm ? warmWeight : b.weight),
+        own ? b.weight : weightFor(p, b, warm),
         false,
         kind: p.kind,
         sec: !warm && hold != null ? hold : p.sec ?? b.sec,
@@ -592,6 +601,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     route = 'session';
     persistNow();
     notifyListeners();
+    if (countdownUntil == null) _sayNext();
+  }
+
+  void _sayNext({int? fromIndex}) {
+    if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
+    final next = voiceNext(fromIndex: fromIndex);
+    if (next != null) VoiceCoach.say(next, intlLocale);
   }
 
   void _lighten(WorkoutSession s) {
@@ -680,6 +696,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (!sessionPaused && _runningSince != null && _runningSince!.isAfter(now)) _runningSince = now;
     persistNow();
     notifyListeners();
+    _sayNext();
   }
 
   void toggleSessionPause() {
@@ -1038,15 +1055,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final s = session!;
     final after = chain.where((i) => i > exIdx && s.exercises[i].hasUndone).toList();
     if (after.isNotEmpty) {
-      if (s.exercises[exIdx].jumpNext) startRest(mini: mini, seconds: rest);
+      final rests = s.exercises[exIdx].jumpNext;
+      if (rests) startRest(mini: mini, seconds: rest, nextExercise: after.first);
       s.currentIndex = after.first;
+      if (!rests) _sayNext();
       _persist();
       notifyListeners();
       return;
     }
     final left = chain.where((i) => s.exercises[i].hasUndone).toList();
     final next = pendingAfter(chain.last);
-    startRest(seconds: left.isEmpty && next != null && changeRestSeconds > 0 ? changeRestSeconds : null);
+    startRest(
+      seconds: left.isEmpty && next != null && changeRestSeconds > 0 ? changeRestSeconds : null,
+      nextExercise: left.isNotEmpty ? left.first : next,
+    );
     if (left.isNotEmpty) {
       s.currentIndex = left.first;
     } else if ((autoAdvance || sessionLocked) && next != null) {
@@ -1178,7 +1200,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
-  void startRest({bool mini = false, int? seconds, bool switchSides = false}) {
+  void startRest({bool mini = false, int? seconds, bool switchSides = false, int? nextExercise}) {
     if (sessionPaused || session?.manual == true) return;
     _restTimer?.cancel();
     RestAlarm.instance.stopSound();
@@ -1192,6 +1214,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (seconds <= 0) {
       session!.clearRest();
       notifyListeners();
+      _sayNext(fromIndex: nextExercise);
       return;
     }
 
@@ -1201,7 +1224,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (voiceCoach && switchSides) {
       VoiceCoach.say(t.switchSides, intlLocale);
     } else if (voiceCoach) {
-      final next = voiceNext();
+      final next = voiceNext(fromIndex: nextExercise);
       VoiceCoach.say(next == null ? t.voiceRest(voiceDuration(seconds)) : '${t.voiceRest(voiceDuration(seconds))} $next', intlLocale);
     }
     askAlarmPermission();
@@ -1216,10 +1239,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return '${t.voiceMinutes(m)} ${t.voiceAnd} ${t.voiceSeconds(s)}';
   }
 
-  String? voiceNext() {
+  String? voiceNext({int? fromIndex}) {
     final s = session;
     if (s == null || s.exercises.isEmpty) return null;
-    var i = s.currentIndex.clamp(0, s.exercises.length - 1);
+    var i = (fromIndex ?? s.currentIndex).clamp(0, s.exercises.length - 1);
     var pending = s.exercises[i].sets.indexWhere((st) => !st.done);
     if (pending < 0) {
       final after = pendingAfter(i);
@@ -2425,6 +2448,15 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   (String, DateTime?)? _rotationBefore;
 
   LoggedSession? get filedSession => _filed;
+
+  void fileHeart(({int avg, int max}) heart) {
+    final filed = _filed;
+    if (filed == null || filed.hrAvg != null) return;
+    filed.hrAvg = heart.avg;
+    filed.hrMax = heart.max;
+    persistNow();
+    notifyListeners();
+  }
 
   void renameSession(LoggedSession s, String name) {
     final clean = name.trim().isEmpty ? null : name.trim();

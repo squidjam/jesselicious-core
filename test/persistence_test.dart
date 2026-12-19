@@ -113,6 +113,36 @@ void main() {
     expectEverythingIsThere();
   });
 
+  test('paired monitor and completed workout heart statistics survive a restart', () async {
+    fit.setStrap('AA:BB', 'Chest strap');
+    fit.setWearHeart(false);
+    fit.setLibrePodsHrm(true);
+    fit.startWorkout();
+    fit.toggleMuscle('chest');
+    fit.trainContinue();
+    fit.startSession();
+    fit.toggleSet(0, 0);
+    fit.finishSession();
+    fit.fileHeart((avg: 120, max: 160));
+    fit.fileHeart((avg: 130, max: 170));
+    fit.saveAndExit();
+    await pumpEventQueue();
+
+    fit.strapId = '';
+    fit.strapName = '';
+    fit.wearHeart = true;
+    fit.librePodsHrm = false;
+    fit.sessions.clear();
+    fit.loadFromStore();
+    expect((fit.strapId, fit.strapName), ('AA:BB', 'Chest strap'));
+    expect(fit.wearHeart, isFalse);
+    expect(fit.librePodsHrm, isTrue);
+    expect((fit.sessions.single.hrAvg, fit.sessions.single.hrMax), (120, 160));
+    fit.setStrap('', '');
+    fit.setWearHeart(true);
+    fit.setLibrePodsHrm(false);
+  });
+
   test('a backup round-trips through export and import', () {
     fillEverything();
     final backup = fit.exportJson();

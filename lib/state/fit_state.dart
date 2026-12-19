@@ -27,6 +27,7 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/recovery.dart';
+import '../models/phase_clock.dart';
 import '../models/workout.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
@@ -219,6 +220,7 @@ class FitState extends FitCore
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
+      restoreRecoveryLive(data['recoveryLive']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadMood((data['mood'] as Map?)?.cast<String, dynamic>());
       loadPeriod((data['period'] as Map?)?.cast<String, dynamic>());
@@ -228,6 +230,8 @@ class FitState extends FitCore
     _stampMemberSince();
     _seedCalculatorsFromProfile();
     _loading = false;
+    finishStaleRecovery();
+    unawaited(RestAlarm.instance.syncRecovery(recoveryLive));
     refreshAwards(silent: true);
     pendingAwards.clear();
     if (gamification) pendingAwards.addAll(unseenAwards);
@@ -359,6 +363,7 @@ class FitState extends FitCore
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
     restGlow = data['restGlow'] == true;
+    streakByGoal = data['streakGoal'] == true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
     Beeper.instance.chimeOn = toastSound;
@@ -376,6 +381,10 @@ class FitState extends FitCore
     autoAdvance = data['autoAdvance'] as bool? ?? true;
     autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
+    wearHeart = data['wearHeart'] as bool? ?? true;
+    librePodsHrm = data['librePodsHrm'] == true;
+    strapId = data['strapId'] as String? ?? '';
+    strapName = data['strapName'] as String? ?? '';
     blurOn = data['blur'] as bool? ?? true;
     final size = data['textSize'];
     textSize = SettingsState.textSizes.contains(size) ? size as String : 'normal';
@@ -663,6 +672,7 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (restGlow) 'restGlow': true,
+        if (streakByGoal) 'streakGoal': true,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
@@ -670,6 +680,10 @@ class FitState extends FitCore
         'autoAdvance': autoAdvance,
         if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
+        if (!wearHeart) 'wearHeart': false,
+        if (librePodsHrm) 'librePodsHrm': true,
+        if (strapId.isNotEmpty) 'strapId': strapId,
+        if (strapName.isNotEmpty) 'strapName': strapName,
         if (!blurOn) 'blur': false,
         if (textSize != 'normal') 'textSize': textSize,
         if (calmMotion) 'calm': true,
@@ -777,6 +791,7 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
+        if (recoveryLive != null) 'recoveryLive': recoveryLive!.toJson(),
         'health': healthJson(),
         'mood': moodJson(),
         'period': periodJson(),
@@ -827,6 +842,10 @@ class FitState extends FitCore
     RestAlarm.instance.cancel();
     ProgressReminder.instance.cancel();
     session = null;
+    wearHeart = true;
+    librePodsHrm = false;
+    strapId = '';
+    strapName = '';
     _runningSince = null;
     _elapsedBefore = 0;
     sessionPaused = false;
@@ -846,6 +865,8 @@ class FitState extends FitCore
     unawaited(FoodScannerService.instance.clearHistory());
     loadSteps(null);
     loadRecovery(null);
+    recoveryLive = null;
+    unawaited(RestAlarm.instance.syncRecovery(null));
     loadMood(null);
     loadPeriod(null);
     loadHealth(null);
@@ -862,6 +883,7 @@ class FitState extends FitCore
     checkins.clear();
     daysOff.clear();
     routines.clear();
+    exInRoutinesOnly = false;
     weeklyPlan.clear();
     planExtras.clear();
     multiPlan = false;
@@ -936,6 +958,7 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     restGlow = false;
+    streakByGoal = false;
     autoProgress = 'off';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
@@ -1384,7 +1407,7 @@ class FitState extends FitCore
         for (final (ex, item) in picked) {
           final slot = addRoutineSlot(id, ex.id);
           slots.add(slot);
-          final sets = _plannedFrom(item);
+          final sets = _plannedFrom(item, modeOf(ex.id) == 'cardio' ? 1 : kDefaultRoutineSets);
           if (sets.isNotEmpty) {
             setPlannedSets(id, slot, sets);
           } else if (item.sets != null) {
@@ -1425,7 +1448,7 @@ class FitState extends FitCore
     return (routines: made, added: added, missed: missed, notesAdded: notesAdded);
   }
 
-  List<PlannedSet> _plannedFrom(PlanItem item) {
+  List<PlannedSet> _plannedFrom(PlanItem item, int fallback) {
     final explicit = [
       for (final p in item.plan)
         PlannedSet(
@@ -1439,7 +1462,7 @@ class FitState extends FitCore
     ];
     final working = explicit.where((p) => p.kind != SetKind.warmup).length;
     final simple = item.reps == null && item.weightKg == null && item.sec == null && item.km == null;
-    final wanted = item.sets ?? (working > 0 || simple ? working : kDefaultRoutineSets);
+    final wanted = item.sets ?? (working > 0 || simple ? working : fallback);
     if (simple && explicit.isEmpty) return const [];
     return [
       ...explicit,
@@ -1546,7 +1569,7 @@ class FitState extends FitCore
             [for (final s in pe.sets) LoggedSet(s.reps, s.weightKg, rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
       }
       if (exs.isEmpty) continue;
-      final ls = LoggedSession(ps.date, ps.durationSec, exs);
+      final ls = LoggedSession(ps.date, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route);
       final key = _sessionKey(ls);
       if (seen.contains(key)) continue;
       sessions.add(ls);
@@ -1562,11 +1585,18 @@ class FitState extends FitCore
     return added;
   }
 
-  int importParsedWeights(List<ParsedWeight> parsed) {
+  ({int weights, int bodyFat}) importParsedWeights(List<ParsedWeight> parsed) {
     final seen = bodyweight.map((e) => _dayKey(e.date)).toSet();
+    final fatSeen = {for (final m in measures) if (m.key == 'bodyfat') _dayKey(m.date)};
     var added = 0;
+    var fatAdded = 0;
     for (final w in parsed) {
       if (w.kg <= 0) continue;
+      final fat = w.fat;
+      if (fat != null && fat > 2 && fat < 70 && fatSeen.add(_dayKey(w.date))) {
+        measures.add(BodyMeasure(w.date, 'bodyfat', _round1(fat)));
+        fatAdded++;
+      }
       if (!seen.add(_dayKey(w.date))) continue;
       bodyweight.add(BodyweightEntry(w.date, _round3(w.kg)));
       added++;
@@ -1578,10 +1608,13 @@ class FitState extends FitCore
         profile.weightKg = latest.kg;
         _seedCalculatorsFromProfile();
       }
+    }
+    if (fatAdded > 0) syncMeasureReminder();
+    if (added > 0 || fatAdded > 0) {
       _persist();
       notifyListeners();
     }
-    return added;
+    return (weights: added, bodyFat: fatAdded);
   }
 
   bool handleBack() {

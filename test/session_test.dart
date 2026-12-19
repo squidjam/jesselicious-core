@@ -1,6 +1,7 @@
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/voice_coach.dart';
 import 'package:jesselicious/state/fit_state.dart';
 
 void _reset() {
@@ -14,6 +15,83 @@ void main() {
   tearDown(_reset);
 
   strengthTests();
+
+  group('voice workout cues', () {
+    late List<String> heard;
+    late String routineId;
+    late bool oldEnabled;
+
+    setUp(() {
+      setAppLanguage('en');
+      heard = [];
+      oldEnabled = VoiceCoach.enabled;
+      VoiceCoach.enabled = true;
+      VoiceCoach.onSay = heard.add;
+      fit.voiceCoach = true;
+      fit.startCountdown = true;
+      fit.restSeconds = 90;
+      routineId = fit.createRoutine('Voice');
+      fit.toggleRoutineExercise(routineId, fit.matchExerciseByName('Barbell Bench Press')!.id);
+      fit.toggleRoutineExercise(routineId, fit.matchExerciseByName('Barbell Squat')!.id);
+    });
+
+    tearDown(() {
+      VoiceCoach.onSay = null;
+      VoiceCoach.enabled = oldEnabled;
+      fit.voiceCoach = false;
+      fit.startCountdown = true;
+      fit.restSeconds = 90;
+      fit.saveAndExit();
+      fit.deleteRoutine(routineId);
+    });
+
+    void start({DateTime? on}) => fit.startRoutine(fit.routines.firstWhere((r) => r.id == routineId), on: on);
+
+    test('announces the first set after countdown or immediately when disabled', () {
+      start();
+      expect(heard, isEmpty);
+      fit.endCountdown();
+      expect(heard, hasLength(1));
+      fit.saveAndExit();
+      heard.clear();
+      fit.startCountdown = false;
+      start();
+      expect(heard, hasLength(1));
+    });
+
+    test('announces the next set without rest and does not duplicate rest announcements', () {
+      start();
+      fit.endCountdown();
+      heard.clear();
+      fit.restSeconds = 0;
+      fit.toggleSet(0, 0);
+      expect(heard, hasLength(1));
+      heard.clear();
+      fit.restSeconds = 90;
+      fit.toggleSet(0, 1);
+      expect(heard, hasLength(1));
+      expect(heard.single, startsWith(t.voiceRest(fit.voiceDuration(90))));
+    });
+
+    test('announces the next linked exercise when its rest is zero', () {
+      fit.startCountdown = false;
+      fit.restSeconds = 0;
+      start();
+      final exercises = fit.session!.exercises;
+      exercises[0].linkedNext = true;
+      exercises[0].jumpNext = true;
+      heard.clear();
+      fit.toggleSet(0, 0);
+      expect(heard.single, contains(t.catalogName(exercises[1].id, exercises[1].name)));
+    });
+
+    test('manual workout logging is silent', () {
+      start(on: DateTime.now().subtract(const Duration(days: 2)));
+      fit.endCountdown();
+      fit.toggleSet(0, 0);
+      expect(heard, isEmpty);
+    });
+  });
 
   test('a leg day proposes a session, not the whole catalogue', () {
     fit.startWorkout();

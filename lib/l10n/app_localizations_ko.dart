@@ -9,6 +9,33 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'LibrePods로 AirPods 심박수 측정';
+
+  @override
+  String get librePodsHrmHint => 'LibrePods와 Health Connect의 심박수 접근 권한이 필요합니다.';
+
+  @override
+  String get librePodsHrmMissing => 'AirPods 심박수를 측정하려면 LibrePods를 설치하세요.';
+
+  @override
+  String get hrStrapSetting => '심박수 측정기';
+
+  @override
+  String get hrStrapHint => '블루투스로 심박수를 전송하는 스트랩 또는 시계';
+
+  @override
+  String get hrStrapConnect => '연결';
+
+  @override
+  String get hrStrapForgetTitle => '이 측정기를 삭제할까요?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious가 운동 중 이 측정기의 데이터를 더 이상 읽지 않습니다.';
+
+  @override
+  String get hrStrapForget => '삭제';
+
+  @override
   String get languageName => '한국어';
 
   @override
@@ -1477,6 +1504,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ageLabel => '나이';
+
+  @override
+  String get birthDate => '생년월일';
 
   @override
   String get heightLabel => '키';
@@ -3060,6 +3090,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weekStartSetting => '한 주의 시작';
 
   @override
+  String get streakByGoalSetting => '주간 목표 기준 연속 기록';
+
+  @override
   String get stepOutOfWorkout => '일시정지하고 나가기';
 
   @override
@@ -3934,6 +3967,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myFoods => '내 음식';
+
+  @override
+  String get saveToMyFoods => '내 음식에 저장';
 
   @override
   String get newFood => '새 음식';

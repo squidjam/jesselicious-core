@@ -4,14 +4,67 @@ import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/exercises_screen.dart';
 import 'package:jesselicious/services/exercise_match.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('routine exercise filter includes repeated slots and clears on reset', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    final bench = fit.matchExerciseByName('Bench Press')!.id;
+    final squat = fit.matchExerciseByName('Squat')!.id;
+    final id = fit.createRoutine('Example');
+    fit.toggleRoutineExercise(id, bench);
+    fit.addRoutineSlot(id, bench);
+    fit.toggleRoutineExercise(id, squat);
+    fit.toggleInRoutinesFilter();
+    expect(fit.exercisesMatching('').map((e) => e.id).toSet(), {bench, squat});
+    expect(fit.exercisesMatching('bench').map((e) => e.id), contains(bench));
+    fit.clearExFilters();
+    expect(fit.exInRoutinesOnly, isFalse);
+    fit.toggleInRoutinesFilter();
+    fit.resetAllData();
+    expect(fit.exInRoutinesOnly, isFalse);
+  });
+
+  testWidgets('routine exercise filter is available from the filter sheet', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    setAppLanguage('en');
+    final id = fit.createRoutine('Example');
+    fit.toggleRoutineExercise(id, fit.matchExerciseByName('Bench Press')!.id);
+    await tester.binding.setSurfaceSize(const Size(400, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (value) {
+        context = value;
+        return const SizedBox();
+      })),
+    ));
+    showExerciseFilters(context);
+    await tester.pumpAndSettle();
+    final option = find.text(titleCase(t.yourRoutines));
+    await tester.ensureVisible(option);
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    expect(fit.exInRoutinesOnly, isTrue);
+    fit.clearExFilters();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  });
 
   group('#179 filtro de trapecio', () {
     setUp(() async {

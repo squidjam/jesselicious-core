@@ -1,8 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/recovery.dart';
+import 'package:jesselicious/screens/recovery_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/rolling_text.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -25,6 +31,77 @@ void main() {
     expect(fit.recoveryOn, isTrue);
   });
 
+  test('active recovery survives restart and skips do not count as completed time', () {
+    final start = DateTime.now();
+    fit.startRecoveryLive('contrast', [('heat', 60), ('cold', 30)], at: start, note: 'test');
+    fit.pauseRecoveryLive(at: start.add(const Duration(seconds: 20)));
+    fit.persistNow();
+    fit.loadFromStore();
+    expect(fit.recoveryLive!.clock.paused, isTrue);
+    fit.resumeRecoveryLive(at: start.add(const Duration(seconds: 30)));
+    fit.skipRecoveryPhase(at: start.add(const Duration(seconds: 40)));
+    fit.persistNow();
+    fit.loadFromStore();
+    final result = fit.finishRecoveryLive(at: start.add(const Duration(seconds: 50)))!;
+    expect(result.done.heat, 30);
+    expect(result.done.cold, 10);
+    expect(result.entry!.sec, 30);
+    expect(result.entry!.coldSec, 10);
+    expect(result.entry!.note, 'test');
+    expect(fit.recoveryLive, isNull);
+    fit.persistNow();
+    fit.loadFromStore();
+    expect(fit.recoveryLive, isNull);
+    expect(fit.recovery, hasLength(1));
+  });
+
+  test('phase alert times follow pauses and skips', () {
+    final start = DateTime.now();
+    fit.startRecoveryLive('contrast', [('heat', 60), ('cold', 30)], at: start);
+    fit.pauseRecoveryLive(at: start.add(const Duration(seconds: 20)));
+    expect(fit.recoveryLive!.clock.endsAt(start), isEmpty);
+    fit.resumeRecoveryLive(at: start.add(const Duration(seconds: 30)));
+    expect(fit.recoveryLive!.clock.endsAt(start).map((end) => end.at), [
+      start.add(const Duration(seconds: 70)),
+      start.add(const Duration(seconds: 100)),
+    ]);
+    fit.skipRecoveryPhase(at: start.add(const Duration(seconds: 40)));
+    expect(fit.recoveryLive!.clock.endsAt(start.add(const Duration(seconds: 40))).single.at,
+        start.add(const Duration(seconds: 70)));
+  });
+
+  test('starting a second active recovery cannot discard the first', () {
+    fit.startRecoveryLive('cold', [('cold', 120)]);
+    expect(() => fit.startRecoveryLive('sauna', [('heat', 60)]), throwsStateError);
+    expect(fit.recoveryLive!.kind, 'cold');
+  });
+
+  testWidgets('reopening recovery shows the persisted running timer', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    fit.startRecoveryLive('cold', [('cold', 120)]);
+    fit.pauseRecoveryLive();
+    fit.persistNow();
+    fit.loadFromStore();
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () => showRecoverySheet(context, 'sauna'),
+        child: const Text('open'),
+      ))),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(t.recoveryResume), findsOneWidget);
+    await tester.tap(find.text(t.recoveryResume));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(fit.recoveryLive!.clock.paused, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 300));
+  });
+
   test('la semana separa calor, frío y respiración, y el contraste cuenta en los dos', () {
     fit.addRecovery(kind: 'sauna', sec: 15 * 60, tempC: 80, rounds: 2);
     fit.addRecovery(kind: 'cold', sec: 3 * 60, tempC: 8);
@@ -36,6 +113,26 @@ void main() {
     expect(week.breath, 5 * 60);
     expect(week.sessions, 4);
     expect(fit.recoveryWeekDays.fold(0, (a, b) => a + b), 35 * 60);
+  });
+
+  testWidgets('the weekly card updates after a recovery session is logged', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData(extensions: const [GymColors.dark]),
+      home: Scaffold(
+        body: AnimatedBuilder(
+          animation: fit,
+          builder: (context, child) => RecoveryScreen(),
+        ),
+      ),
+    ));
+
+    fit.addRecovery(kind: 'sauna', sec: 900);
+    await tester.pump();
+    expect(
+      find.byWidgetPredicate((widget) => widget is RollingText && widget.text == '15'),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(milliseconds: 500));
   });
 
   test('lo de semanas anteriores no entra en esta semana', () {
@@ -52,6 +149,121 @@ void main() {
     expect(fit.recovery, isEmpty);
     fit.restoreRecovery(e);
     expect(fit.recovery.single.id, e.id);
+  });
+
+  test('editing a past entry keeps its id, reorders it and survives backup', () {
+    final old = fit.addRecovery(kind: 'cold', sec: 133, date: DateTime(2026, 1, 2));
+    fit.addRecovery(kind: 'sauna', sec: 600, date: DateTime(2026, 1, 4));
+    fit.addRecovery(kind: 'cold', sec: 145, date: DateTime(2026, 1, 5), replacing: old, note: 'Lake');
+    expect(fit.recovery.length, 2);
+    expect(fit.recovery.last.id, old.id);
+    final saved = fit.toJson();
+    fit.resetAllData();
+    fit.applyBackup(saved);
+    expect(fit.recovery.last.id, old.id);
+    expect(fit.recovery.last.date, DateTime(2026, 1, 5));
+    expect(fit.recovery.last.note, 'Lake');
+  });
+
+  test('editing a deleted entry does not resurrect it', () {
+    final old = fit.addRecovery(kind: 'cold', sec: 120);
+    fit.removeRecovery(old.id);
+    expect(() => fit.addRecovery(kind: 'cold', sec: 120, replacing: old), throwsStateError);
+    expect(fit.recovery, isEmpty);
+  });
+
+  test('editing a legacy zero-duration entry preserves its duration', () {
+    final old = RecoveryEntry.fromJson({'k': 'sauna', 'd': '2026-01-02T10:00:00.000', 's': 0})!;
+    fit.restoreRecovery(old);
+    final edited = fit.addRecovery(kind: old.kind, sec: old.sec, date: old.date, replacing: old, note: 'Note');
+    expect(edited.sec, 0);
+    expect(fit.addRecovery(kind: 'sauna', sec: 0).sec, 1);
+  });
+
+  testWidgets('editing a recovery note preserves unmodified exact measurements', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    final date = DateTime.now().subtract(const Duration(days: 3));
+    final old = fit.addRecovery(
+      kind: 'sauna', sec: 977, tempC: 85.5, rounds: 3, restSec: 123, date: date, note: 'old', feel: 4,
+    );
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () => showRecoverySheet(context, 'sauna', entry: old),
+        child: const Text('open'),
+      ))),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('recovery-note')), 'changed');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final save = find.byWidgetPredicate((w) => w is PrimaryButton && w.label == t.save);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    final edited = fit.recovery.single;
+    expect(edited.id, old.id);
+    expect(edited.date, date);
+    expect(edited.sec, 977);
+    expect(edited.tempC, 85.5);
+    expect(edited.rounds, 3);
+    expect(edited.restSec, 123);
+    expect(edited.feel, 4);
+    expect(edited.note, 'changed');
+  });
+
+  testWidgets('a future recovery date shows an error and cannot be saved', (tester) async {
+    final old = fit.addRecovery(kind: 'cold', sec: 120, date: DateTime.now().add(const Duration(minutes: 5)));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () => showRecoverySheet(context, 'cold', entry: old),
+        child: const Text('open'),
+      ))),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text(t.fastErrFuture), findsOneWidget);
+    final save = tester.widget<PrimaryButton>(find.byWidgetPredicate((w) => w is PrimaryButton && w.label == t.save));
+    expect(save.onTap, isNull);
+  });
+
+  testWidgets('a new recovery session can be logged in an earlier month', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () => showRecoverySheet(context, 'cold'),
+        child: const Text('open'),
+      ))),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text(t.recoveryGoal.toUpperCase()), findsOneWidget);
+    await tester.tap(find.text(t.recoveryJustLog));
+    await tester.pumpAndSettle();
+    expect(find.text(t.recoveryMinutes.toUpperCase()), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('recovery-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Previous month'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1').last);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    final save = find.byWidgetPredicate((w) => w is PrimaryButton && w.label == t.save);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    final now = DateTime.now();
+    final previous = DateTime(now.year, now.month - 1);
+    expect(fit.recovery.single.date.year, previous.year);
+    expect(fit.recovery.single.date.month, previous.month);
+    expect(fit.recovery.single.date.day, 1);
   });
 
   test('va en la copia de seguridad y vuelve igual', () {

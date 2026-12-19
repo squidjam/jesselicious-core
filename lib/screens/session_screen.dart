@@ -8,6 +8,8 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
+import '../services/heart_monitor.dart';
+import '../services/librepods_monitor.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -19,6 +21,8 @@ import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/glass.dart';
+import '../widgets/heart_monitor_scope.dart';
+import '../widgets/librepods_scope.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/share_cards.dart';
@@ -96,7 +100,7 @@ class SessionScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        s.manual ? _manualBar(context, gc, s) : _liveBar(gc, locked),
+        s.manual ? _manualBar(context, gc, s) : _liveBar(context, gc, locked),
         const SizedBox(height: 14),
         _progressStrip(context, gc, s, locked),
         const SizedBox(height: 16),
@@ -267,7 +271,7 @@ class SessionScreen extends StatelessWidget {
           child: Column(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
-              child: s.manual ? _manualBar(context, gc, s) : _liveBar(gc, locked),
+              child: s.manual ? _manualBar(context, gc, s) : _liveBar(context, gc, locked),
             ),
             Expanded(
               child: NotificationListener<ScrollNotification>(
@@ -1212,7 +1216,30 @@ class SessionScreen extends StatelessWidget {
     ]);
   }
 
-  Widget _liveBar(GymColors gc, bool locked) {
+  Widget _liveBpm(HeartMonitorController? monitor, LibrePodsMonitor? librePods, GymColors gc) => ListenableBuilder(
+        listenable: Listenable.merge([monitor, librePods]),
+        builder: (context, child) {
+          final bpm = monitor?.bpm ?? librePods?.bpm;
+          if (bpm == null) return const SizedBox.shrink();
+          return Semantics(
+            label: monitor?.bpm != null ? t.hrStrapSetting : t.librePodsHrmSetting,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(end: 12),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsRegular.heart, size: 15, color: gc.textSecondary),
+                const SizedBox(width: 6),
+                RollingText('$bpm', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+                const SizedBox(width: 4),
+                Text(t.healthBpm, style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textSecondary)),
+              ]),
+            ),
+          );
+        },
+      );
+
+  Widget _liveBar(BuildContext context, GymColors gc, bool locked) {
+    final monitor = HeartMonitorScope.read(context);
+    final librePods = LibrePodsScope.read(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -1244,6 +1271,7 @@ class SessionScreen extends StatelessWidget {
             ]),
           ),
         Row(children: [
+          if (monitor != null || librePods != null) _liveBpm(monitor, librePods, gc),
           _ticking(() => RollingText(fit.elapsedLabel,
               style: AppTheme.f(18,
                   weight: FontWeight.w700, color: fit.sessionPaused ? gc.textSecondary : gc.text))),

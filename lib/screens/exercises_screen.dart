@@ -334,6 +334,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       if (fit.exDifficultyFilter != null)
         (t.difficulty(fit.exDifficultyFilter!), () => fit.setDifficultyFilter(fit.exDifficultyFilter!)),
       if (fit.exMineOnly) (t.mineOnly, fit.toggleMineFilter),
+      if (fit.exInRoutinesOnly) (titleCase(t.yourRoutines), fit.toggleInRoutinesFilter),
       if (fit.exArchivedOnly) (t.archivedFilter, fit.toggleArchivedFilter),
       for (final place in fit.places)
         if (place.id == fit.activePlaceId) (place.name, () => fit.setActivePlace('')),
@@ -1146,7 +1147,8 @@ void showExerciseFilters(BuildContext context, {VoidCallback? onClear}) => showA
     );
 
 bool get _showGroupOn =>
-    fit.customExercises.isNotEmpty || fit.archived.isNotEmpty || fit.exMineOnly || fit.exArchivedOnly;
+    fit.customExercises.isNotEmpty || fit.archived.isNotEmpty || fit.hasRoutineExercises ||
+    fit.exMineOnly || fit.exInRoutinesOnly || fit.exArchivedOnly;
 
 int get _sheetFilters =>
     (fit.activePlaceId.isEmpty ? 0 : 1) +
@@ -1154,6 +1156,7 @@ int get _sheetFilters =>
     (fit.exDifficultyFilter == null ? 0 : 1) +
     (fit.exKindFilter == null ? 0 : 1) +
     (fit.exMineOnly ? 1 : 0) +
+    (fit.exInRoutinesOnly ? 1 : 0) +
     (fit.exArchivedOnly ? 1 : 0);
 
 class _FilterSheet extends StatelessWidget {
@@ -1211,6 +1214,8 @@ class _FilterSheet extends StatelessWidget {
           group(t.filterShowLabel, [
             if (fit.customExercises.isNotEmpty || fit.exMineOnly)
               _FilterChipData(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
+            if (fit.hasRoutineExercises || fit.exInRoutinesOnly)
+              _FilterChipData(titleCase(t.yourRoutines), fit.exInRoutinesOnly, fit.toggleInRoutinesFilter),
             if (fit.archived.isNotEmpty || fit.exArchivedOnly)
               _FilterChipData('${t.archivedFilter} · ${fit.archived.length}', fit.exArchivedOnly,
                   fit.toggleArchivedFilter),

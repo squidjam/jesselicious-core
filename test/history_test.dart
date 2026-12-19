@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/models/route_track.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/charts.dart';
 import 'package:jesselicious/widgets/exercise_history_sheet.dart';
+import 'package:jesselicious/widgets/route_trace.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -444,6 +446,70 @@ void main() {
       await Store.instance.init();
       fit.resetAllData();
       fit.onboarded = true;
+    });
+
+    testWidgets('a workout with a route shows its trace without hiding exercises', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final session = LoggedSession(DateTime.now(), 120, [
+        LoggedExercise('route-test', 'Outdoor Test', 'other', [LoggedSet(0, 0, sec: 120, km: 1)]),
+      ], route: RouteTrack(const [RoutePoint(51.5, 0.1), RoutePoint(51.51, 0.12)]));
+      fit.sessions.add(session);
+      fit.resetRoute('history');
+      fit.openWorkout(session);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(RouteTrace), findsOneWidget);
+      expect(find.text('Outdoor Test'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('a warm-up-only workout shows its sets without counting volume', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final bench = fit.matchExerciseByName('Barbell Bench Press')!;
+      final warmup = LoggedExercise(bench.id, bench.name, bench.primary, [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(8, 30, kind: SetKind.warmup),
+      ]);
+      final s = LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 0, [warmup]);
+      fit.sessions.add(s);
+      expect(s.setCount, 0);
+      expect(s.volume, 0);
+      expect(fit.oneRmSeries(bench.id), isEmpty);
+      fit.resetRoute('history');
+      fit.openWorkout(s);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text(t.setsCaps), findsOneWidget);
+      expect(find.text('2'), findsWidgets);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    test('mixed sessions retain working-set counts in summaries', () {
+      final warmup = LoggedExercise('warm', 'Warm-up', 'chest', [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(8, 30, kind: SetKind.warmup),
+      ]);
+      final working = LoggedExercise('work', 'Working', 'chest', [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(5, 80),
+      ]);
+      final session = LoggedSession(DateTime(2026), 0, [warmup, working]);
+      expect(warmup.shownSetCount, 2);
+      expect(working.shownSetCount, 1);
+      expect(session.setCount, 1);
+      expect(session.shownSetCount, 1);
     });
 
     testWidgets('enseña cada serie con su RPE, su tipo y su nota, y vuelve atrás', (tester) async {

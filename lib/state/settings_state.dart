@@ -46,6 +46,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
   bool heatmapLabels = true;
@@ -53,6 +54,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool autoAdvance = true;
   bool autoHold = false;
   bool keepScreenOn = true;
+  bool wearHeart = true;
+  bool librePodsHrm = false;
+  String strapId = '';
+  String strapName = '';
   bool blurOn = true;
   String textSize = 'normal';
   bool calmMotion = false;
@@ -69,6 +74,28 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int deloadEvery = 0;
   DateTime? deloadFrom;
   static const deloadChoices = [0, 4, 5, 6, 8];
+
+  void setWearHeart(bool on) {
+    if (wearHeart == on) return;
+    wearHeart = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setLibrePodsHrm(bool on) {
+    if (librePodsHrm == on) return;
+    librePodsHrm = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setStrap(String id, String name) {
+    if (strapId == id && strapName == name) return;
+    strapId = id;
+    strapName = name;
+    _persist();
+    notifyListeners();
+  }
 
   int get deloadWeekIndex {
     final from = deloadFrom;
@@ -265,6 +292,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     String? gender,
     String? bodyVariant,
     int? ageDelta,
+    DateTime? birthday,
     double? heightDelta,
     double? weightDelta,
     double? activity,
@@ -274,6 +302,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (gender != null) profile.gender = gender;
     if (bodyVariant != null && const {'a', 'b', 'c', 'd'}.contains(bodyVariant)) profile.bodyVariant = bodyVariant;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
+    if (birthday != null) profile.setBirthday(birthday);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
     if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);
     if (activity != null) profile.activity = activity;
@@ -775,6 +804,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void toggleRestGlow() {
     restGlow = !restGlow;
     _persist();
+    notifyListeners();
+  }
+
+  void toggleStreakByGoal() {
+    streakByGoal = !streakByGoal;
+    _persist();
+    _refreshWidgets();
+    refreshAwards();
     notifyListeners();
   }
 

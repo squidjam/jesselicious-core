@@ -1,3 +1,5 @@
+import 'phase_clock.dart';
+
 const List<String> kRecoveryKinds = ['sauna', 'cold', 'contrast', 'breath'];
 
 const List<String> kHeatKinds = ['sauna', 'contrast'];
@@ -146,14 +148,75 @@ List<(String, int)> recoveryPlan(String kind, {required int heat, int cold = 0, 
       _ => [('cold', heat)],
     };
 
-({int index, int left, int into}) recoveryPhaseAt(List<(String, int)> plan, int elapsed) {
-  var at = 0;
-  for (var i = 0; i < plan.length; i++) {
-    final len = plan[i].$2;
-    if (elapsed < at + len) return (index: i, left: at + len - elapsed, into: elapsed - at);
-    at += len;
+({int index, int left, int into}) recoveryPhaseAt(List<(String, int)> plan, int elapsed) => phaseAt(plan, elapsed);
+
+class RecoverySession {
+  const RecoverySession({required this.kind, required this.clock, this.tempC, this.note = '', this.skipped = const {}});
+
+  RecoverySession.start(this.kind, List<(String, int)> plan, DateTime at, {this.tempC, this.note = ''})
+      : clock = PhaseClock(plan: plan, startedAt: at, openEnd: kind == 'cold'),
+        skipped = const {};
+
+  final String kind;
+  final PhaseClock clock;
+  final double? tempC;
+  final String note;
+  final Map<int, int> skipped;
+
+  RecoverySession withClock(PhaseClock value, {Map<int, int>? skipped}) =>
+      RecoverySession(kind: kind, clock: value, tempC: tempC, note: note, skipped: skipped ?? this.skipped);
+
+  Map<String, dynamic> toJson() => {
+        'k': kind, 'c': clock.toJson(),
+        if (tempC != null) 't': tempC,
+        if (note.isNotEmpty) 'n': note,
+        if (skipped.isNotEmpty) 'skips': {for (final e in skipped.entries) '${e.key}': e.value},
+      };
+
+  static RecoverySession? fromJson(Map<String, dynamic> json) {
+    final kind = json['k'], rawClock = json['c'];
+    if (kind is! String || kind == 'breath' || !kRecoveryKinds.contains(kind) || rawClock is! Map) return null;
+    final clock = PhaseClock.fromJson(rawClock.cast<String, dynamic>());
+    if (clock == null) return null;
+    final rawSkipped = json['skips'];
+    final skipped = <int, int>{};
+    if (rawSkipped is Map) {
+      for (final entry in rawSkipped.entries) {
+        final index = int.tryParse('${entry.key}');
+        if (index == null || index < 0 || index >= clock.plan.length || entry.value is! int ||
+            (entry.value as int) < 0 || (entry.value as int) > clock.plan[index].$2) {
+          return null;
+        }
+        skipped[index] = entry.value as int;
+      }
+    } else if (rawSkipped != null) {
+      return null;
+    }
+    return RecoverySession(kind: kind, clock: clock, tempC: (json['t'] as num?)?.toDouble(),
+        note: json['n'] as String? ?? '', skipped: skipped);
   }
-  return (index: plan.length, left: 0, into: elapsed - at);
+
+  ({int heat, int cold, int rest, int rounds}) doneAt(DateTime when) {
+    final elapsed = clock.elapsedAt(when);
+    var heat = 0, cold = 0, rest = 0, heats = 0, colds = 0, offset = 0;
+    for (final (index, phase) in clock.plan.indexed) {
+      final spent = ((elapsed - offset).clamp(0, phase.$2) - (skipped[index] ?? 0)).clamp(0, phase.$2);
+      offset += phase.$2;
+      if (spent == 0) continue;
+      switch (phase.$1) {
+        case 'heat':
+          heat += spent;
+          heats++;
+        case 'cold':
+          cold += spent;
+          colds++;
+        default:
+          rest += spent;
+      }
+    }
+    if (clock.openEnd && elapsed > offset && clock.plan.last.$1 == 'cold') cold += elapsed - offset;
+    return (heat: heat, cold: cold, rest: rest, rounds: heats > colds ? heats : (colds > 0 ? colds : 1));
+  }
 }
 
 ({int heat, int cold, int rest, int rounds}) recoveryDone(List<(String, int)> plan, int elapsed) {

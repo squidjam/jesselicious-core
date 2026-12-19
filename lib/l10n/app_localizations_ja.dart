@@ -9,6 +9,33 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'LibrePodsでAirPodsの心拍数を測定';
+
+  @override
+  String get librePodsHrmHint => 'LibrePodsとHealth Connectの心拍数へのアクセスが必要です。';
+
+  @override
+  String get librePodsHrmMissing => 'AirPodsで心拍数を測定するにはLibrePodsをインストールしてください。';
+
+  @override
+  String get hrStrapSetting => '心拍計';
+
+  @override
+  String get hrStrapHint => 'Bluetoothで心拍数を送信するストラップまたは時計';
+
+  @override
+  String get hrStrapConnect => '接続';
+
+  @override
+  String get hrStrapForgetTitle => 'この心拍計の登録を解除しますか？';
+
+  @override
+  String get hrStrapForgetBody => 'Jesseliciousはワークアウト中にこの心拍計の読み取りを停止します。';
+
+  @override
+  String get hrStrapForget => '登録解除';
+
+  @override
   String get languageName => '日本語';
 
   @override
@@ -1464,6 +1491,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ageLabel => '年齢';
+
+  @override
+  String get birthDate => '生年月日';
 
   @override
   String get heightLabel => '身長';
@@ -3050,6 +3080,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weekStartSetting => '週の始まり';
 
   @override
+  String get streakByGoalSetting => '週間目標に基づく連続記録';
+
+  @override
   String get stepOutOfWorkout => '一時停止して離れる';
 
   @override
@@ -3923,6 +3956,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myFoods => 'マイ食品';
+
+  @override
+  String get saveToMyFoods => 'マイ食品に保存';
 
   @override
   String get newFood => '新しい食品';

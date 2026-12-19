@@ -750,7 +750,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   String _setsLine(LoggedExercise e) {
     final rpe = e.sets.map((s) => s.rpe).whereType<double>().toList();
-    final sets = t.setCount(e.sets.length);
+    final warmOnly = e.sets.isNotEmpty && e.workingSets.isEmpty;
+    final sets = warmOnly ? '${t.setCount(e.sets.length)} · ${t.setTypeWarmup}' : t.setCount(e.sets.length);
     if (rpe.isEmpty) return sets;
     return '$sets · ${fit.effortLabel(rpe.reduce((a, b) => a > b ? a : b))}';
   }
@@ -819,11 +820,16 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(fit.weightLabel(fit.headlineWeight(e)),
-                  style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              if (e.sets.isNotEmpty && e.workingSets.isEmpty)
+                Text(fit.weightLabel(e.sets.fold(0.0, (max, s) => s.weight > max ? s.weight : max)),
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary))
+              else ...[
+                Text(fit.weightLabel(fit.headlineWeight(e)),
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
+                const SizedBox(height: 3),
+                Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
             ],
           ),
         ],

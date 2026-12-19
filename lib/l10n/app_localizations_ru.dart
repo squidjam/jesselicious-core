@@ -9,6 +9,33 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Пульс AirPods через LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Нужны LibrePods и доступ к пульсу в Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Установите LibrePods, чтобы измерять пульс через AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Пульсометр';
+
+  @override
+  String get hrStrapHint => 'Нагрудный датчик или часы, передающие пульс по Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Подключить';
+
+  @override
+  String get hrStrapForgetTitle => 'Забыть этот пульсометр?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious перестанет считывать данные пульсометра во время тренировок.';
+
+  @override
+  String get hrStrapForget => 'Забыть';
+
+  @override
   String get languageName => 'Русский';
 
   @override
@@ -1564,6 +1591,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ageLabel => 'ВОЗРАСТ';
+
+  @override
+  String get birthDate => 'Дата рождения';
 
   @override
   String get heightLabel => 'РОСТ';
@@ -3233,6 +3263,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weekStartSetting => 'Неделя начинается с';
 
   @override
+  String get streakByGoalSetting => 'Серия по недельной цели';
+
+  @override
   String get stepOutOfWorkout => 'Пауза и выход';
 
   @override
@@ -4140,6 +4173,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get myFoods => 'Мои продукты';
+
+  @override
+  String get saveToMyFoods => 'Сохранить в «Мои продукты»';
 
   @override
   String get newFood => 'Новый продукт';

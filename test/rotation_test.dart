@@ -408,5 +408,54 @@ void main() {
       fit.continueSession();
       expect(fit.restingToday, isTrue);
     });
+
+    test('repeated routines advance independently and persist', () {
+      final a = routine('A'), b = routine('B');
+      fit.setRotation(true);
+      fit.toggleRotationRoutine(a.id);
+      fit.toggleRotationRoutine(b.id);
+      fit.repeatRotationStep(a.id);
+      final repeat = fit.rotationSteps.last;
+      expect(fit.rotationRoutines.map((r) => r.id), [a.id, b.id]);
+      expect(fit.rotationStepRoutine(repeat)?.id, a.id);
+      train(a, on: day(-3));
+      expect(fit.rotationNext?.id, b.id);
+      train(b, on: day(-2));
+      expect(fit.rotationNextId, repeat);
+      train(a, on: day(-1));
+      expect(fit.rotationNextId, a.id);
+
+      fit.setRotationNext(repeat);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.rotationNextId, repeat);
+      expect(fit.rotationNext?.id, a.id);
+    });
+
+    test('removing an occurrence keeps remaining copies; deleting removes all', () {
+      final a = routine('A'), b = routine('B');
+      fit.setRotation(true);
+      fit.toggleRotationRoutine(a.id);
+      fit.toggleRotationRoutine(b.id);
+      fit.repeatRotationStep(a.id);
+      final repeat = fit.rotationSteps.last;
+      fit.removeRotationStep(a.id);
+      expect(fit.rotationSteps, [b.id, repeat]);
+      expect(fit.inRotation(a.id), isTrue);
+      fit.setRotationNext(repeat);
+      fit.deleteRoutine(a.id);
+      expect(fit.rotationSteps, [b.id]);
+      expect(fit.rotationNext?.id, b.id);
+    });
+
+    test('removing the only occurrence leaves no next step', () {
+      final a = routine('A');
+      fit.setRotation(true);
+      fit.toggleRotationRoutine(a.id);
+      fit.removeRotationStep(a.id);
+      expect(fit.rotationSteps, isEmpty);
+      expect(fit.rotationNextId, isEmpty);
+      expect(fit.rotationNext, isNull);
+    });
   });
 }

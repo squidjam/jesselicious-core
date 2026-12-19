@@ -9,6 +9,33 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'Detak jantung AirPods dengan LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Memerlukan LibrePods dan akses detak jantung di Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Instal LibrePods untuk mengukur detak jantung dengan AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Monitor detak jantung';
+
+  @override
+  String get hrStrapHint => 'Tali atau jam yang mengirimkan detak jantung melalui Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Hubungkan';
+
+  @override
+  String get hrStrapForgetTitle => 'Lupakan monitor ini?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious tidak akan lagi membaca monitor ini saat latihan.';
+
+  @override
+  String get hrStrapForget => 'Lupakan';
+
+  @override
   String get languageName => 'Bahasa Indonesia';
 
   @override
@@ -1473,6 +1500,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ageLabel => 'USIA';
+
+  @override
+  String get birthDate => 'Tanggal lahir';
 
   @override
   String get heightLabel => 'TINGGI';
@@ -3071,6 +3101,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get weekStartSetting => 'Minggu dimulai pada';
 
   @override
+  String get streakByGoalSetting => 'Rangkaian mengikuti target mingguan';
+
+  @override
   String get stepOutOfWorkout => 'Jeda dan keluar';
 
   @override
@@ -3961,6 +3994,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myFoods => 'Makananku';
+
+  @override
+  String get saveToMyFoods => 'Simpan ke Makananku';
 
   @override
   String get newFood => 'Makanan baru';

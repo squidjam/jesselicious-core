@@ -9,6 +9,33 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'AirPods-hartslag met LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Vereist LibrePods en toegang tot hartslag in Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Installeer LibrePods om je hartslag met AirPods te meten.';
+
+  @override
+  String get hrStrapSetting => 'Hartslagmeter';
+
+  @override
+  String get hrStrapHint => 'Een borstband of horloge dat je hartslag via Bluetooth uitzendt';
+
+  @override
+  String get hrStrapConnect => 'Verbinden';
+
+  @override
+  String get hrStrapForgetTitle => 'Deze hartslagmeter vergeten?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious leest deze meter tijdens trainingen niet meer uit.';
+
+  @override
+  String get hrStrapForget => 'Vergeten';
+
+  @override
   String get languageName => 'Nederlands';
 
   @override
@@ -1518,6 +1545,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ageLabel => 'LEEFTIJD';
+
+  @override
+  String get birthDate => 'Geboortedatum';
 
   @override
   String get heightLabel => 'LENGTE';
@@ -3144,6 +3174,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get weekStartSetting => 'Week begint op';
 
   @override
+  String get streakByGoalSetting => 'Reeks volgens weekdoel';
+
+  @override
   String get stepOutOfWorkout => 'Pauzeren en verlaten';
 
   @override
@@ -4040,6 +4073,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get myFoods => 'Mijn voedingsmiddelen';
+
+  @override
+  String get saveToMyFoods => 'Opslaan in Mijn voedingsmiddelen';
 
   @override
   String get newFood => 'Nieuw voedingsmiddel';

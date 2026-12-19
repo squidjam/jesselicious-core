@@ -9,6 +9,33 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get librePodsHrmSetting => 'AirPods heart rate with LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Requires LibrePods and Health Connect heart-rate access.';
+
+  @override
+  String get librePodsHrmMissing => 'Install LibrePods to use AirPods heart-rate monitoring.';
+
+  @override
+  String get hrStrapSetting => 'Heart rate monitor';
+
+  @override
+  String get hrStrapHint => 'A strap or watch that broadcasts heart rate over Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Connect';
+
+  @override
+  String get hrStrapForgetTitle => 'Forget this monitor?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious will stop reading this monitor during workouts.';
+
+  @override
+  String get hrStrapForget => 'Forget';
+
+  @override
   String get languageName => 'English';
 
   @override
@@ -1514,6 +1541,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ageLabel => 'AGE';
+
+  @override
+  String get birthDate => 'Date of birth';
 
   @override
   String get heightLabel => 'HEIGHT';
@@ -3136,6 +3166,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekStartSetting => 'Week starts on';
 
   @override
+  String get streakByGoalSetting => 'Streak follows weekly goal';
+
+  @override
   String get stepOutOfWorkout => 'Pause and leave';
 
   @override
@@ -4027,6 +4060,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myFoods => 'My foods';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
 
   @override
   String get newFood => 'New food';

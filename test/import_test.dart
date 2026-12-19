@@ -329,6 +329,33 @@ void main() {
   group('fusión en el estado', () {
     setUp(() => fit.sessions.clear());
 
+    test('openScale imports body fat without overwriting existing readings', () {
+      const csv = 'DATE,TIME,BODY_FAT,WEIGHT\n'
+          '2026-12-01,08:47:32,14.900001,61.809998\n'
+          '2026-12-02,08:40:00,,61.7\n'
+          '2026-12-03,08:40:00,80,61.6\n';
+      final parsed = parseImport(csv);
+      expect(parsed.format, ImportFormat.weights);
+      expect(parsed.weights.first.fat, closeTo(14.9, 0.001));
+      expect(parsed.weights[1].fat, isNull);
+      expect(parsed.weights[2].fat, isNull);
+
+      fit.bodyweight.clear();
+      fit.measures.removeWhere((m) => m.key == 'bodyfat');
+      expect(fit.importParsedWeights(parsed.weights), (weights: 3, bodyFat: 1));
+      expect(fit.measures.where((m) => m.key == 'bodyfat').single.value, closeTo(14.9, 0.001));
+      expect(fit.importParsedWeights(parsed.weights), (weights: 0, bodyFat: 0));
+      expect(
+        fit.importParsedWeights([ParsedWeight(parsed.weights.first.date, 70, fat: 25)]),
+        (weights: 0, bodyFat: 0),
+      );
+      expect(fit.measures.where((m) => m.key == 'bodyfat').single.value, closeTo(14.9, 0.001));
+
+      fit.measures.removeWhere((m) => m.key == 'bodyfat');
+      expect(fit.importParsedWeights(parsed.weights), (weights: 0, bodyFat: 1));
+      expect(fit.measures.where((m) => m.key == 'bodyfat').single.value, closeTo(14.9, 0.001));
+    });
+
     test('empareja con el catálogo, salta duplicados y marca los no encontrados', () {
       final known = fit.allExercises.first;
       final ps = ParsedSession(DateTime(2024, 1, 1), 0)

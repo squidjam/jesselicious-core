@@ -1375,19 +1375,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get exportCsv => '운동 내보내기(CSV)';
 
   @override
-  String get saveToDevice => '??? ??';
+  String get saveToDevice => '기기에 저장';
 
   @override
-  String get fileSaved => '??? ???????';
+  String get fileSaved => '파일을 저장했습니다';
 
   @override
-  String get fileSaveFailed => '??? ???? ?????. ?? ?????.';
+  String get fileSaveFailed => '파일을 내보내지 못했습니다. 다시 시도해 주세요.';
 
   @override
   String get exportBackup => '백업 내보내기(ZIP)';
 
   @override
-  String get exportGymMane => 'GymMane?? ????';
+  String get exportGymMane => 'GymMane으로 내보내기';
 
   @override
   String get importBackup => '백업 가져오기';

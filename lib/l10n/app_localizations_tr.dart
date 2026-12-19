@@ -1413,13 +1413,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fileSaved => 'Dosya kaydedildi';
 
   @override
-  String get fileSaveFailed => 'Dosya d??a aktar?lamad?. Tekrar deneyin.';
+  String get fileSaveFailed => 'Dosya dışa aktarılamadı. Tekrar deneyin.';
 
   @override
   String get exportBackup => 'Yedeği dışa aktar (ZIP)';
 
   @override
-  String get exportGymMane => 'GymMane?e aktar';
+  String get exportGymMane => 'GymMane\'e aktar';
 
   @override
   String get importBackup => 'Yedeği içe aktar';

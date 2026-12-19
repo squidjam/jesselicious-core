@@ -354,7 +354,7 @@
   "exportCsv": "Exportar treinos (CSV)",
   "saveToDevice": "Salvar no dispositivo",
   "fileSaved": "Arquivo salvo",
-  "fileSaveFailed": "N?o foi poss?vel exportar o arquivo. Tente novamente.",
+  "fileSaveFailed": "Não foi possível exportar o arquivo. Tente novamente.",
   "exportBackup": "Exportar backup (JSON)",
   "exportGymMane": "Exportar para GymMane",
   "importBackup": "Importar backup",

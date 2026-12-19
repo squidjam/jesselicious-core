@@ -1399,19 +1399,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get exportCsv => 'خروجی تمرین‌ها (CSV)';
 
   @override
-  String get saveToDevice => '????? ?? ??????';
+  String get saveToDevice => 'ذخیره در دستگاه';
 
   @override
-  String get fileSaved => '???? ????? ??';
+  String get fileSaved => 'فایل ذخیره شد';
 
   @override
-  String get fileSaveFailed => '???? ???? ???? ???. ?????? ???? ????.';
+  String get fileSaveFailed => 'صادر کردن فایل ممکن نشد. دوباره تلاش کنید.';
 
   @override
   String get exportBackup => 'خروجی بکاپ (ZIP)';
 
   @override
-  String get exportGymMane => '???? ?? GymMane';
+  String get exportGymMane => 'صدور به GymMane';
 
   @override
   String get importBackup => 'وارد کردن بکاپ';

@@ -1412,7 +1412,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fileSaved => 'Archivo guardado';
 
   @override
-  String get fileSaveFailed => 'No se pudo exportar el archivo. Int?ntalo de nuevo.';
+  String get fileSaveFailed => 'No se pudo exportar el archivo. Inténtalo de nuevo.';
 
   @override
   String get exportBackup => 'Exportar copia (ZIP)';

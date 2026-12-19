@@ -1411,7 +1411,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportCsv => 'Trainings exportieren (CSV)';
 
   @override
-  String get saveToDevice => 'Auf Ger?t speichern';
+  String get saveToDevice => 'Auf Gerät speichern';
 
   @override
   String get fileSaved => 'Datei gespeichert';

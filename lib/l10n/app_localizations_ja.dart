@@ -1357,19 +1357,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exportCsv => 'ワークアウトを書き出す（CSV）';
 
   @override
-  String get saveToDevice => '?????';
+  String get saveToDevice => '端末に保存';
 
   @override
-  String get fileSaved => '???????????';
+  String get fileSaved => 'ファイルを保存しました';
 
   @override
-  String get fileSaveFailed => '????????????????????????????????';
+  String get fileSaveFailed => 'ファイルをエクスポートできませんでした。もう一度お試しください。';
 
   @override
   String get exportBackup => 'バックアップを書き出す（ZIP）';
 
   @override
-  String get exportGymMane => 'GymMane???????';
+  String get exportGymMane => 'GymManeにエクスポート';
 
   @override
   String get importBackup => 'バックアップを読み込む';

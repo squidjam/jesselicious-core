@@ -1370,19 +1370,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get exportCsv => 'Xuất buổi tập (CSV)';
 
   @override
-  String get saveToDevice => 'L?u v?o thi?t b?';
+  String get saveToDevice => 'Lưu vào thiết bị';
 
   @override
-  String get fileSaved => '?? l?u t?p';
+  String get fileSaved => 'Đã lưu tệp';
 
   @override
-  String get fileSaveFailed => 'Kh?ng th? xu?t t?p. H?y th? l?i.';
+  String get fileSaveFailed => 'Không thể xuất tệp. Hãy thử lại.';
 
   @override
   String get exportBackup => 'Xuất bản sao lưu (ZIP)';
 
   @override
-  String get exportGymMane => 'Xu?t sang GymMane';
+  String get exportGymMane => 'Xuất sang GymMane';
 
   @override
   String get importBackup => 'Nhập bản sao lưu';

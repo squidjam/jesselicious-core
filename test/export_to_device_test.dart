@@ -67,6 +67,22 @@ void main() {
     FilePicker.platform = picker;
   });
 
+  test('backup export messages are readable in every supported locale', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final localizations = lookupAppLocalizations(locale);
+      for (final message in [
+        localizations.saveToDevice,
+        localizations.fileSaved,
+        localizations.fileSaveFailed,
+        localizations.exportGymMane,
+      ]) {
+        expect(message, isNot(contains('?')), reason: 'locale: $locale');
+      }
+    }
+    expect(lookupAppLocalizations(const Locale('de')).saveToDevice, 'Auf Gerät speichern');
+    expect(lookupAppLocalizations(const Locale('ja')).saveToDevice, '端末に保存');
+  });
+
   Future<void> openSave(WidgetTester tester, {String export = 'Export backup (ZIP)'}) async {
     await tester.binding.setSurfaceSize(const Size(400, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));

@@ -1411,13 +1411,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportCsv => 'Exporter les séances (CSV)';
 
   @override
-  String get saveToDevice => 'Enregistrer sur l?appareil';
+  String get saveToDevice => 'Enregistrer sur l’appareil';
 
   @override
-  String get fileSaved => 'Fichier enregistr?';
+  String get fileSaved => 'Fichier enregistré';
 
   @override
-  String get fileSaveFailed => 'Impossible d?exporter le fichier. R?essayez.';
+  String get fileSaveFailed => 'Impossible d’exporter le fichier. Réessayez.';
 
   @override
   String get exportBackup => 'Exporter une sauvegarde (ZIP)';

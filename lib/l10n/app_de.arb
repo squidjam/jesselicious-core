@@ -352,7 +352,7 @@
   "bgDots": "Punkte",
   "bgGrid": "Raster",
   "exportCsv": "Trainings exportieren (CSV)",
-  "saveToDevice": "Auf Ger?t speichern",
+  "saveToDevice": "Auf Gerät speichern",
   "fileSaved": "Datei gespeichert",
   "fileSaveFailed": "Datei konnte nicht exportiert werden. Bitte erneut versuchen.",
   "exportBackup": "Backup exportieren (ZIP)",

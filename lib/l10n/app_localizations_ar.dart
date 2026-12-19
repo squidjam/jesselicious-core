@@ -1398,19 +1398,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exportCsv => 'تصدير التمارين (CSV)';
 
   @override
-  String get saveToDevice => '??? ??? ??????';
+  String get saveToDevice => 'حفظ على الجهاز';
 
   @override
-  String get fileSaved => '?? ??? ?????';
+  String get fileSaved => 'تم حفظ الملف';
 
   @override
-  String get fileSaveFailed => '???? ????? ?????. ???? ??? ????.';
+  String get fileSaveFailed => 'تعذر تصدير الملف. حاول مرة أخرى.';
 
   @override
   String get exportBackup => 'تصدير نسخة احتياطية (ZIP)';
 
   @override
-  String get exportGymMane => '????? ??? GymMane';
+  String get exportGymMane => 'التصدير إلى GymMane';
 
   @override
   String get importBackup => 'استيراد نسخة احتياطية';

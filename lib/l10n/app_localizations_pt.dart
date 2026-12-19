@@ -1416,7 +1416,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fileSaved => 'Arquivo salvo';
 
   @override
-  String get fileSaveFailed => 'N?o foi poss?vel exportar o arquivo. Tente novamente.';
+  String get fileSaveFailed => 'Não foi possível exportar o arquivo. Tente novamente.';
 
   @override
   String get exportBackup => 'Exportar backup (JSON)';

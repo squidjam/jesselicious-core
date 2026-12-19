@@ -1409,19 +1409,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get exportCsv => 'वर्कआउट एक्सपोर्ट करें (CSV)';
 
   @override
-  String get saveToDevice => '?????? ?? ??? ????';
+  String get saveToDevice => 'डिवाइस पर सेव करें';
 
   @override
-  String get fileSaved => '????? ??? ?? ??';
+  String get fileSaved => 'फ़ाइल सेव हो गई';
 
   @override
-  String get fileSaveFailed => '????? ????????? ???? ?? ???? ??? ????? ?????';
+  String get fileSaveFailed => 'फ़ाइल एक्सपोर्ट नहीं हो सकी। फिर से कोशिश करें।';
 
   @override
   String get exportBackup => 'बैकअप एक्सपोर्ट करें (ZIP)';
 
   @override
-  String get exportGymMane => 'GymMane ??? ????????? ????';
+  String get exportGymMane => 'GymMane में एक्सपोर्ट करें';
 
   @override
   String get importBackup => 'बैकअप इंपोर्ट करें';

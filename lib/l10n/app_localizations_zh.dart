@@ -1352,19 +1352,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportCsv => '导出训练记录 (CSV)';
 
   @override
-  String get saveToDevice => '?????';
+  String get saveToDevice => '保存到设备';
 
   @override
-  String get fileSaved => '?????';
+  String get fileSaved => '文件已保存';
 
   @override
-  String get fileSaveFailed => '???????????';
+  String get fileSaveFailed => '无法导出文件。请重试。';
 
   @override
   String get exportBackup => '导出完整备份 (JSON)';
 
   @override
-  String get exportGymMane => '??? GymMane';
+  String get exportGymMane => '导出到 GymMane';
 
   @override
   String get importBackup => '导入备份';
@@ -10685,19 +10685,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exportCsv => '匯出訓練（CSV）';
 
   @override
-  String get saveToDevice => '?????';
+  String get saveToDevice => '儲存到裝置';
 
   @override
-  String get fileSaved => '?????';
+  String get fileSaved => '檔案已儲存';
 
   @override
-  String get fileSaveFailed => '?????????????';
+  String get fileSaveFailed => '無法匯出檔案。請再試一次。';
 
   @override
   String get exportBackup => '匯出備份（ZIP）';
 
   @override
-  String get exportGymMane => '??? GymMane';
+  String get exportGymMane => '匯出至 GymMane';
 
   @override
   String get importBackup => '匯入備份';

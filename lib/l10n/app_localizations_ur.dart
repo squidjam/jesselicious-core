@@ -1395,19 +1395,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get exportCsv => 'ورزشیں ایکسپورٹ کرو (CSV)';
 
   @override
-  String get saveToDevice => '?????? ?? ????? ????';
+  String get saveToDevice => 'ڈیوائس پر محفوظ کریں';
 
   @override
-  String get fileSaved => '???? ????? ?????';
+  String get fileSaved => 'فائل محفوظ ہوگئی';
 
   @override
-  String get fileSaveFailed => '???? ????? ???? ?????? ?????? ???? ?????';
+  String get fileSaveFailed => 'فائل برآمد نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
 
   @override
   String get exportBackup => 'بیک اپ ایکسپورٹ کرو (ZIP)';
 
   @override
-  String get exportGymMane => 'GymMane ??? ????? ????';
+  String get exportGymMane => 'GymMane میں برآمد کریں';
 
   @override
   String get importBackup => 'بیک اپ امپورٹ کرو';

@@ -1407,13 +1407,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get exportCsv => 'Eksportuj treningi (CSV)';
 
   @override
-  String get saveToDevice => 'Zapisz na urz?dzeniu';
+  String get saveToDevice => 'Zapisz na urządzeniu';
 
   @override
   String get fileSaved => 'Plik zapisany';
 
   @override
-  String get fileSaveFailed => 'Nie uda?o si? wyeksportowa? pliku. Spr?buj ponownie.';
+  String get fileSaveFailed => 'Nie udało się wyeksportować pliku. Spróbuj ponownie.';
 
   @override
   String get exportBackup => 'Eksportuj kopię zapasową (ZIP)';

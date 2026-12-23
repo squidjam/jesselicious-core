@@ -177,22 +177,19 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 - Keep mood, period, biomarker, or other sensitive data excluded unless a later feature adds separate disclosure and consent.
 - Test insufficient data, stale check-ins, high soreness, no matching muscle group, new exercises, long layoffs, persistence, accessibility, and gender-independent calculations.
 
-### 12. BLE measurement and fitness-device ingestion
+### 12. Deferred fitness-device research
 
-**Status:** Historical research only. Direct scale integration and live heart-rate reading were removed at the user's request; weight continues through Health Connect.
-**Outcome:** Retain these notes as research only. Do not restore direct scale integration or live heart-rate reading; preserve manual entry and Health Connect weight import.
+**Status:** No direct device-based weight entry or standalone weight-file import is planned. Manual entry and Health Connect remain supported.
+**Outcome:** Keep any future device-specific work separate from the current sync comparison; it requires explicit approval and model-level validation.
 
 - **Cost guard:** this feature can require many returnable devices, cables, adapters, model revisions, and gym/session time. Do not acquire a broader hardware collection speculatively or begin a paid dependency/implementation branch merely because a device appears compatible.
-- **Activation rule:** begin a slice only when a concrete test device is already available or the owner has explicitly approved that device's purchase. Prefer the existing Silvergear Action scale, existing Galaxy Fit3, or equipment already present in the gym before buying alternatives.
+- **Activation rule:** begin a slice only when a concrete test device is already available or the owner has explicitly approved that device's purchase. Prefer equipment already present in the gym before buying alternatives.
 - Keep the shortlist as research inventory, not a shopping commitment. Reconfirm the exact model, Amazon Spain seller/return policy, price, firmware, and current FOSS support immediately before any approved purchase.
 
 #### Feasibility conclusion
 
-- **Smart scales: feasible and the best first slice.** Bluetooth SIG Weight Scale Service (`0x181D`) and Body Composition Service (`0x181B`) are standards-based paths. openScale demonstrates a broad driver registry with advertised-name, service-UUID, manufacturer-data, GATT, broadcast, and pairing/credential variants.
-- **Cheap scale coverage is broader than the standards alone.** Many consumer Xiaomi, Renpho, Etekcity, FitIndex, Beurer, Sanitas, Huawei, Yunmai, and similar models use proprietary variants. openScale has reusable protocol evidence and GPL-3.0 handlers, but not every handler can be dropped into Flutter unchanged.
-- **RENPHO is a high-value multi-protocol brand, not a single-driver brand.** Common `ES-CS20M`, `ES-32MD`, Elis 1, FITINDEX, and Sencor models can use QN-family frames; newer `ES-CS20M` revisions on service `0x1A10` use a RENPHO-specific protocol; `ES-26BB-B` is a distinct GATT model; and `R-MSC04` MorphoScan Nova is another long-running, profile-sensitive protocol. Verify the exact model on the underside/listing plus advertisement/service UUIDs before selecting a driver.
-- **Silvergear/Action is an especially useful local white-label test family.** Action sells both generic smart scales and Silvergear-branded scales, and Silvergear retail products span at least older Fitdays/Fitdays-style and newer Fitdays+/8-sensor variants. Article number, app name, physical shape, service UUIDs, manufacturer data, and protocol must be recorded together. “Silvergear” is not enough to assume the Tuya `tzc1` driver for one batch applies to another product.
-- **Smart measuring tapes: feasible only model by model.** No common Bluetooth tape service was found. A RENPHO RF-BMF01 (`ES-Tape`) custom service has been reverse engineered on one device, but this is experimental and does not establish compatibility with all RENPHO/FitIndex/other tapes.
+- **Weight-device ingestion is out of scope.** Do not restore it through a standards-based driver, a proprietary protocol, or a third-party SDK; manual entry and Health Connect remain the supported paths.
+- **Other fitness-device research is not an implementation decision.** Heart-rate sensors, fitness bands, and cardio equipment require separate approval and validation.
 - **Cardio machines: feasible through FTMS.** Bluetooth Fitness Machine Service (`0x1826`) covers treadmill, cross-trainer, step/stair climber, rower, and indoor-bike data, capabilities, ranges, status, and optional control. Not every machine claims full or correct FTMS support, so capabilities must be discovered and tested per model.
 - **Budget machine coverage is real but heterogeneous.** QZ (`qdomyos-zwift`) demonstrates broad support for named commercial and budget bikes, treadmills, rowers, and walking pads. It combines FTMS with reverse-engineered FitShow, WalkingPad/KingSmith, vendor, and white-label protocols. QZ's compatibility list is valuable evidence, but “FTMS-like,” model-name, or shared module alone is not a compatibility guarantee; feature availability varies even within a model family.
 - **Common chipset is a useful search key, not a support promise.** QN/Qingniu, Chipsea, FitShow, and similar families reduce the number of decoder classes, because one packet family can cover multiple retail brands. Firmware/service revisions can still change payloads or handshakes. Treat the exact model, advertisement, service UUID, firmware/feature variant, and captured fixture as the compatibility unit.
@@ -203,18 +200,18 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 - **Strength machines are not covered by one universal “weight/reps” standard.** FTMS includes resistance/power-oriented fields for applicable machine types but does not provide a general cable-stack/plate-loaded exercise, set, repetition, and kilogram contract. Proprietary smart gyms require separate drivers and should not be inferred from a generic FTMS connection.
 - **Health Connect is complementary, not a BLE discovery layer.** It is the easiest broad route for brands whose apps already export weight/body/workout records. Direct BLE is for local capture, cloud-free models, faster pairing, and devices whose vendor app does not export useful data.
 - **Gadgetbridge is an ecosystem discovery source, especially for wearables, heart-rate sensors, generic scales, and niche gadgets.** It is AGPL-3.0, so using it as research or interoperability evidence is separate from copying code. A Jessie implementation based on Gadgetbridge code would need a license/contribution strategy before adoption.
-- **Multiple saved devices and concurrent sources are a core requirement.** A trainee may own multiple scales, bands, HR straps, cadence sensors, bikes, or trainers. The catalog must hold any number of enrolled devices; simultaneous live connections are limited only by device/app connection ownership and Android/phone resources. A single physical band generally permits one active companion connection, so Jessie, the vendor app, and another fitness app must not be assumed to coexist concurrently.
+- **Multiple saved devices and concurrent sources are a core requirement.** A trainee may own multiple bands, HR straps, cadence sensors, bikes, or trainers. The catalog must hold any number of enrolled devices; simultaneous live connections are limited only by device/app connection ownership and Android/phone resources. A single physical band generally permits one active companion connection, so Jessie, the vendor app, and another fitness app must not be assumed to coexist concurrently.
 
 #### Recommended architecture
 
 - Add a small device-ingestion boundary independent of screens: a driver registry, a device-discovery/connection service, and an app-owned normalized measurement contract. Drivers should emit timestamp, unit, metric, value, device model/address, source, confidence/status, and provenance rather than raw bytes.
 - Normalize into existing body and workout models. Never let a device driver save directly to a repository; the UI shows a preview and duplicate/source check before acceptance.
-- For Jesselicious, implement the Android transport in Kotlin and bridge events/results to Flutter. openScale's driver/decoder behavior is useful reference material, but its Hilt, Compose, Room, permission, and measurement-state wiring is not portable wholesale into this Flutter app.
+- Any separately approved native-device work must isolate platform transport behind an adapter and pass normalized measurements to app-owned state only after user confirmation.
 - Support four transport/data categories in the contract: connected GATT, advertisement-only/BLE broadcast, local authenticated band sync/history, and platform synchronization such as Health Connect. This avoids forcing real-time sensor data and historical wearable records into one protocol.
 - Model compatibility at four progressively narrower levels: adopted Bluetooth service, protocol/chipset family, exact retail model/advertisement/firmware, and enabled metric/command capability. A positive scan result must not imply all live fields or control commands work.
 - Model a wearable as a source capability matrix, not a binary “supported” flag. Example flags: live HR, steps/history, sleep, SpO2, workouts/GPX, battery, pairing/authentication required, background reconnect, vendor app coexistence, and one-connection-only behavior.
 - Give every enrolled device a stable local record: display alias, category, exact advertised model, protocol/driver version, capability matrix, credential state, last successful contact, source precedence, and an optional gym asset identifier. The user must be able to add, rename, disable, forget, and re-authenticate each instance independently.
-- Support “same product, more than one physical device.” A trainer might have several Silvergear scales or a trainee might move among home/gym bikes. Never key state by product model alone; key sessions and credentials by a stable local device identifier plus model/firmware fingerprint.
+- Support “same product, more than one physical device.” A trainee may move among home and gym equipment. Never key state by product model alone; key sessions and credentials by a stable local device identifier plus model/firmware fingerprint.
 - Allow multiple data sources in one session where they are complementary—for example an FTMS bike plus a standard HR strap plus a second cadence sensor. Keep one authoritative value per metric or require the user to select; do not silently merge competing readings.
 - Add source precedence controls only after a concrete conflict occurs. Suggested default: direct live device for the active session, explicitly selected device history for delayed import, then Health Connect fallback. Never write a direct reading back into the path and import the same record again as a second source.
 - Keep raw BLE packet capture, unknown-device diagnostics, and protocol replays opt-in and dev-only. Do not upload captures by default.
@@ -222,36 +219,13 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
 
 #### Proposed implementation order
 
-1. **Standards-based weight pilot**
-   - Implement WSS and, where present, BCS measurement parsing.
-   - Test one standard-compliant scale and one real multi-metric scale.
-   - Support live indication/notification, stable-reading preview, duplicate suppression, cancellation, disconnect, reconnect, low battery, no-body-data, and malformed payload cases.
-   - Add explicit driver capability flags for weight, body composition, history read, battery, user sync, and time sync.
-
-2. **One popular proprietary scale**
-   - Choose a model that is physically available, commonly sold, and has captured fixtures plus a clear license/protocol owner.
-   - Port only the model decoder/handshake needed, not a broad vendor SDK.
-   - Prefer a no-credential advertisement/GATT protocol for the trainee pilot.
-   - Shortlist protocol families using the openScale and BLE Scale Sync matrices; QN and Chipsea are strong candidates because many Renpho/Arboleaf/FITINDEX/Sencor/white-label devices share related formats. Never choose a driver from retail branding alone.
-
-3. **Silvergear/Tuya evaluation**
-   - Use the supplied openScale handoff and PR `#1559` as evidence for a modular Tuya BLE driver, not as a production-ready dependency.
-   - PR `#1559` is still open and not merge-clean. The maintainer has recently adapted the branch, but still requested testing on real hardware and a real advertisement capture.
-   - This driver requires `device_id`, `uuid`, `local_key`, and `sec_key` credentials. Acquiring those may involve the Tuya/Smart Life cloud or development tooling, so it is unsuitable as the default trainee onboarding experience unless Jesselicious can make that extraction straightforward, disclosed, and safe.
-   - Treat Action/Silvergear batch `3005338` / `33236h34` as one captured hardware target, not proof that every Silvergear or Tuya scale behaves identically.
-
-4. **Smart tape pilot**
-   - Evaluate RENPHO RF-BMF01 with the `ES-Tape` service only in a developer module.
-   - Require the physical display/confirmation button to agree with decoded millimetres and reject unknown units or malformed packets.
-   - Add drivers only for models with repeatable captures from more than one physical unit. Until then, manual circumference entry remains the reliable path.
-
-5. **Standard sensor ingestion**
+1. **Standard sensor ingestion**
    - Add read-only Heart Rate, Cycling Speed/Cadence, Cycling Power, and Running Speed/Cadence discovery where Jesselicious has a corresponding workout field.
    - Use Sensor Location/battery capabilities when supplied, but keep cadence, wheel circumference, and power calibration/configuration explicit rather than guessing.
    - Treat ANT+ as a separate roadmap item. RunnerUp and GoldenCheetah prove useful patterns, but Android ANT+ support depends on device radio/USB-dongle/plugin availability and is not interchangeable with BLE.
    - Advertise standard Heart Rate Service support as compatible with any band, watch, chest strap, or armband that exposes `0x180D`; do not require the device to be marketed as a heart-rate strap. This gives Galaxy Fit3 and other closed bands a useful capability even when their history remains proprietary.
 
-6. **Fitness-band history pilot**
+2. **Fitness-band history pilot**
    - First use Health Connect for Samsung Health, Google Fit-derived apps, and other major-brand paths. Expand Jesselicious's existing Health Connect read bridge for steps, active calories, sleep, heart rate, workouts, and body metrics before attempting vendor-band decryption.
    - For direct BLE bands, select one physically available budget model with strong public protocol evidence and a complete lifecycle: scan, pair/authenticate, read battery, fetch historical steps/sleep/HR, fetch workouts, disconnect, and reconnect after restart.
    - Treat Gadgetbridge's per-device matrix as a research catalog, not as distributable code by default: Gadgetbridge is AGPL-3.0 and a copied implementation may materially change Jesselicious's licensing/source obligations. Reimplement a small protocol from protocol evidence or establish an explicit compatible distribution strategy before copying.
@@ -261,7 +235,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
    - For Galaxy Fit3 and similar major-brand devices, the default route is: vendor app → user-enabled Samsung/brand Health Connect sync → Jessie read with per-type consent. If standard HR GATT is present, offer a separate optional live-HR connection; do not attempt private notification/history protocols as the first experiment.
    - Prototype with an inexpensive, specifically named model rather than “generic smart band.” Record firmware, pairing requirements, supported fields, historical-gap behavior, and whether the vendor app must remain installed.
 
-7. **FTMS equipment ingestion**
+3. **FTMS equipment ingestion**
    - Begin read-only: discover features, subscribe to the machine-specific data characteristic, and import duration, distance, speed, cadence, stroke count/rate, power, resistance level, and machine identity where exposed.
    - Use QZ and GoldenCheetah as model/protocol research for budget equipment and feature negotiation. Reimplement the narrow protocol behavior needed in Jessie rather than embedding a desktop/training-console architecture.
    - Create a machine-capability record from the advertised FTMS feature/range characteristics; do not request control merely because a generic vendor console application supports it.
@@ -280,7 +254,7 @@ Statuses: **Done** means landed and verified; **In progress** means actively bei
    - A gym-supported phone/OTG/CSAFE bridge could later offer the same saved asset identity and workout-preview flow as BLE, but phone USB host support, connector/power direction, cable reliability, and the risk of tying the phone to a moving machine must be evaluated before public use.
    - Use a “nearby recognized / nearby possible / unsupported for data” result. A console advertising Bluetooth audio or only a heart-rate receiver is not a training-data source and must not be inferred to be one.
 
-8. **Health Connect expansion**
+4. **Health Connect expansion**
    - Jesselicious already has a native Health Connect weight-read path, but its Flutter metric enum does not expose weight alongside the currently visible health metrics.
    - Expand the bridge incrementally for weight, body fat, lean mass, body water, bone mass, and any circumference record confirmed by the actual compile-time SDK. Verify source metadata, timestamps, units, permissions, and duplicate handling before import.
    - Keep user-confirmed local/BLE readings and Health Connect-origin readings distinguishable so an app sync cannot create a feedback loop or silently overwrite a manual measurement.
@@ -291,13 +265,6 @@ The links below are discovery references, not price guarantees. Listings, seller
 
 | Priority | Amazon Spain candidate | Protocol/evidence reason | Pilot use | Main return caveat |
 |---|---|---|---|---|
-| Existing | **Action smart scale article `3005338`**, batch `33236h34` | Supplied target for openScale PR #1559; Tuya BLE driver requires device/UUID/local/sec keys. | Primary Silvergear pilot: validate local-key onboarding, GATT login, stable weight, impedance, zero-weight suppression, and duplicate behavior. | Keep the box/label photo, article number, advertised name, service UUIDs, manufacturer data, and batch. This evidence identifies one product revision, not every Silvergear scale. |
-| 1, local replacement/control | [Action article `3005338`](https://www.action.com/es-es/p/3005338/balanza-inteligente/) | The nearby Action shop can supply a same-SKU control unit or a replacement if stock differs. | Compare a second identical article/batch against the user's current scale, then repeat with a different batch if available. | The store may rotate supplier/batch under the same article. Photograph the current packaging and compare EAN/model/advertised protocol before purchase. |
-| 1a | [Silvergear 14-metric Fitdays scale](https://www.amazon.es/-/en/Silvergear%C2%AE-Bathroom-Bluetooth-Analysis-Measures/dp/B07N1QNVQV) | Official Silvergear article 108 family; current retail evidence describes Fitdays/Google Fit integration and a 150/180 kg-capacity listing discrepancy. FOSS scale matrices include similar Fitdays/AAA broadcast families. | Compare a branded, likely non-`tzc1` Silvergear implementation against Action `3005338`: advertisement shape, GATT connection, weight, impedance, and user/profile behavior. | Do not buy as an exact Action replacement. Confirm underside model/EAN and test; the protocol may differ from the Tuya target despite similar app claims. |
-| 1b, later | [Silvergear 8-sensor handle scale](https://www.amazon.es/Silvergear-Silvergear%C2%AE-B%C3%A1scula-de-ba%C3%B1o/dp/B0H8K8RSYD) | Newer multi-segment composition model advertising Fitdays, 8 sensors, and 24 users. It is useful for segment/8-electrode protocol research. | Test whether it uses a documented connected protocol, a broadcast/QN family, or a currently unsupported Fitdays+ variant. | High protocol uncertainty and no current exact-driver claim. Buy only after ordinary Silvergear/ES-CS20M drivers and UI mapping are working. |
-| 1 | [RENPHO Elis 1 / ES-CS20M](https://www.amazon.es/-/en/RENPHO-Bathroom-Tracking-Precision-Composition/dp/B01N1UX8RW) | One of the best-attested affordable scale models across openScale/BLE Scale Sync; may use classic QN, broadcast-only, or a newer RENPHO `0x1A10` protocol depending on revision. | First RENPHO purchase: classify its exact advertisement, capture QN/RENPHO dialect, validate weight + impedance, history, and repeated reconnect. | The product name alone is insufficient. Confirm the listing/device says `ES-CS20M`; capture services before deciding the adapter. |
-| 1b | [RENPHO R-A012 Elis Solar](https://www.amazon.es/RENPHO-Digitales-Inteligente-Analizador-Smartphone/dp/B0BDF4QCR2) | BLE Scale Sync reports a Renpho `R-A012`/Elis Solar path; useful protocol contrast with a battery-free model. | Test a second RENPHO protocol/product revision and wake/advertisement behavior without relying on normal battery power. | Current evidence is less extensive than ES-CS20M; verify advertised model and return if it resolves to an unimplemented revision. |
-| 1c | RENPHO ES-26BB-B / `R-MSC04` MorphoScan Nova | Dedicated RENPHO adapters exist. `ES-26BB-B` is comparatively straightforward; `R-MSC04` includes a long post-weight session and profile-sensitive body-composition bytes. | Later advanced comparison: connected impedance, stored readings, profile use, body-composition provenance, and device-specific timing. | Do not buy by marketing name alone. Confirm the exact ES-26BB-B or R-MSC04 model number and expect more setup for R-MSC04. |
 | 1 | [HAYLOU Watch 2 Pro (LS02 Pro)](https://www.amazon.es/HAYLOU-Watch-Pulgadas-Pantalla-Inteligente/dp/B0CDM46YS7) | Gadgetbridge marks it mostly supported and **no-vendor pairing**; useful low-risk proprietary-band baseline. | First full band-history pilot: pair, battery, steps, HR, sleep, workout, reconnect, single-connection ownership. | “Haylou Watch 2 Pro” and LS02 Pro name must match; stress sync is known incomplete. |
 | 2 | [Amazfit Band 7](https://www.amazon.es/Amazfit-Rastreador-Incorporado-Frecuencia-Resistente/dp/B0B5TTLRBS) | Gadgetbridge has initial Band 7 support and a documented Zepp/Huami-style authentication path. | Second band protocol; verifies vendor-token extraction and encrypted/private history sync. | Requires vendor-app pairing/token; test only if the token process remains acceptable. |
 | 3 | [Xiaomi Smart Band 8](https://www.amazon.es/Xiaomi-Smart-Band-Actividad-Deportivos/dp/B0CD2MP728) | Gadgetbridge labels Mi Band 8 highly supported and its Xiaomi protobuf implementation is mature relative to newer models. | Main Xiaomi protocol-family pilot for steps, HR, sleep, workouts, and history. | Requires a Xiaomi-token workflow; firmware revisions can still differ. |
@@ -306,9 +273,6 @@ The links below are discovery references, not price guarantees. Listings, seller
 | 6 | [COOSPO HW807 armband HR sensor](https://www.amazon.es/Frecuencia-Cardiaca-Bluetooth-Entrenamiento-Card%C3%ADaca/dp/B09985CYFN) | **No information display**, Gadgetbridge partial support, no-vendor pairing, Bluetooth + ANT+, and stored HR sessions. | Cheapest screenless sensor for direct live HR plus limited delayed HR-session import. | Not a full health band: no general steps, sleep, or SpO2 history. |
 | 7 | [COOSPO H808S chest-strap HR sensor](https://www.amazon.es/CooSpo-Bluetooth-Waterproof-Training-concept2/dp/B08HVT1WVV) | Standard live BLE HR baseline without relying on a full tracker. | Validate universal `0x180D` live HR, multiple sensors, Sensor Location, reconnect, and conflict handling alongside a machine or band. | Confirms live HR, not steps/sleep/history. Chest strap rather than a band. |
 | 8 | [Magene S3+ speed/cadence sensor](https://www.amazon.es/Magene-Velocidad-Inal%C3%A1mbrico-Bicicleta-Bluetooth/dp/B085Q5C62J) | Standard Bluetooth CSC plus ANT+; one physical sensor is speed **or** cadence at a time. | Validate `0x1816`, wheel/cadence mode, cumulative revolution rollover, calibration, and simultaneous FTMS-bike + sensor behavior. | Two units are needed to test speed and cadence simultaneously. |
-| 9 | [RENPHO RF-BMF01 smart body tape](https://www.amazon.es/Inteligente-Aplicaci%C3%B3n-RENPHO-Retractable-Circunferencia/dp/B082W886W9) | Exact model covered by the experimental `ES-Tape` decoder and one physical unit. | Test live/provisional versus confirmed circumference packets and map into existing measurements. | Protocol evidence currently covers one unit; verify exact RF-BMF01 product code. A newer “Tape Measure+” listing is not automatically the same protocol. |
-| 10 | [Xiaomi Mi Smart Scale 2 listing](https://www.amazon.es/Inteligente-Bluetooth-Pantalla-Almacena-Usuarios/dp/B0DPG1XDWJ) | openScale/BLE Scale Sync support includes the Xiaomi Mi Scale 2 family with no pairing for common weight-only variants. | Compare against Silvergear and validate a second saved scale plus multi-scale selection. | Amazon listings can mix “Mi Body Composition Scale 2,” “Mi Smart Scale 2,” and regional model numbers. Confirm exact `XMTZC04HM`/`XMTZC05HM` marking. |
-| 11 | [eufy Smart Scale P2 Pro (T9149)](https://www.amazon.es/Bluetooth-incluyendo-frecuencia-card%C3%ADaca-corporal/dp/B09NHR4NX7) | openScale/BLE Scale Sync have Eufy P2/P2 Pro protocol evidence; tests connected body-composition versus broadcast weight. | Third-party multi-metric GATT pilot and source-provenance testing. | Buy only if the listing explicitly states P2 Pro/T9149; Wi-Fi/cloud data is unnecessary and should remain disabled. |
 | 12 | [USB-C OTG/power-split adapter](https://www.amazon.es/IVIVTOR-Adaptador-OTG-USB-2-0/dp/B0F8N12YQD) | Enables read-only USB enumeration and, later, authorized serial/CSAFE experiments while preserving phone power. | Matrix console identification and USB VID/PID/class discovery. | This does not make a charge-only or service port expose workout data. Use only with gym approval. |
 | 13 | NFC tags / QR asset labels | Reuses existing scanner/NFC direction and solves machine ambiguity in a crowded gym. | Label Matrix treadmill/bike/elliptical/rower units and select the correct learned BLE fingerprint. | Select normal NTAG-compatible labels; labels identify the asset, not the workout or trainee. Avoid unneeded cloud URLs. |
 
@@ -327,25 +291,15 @@ The links below are discovery references, not price guarantees. Listings, seller
    - Xiaomi Smart Band 8 for the more mature Xiaomi protobuf route
    - RENPHO RF-BMF01 tape
 
-3. **Scale protocol comparison**
-   - Existing Action `3005338` Silvergear-family unit; photograph and retain article/batch evidence
-   - A second `3005338` from the nearby Action store if available, preferably the same batch or one clearly different batch
-   - Optional older Silvergear article-108/Fitdays Amazon model as a non-Tuya comparison
-   - Defer Silvergear 8-sensor/Fitdays+ units until basic scale ingestion is stable
-   - Exact RENPHO `ES-CS20M` as the primary cheap multi-revision scale
-   - Optional RENPHO `R-A012`, then `ES-26BB-B` or `R-MSC04` only when testing those distinct RENPHO adapters
-   - Verified Xiaomi Mi Smart Scale 2 regional model
-   - Exact Eufy T9149 only if multi-metric GATT coverage is needed
-
-4. **Matrix machines**
+3. **Matrix machines**
    - Buy no consumer cardio machine initially. The gym's existing equipment is better evidence. Use scanner/USB tooling and spend on a bridge or adapter only after one Matrix console is proven to expose useful data.
 
 #### Multiple-device acceptance criteria
 
-- Save and reselect at least three instances of the same device class, including two scale instances and two static bikes/machines.
+- Save and reselect at least three instances of the same non-weight device class, including HR sensors and static bikes/machines.
 - Connect one FTMS machine, one HR sensor, and one optional CSC sensor during the same workout without losing source attribution.
 - The same physical band may not connect to Jessie and a vendor app simultaneously; show the owner of the connection and require explicit takeover.
-- Scales are normally sequential: detecting two nearby scales must never select a neighbor silently. Use active advertisement, learned device fingerprint, and a confirmation reading.
+- Nearby devices must never be selected silently; use active telemetry, a learned device fingerprint, and a confirmation step.
 - Each imported sample carries source device ID, driver/protocol, firmware when known, timestamp, unit, and a deduplication key.
 - If a user removes/forgets a device, delete local credentials and pending data for only that device; records already accepted into the app remain unless the user separately deletes them.
 
@@ -361,7 +315,7 @@ The links below are discovery references, not price guarantees. Listings, seller
 #### Release decision criteria
 
 - A driver is eligible for release only after captured fixtures, parser unit tests, a real-device checklist, explicit capability metadata, permission-denial/offline tests, and documented licensing/attribution.
-- Prefer broad standards over many brittle vendor drivers. A standard scale driver plus one proven cheap scale may provide better value than a large unsupported catalog.
+- Prefer broad standards over many brittle vendor drivers for any separately approved non-weight feature.
 - Treat FOSS compatibility lists as leads and captured evidence, not guarantees. A driver requires a physical model, exact UUID/advertisement metadata, packet fixtures, and protocol/license provenance before release.
 - Keep unsupported devices discoverable in a diagnostic path but do not save guessed values. “Seen but unsupported” should lead to a model/request workflow, not fabricated measurements.
 - If the pilot succeeds, direct BLE and Health Connect can share one ingestion review screen; they do not require separate user data models.
@@ -448,8 +402,8 @@ The links below are discovery references, not price guarantees. Listings, seller
 | 2026-12-08 | Merged | Scanner hardening now verifies image signatures, parses explicit localized metric serving units, and preserves liquid behavior for manual entry. |
 | 2026-12-08 | Implemented | Health Connect read support adds opt-in VO₂ max, skin-temperature delta, deep/REM sleep, and total calories with per-metric permission and local-only storage. |
 | 2026-12-08 | Implemented | Health Connect sleep below six hours now triggers a non-blocking readiness advisory. Opted-in watch heart rate is polled during live workouts with age-estimated zones, and average, peak, zone, and sleep context flow into workout detail and PDF reports. |
-| 2026-12-08 | Investigated | BLE measurement/device integration is feasible as a staged feature: standards-based scale first, selected proprietary driver second, smart-tape and FTMS pilots later. Health Connect remains complementary; the Silvergear/Tuya PR is usable as research but not production-ready. |
-| 2026-12-19 | Removed | Direct scale integration and heart-rate reading were removed; Health Connect weight import remains. |
+| 2026-12-08 | Deferred | General fitness-device research remains separate from the current product scope; no direct device-based weight path is approved. |
+| 2026-12-19 | Retained | Manual weight entry and Health Connect weight import remain supported; standalone weight-file imports are not supported. |
 
 ## Evidence and Limitations
 
@@ -460,16 +414,11 @@ The links below are discovery references, not price guarantees. Listings, seller
 - Endurance Coach: `src/schema/compact-plan.schema.ts`, `src/expander/expander.ts`, and `tests/cli/validate-command.test.ts` in `endurance-coach-skill`.
 - GymGenie: `features/exercise/pose-vision-controller.ts` and `tests/unit/mediapipe-vision.test.ts` in `GymGenie`.
 - Personal Trainer Skill and Thesis Verifier: curated evidence/confidence conventions and source/link audit patterns in `personal-trainer/references/evidence.md` and `src/thesis_verifier/link_audit.py`.
-- openScale: [supported scale matrix](https://github.com/oliexdev/openScale/wiki/Supported-scales-in-openScale), [GPL-3.0 repository](https://github.com/oliexdev/openScale), and [PR #1559](https://github.com/oliexdev/openScale/pull/1559). The PR was open/not merge-clean and awaiting real-device/advertisement validation at the research date.
-- Bluetooth SIG: [Weight Scale Service](https://www.bluetooth.com/specifications/specs/weight-scale-service-1-0-1/), [Body Composition Service](https://www.bluetooth.com/specifications/specs/body-composition-service-bcs/), and [Fitness Machine Service](https://www.bluetooth.com/specifications/specs/fitness-machine-service-1-0-1/).
+- Bluetooth SIG: [Fitness Machine Service](https://www.bluetooth.com/specifications/specs/fitness-machine-service-1-0-1/).
 - Android: [Health Connect data types](https://developer.android.com/health-and-fitness/health-connect/data-types), [Health Connect setup](https://developer.android.com/health-and-fitness/health-connect/get-started), and [Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions).
-- Smart tape evidence: the [RENPHO RF-BMF01 experimental Web Bluetooth decoder](https://github.com/akunopaka/smart-e-tape-measure-web-bluetooth), which currently reports one tested physical unit and a proprietary custom service. It is evidence of feasibility, not broad compatibility.
-- Budget scale ecosystem: [BLE Scale Sync](https://github.com/KristianP26/ble-scale-sync) is GPL-3.0 and reports 43 protocol adapters plus a standard Bluetooth WSS/BCS catch-all; its [supported-scale matrix](https://blescalesync.dev/guide/supported-scales) is particularly useful for exact model, QN, Chipsea, broadcast-only, pairing, and credential limitations.
-- RENPHO protocol evidence: [QN scale guide](https://blescalesync.dev/guide/scales/qn) covers ES-CS20M/ES-32MD/Elis 1 and firmware dialect differences; [RENPHO scale guide](https://blescalesync.dev/guide/scales/renpho) separately covers R-MSC04, newer ES-CS20M on `0x1A10`, ES-WBE28, A-R003, and ES-26BB-B. RENPHO Health also provides vendor-app/Google Health integration, but that is a separate fallback path from direct BLE.
-- Silvergear/Action evidence: [Action Spain article `3005338`](https://www.action.com/es-es/p/3005338/balanza-inteligente/), the supplied PR #1559 Tuya handoff, [Silvergear article 108](https://silvergear.eu/en/health/bluetooth-smart-scale-black/), and current Silvergear/Amazon listings. Keep the exact article/model/batch and advertised GATT services with every result because the retail brand spans multiple suppliers/protocols.
 - Budget fitness equipment ecosystem: [QZ/QDomyos-Zwift](https://github.com/cagnulein/qdomyos-zwift) is GPL-3.0 and documents broad named bike/treadmill/rowing support, but describes unsupported cases and black-box HCI capture as the usual source for new drivers. Its [compatibility matrix](https://github.com/cagnulein/qdomyos-zwift/wiki/Equipment-Compatibility) should be treated as model-level evidence, not an umbrella guarantee.
 - Standard/protocol references: [Cycling Speed and Cadence Service](https://www.bluetooth.com/specifications/specs/cycling-speed-and-cadence-service/), [GoldenCheetah](https://github.com/GoldenCheetah/GoldenCheetah) (GPL-3.0 desktop cycling/trainer software), and [RunnerUp](https://github.com/jonasoreland/runnerup) (GPL-3.0 Android GPS/HRM/BLE/ANT+ patterns).
-- Gadgetbridge: [the ecosystem](https://gadgetbridge.org/gadgets/) is useful for wearable, HR sensor, scale, and niche-device research, but [its project license is AGPL-3.0](https://github.com/Freeyourgadget/Gadgetbridge/blob/master/LICENSE). Do not copy protocol code into Jesselicious until the combined-work licensing consequence is reviewed; use its compatibility evidence independently.
+- Gadgetbridge: [the ecosystem](https://gadgetbridge.org/gadgets/) is useful for wearable, HR sensor, and niche-device research, but [its project license is AGPL-3.0](https://github.com/Freeyourgadget/Gadgetbridge/blob/master/LICENSE). Do not copy protocol code into Jesselicious until the combined-work licensing consequence is reviewed; use its compatibility evidence independently.
 - Band references: [Gadgetbridge Xiaomi devices](https://gadgetbridge.org/gadgets/wearables/xiaomi/), [Gadgetbridge Zepp OS support](https://gadgetbridge.org/basics/topics/zeppos/), [Samsung Health Connect documentation](https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect), [Bluetooth Heart Rate Service](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html), and [Physical Activity Monitor Service](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/PAMS_v1.0/out/en/index-en.html). Fit3-specific live-HR reports were treated as firmware evidence, not a guarantee of full device support.
 - Amazon Spain shortlist: products above are listed as currently discoverable Amazon.es links, but the exact model/offer must be verified before purchase; this is a pilot-return list rather than an endorsement or price commitment.
 - The WebStorm checkout is outside the indexed workspace and has uncommitted changes. This comparison is feature-level and not an exhaustive audit. Source test files were inspected as maturity evidence; their test suites were not run as part of this planning exercise.

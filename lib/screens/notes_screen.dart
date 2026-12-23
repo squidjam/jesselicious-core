@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/note_folder.dart';
 import '../widgets/note_kit.dart';
+import '../widgets/journal_insights_sheet.dart';
 import '../widgets/ui_kit.dart';
 
 class NotesScreen extends StatelessWidget {
@@ -64,6 +65,30 @@ class NotesScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (folder == null && scoped == null)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: wide ? 32 : 20),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: const ValueKey('journal-insights-open'),
+                  onPressed: () {
+                    showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => FractionallySizedBox(
+                        heightFactor: 0.9,
+                        child: JournalInsightsSheet(date: all ? DateTime.now() : fit.noteDay),
+                      ),
+                    );
+                  },
+                  icon: const Icon(PhosphorIconsRegular.chartBar),
+                  label: Text(t.trendFullView),
+                ),
+              ),
+            ),
           const SizedBox(height: 16),
           Expanded(
               child: wide

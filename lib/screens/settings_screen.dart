@@ -2056,7 +2056,6 @@ class SettingsScreen extends StatelessWidget {
                         ('openGym', '.json · .zip'),
                         ('Garmin', '.fit · .zip'),
                         ('GPX', '.gpx'),
-                        ('openScale', '.csv'),
                         ('CSV', ''),
                       ].indexed) ...[
                         if (i > 0)
@@ -2215,9 +2214,9 @@ class SettingsScreen extends StatelessWidget {
     String? raw;
     try {
       if (bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
-        raw = openGymBackupFromZip(bytes) ?? weightCsvFromZip(bytes);
+        raw = openGymBackupFromZip(bytes);
         if (raw == null) {
-          _snack(context, t.importZipNoWeights);
+          _snack(context, t.importUnknownFormat);
           return;
         }
       } else {

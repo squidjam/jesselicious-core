@@ -22,17 +22,7 @@ enum ImportFormat {
   garmin,
   gpx,
   generic,
-  hevyWeights,
-  strongWeights,
-  weights,
   unknown,
-}
-
-extension ImportFormatX on ImportFormat {
-  bool get isWeights =>
-      this == ImportFormat.hevyWeights ||
-      this == ImportFormat.strongWeights ||
-      this == ImportFormat.weights;
 }
 
 class ParsedSet {
@@ -221,8 +211,6 @@ const _genericWeightCols = ['weight', 'peso', 'gewicht', 'poids', 'carga'];
 const _anyWeight = ['weight (kg)', 'weight (lbs)', 'weight (lb)', 'weight', 'weight_kg'];
 const _weightKgCols = ['weight_kg', 'weight (kg)', 'weight kg', 'peso (kg)'];
 const _weightLbCols = ['weight_lbs', 'weight_lb', 'weight (lbs)', 'weight (lb)', 'weight lbs'];
-const _dateCols = ['date', 'fecha', 'start_time', 'time'];
-const _fatCols = ['body_fat', 'fat_percent', 'body fat', 'body fat (%)', 'bodyfat', 'fat', 'grasa', 'grasa corporal'];
 
 ImportFormat detectFormat(String csv) {
   if (_backupOf(csv) != null) return ImportFormat.openGym;
@@ -254,16 +242,6 @@ ImportFormat detectFormat(String csv) {
   final repsCol = _pick(cols, _genericRepCols);
   final genericDate = _pick(cols, _genericDateCols);
   if (exerciseCol != null && repsCol != null && genericDate != null) return ImportFormat.generic;
-  final hasExercise = cols.any((c) => c.contains('exercise') || c.contains('ejercicio'));
-  final dateCol = _pick(cols, _dateCols);
-  final weightCol = _pick(cols, [..._weightKgCols, ..._weightLbCols, 'weight', 'peso']);
-  if (!hasExercise && dateCol != null && weightCol != null) {
-    if (cols.contains('fat_percent') || cols.contains('weight_lbs') && cols.length > 3) {
-      return ImportFormat.hevyWeights;
-    }
-    if (cols.length <= 3) return ImportFormat.strongWeights;
-    return ImportFormat.weights;
-  }
   return ImportFormat.unknown;
 }
 
@@ -271,10 +249,6 @@ bool needsUnitChoice(String csv) {
   final format = detectFormat(csv);
   if (format == ImportFormat.jefit) return true;
   final cols = _header(csv);
-  if (format.isWeights) {
-    if (_pick(cols, _weightKgCols) != null || _pick(cols, _weightLbCols) != null) return false;
-    return _pick(cols, ['weight', 'peso']) != null;
-  }
   final fmt = _formats[format];
   if (fmt == null) return false;
   if (_pick(cols, fmt.unit ?? const []) != null) return false;
@@ -445,80 +419,11 @@ String? openGymBackupFromZip(List<int> bytes) {
   return null;
 }
 
-String? weightCsvFromZip(List<int> bytes) {
-  Archive archive;
-  try {
-    archive = ZipDecoder().decodeBytes(bytes);
-  } catch (_) {
-    return null;
-  }
-  String? best;
-  for (final file in archive.files) {
-    if (!file.isFile) continue;
-    final name = file.name.split('/').last.toLowerCase();
-    if (!name.endsWith('.csv')) continue;
-    if (!name.contains('weight') && !name.contains('peso')) continue;
-    if (name.contains('percentage') || name.contains('fat')) continue;
-    String text;
-    try {
-      text = String.fromCharCodes(file.content as List<int>);
-    } catch (_) {
-      continue;
-    }
-    best = text;
-    if (name == 'weight.csv') break;
-  }
-  return best;
-}
-
-List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
-  final rows = _rows(csv, _delimiter(csv));
-  if (rows.length < 2) return const [];
-
-  final index = <String, int>{};
-  for (var i = 0; i < rows.first.length; i++) {
-    index[_norm(rows.first[i])] = i;
-  }
-  final cols = index.keys.toList();
-
-  final dateCol = _pick(cols, _dateCols);
-  if (dateCol == null) return const [];
-  final kgCol = _pick(cols, _weightKgCols);
-  final lbCol = _pick(cols, _weightLbCols);
-  final plainCol = kgCol == null && lbCol == null ? _pick(cols, ['weight', 'peso']) : null;
-  final fatCol = _pick(cols, _fatCols);
-  if (kgCol == null && lbCol == null && plainCol == null) return const [];
-
-  String cell(List<String> row, String? name) {
-    final i = name == null ? null : index[name];
-    return (i == null || i >= row.length) ? '' : row[i].trim();
-  }
-
-  final out = <ParsedWeight>[];
-  for (final row in rows.skip(1)) {
-    final date = _parseDate(cell(row, dateCol));
-    if (date == null) continue;
-    final kg = _weightKg(
-      kg: cell(row, kgCol),
-      lb: cell(row, lbCol),
-      plain: cell(row, plainCol),
-      plainIsLb: isLb,
-    );
-    if (kg <= 0) continue;
-    final fat = _number(cell(row, fatCol));
-    out.add(ParsedWeight(date, kg, fat: fat != null && fat > 2 && fat < 70 ? fat : null));
-  }
-  return out;
-}
-
 ImportResult parseImport(String csv, {bool isLb = false}) {
   final format = detectFormat(csv);
   if (format == ImportFormat.openGym) return _parseOpenGym(_backupOf(csv)!);
   if (format == ImportFormat.stronglifts) return _parseStrongLifts(csv);
   if (format == ImportFormat.jefit) return _parseJefit(csv, isLb);
-  if (format.isWeights) {
-    return ImportResult(format, const [], weights: parseWeights(csv, isLb: isLb));
-  }
   final fmt = _formats[format];
   if (fmt == null) return ImportResult(format, const []);
 

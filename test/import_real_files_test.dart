@@ -39,17 +39,6 @@ void main() {
       expect(sets.first.weightKg, closeTo(6.804, 0.001));
     });
 
-    test('el export de medidas entra como pesajes', () {
-      final csv = read('hevy_measurements.csv');
-      expect(detectFormat(csv), ImportFormat.hevyWeights);
-      expect(needsUnitChoice(csv), false);
-
-      final r = parseImport(csv);
-      expect(r.sessions, isEmpty);
-      expect(r.weights.length, 1);
-      expect(r.weights.single.date, DateTime(2026, 7, 26));
-      expect(r.weights.single.kg, closeTo(68.039, 0.01), reason: '150 lb');
-    });
   });
 
   group('Strong', () {
@@ -77,38 +66,9 @@ void main() {
       expect(b.exercises.first.sets.first.weightKg, closeTo(0.907, 0.001));
     });
 
-    test('el zip de medidas se abre y se lee el peso', () {
-      final bytes = File('test/fixtures/import/strong_measurements.zip').readAsBytesSync();
-      final csv = weightCsvFromZip(bytes);
-      expect(csv, isNotNull, reason: 'weight.csv está dentro del zip');
-      expect(csv!.contains('Weight (lb)'), true);
-      expect(detectFormat(csv), ImportFormat.strongWeights);
-      expect(parseImport(csv).weights, isEmpty);
-    });
-
-    test('un zip con peso de verdad entra', () {
-      const csv = '"Date";"Weight (lb)"\n"2026-07-20";"154"\n"2026-07-26";"152.5"\n';
-      expect(detectFormat(csv), ImportFormat.strongWeights);
-      final w = parseImport(csv).weights;
-      expect(w.length, 2);
-      expect(w.first.kg, closeTo(69.85, 0.01));
-      expect(w.last.kg, closeTo(69.17, 0.01));
-    });
   });
 
   group('en la app', () {
-    test('los pesajes se guardan, se deduplican por día y actualizan el perfil', () {
-      final csv = read('hevy_measurements.csv');
-      final parsed = parseImport(csv);
-
-      expect(fit.importParsedWeights(parsed.weights).weights, 1);
-      expect(fit.bodyweight.length, 1);
-      expect(fit.profile.weightKg, closeTo(68.039, 0.01));
-
-      expect(fit.importParsedWeights(parsed.weights).weights, 0, reason: 'el mismo día no entra dos veces');
-      expect(fit.bodyweight.length, 1);
-    });
-
     test('las sesiones de Strong se guardan y no se duplican', () {
       final parsed = parseImport(read('strong_workouts.csv'));
       expect(fit.importParsedSessions(parsed.sessions), 2);
@@ -127,10 +87,6 @@ void main() {
   group('ficheros que no valen', () {
     test('un csv de otra cosa no se reconoce', () {
       expect(detectFormat('"a","b"\n1,2\n'), ImportFormat.unknown);
-    });
-
-    test('un zip sin peso devuelve nulo', () {
-      expect(weightCsvFromZip([1, 2, 3, 4]), isNull);
     });
 
     test('un fichero vacío no revienta', () {

@@ -2,6 +2,93 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
+enum JournalMoodDimension { mood, energy, stress, sleep, pain }
+
+class JournalDailyAverage {
+  const JournalDailyAverage({required this.days, required this.volumeKg, required this.sets});
+
+  final int days;
+  final double volumeKg;
+  final double sets;
+}
+
+class JournalMoodComparison {
+  const JournalMoodComparison({required this.dimension, required this.lower, required this.higher});
+
+  final JournalMoodDimension dimension;
+  final JournalDailyAverage lower;
+  final JournalDailyAverage higher;
+}
+
+class JournalPeriodSummary {
+  const JournalPeriodSummary({required this.days, required this.volumeKg, required this.sets});
+
+  final int days;
+  final double volumeKg;
+  final double sets;
+}
+
+class JournalDayContext {
+  const JournalDayContext({
+    required this.date,
+    required this.notes,
+    required this.workouts,
+    required this.sets,
+    required this.durationSec,
+    required this.volumeKg,
+    required this.mood,
+    required this.periodDay,
+    required this.lastPeriodStart,
+    required this.cycleDay,
+  });
+
+  final DateTime date;
+  final List<GymNote> notes;
+  final int workouts;
+  final int sets;
+  final int durationSec;
+  final double volumeKg;
+  final MoodEntry? mood;
+  final bool periodDay;
+  final DateTime? lastPeriodStart;
+  final int? cycleDay;
+}
+
+class JournalPerformanceInsights {
+  const JournalPerformanceInsights({required this.moodComparisons, required this.periodSummary});
+
+  final List<JournalMoodComparison> moodComparisons;
+  final JournalPeriodSummary? periodSummary;
+}
+
+class _JournalTrainingDay {
+  int workouts = 0;
+  int sets = 0;
+  int durationSec = 0;
+  double volumeKg = 0;
+
+  void add(LoggedSession session) {
+    workouts++;
+    sets += session.setCount;
+    if (session.durationSec > 0) durationSec += session.durationSec;
+    for (final exercise in session.exercises) {
+      if (exercise.on != null) {
+        volumeKg += exercise.volume;
+      } else {
+        final copy = LoggedExercise(
+          exercise.id,
+          exercise.name,
+          exercise.primary,
+          exercise.sets,
+          incline: exercise.incline,
+          kcal: exercise.kcal,
+        )..on = session.date;
+        volumeKg += copy.volume;
+      }
+    }
+  }
+}
+
 mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState, HealthState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
@@ -2042,6 +2129,124 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     if (volume.isEmpty) return null;
     return volume.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
+  }
+
+  JournalDayContext journalDayContext(DateTime date) {
+    final day = _dayKey(date);
+    final daySessions = sessions.where((session) => _dayKey(session.day) == day).toList();
+    final periodStart = periodTrackingEnabled
+        ? periodEntries.where((entry) => !_dayKey(entry.startDate).isAfter(day)).lastOrNull?.startDate
+        : null;
+    final metrics = _JournalTrainingDay();
+    for (final session in daySessions) {
+      metrics.add(session);
+    }
+    return JournalDayContext(
+      date: day,
+      notes: List.unmodifiable(notes.where((note) => _dayKey(note.date) == day)),
+      workouts: metrics.workouts,
+      sets: metrics.sets,
+      durationSec: metrics.durationSec,
+      volumeKg: metrics.volumeKg,
+      mood: moodTrackingEnabled ? moodOn(day) : null,
+      periodDay: periodTrackingEnabled && _journalPeriodDay(day),
+      lastPeriodStart: periodStart == null ? null : _dayKey(periodStart),
+      cycleDay: periodTrackingEnabled ? _journalCycleDay(day) : null,
+    );
+  }
+
+  JournalPerformanceInsights journalPerformanceInsights({required DateTime through, int windowDays = 90}) {
+    final end = _dayKey(through);
+    final span = windowDays.clamp(1, 3650).toInt();
+    final start = end.subtract(Duration(days: span - 1));
+    final byDay = <DateTime, _JournalTrainingDay>{};
+    for (final session in sessions) {
+      final day = _dayKey(session.day);
+      if (day.isBefore(start) || day.isAfter(end)) continue;
+      (byDay[day] ??= _JournalTrainingDay()).add(session);
+    }
+
+    final moodComparisons = <JournalMoodComparison>[];
+    if (moodTrackingEnabled) {
+      final moodsByDay = <DateTime, MoodEntry>{};
+      for (final entry in moodEntries) {
+        final day = _dayKey(entry.date);
+        if (!day.isBefore(start) && !day.isAfter(end) && byDay.containsKey(day)) moodsByDay[day] = entry;
+      }
+      for (final dimension in JournalMoodDimension.values) {
+        final lower = <_JournalTrainingDay>[];
+        final higher = <_JournalTrainingDay>[];
+        for (final entry in moodsByDay.entries) {
+          final value = _journalMoodValue(entry.value, dimension);
+          if (value == null) continue;
+          if (value <= 2) lower.add(byDay[entry.key]!);
+          if (value >= 4) higher.add(byDay[entry.key]!);
+        }
+        if (lower.length < 3 || higher.length < 3) continue;
+        moodComparisons.add(JournalMoodComparison(
+          dimension: dimension,
+          lower: _journalAverage(lower),
+          higher: _journalAverage(higher),
+        ));
+      }
+    }
+
+    JournalPeriodSummary? periodSummary;
+    if (periodTrackingEnabled) {
+      final loggedPeriodDays = [
+        for (final entry in byDay.entries)
+          if (_journalPeriodDay(entry.key)) entry.value,
+      ];
+      if (loggedPeriodDays.length >= 3) {
+        final average = _journalAverage(loggedPeriodDays);
+        periodSummary = JournalPeriodSummary(days: average.days, volumeKg: average.volumeKg, sets: average.sets);
+      }
+    }
+
+    return JournalPerformanceInsights(
+      moodComparisons: List.unmodifiable(moodComparisons),
+      periodSummary: periodSummary,
+    );
+  }
+
+  JournalDailyAverage _journalAverage(List<_JournalTrainingDay> days) => JournalDailyAverage(
+        days: days.length,
+        volumeKg: days.fold(0.0, (sum, day) => sum + day.volumeKg) / days.length,
+        sets: days.fold(0, (sum, day) => sum + day.sets) / days.length,
+      );
+
+  int? _journalMoodValue(MoodEntry entry, JournalMoodDimension dimension) => switch (dimension) {
+        JournalMoodDimension.mood => entry.mood,
+        JournalMoodDimension.energy => entry.energy,
+        JournalMoodDimension.stress => entry.stress,
+        JournalMoodDimension.sleep => entry.sleep,
+        JournalMoodDimension.pain => entry.pain,
+      };
+
+  bool _journalPeriodDay(DateTime date) {
+    final day = _dayKey(date);
+    final today = _dayKey(DateTime.now());
+    return periodEntries.any((entry) {
+      final start = _dayKey(entry.startDate);
+      if (day.isBefore(start)) return false;
+      final end = entry.endDate;
+      return end != null ? !day.isAfter(_dayKey(end)) : !day.isAfter(today);
+    });
+  }
+
+  int? _journalCycleDay(DateTime date) {
+    final day = _dayKey(date);
+    final entries = [...periodEntries]..sort((a, b) => a.startDate.compareTo(b.startDate));
+    final index = entries.lastIndexWhere((entry) => !_dayKey(entry.startDate).isAfter(day));
+    if (index < 0) return null;
+    final current = entries[index];
+    final nextStart = index + 1 < entries.length ? _dayKey(entries[index + 1].startDate) : null;
+    final length = nextStart == null
+        ? current.cycleLength ?? avgCycleLength
+        : nextStart.difference(_dayKey(current.startDate)).inDays;
+    final elapsed = day.difference(_dayKey(current.startDate)).inDays;
+    if (length == null || length <= 0 || elapsed < 0 || elapsed >= length) return null;
+    return elapsed + 1;
   }
 
   bool get trainedToday => _sessionsOnDay(DateTime.now()).isNotEmpty;

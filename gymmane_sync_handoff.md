@@ -21,9 +21,14 @@ level; it is not a line-by-line audit of every changed path.
   `gymmane-sync/main`. The shared baseline was
   `de325c94d4bb5bcc8461bb52754b66494a2c229c`. Confirm whether the user
   requests a newer source revision before changing this comparison.
-- The Jesselicious base checkpoint is `5a3a9a1` on
-  `feat/journal-device-cleanup-gymmane-sync`; this feature batch is uncommitted.
-  No push has been authorized.
+- The selected training batch is committed as `55f28af` on
+  `feat/journal-device-cleanup-gymmane-sync`, following the modularization
+  checkpoint `5a3a9a1`. At the start of this refresh, the feature branch was
+  five commits ahead of local `main` (`8e46916`) and zero commits behind. These
+  are local refs; nothing has been pushed.
+- The old `main` worktree registration points to the missing
+  `.worktrees/remove-scale-sdk` path. Its stale registration must be cleared
+  before `main` can be safely fast-forwarded; no worktree files exist there.
 - Preserve the local `.codebase-memory` changes and plan updates. The GymMane
   checkout has untracked `.archify/` review artifacts; leave them untouched.
 - Do not deploy to or use a physical device without explicit authorization.

@@ -5,98 +5,99 @@ sessionId: session-261223-154006-fk81
 # Requirements
 
 ### Overview & Goals
-Resolve the Flutter analyzer, Android plugin, and localization diagnostics found in the warning audit, without suppressing diagnostics or changing app behavior. Keep the cleanup reviewable and compatible with the GymMane shared base; do not edit the separate GymMane checkout.
+Prioritize an upstream-aware localization audit and fix user-facing untranslated strings and ICU plural warnings with the smallest possible divergence from GymMane. Defer analyzer info-level diagnostics and Android plugin notices until the next upstream sync review; do not edit the separate GymMane checkout.
 
 ### Execution Gate
-- Do not begin any delivery-plan stage until the current Jesselicious worktree is committed as-is. The latest status showed 68 changed entries (2 staged additions and 66 unstaged modifications), primarily period/Health UI, platform integration, tests, and translations.
-- That checkpoint is a prerequisite supplied by the user, not implementation work in this plan. Keep the existing feature batch separate from warning cleanup; preserve the branch and user changes without resetting or discarding anything.
+- The checkpoint prerequisite is satisfied: current work was committed as `6907772` on `feat/journal-device-cleanup-gymmane-sync`; Jesselicious was clean at the start of this task.
+- Keep GymMane untouched, including its 11 pre-existing untracked `.archify/architecture-gymmane` artifacts. Preserve any subsequent user changes and do not reset or discard work.
 
 ### Scope
-- Address the audited 188 Dart analyzer infos: 182 deprecated-member diagnostics, 4 missing-curly-braces diagnostics, 1 single-quote preference, and 1 super-parameters suggestion. The Flutter 3.50.2 / Dart 3.14.2 design-widget dry run proposed 168 fixes across 167 files; inspect the broad migration before applying it and manually review anything it does not cover.
-- Resolve Kotlin Gradle Plugin compatibility notices for `app_settings`, `file_picker`, `share_plus`, and `home_widget` through compatible official releases. For `home_widget`, wait for the upstream fix as selected; do not fork or replace the integration. If no official release is available, document that warning as an external blocker rather than hiding it or claiming a clean build.
-- Remove all current untranslated-message and ICU plural warnings from the supported ARB catalogs. Preserve placeholders, plural meanings, and locale-specific grammar; keep no untranslated strings silently exempted as pending or beta.
-- Preserve app behavior, supported Flutter/Dart constraints, widget integrations, settings/import/share behavior, and the current localization fallback contract where it is still intentionally needed for runtime locale selection.
-- Compare touched shared paths with the GymMane source before changing them. Prefer mechanical, behavior-neutral API fixes; record any generally useful shared-core fix as an upstream contribution candidate without editing GymMane.
+- Audit missing ARB translations against GymMane’s corresponding 22 locale catalogs before editing translations. Classify keys as shared, Jesselicious-only, intentionally beta/non-user-facing, or needing product clarification; identify whether GymMane already has suitable translated copy.
+- For shared keys with matching meaning, reuse or align with GymMane’s translations where appropriate. Translate Jesselicious-only user-facing keys in isolated localization changes; preserve placeholders, plural meaning, and locale grammar. Do not let pending/beta lists silently exempt user-facing strings.
+- Resolve Russian and Ukrainian ICU plural-overlap warnings with locale-correct forms and representative boundary tests.
+- Keep app behavior, supported Flutter/Dart constraints, locale fallback behavior, and existing feature data unchanged. Review generated output rather than editing generated localization accessors manually.
+- Defer the 188 analyzer info-level diagnostics and the Kotlin Gradle Plugin notices. Recheck them at the next GymMane sync; for `home_widget`, continue waiting for an official upstream fix rather than forking or replacing it.
+- Keep GymMane read-only. Record shared translation differences that may be useful upstream, without modifying its catalogs.
 
 ### Out of Scope
-- Disabling analyzer rules, adding broad `ignore` comments, or filtering build/localization output to make the logs appear clean.
-- Replacing the widget subsystem, maintaining a private `home_widget` fork, changing app features/data formats, or making unrelated dependency upgrades.
-- Rewriting the design system beyond the officially surfaced deprecated API migration, or changing localized product meaning to satisfy a generator.
-- Editing GymMane, pushing changes, or claiming the `home_widget` warning is fixed before an official compatible release exists.
+- Fixing analyzer info-level diagnostics or changing analyzer rules as part of this localization-first task; do not suppress them either.
+- Updating warning-producing plugins before the next upstream sync review, maintaining a private `home_widget` fork, or replacing the widget subsystem.
+- Changing app features/data formats, broad design-system APIs, or localized product meaning merely to satisfy the generator.
+- Editing GymMane, pushing changes, or claiming deferred analyzer/plugin notices are fixed.
 
 # Technical Design
 
 ### Current Implementation
-- The latest recorded analysis used Flutter 3.50.2 / Dart 3.14.2 and found 188 infos across 170 files: mostly Flutter design-widget deprecations. The design migration dry run proposed 168 edits across 167 files; this is broad enough to require staged review rather than blind application.
-- `analysis_options.yaml` uses `flutter_lints/flutter.yaml`; do not change lint policy to hide diagnostics. `pubspec.yaml` and `pubspec.lock` define the Flutter package versions; Android plugin warnings come from `app_settings`, `file_picker`, `home_widget`, and `share_plus`.
-- `lib/services/home_widget_bridge.dart`, Android widget providers, and iOS widget extensions use `home_widget` for shared storage/update/rendering behavior. The user selected waiting for an official upstream Kotlin configuration fix, not a local fork or replacement.
-- `l10n.yaml` generates from `lib/l10n/app_en.arb` and the other `app_*.arb` catalogs. `flutter gen-l10n` reported 223 untranslated messages for most locales, 151 for Spanish, 193 for Vietnamese, and ICU plural-overlap warnings in Russian and Ukrainian. `test/i18n_test.dart` currently accounts for pending/beta key lists.
+- The prior analyzer audit found 188 info-level diagnostics across 170 files, mostly Flutter design-widget deprecations; they are intentionally deferred because GymMane may resolve them upstream. No analyzer changes are in this task.
+- Android builds reported Kotlin configuration notices for `app_settings`, `file_picker`, `home_widget`, and `share_plus`. The user selected waiting for official `home_widget` support; plugin notices are also deferred until the next sync review.
+- `l10n.yaml` generates from `lib/l10n/app_en.arb` and 21 other locale catalogs. Both Jesselicious and GymMane currently have matching sets of 22 locale files, but no key-by-key upstream translation comparison has yet been completed.
+- The prior generator audit reported 223 untranslated messages for most non-English locales, 151 for Spanish, 193 for Vietnamese, plus ICU plural-overlap warnings in Russian and Ukrainian. `test/i18n_test.dart` subtracts keys in `test/pending_translation_keys.txt` and `test/nutrition_beta_keys.txt`, so a passing test currently does not establish full translated coverage.
 
 ### Key Decisions
-- Use the official Flutter design-widget migration as a reviewed API migration; retain existing app behavior and test coverage. Do not use global ignores or analyzer rule changes.
-- Upgrade plugins only to official stable releases compatible with this app. Preserve `HomeWidgetBridge` and native widget contracts; wait for `home_widget` upstream support and treat its warning as unresolved if no release is available.
-- Translate every current user-facing ARB message and remove ICU overlaps while preserving placeholders and locale-specific plural semantics. A successful generator run must not rely on the current pending/beta exemptions.
-- Keep shared-code changes mechanical and product-neutral. Compare changed shared paths with GymMane and record possible upstream contributions; do not edit the GymMane checkout.
+- Do not spend effort on info-level analyzer diagnostics or plugin notices before the next GymMane sync review; record their known status and re-evaluate against upstream then.
+- Compare the catalogs first. Reuse upstream translations for semantically matching shared keys, isolate Jesselicious-only translation work, and do not treat “beta” as sufficient evidence that a visible string can remain untranslated.
+- Remove silent pending/beta exemptions for user-facing keys. Keep an exemption only when source usage proves a key is not user-facing and the reason is explicitly documented; otherwise translate it or resolve the unused key safely.
+- Preserve placeholders and locale-specific plural semantics; never alter product meaning simply to silence localization output. Keep GymMane read-only and record upstream contribution candidates.
 
 ### Proposed Changes
-Review the analyzer migration, apply and manually complete behavior-neutral Dart fixes, then update compatible official plugin releases and repair localization catalogs. Add verification that prevents pending-key lists or generator warnings from being mistaken for completion. If the official `home_widget` fix is not yet released, record the exact external blocker and do not claim the Android build is warning-clean.
+Start with a key-level comparison of all Jesselicious and GymMane locale catalogs, including keys currently exempted as pending or beta. Use that comparison plus source usage to classify the gaps before changing copy. Then align shared translations with GymMane, translate fork-specific user-facing messages, correct the Russian/Ukrainian plural overlaps, and strengthen localization tests so exemptions cannot hide user-visible gaps. Leave analyzer infos and plugin notices unchanged and document them for the next upstream sync review.
 
 ### File Structure
-- Analyzer fixes: existing `lib/**/*.dart`, `test/**/*.dart`, and `analysis_options.yaml` only if a real rule defect is found; do not weaken lint settings.
-- Dependency fixes: `pubspec.yaml`, `pubspec.lock`, and only the call sites affected by official plugin API changes, including `lib/services/home_widget_bridge.dart` if required.
-- Localization: `lib/l10n/app_*.arb`, generated localization output under `lib/l10n/`, `test/i18n_test.dart`, pending/beta key lists under `test/`, and `TRANSLATING.md` if the catalog workflow needs clarification.
-- Android validation: existing Gradle/plugin configuration and widget integration only if an official dependency upgrade requires a compatibility adjustment; no private plugin copy or replacement bridge.
+- Localization catalogs: `lib/l10n/app_*.arb`; compare against the corresponding GymMane locale catalogs without editing that repository.
+- Localization tests and exemptions: `test/i18n_test.dart`, `test/pending_translation_keys.txt`, and `test/nutrition_beta_keys.txt`; `TRANSLATING.md` only if the workflow needs clarification.
+- Generated localization output under `lib/l10n/` should be produced through `flutter gen-l10n`, not hand-edited.
+- Do not change Dart analyzer settings, plugin dependencies, native widget integrations, or unrelated application code in this plan.
 
 ### Risks
-- The design-widget migration spans many files; automated edits can change styling or behavior if an API has different defaults. Review by component family and run widget tests.
-- Plugin upgrades may contain breaking Dart APIs, especially file selection and sharing. Keep the changes limited to affected call sites and retain existing import/share/settings behavior.
-- The `home_widget` notice depends on a third-party release; no local fork or suppression is permitted by the selected approach, so a fully clean build may remain externally blocked.
-- Completing thousands of locale/message combinations risks placeholder, plural, or meaning errors. Validate placeholder parity and ICU branches mechanically and review translated copy in context.
-- Changes to common files can increase upstream merge conflicts. Keep fixes mechanical, document overlap, and avoid Jesselicious-only abstractions in GymMane-owned paths.
+- Many missing locale/message combinations increase the risk of placeholder, plural, or meaning errors; validate placeholders mechanically and review translations in context. Machine-generated or assistant-authored text still needs fluent-speaker review.
+- GymMane may have different feature coverage or copy despite having the same locale file set; compare both key identity and message meaning rather than copying strings by key alone.
+- Editing shared localization keys can create merge conflicts. Keep Jesselicious-only strings distinct where possible, prefer exact upstream translations for shared meanings, and make changes in reviewable locale batches.
+- The deferred analyzer and plugin notices remain unresolved by design; do not represent the repository as fully warning-clean.
 
 # Testing
 
 ### Validation Approach
-- Run focused tests after each domain change, then `flutter test --no-pub`, `flutter analyze --no-pub`, `flutter gen-l10n`, and `flutter build apk --debug --no-pub`.
-- Require zero analyzer diagnostics, zero untranslated-message/ICU generator warnings, and no Kotlin plugin warnings from packages whose official fixes are available. If `home_widget` has no official fixed release, report its warning as a blocker rather than suppressing it.
-- Verify locale placeholder/plural parity, behavior preservation for affected settings/import/share/widget flows, `git diff --check`, and a scoped comparison of touched shared files against GymMane. Leave GymMane untouched.
+- First produce and review a key-level crosswalk for the 22 locale catalogs in both repositories, including the pending and nutrition-beta key lists; source usage determines whether any key is genuinely non-user-facing.
+- After localization edits, run focused localization tests, `flutter gen-l10n`, and the full Flutter suite. Verify locale/key parity, placeholder parity, representative Russian/Ukrainian plural boundaries, and `git diff --check`.
+- Review analyzer and Android build output only as a baseline if needed; existing analyzer info-level and plugin notices are explicitly outside this task and must be reported, not suppressed or claimed fixed.
+- Compare touched localization keys with GymMane and leave GymMane untouched.
 
 ### Key Scenarios
-- Existing UI and behavior remain unchanged after replacing deprecated Flutter APIs, including affected widget defaults and interactions.
-- Plugin dependency updates retain file picking, settings navigation, sharing, Android/iOS widget updates, and existing widget storage/rendering behavior.
-- Every required translation exists in each supported locale; plural counts in Russian/Ukrainian select the intended branches without generator overlap warnings.
-- Full tests, static analysis, localization generation, and Android debug build complete without new errors; any unresolved third-party warning is explicitly identified.
+- Shared translations match GymMane when meaning and context match; Jesselicious-only user-facing keys receive complete translations.
+- No user-facing string is skipped merely because it appears in a pending or beta list; any retained exception has a source-based non-user-facing justification.
+- Russian/Ukrainian plural counts select intended locale-specific branches without generator overlap warnings.
+- Existing runtime locale fallback and app behavior remain unchanged; deferred analyzer/plugin notices are documented as unresolved rather than represented as cleared.
 
 ### Test Changes
-- Update `test/i18n_test.dart` so missing translations cannot pass solely because keys appear in pending/beta lists; retain an explicit exemption only for a documented non-user-facing key, if one is proven necessary.
-- Add focused localization checks for placeholder sets and representative plural boundaries, especially Russian and Ukrainian counts.
-- Run existing file-picker, share, settings, and widget tests affected by dependency upgrades; add regressions only where API behavior changes.
+- Update `test/i18n_test.dart` so missing user-facing translations cannot pass solely because keys appear in pending/beta lists; document any source-proven exception.
+- Add or extend focused checks for placeholder sets and representative plural boundaries, especially Russian and Ukrainian counts.
+- Keep the localization test independent of GymMane’s working-tree artifacts; any comparison report should be an explicit, reviewable audit result rather than a runtime test dependency on the sibling checkout.
 
 # Delivery Steps
 
-###   Step 1: Remove Dart analyzer diagnostics without suppressions
-The Dart application has no remaining analyzer infos after reviewed, behavior-neutral Flutter API and style fixes.
-- Compare affected shared source files with the GymMane counterpart before editing; keep common changes mechanical and record any useful upstream candidate without modifying GymMane.
-- Review the `dart fix --dry-run --code=migrate_design_widgets` output in component-sized batches; apply only API substitutions that preserve layout and behavior, and manually address diagnostics not covered by the fixer.
-- Resolve the four curly-brace findings, single-quote preference, and super-parameters suggestion; leave `analysis_options.yaml` intact unless a specific configuration defect is demonstrated.
-- Run focused affected widget tests and `flutter analyze --no-pub`; verify the diagnostic count is zero rather than relying on `--no-fatal-infos`.
+### ✓ Step 1: Audit localization gaps against GymMane
+A reviewed crosswalk identifies which untranslated messages are shared upstream, Jesselicious-only, or genuinely non-user-facing before any broad translation work begins.
+- Compare English template keys, each of the 21 non-English Jesselicious catalogs, and the corresponding GymMane catalogs; record missing keys and translation status by locale.
+- Include every key currently listed in `test/pending_translation_keys.txt` and `test/nutrition_beta_keys.txt`; inspect source usage and feature visibility before considering an exemption.
+- Reuse upstream wording only when the feature, meaning, placeholders, and context match; identify Jesselicious-specific messages for isolated translation work.
+- Leave both repositories unchanged during this audit and summarize the resulting key categories before proceeding to catalog edits.
 
-###   Step 2: Upgrade warning-producing plugins using official releases
-Available official plugin updates remove their Kotlin compatibility notices without changing app-facing widget, settings, file-selection, or sharing behavior.
-- Check stable releases for `app_settings`, `file_picker`, and `share_plus`; update `pubspec.yaml`/`pubspec.lock` and adapt only call sites affected by breaking API changes.
-- Keep `lib/services/home_widget_bridge.dart`, Android widget providers, and iOS widget integrations on the official `home_widget` package; wait for an upstream Kotlin configuration fix and do not create a fork or replacement.
-- Build Android and run settings, file import/export, sharing, and widget tests. If no fixed official `home_widget` release is available, record the precise remaining warning and upstream dependency as a blocker; do not suppress it or claim full warning clearance.
+### * Step 2: Resolve the classified localization gaps
+User-facing localization gaps are fixed with the least GymMane divergence, and no pending/beta list hides a required translation.
+- For semantically matching shared keys, align with the appropriate GymMane translation; keep changes to shared catalogs focused and reviewable.
+- Translate Jesselicious-only user-facing messages in locale batches, preserving placeholders and product meaning; resolve any unclear copy rather than guessing.
+- Correct Russian and Ukrainian ICU selectors while retaining locale-specific plural behavior.
+- Remove or narrow pending/beta exemptions only after checking source usage; a visible beta feature still needs translation. Generate localization output with `flutter gen-l10n`.
 
-###   Step 3: Clear ARB untranslated-message and ICU warnings
-All supported locale catalogs generate without untranslated-message or plural-overlap warnings, with placeholders and locale-specific meaning preserved.
-- Complete every missing user-facing translation in `lib/l10n/app_*.arb`, including keys currently listed as pending or beta; retain a pending exemption only if it is proven not user-facing and documented.
-- Correct Russian and Ukrainian ICU plural selectors to eliminate overlapping branches while preserving the correct locale-specific outputs for representative counts.
-- Update `test/i18n_test.dart` and pending/beta key lists so missing strings cannot pass silently; generate localization accessors through `flutter gen-l10n` rather than manual edits.
-- Run localization tests and check placeholder parity, plural branches, translated labels, and generator output across all supported catalogs.
+###   Step 3: Tighten localization safeguards and verify
+Localization tests and generation reliably detect missing user-facing messages, placeholder drift, and plural regressions.
+- Update `test/i18n_test.dart` and pending/beta lists to reflect the audited key categories; only source-proven non-user-facing exceptions may remain documented.
+- Run focused i18n tests and `flutter gen-l10n`; require no untranslated-message or ICU-overlap warnings for supported catalogs.
+- Run `flutter test --no-pub` and `git diff --check`; review all changed keys against GymMane and confirm no upstream files or generated architecture artifacts were modified.
+- Record remaining analyzer infos and plugin notices as deferred follow-ups for the next sync review, not as failures of this localization task.
 
-###   Step 4: Verify the full cleanup and GymMane compatibility boundary
-The cleanup is validated end-to-end, and shared-source edits are recorded as narrow, upstream-compatible deltas.
-- Run the full Flutter suite, strict analyzer output review, localization generation, Android debug build, formatting check, and `git diff --check`.
-- Confirm app settings, file-picker imports, sharing, and native widget behavior remain covered; inspect Android plugin warnings and distinguish fixed package releases from the externally blocked `home_widget` notice.
-- Compare touched shared paths with GymMane and document any behavior-neutral changes suitable for upstream; do not edit the GymMane checkout or expand the work into unrelated synchronization.
-- Report remaining external blockers and any unavailable platform validation explicitly; mark complete only when all locally resolvable diagnostics are clear.
+###   Step 4: Record the upstream-compatible result
+The localization delta is documented as small, reviewable, and suitable for future GymMane syncs or upstream contribution proposals.
+- Record the compared GymMane revision, shared keys aligned, Jesselicious-only additions, retained exceptions with evidence, and any strings needing fluent-speaker review.
+- Keep any future analyzer migration and plugin updates as separate sync-gated work; do not mix them into localization commits.
+- Confirm GymMane remains untouched and report the existing analyzer/plugin warning baseline accurately; do not claim full warning clearance.

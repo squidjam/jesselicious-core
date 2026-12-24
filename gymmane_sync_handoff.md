@@ -220,5 +220,23 @@ push or deploy until reviewed and explicitly authorized.
 - Health Connect, BLE/headphone/watch behavior, Wear lifecycle, timed holds,
   nested safe-area sizing, and voice-language load/reset paths need their
   respective device or focused validation before release.
-- Existing translations and generated localization warnings need review;
-  assistant-authored text requires native-speaker review.
+- **Localization follow-up (2026-12-24):** The audit against GymMane
+  `782a9960eac14ac7009f43ea1987556c5fada6d7` started with 4,584 missing
+  locale/key entries across 21 non-English catalogs, including 209 distinct
+  keys used in UI code. Matching shared copy was aligned where appropriate;
+  68 shared entries each were reused in German, Portuguese, and Ukrainian.
+  Remaining Jesselicious-specific user-facing messages were translated across
+  the supported catalogs. `flutter gen-l10n` now reports no untranslated
+  messages and no Russian/Ukrainian ICU-overlap warnings.
+- The pending and nutrition-beta exemption lists were removed; no untranslated
+  user-facing keys remain exempted. The i18n test checks complete catalog
+  coverage instead of subtracting those lists.
+- Localization validation passed: 30 focused i18n tests and the full Flutter
+  suite (1,480 passed, 3 skipped); `git diff --check` passed. Assistant-authored
+  translations still require fluent-speaker review; no reviewer signoff is
+  claimed.
+- Analyzer and plugin notices remain deferred for the next GymMane sync review.
+  The latest recorded analysis had 185 info-level findings and no warning- or
+  error-level findings; Android Kotlin notices remain for `app_settings`,
+  `file_picker`, `home_widget`, and `share_plus`. No analyzer suppressions,
+  broad Flutter API migration, or local `home_widget` fork was introduced.

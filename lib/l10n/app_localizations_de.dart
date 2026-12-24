@@ -1463,7 +1463,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle ein aus GymMane exportiertes .zip- (oder älteres .json-) Backup. Es ersetzt deine aktuellen Daten, einschließlich Medien.';
 
   @override
-  String get importGymMane => 'Import from GymMane';
+  String get importGymMane => 'Aus GymMane importieren';
 
   @override
   String get import => 'Importieren';
@@ -2021,14 +2021,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get useDefaultArt => 'Zur Standardgrafik zurückkehren';
 
   @override
-  String get exerciseArtwork => 'Exercise artwork';
+  String get exerciseArtwork => 'Übungsillustrationen';
 
   @override
   String get exerciseArtworkHint =>
-      'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.';
+      'Alle Illustrationen sind lokal in der App gespeichert. Fehlende oder ungeprüfte Zuordnungen verwenden das Originalbild. Reduzierte Bewegung richtet sich nach der Leistungseinstellung.';
 
   @override
-  String get imageMissing => 'Image missing';
+  String get imageMissing => 'Bild fehlt';
 
   @override
   String daysShort(int n) {
@@ -4861,206 +4861,211 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nutritionBetaHint => 'Mahlzeiten, Wasser und Supplements';
 
   @override
-  String get foodOnlineLookupTitle => 'Online food lookup';
+  String get foodOnlineLookupTitle => 'Online-Lebensmittelsuche';
 
   @override
   String get foodOnlineLookupHint =>
-      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.';
+      'Wenn aktiviert, sendet Jesselicious Barcodes und die App-Sprache an Open Food Facts. Kameraverarbeitung und Scanverlauf bleiben auf diesem Gerät.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Optional online food lookup';
+  String get onboardingFoodPrivacyTitle => 'Optionale Online-Lebensmittelsuche';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'The barcode scanner works with local history and manual entry. Online product lookup is optional.';
+      'Der Barcode-Scanner funktioniert mit lokalem Verlauf und manueller Eingabe. Die Online-Produktsuche ist optional.';
 
   @override
-  String get foodProductImagesTitle => 'Product images';
+  String get foodProductImagesTitle => 'Produktbilder';
 
   @override
   String get foodProductImagesHint =>
-      'Download the product image from Open Food Facts and keep it in app-private cache.';
+      'Lade das Produktbild von Open Food Facts herunter und speichere es im privaten App-Cache.';
 
   @override
-  String get foodLookupPrivacyTitle => 'Food lookup privacy';
+  String get foodLookupPrivacyTitle => 'Datenschutz bei der Lebensmittelsuche';
 
   @override
-  String get foodLookupPrivacyHint => 'Review what barcode and product-image lookups disclose.';
+  String get foodLookupPrivacyHint =>
+      'Sieh nach, welche Daten bei Barcode- und Produktbildsuchen offengelegt werden.';
 
   @override
-  String get foodPrivacySheetTitle => 'Food lookup and privacy';
+  String get foodPrivacySheetTitle => 'Lebensmittelsuche und Datenschutz';
 
   @override
   String get foodPrivacySheetSubtitle =>
-      'Choose each online feature separately. Jesselicious stays usable offline.';
+      'Wähle jede Online-Funktion separat. Jesselicious bleibt auch offline nutzbar.';
 
   @override
-  String get foodPrivacyBarcodeTitle => 'Barcode lookup';
+  String get foodPrivacyBarcodeTitle => 'Barcodesuche';
 
   @override
   String get foodPrivacyBarcodeBody =>
-      'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.';
+      'Wenn aktiviert, werden der Barcode und die Sprache deiner App an Open Food Facts gesendet, um öffentliche Nährwertangaben zum Produkt zu finden. Kamerabilder, Gesundheitsdaten, Profildetails und dein übriger Verlauf werden nicht gesendet.';
 
   @override
   String get foodPrivacyBarcodeFooter =>
-      'Without this option, you can still use the camera and manual entry with locally stored history.';
+      'Auch ohne diese Option kannst du die Kamera und manuelle Eingabe mit lokal gespeicherten Scans nutzen.';
 
   @override
-  String get foodPrivacyImageTitle => 'Product images';
+  String get foodPrivacyImageTitle => 'Produktbilder';
 
   @override
   String get foodPrivacyImageBody =>
-      'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.';
+      'Wenn du diese Option separat aktivierst, ruft Jesselicious die von Open Food Facts bereitgestellte Bildadresse des Produkts auf und lädt ein kleines Frontbild herunter. Der Bildserver kann deine IP-Adresse und die Anfrage nach einem Produktbild sehen.';
 
   @override
   String get foodPrivacyImageFooter =>
-      'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.';
+      'Bilder bleiben nur im privaten Cache dieser App. Sie werden nicht in Fotos gespeichert und es wird keine Speicherberechtigung angefordert.';
 
   @override
-  String get foodPrivacyRetentionTitle => 'Retention and removal';
+  String get foodPrivacyRetentionTitle => 'Speichern und Löschen';
 
   @override
   String get foodPrivacyRetentionBody =>
-      'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.';
+      'Der Suchverlauf wird lokal gespeichert. Beim Löschen des Scannerverlaufs werden auch zwischengespeicherte Produktbilder entfernt. Wenn du Produktbilder deaktivierst, werden keine weiteren heruntergeladen und der private Bild-Cache der App wird geleert.';
 
   @override
   String get foodPrivacyRetentionFooter =>
-      'The operating system may clear private cache files automatically to recover space.';
+      'Das Betriebssystem kann private Cache-Dateien automatisch löschen, um Speicherplatz freizugeben.';
 
   @override
   String get foodPrivacyRevenueNote =>
-      'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.';
+      'Es gibt keine Einnahmen oder Affiliate-Links. Die Online-Suche kann aktiviert bleiben, während Produktbilder deaktiviert sind.';
 
   @override
-  String get scannerLookupTitle => 'Look this product up online?';
+  String get scannerLookupTitle => 'Dieses Produkt online suchen?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.';
+      'Jesselicious sendet den Barcode und die App-Sprache an Open Food Facts. Kamerabilder, Aktivitäten und Profildaten bleiben auf diesem Gerät.';
 
   @override
-  String get scannerLookupAllow => 'Allow lookup';
+  String get scannerLookupAllow => 'Suche erlauben';
 
   @override
-  String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
+  String get scannerLookupFailed =>
+      'Produkt konnte nicht gefunden werden. Versuche es erneut oder gib es manuell ein.';
 
   @override
   String get scannerLookupTimeout =>
-      'The product service took too long to respond. Check your connection and try again.';
+      'Der Produktdienst hat zu lange gebraucht. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
   String get scannerLookupNetwork =>
-      'No connection is available for product lookup. You can still use a locally cached product or enter one manually.';
+      'Für die Produktsuche ist keine Verbindung verfügbar. Du kannst weiterhin ein lokal gespeichertes Produkt nutzen oder es manuell eingeben.';
 
   @override
-  String get scannerCameraPermissionTitle => 'Camera permission is off';
+  String get scannerCameraPermissionTitle => 'Kamerazugriff ist deaktiviert';
 
   @override
   String get scannerCameraPermissionBody =>
-      'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.';
+      'Erlaube den Kamerazugriff in den App-Einstellungen, um einen Barcode zu scannen. Manuelle Eingabe und lokaler Verlauf bleiben verfügbar.';
 
   @override
-  String get scannerCameraOpenSettings => 'Open app settings';
+  String get scannerCameraOpenSettings => 'Einstellungen öffnen';
 
   @override
-  String get scannerCameraUnavailableTitle => 'Camera unavailable';
+  String get scannerCameraUnavailableTitle => 'Kamera nicht verfügbar';
 
   @override
   String get scannerCameraUnavailable =>
-      'The camera could not start. Close other camera apps and try again, or enter the product manually.';
+      'Die Kamera konnte nicht gestartet werden. Schließe andere Kamera-Apps und versuche es erneut oder gib das Produkt manuell ein.';
 
   @override
-  String get scannerHistoryTooltip => 'Scan history';
+  String get scannerHistoryTooltip => 'Scanverlauf';
 
   @override
-  String get scannerFlashTooltip => 'Toggle flash';
+  String get scannerFlashTooltip => 'Blitz ein- oder ausschalten';
 
   @override
-  String get scannerAimBarcode => 'Aim the barcode inside the frame';
+  String get scannerAimBarcode => 'Richte den Barcode im Rahmen aus';
 
   @override
-  String get scannerEnterManually => 'Enter a product manually';
+  String get scannerEnterManually => 'Produkt manuell eingeben';
 
   @override
-  String get scannerCameraLocal => 'Camera processing stays on this device. Online lookup is optional.';
+  String get scannerCameraLocal =>
+      'Die Kameraverarbeitung bleibt auf diesem Gerät. Die Online-Suche ist optional.';
 
   @override
-  String get scannerEnergy => 'Energy';
+  String get scannerEnergy => 'Energie';
 
   @override
-  String get scannerProtein => 'Protein';
+  String get scannerProtein => 'Eiweiß';
 
   @override
-  String get scannerCarbohydrates => 'Carbohydrates';
+  String get scannerCarbohydrates => 'Kohlenhydrate';
 
   @override
-  String get scannerFat => 'Fat';
+  String get scannerFat => 'Fett';
 
   @override
-  String get scannerFiber => 'Fiber';
+  String get scannerFiber => 'Ballaststoffe';
 
   @override
-  String get scannerSugar => 'Sugar';
+  String get scannerSugar => 'Zucker';
 
   @override
-  String get scannerSodium => 'Sodium';
+  String get scannerSodium => 'Natrium';
 
   @override
-  String get scannerImageCached => 'Product image cached on this device.';
+  String get scannerImageCached => 'Produktbild auf diesem Gerät zwischengespeichert.';
 
   @override
   String scannerServing(String serving) {
-    return 'Serving: $serving';
+    return 'Portion: $serving';
   }
 
   @override
-  String get scannerNoValues => 'No nutrition values were listed. You can enter them in the food editor.';
+  String get scannerNoValues =>
+      'Keine Nährwertangaben gefunden. Du kannst sie im Lebensmitteleditor eingeben.';
 
   @override
   String get scannerSource =>
-      'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.';
+      'Quelle: Open Food Facts (ODbL). Angaben pro 100 g/ml; mit der Verpackung abgleichen.';
 
   @override
-  String get scannerUseValues => 'Use these values';
+  String get scannerUseValues => 'Diese Werte übernehmen';
 
   @override
-  String get scannerClearTitle => 'Clear scan history?';
+  String get scannerClearTitle => 'Scanverlauf löschen?';
 
   @override
-  String get scannerClearBody => 'This removes locally saved scanner products from this device.';
+  String get scannerClearBody =>
+      'Dadurch werden lokal gespeicherte Scannerprodukte von diesem Gerät entfernt.';
 
   @override
-  String get scannerClearConfirm => 'Clear history';
+  String get scannerClearConfirm => 'Verlauf löschen';
 
   @override
-  String get scannerHistoryTitle => 'Scan history';
+  String get scannerHistoryTitle => 'Scanverlauf';
 
   @override
-  String get scannerHistorySubtitle => 'Stored locally for offline reuse';
+  String get scannerHistorySubtitle => 'Lokal für die Offline-Nutzung gespeichert';
 
   @override
-  String get scannerHistoryEmpty => 'No scanned products yet';
+  String get scannerHistoryEmpty => 'Noch keine Produkte gescannt';
 
   @override
-  String get scannerManualInvalid => 'Enter a valid EAN/UPC barcode and product name.';
+  String get scannerManualInvalid => 'Gib einen gültigen EAN-/UPC-Barcode und den Produktnamen ein.';
 
   @override
-  String get scannerManualTitle => 'Enter a product manually';
+  String get scannerManualTitle => 'Produkt manuell eingeben';
 
   @override
-  String get scannerManualSubtitle => 'No camera or online listing needed';
+  String get scannerManualSubtitle => 'Keine Kamera und kein Online-Eintrag nötig';
 
   @override
   String get scannerBarcode => 'Barcode';
 
   @override
-  String get scannerProductName => 'Product name';
+  String get scannerProductName => 'Produktname';
 
   @override
-  String get scannerServingLabel => 'Serving';
+  String get scannerServingLabel => 'Portion';
 
   @override
-  String get scannerServingExample => 'e.g. 30 g or 250 ml';
+  String get scannerServingExample => 'z. B. 30 g oder 250 ml';
 
   @override
   String get nutritionAboutTitle => 'Über Ernährung';
@@ -5076,11 +5081,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine einfache Art, Mahlzeiten, Wasser, Protein und Supplements direkt neben deinen Workouts festzuhalten. Jesselicious ist zuerst eine Gym-App: Ernährung ist da, damit du alles an einem Ort hast, nicht um eine richtige Diät-App zu ersetzen.';
 
   @override
-  String get nutritionAboutScanTitle => 'Scanning is your choice';
+  String get nutritionAboutScanTitle => 'Scannen ist deine Entscheidung';
 
   @override
   String get nutritionAboutScan =>
-      'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.';
+      'Du kannst die Kamera lokal verwenden, ohne die Bilder zu teilen. Bei der optionalen Barcodesuche werden nur Barcode und App-Sprache an Open Food Facts gesendet; das Herunterladen von Produktbildern erfordert eine separate Einwilligung. Manuelle Eingabe und lokaler Scanverlauf bleiben verfügbar, wenn beide Optionen deaktiviert sind.';
 
   @override
   String get nutritionAboutLocalTitle => 'Alles auf deinem Handy';
@@ -5953,22 +5958,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthTitle => 'Gesundheit';
 
   @override
-  String get healthDashboard => 'Health history';
+  String get healthDashboard => 'Gesundheitsverlauf';
 
   @override
-  String get healthDashboardHint => 'Your health, at a glance';
+  String get healthDashboardHint => 'Deine Gesundheit auf einen Blick';
 
   @override
-  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+  String get healthWeightSource => 'Jesselicious-Verlauf · manuelle, Waagen- und importierte Messwerte';
 
   @override
   String get healthStress => 'Stress';
 
   @override
-  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+  String get healthStressSource => 'Deine Stimmungs-Check-ins · selbst angegeben, 1–5';
 
   @override
-  String get healthWorkoutHeart => 'Whole workout average heart rate';
+  String get healthWorkoutHeart => 'Durchschnittliche Herzfrequenz während des gesamten Workouts';
 
   @override
   String get healthSetting => 'Gesundheitsdaten';
@@ -6002,7 +6007,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthHrv => 'Herzfrequenzvariabilität';
 
   @override
-  String get healthVo2Max => 'VO₂ max';
+  String get healthVo2Max => 'VO₂max';
 
   @override
   String get healthSpo2 => 'Blutsauerstoff';
@@ -6017,16 +6022,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthTemperature => 'Körpertemperatur';
 
   @override
-  String get healthSkinTemperatureDelta => 'Skin temperature change';
+  String get healthSkinTemperatureDelta => 'Änderung der Hauttemperatur';
 
   @override
   String get healthSleep => 'Schlaf';
 
   @override
-  String get healthDeepSleep => 'Deep sleep';
+  String get healthDeepSleep => 'Tiefschlaf';
 
   @override
-  String get healthRemSleep => 'REM sleep';
+  String get healthRemSleep => 'REM-Schlaf';
 
   @override
   String get healthDistance => 'Distanz';
@@ -6041,31 +6046,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthActiveKcal => 'Aktive Kalorien';
 
   @override
-  String get healthTotalKcal => 'Total calories';
+  String get healthTotalKcal => 'Gesamtkalorien';
 
   @override
-  String get heartRateWatchTitle => 'Watch heart rate';
+  String get heartRateWatchTitle => 'Herzfrequenz von der Uhr';
 
   @override
-  String get heartRateWatchWaiting => 'Waiting for a recent watch reading';
+  String get heartRateWatchWaiting => 'Warte auf einen aktuellen Messwert der Uhr';
 
   @override
-  String get heartRateBelowZone => 'Below estimated training zones';
+  String get heartRateBelowZone => 'Unter den geschätzten Trainingszonen';
 
   @override
-  String get heartRateZoneRecovery => 'Recovery';
+  String get heartRateZoneRecovery => 'Erholung';
 
   @override
-  String get heartRateZoneEasy => 'Easy';
+  String get heartRateZoneEasy => 'Locker';
 
   @override
-  String get heartRateZoneAerobic => 'Aerobic';
+  String get heartRateZoneAerobic => 'Aerob';
 
   @override
-  String get heartRateZoneThreshold => 'Threshold';
+  String get heartRateZoneThreshold => 'Schwelle';
 
   @override
-  String get heartRateZoneMaximum => 'Maximum';
+  String get heartRateZoneMaximum => 'Maximal';
 
   @override
   String heartRateZoneRange(int zone, String name, int low, int high) {
@@ -6074,16 +6079,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String heartRateAgeEstimate(int age, int max) {
-    return 'Age $age: estimated max $max bpm. These zones are a general guide.';
+    return 'Alter $age: geschätzter Maximalpuls $max bpm. Diese Zonen dienen nur als allgemeine Orientierung.';
   }
 
   @override
   String get heartRateZoneDisclaimer =>
-      'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.';
+      'Kein persönlicher Zielwert und keine medizinische Beratung. Wenn du dich unwohl fühlst, hör auf, ruh dich aus und lass dich medizinisch betreuen.';
 
   @override
   String heartRateWorkoutSummary(int avg, int max) {
-    return '$avg bpm avg · $max bpm max';
+    return 'Ø $avg bpm · max. $max bpm';
   }
 
   @override
@@ -6096,7 +6101,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthAllow => 'Tippen zum Erlauben';
 
   @override
-  String get healthHeartPermission => 'Allow heart rate access';
+  String get healthHeartPermission => 'Zugriff auf Herzfrequenz erlauben';
 
   @override
   String get healthLast7 => 'Letzte 7 Tage';
@@ -9551,7 +9556,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of Jesselicious';
+  String get scannerKicker => 'Community-App · gehört nicht zu Jesselicious';
 
   @override
   String get scannerBody => 'Scanne einen Barcode, um die Lebensmitteldaten abzurufen und zu überprüfen.';
@@ -9563,239 +9568,242 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scannerGet => 'GymMane Scanner herunterladen';
 
   @override
-  String get backupPreflightTitle => 'Review backup before replacing data';
+  String get backupPreflightTitle => 'Sicherung vor dem Ersetzen der Daten überprüfen';
 
   @override
   String get backupPreflightSubtitle =>
-      'Nothing changes until you confirm. Review the contents and any warnings below.';
+      'Bis zu deiner Bestätigung werden keine Änderungen vorgenommen. Prüfe den Inhalt und die Warnungen unten.';
 
   @override
-  String get backupPreflightInvalidTitle => 'Backup cannot be imported';
+  String get backupPreflightInvalidTitle => 'Sicherung kann nicht importiert werden';
 
   @override
   String get backupPreflightInvalidSubtitle =>
-      'The archive was inspected without changing your current data.';
+      'Das Archiv wurde geprüft, ohne deine aktuellen Daten zu ändern.';
 
   @override
-  String get backupPreflightSessions => 'Sessions';
+  String get backupPreflightSessions => 'Trainingseinheiten';
 
   @override
-  String get backupPreflightRoutines => 'Routines';
+  String get backupPreflightRoutines => 'Routinen';
 
   @override
-  String get backupPreflightNotes => 'Notes';
+  String get backupPreflightNotes => 'Notizen';
 
   @override
-  String get backupPreflightMedia => 'Referenced media';
+  String get backupPreflightMedia => 'Verknüpfte Medien';
 
   @override
-  String get backupPreflightFiles => 'Files';
+  String get backupPreflightFiles => 'Dateien';
 
   @override
-  String get backupPreflightExpanded => 'Expanded size';
+  String get backupPreflightExpanded => 'Entpackte Größe';
 
   @override
-  String get backupPreflightUnknown => 'Unknown';
+  String get backupPreflightUnknown => 'Unbekannt';
 
   @override
-  String get backupPreflightReplace => 'Replace current data';
+  String get backupPreflightReplace => 'Aktuelle Daten ersetzen';
 
   @override
-  String get aboutBasedOn => 'Based on GymMane by InlitX';
+  String get aboutBasedOn => 'Basiert auf GymMane von InlitX';
 
   @override
-  String get homeSlowDown => 'Take it a little slower today';
+  String get homeSlowDown => 'Heute lieber etwas ruhiger angehen';
 
   @override
-  String get moodWriteAboutIt => 'Write about it?';
+  String get moodWriteAboutIt => 'Möchtest du darüber schreiben?';
 
   @override
   String get moodSavedJournalPrompt =>
-      'Your mood is saved. Would you like to continue in your private journal?';
+      'Deine Stimmung wurde gespeichert. Möchtest du in deinem privaten Tagebuch weiterschreiben?';
 
   @override
-  String get openJournal => 'Open journal';
+  String get openJournal => 'Tagebuch öffnen';
 
   @override
-  String get moodCheckIn => 'Mood check-in';
+  String get moodCheckIn => 'Stimmung erfassen';
 
   @override
-  String get moodHowFeel => 'How do you feel?';
+  String get moodHowFeel => 'Wie fühlst du dich?';
 
   @override
-  String get moodRememberHint => 'Anything useful to remember?';
+  String get moodRememberHint => 'Gibt es etwas, das dir hilft, dich daran zu erinnern?';
 
   @override
-  String get moodTracking => 'Mood tracking';
+  String get moodTracking => 'Stimmungstracking';
 
   @override
-  String get periodTracking => 'Period tracking';
+  String get periodTracking => 'Zyklus-Tracking';
 
   @override
-  String get periodLogTitle => 'Period log';
+  String get periodLogTitle => 'Menstruationsprotokoll';
 
   @override
   String get periodEstimateDisclaimer =>
-      'Calendar estimates only. They are not contraception or medical advice.';
+      'Das sind nur Kalenderschätzungen. Sie eignen sich nicht zur Verhütung und sind keine medizinische Beratung.';
 
   @override
-  String get periodMarkOngoing => 'Mark ongoing';
+  String get periodMarkOngoing => 'Als laufend markieren';
 
   @override
-  String get periodAverageCycle => 'Average cycle';
+  String get periodAverageCycle => 'Durchschnittliche Zykluslänge';
 
   @override
-  String get periodSymptoms => 'Symptoms';
+  String get periodSymptoms => 'Symptome';
 
   @override
-  String get periodOptionalDetails => 'Optional details';
+  String get periodOptionalDetails => 'Optionale Details';
 
   @override
   String get periodOngoing => 'Laufend';
 
   @override
-  String get periodAddEntry => 'Add a new entry';
+  String get periodAddEntry => 'Neuen Eintrag hinzufügen';
 
   @override
-  String get draftRoutine => 'Draft routine';
+  String get draftRoutine => 'Routine entwerfen';
 
   @override
-  String get routineNameRequired => 'Enter a routine name.';
+  String get routineNameRequired => 'Gib einen Routinennamen ein.';
 
   @override
-  String get routineUnavailableExercises => 'Remove or replace unavailable exercises.';
+  String get routineUnavailableExercises => 'Entferne oder ersetze nicht verfügbare Übungen.';
 
   @override
-  String get weeklyDebriefEmpty => 'Log a workout first, then review what changed.';
+  String get weeklyDebriefEmpty =>
+      'Protokolliere zuerst ein Training und schau dir dann an, was sich verändert hat.';
 
   @override
-  String get weeklyDebriefSignals => 'Signals from your recorded week';
+  String get weeklyDebriefSignals => 'Anzeichen aus deiner protokollierten Woche';
 
   @override
   String get weeklyDebriefNoSignals =>
-      'No unusual signals this week. Keep using your recorded plan as a stable baseline.';
+      'Diese Woche gibt es keine ungewöhnlichen Anzeichen. Nutze deinen protokollierten Plan weiterhin als stabile Grundlage.';
 
   @override
-  String get weeklyDebriefDraft => 'Review a routine draft';
+  String get weeklyDebriefDraft => 'Routineentwurf prüfen';
 
   @override
   String get weeklyDebriefDraftDisclaimer =>
-      'The draft is a suggestion only. Nothing changes until you review and save it.';
+      'Der Entwurf ist nur ein Vorschlag. Es wird nichts geändert, bevor du ihn prüfst und speicherst.';
 
   @override
-  String get foodPackageWarning => 'Check them against the packaging before saving.';
+  String get foodPackageWarning => 'Vergleiche die Angaben vor dem Speichern mit der Verpackung.';
 
   @override
-  String get coachingEvidenceTitle => 'Why this signal?';
+  String get coachingEvidenceTitle => 'Warum dieses Signal?';
 
   @override
-  String get coachingEvidenceSubtitle => 'Reviewed sources and important limitations';
+  String get coachingEvidenceSubtitle => 'Geprüfte Quellen und wichtige Einschränkungen';
 
   @override
-  String get coachingEvidenceUnavailable => 'No current reviewed reference is available for this signal.';
+  String get coachingEvidenceUnavailable =>
+      'Für dieses Signal ist derzeit keine geprüfte Referenz verfügbar.';
 
   @override
   String coachingEvidenceStrength(String strength) {
-    return 'Evidence strength: $strength';
+    return 'Evidenzstärke: $strength';
   }
 
   @override
-  String get coachingEvidenceConsensus => 'Consensus';
+  String get coachingEvidenceConsensus => 'Konsens';
 
   @override
-  String get coachingEvidenceModerate => 'Moderate';
+  String get coachingEvidenceModerate => 'Mittel';
 
   @override
-  String get coachingEvidenceLimited => 'Limited';
+  String get coachingEvidenceLimited => 'Begrenzt';
 
   @override
-  String get coachingEvidenceLimitations => 'LIMITATIONS';
+  String get coachingEvidenceLimitations => 'EINSCHRÄNKUNGEN';
 
   @override
   String coachingEvidenceReviewed(String date) {
-    return 'Reviewed $date';
+    return 'Geprüft am $date';
   }
 
   @override
-  String get coachingEvidenceOpen => 'Open original source';
+  String get coachingEvidenceOpen => 'Originalquelle öffnen';
 
   @override
-  String get groceryListTitle => 'Grocery list';
+  String get groceryListTitle => 'Einkaufsliste';
 
   @override
   String groceryListSubtitle(int plans, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       plans,
       locale: localeName,
-      other: '$plans scheduled plans',
-      one: '1 scheduled plan',
+      other: '$plans geplante Pläne',
+      one: '1 geplanter Plan',
     );
     String _temp1 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
-      other: '$left items left',
-      one: '1 item left',
+      other: '$left Artikel übrig',
+      one: '1 Artikel übrig',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get groceryListEmpty => 'Assign a meal plan to at least one day to build a grocery list.';
+  String get groceryListEmpty =>
+      'Weise einem Speiseplan mindestens einen Tag zu, um eine Einkaufsliste zu erstellen.';
 
   @override
   String groceryRawCooked(String raw, String cooked) {
-    return '$raw raw · $cooked cooked';
+    return '$raw roh · $cooked gegart';
   }
 
   @override
   String groceryPortions(num portions) {
-    return '$portions portions';
+    return '$portions Portionen';
   }
 
   @override
-  String get groceryClearChecked => 'Reset checked items';
+  String get groceryClearChecked => 'Abgehakte zurücksetzen';
 
   @override
-  String get groceryOther => 'Other';
+  String get groceryOther => 'Sonstiges';
 
   @override
   String readinessExerciseGap(int count, int days) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count exercises include one not logged for $days days',
-      one: '$count exercise has not been logged for $days days',
+      other: 'Bei $count Übungen gibt es eine, die seit $days Tagen nicht protokolliert wurde',
+      one: 'Seit $days Tagen nicht protokolliert: $count Übung',
     );
     return '$_temp0';
   }
 
   @override
   String readinessLowSleep(String value) {
-    return 'Recent sleep check-ins average $value.';
+    return 'Deine letzten Schlaf-Check-ins liegen im Durchschnitt bei $value.';
   }
 
   @override
   String readinessHealthSleep(String duration) {
-    return 'Health Connect shows $duration of recent sleep, which may affect today\'s training.';
+    return 'Health Connect zeigt $duration aktuellen Schlaf, der das heutige Training beeinflussen könnte.';
   }
 
   @override
   String readinessLowEnergy(String value) {
-    return 'Recent energy check-ins average $value.';
+    return 'Deine letzten Energie-Check-ins liegen im Durchschnitt bei $value.';
   }
 
   @override
-  String get readinessBeforeStartTitle => 'Review before starting';
+  String get readinessBeforeStartTitle => 'Vor dem Start überprüfen';
 
   @override
   String get readinessBeforeStartHint =>
-      'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.';
+      'Ein vorsichtiger Start behält die Routine bei, halbiert aber die Arbeitssätze (aufgerundet) und reduziert das Zusatzgewicht um 10 %. Erst wenn du zustimmst, wird etwas geändert; die Routine selbst bleibt unverändert.';
 
   @override
-  String get readinessStartPlanned => 'Start as planned';
+  String get readinessStartPlanned => 'Wie geplant starten';
 
   @override
-  String get readinessStartConservative => 'Start conservatively';
+  String get readinessStartConservative => 'Vorsichtig starten';
 
   @override
   String get periodCalendarIntro =>

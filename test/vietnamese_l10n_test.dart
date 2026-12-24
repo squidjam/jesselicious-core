@@ -40,9 +40,7 @@ void main() {
     final viMap = jsonDecode(File('lib/l10n/app_vi.arb').readAsStringSync()) as Map<String, dynamic>;
     final enKeys = en.keys.where((k) => !k.startsWith('@')).toSet();
     final viKeys = viMap.keys.where((k) => !k.startsWith('@')).toSet();
-    Set<String> listed(String path) => File(path).readAsLinesSync().where((k) => k.isNotEmpty).toSet();
-    final waiting = listed('test/nutrition_beta_keys.txt').union(listed('test/pending_translation_keys.txt'));
-    expect(enKeys.difference(viKeys).difference(waiting), isEmpty);
+    expect(enKeys.difference(viKeys), isEmpty);
   });
 
   test('every factory exercise has Vietnamese steps and keeps English name', () {

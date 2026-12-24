@@ -36,15 +36,114 @@ void main() {
         jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map<String, dynamic>;
 
     final template = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-    final beta = File('test/nutrition_beta_keys.txt').readAsLinesSync().where((k) => k.isNotEmpty).toSet();
-    final pending =
-        File('test/pending_translation_keys.txt').readAsLinesSync().where((k) => k.isNotEmpty).toSet();
     for (final code in appLanguages.where((c) => c != 'en')) {
-      final keys = arb(code).keys.where((k) => !k.startsWith('@')).toSet();
-      expect(template.difference(keys).difference(beta).difference(pending), isEmpty,
-          reason: 'faltan claves en $code');
+      final catalog = arb(code);
+      final keys = catalog.keys.where((k) => !k.startsWith('@')).toSet();
+      expect(template.difference(keys), isEmpty, reason: 'faltan claves en $code');
       expect(keys.difference(template), isEmpty, reason: 'claves de más en $code');
+      for (final key in template) {
+        expect((catalog[key] as String).trim(), isNotEmpty, reason: 'traducción vacía: $code/$key');
+      }
     }
+  });
+
+  test('localized messages retain all English placeholders', () {
+    Map<String, dynamic> arb(String code) =>
+        jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map<String, dynamic>;
+
+    final english = arb('en');
+    final keys = english.keys.where((key) => !key.startsWith('@'));
+
+    for (final code in appLanguages.where((language) => language != 'en')) {
+      final catalog = arb(code);
+      for (final key in keys) {
+        final metadata = english['@$key'] as Map<String, dynamic>?;
+        final placeholders = metadata?['placeholders'] as Map<String, dynamic>? ?? const {};
+        final message = catalog[key] as String;
+        for (final name in placeholders.keys) {
+          final pattern = RegExp(r'\{\{?' + RegExp.escape(name) + r'(?:[,}])');
+          expect(pattern.hasMatch(message), isTrue, reason: 'missing {$name} in $code/$key');
+        }
+      }
+    }
+  });
+
+  test('Russian and Ukrainian ICU plurals cover category boundaries', () {
+    setAppLanguage('ru');
+    const russianFasts = <(int, String)>[
+      (1, '1 день поста'),
+      (2, '2 дня поста'),
+      (5, '5 дней поста'),
+      (21, '21 день поста'),
+      (22, '22 дня поста'),
+      (25, '25 дней поста'),
+    ];
+    for (final (count, expected) in russianFasts) {
+      expect(t.ramadanFasted(count), contains(expected));
+    }
+    for (final (count, expected) in const <(int, String)>[
+      (1, '1 день'),
+      (2, '2 дня'),
+      (5, '5 дней'),
+      (21, '21 день'),
+      (22, '22 дня'),
+      (25, '25 дней'),
+    ]) {
+      expect(t.suppDaysN(count), contains(expected));
+    }
+    const russianGroceries = <(int, String, String)>[
+      (1, 'Запланирован 1 план', 'Остался 1 продукт'),
+      (2, 'Запланировано 2 плана', 'Осталось 2 продукта'),
+      (5, 'Запланировано 5 планов', 'Осталось 5 продуктов'),
+      (21, 'Запланирован 21 план', 'Остался 21 продукт'),
+      (22, 'Запланировано 22 плана', 'Осталось 22 продукта'),
+      (25, 'Запланировано 25 планов', 'Осталось 25 продуктов'),
+    ];
+    for (final (count, plans, items) in russianGroceries) {
+      final subtitle = t.groceryListSubtitle(count, count);
+      expect(subtitle, contains(plans));
+      expect(subtitle, contains(items));
+    }
+    expect(t.readinessExerciseGap(1, 3), contains('1 упражнение'));
+    expect(t.readinessExerciseGap(2, 3), contains('из 2 упражнений'));
+
+    setAppLanguage('uk');
+    const ukrainianFasts = <(int, String)>[
+      (1, '1 період посту'),
+      (2, '2 періоди посту'),
+      (5, '5 періодів посту'),
+      (21, '21 період посту'),
+      (22, '22 періоди посту'),
+      (25, '25 періодів посту'),
+    ];
+    for (final (count, expected) in ukrainianFasts) {
+      expect(t.ramadanFasted(count), contains(expected));
+    }
+    for (final (count, expected) in const <(int, String)>[
+      (1, '1 день'),
+      (2, '2 дні'),
+      (5, '5 днів'),
+      (21, '21 день'),
+      (22, '22 дні'),
+      (25, '25 днів'),
+    ]) {
+      expect(t.suppDaysN(count), contains(expected));
+    }
+    const ukrainianGroceries = <(int, String, String)>[
+      (1, '1 план у розкладі', 'залишився 1 товар'),
+      (2, '2 плани в розкладі', 'залишилося 2 товари'),
+      (5, '5 планів у розкладі', 'залишилося 5 товарів'),
+      (21, '21 план у розкладі', 'залишився 21 товар'),
+      (22, '22 плани в розкладі', 'залишилося 22 товари'),
+      (25, '25 планів у розкладі', 'залишилося 25 товарів'),
+    ];
+    for (final (count, plans, items) in ukrainianGroceries) {
+      final subtitle = t.groceryListSubtitle(count, count);
+      expect(subtitle, contains(plans));
+      expect(subtitle, contains(items));
+    }
+    expect(t.readinessExerciseGap(1, 3), contains('1 вправа'));
+    expect(t.readinessExerciseGap(2, 3), contains('Серед 2 вправ'));
   });
 
   test('the screens that show an exercise ask the catalogue for its name', () {

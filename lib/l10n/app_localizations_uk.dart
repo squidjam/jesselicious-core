@@ -1459,7 +1459,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Обери резервну копію .zip (або старий .json), експортовану з GymMane. Поточні дані, включно з медіа, буде замінено.';
 
   @override
-  String get importGymMane => 'Import from GymMane';
+  String get importGymMane => 'Імпортувати з GymMane';
 
   @override
   String get import => 'Імпортувати';
@@ -2014,14 +2014,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get useDefaultArt => 'Повернути стандартну ілюстрацію';
 
   @override
-  String get exerciseArtwork => 'Exercise artwork';
+  String get exerciseArtwork => 'Ілюстрації вправ';
 
   @override
   String get exerciseArtworkHint =>
-      'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.';
+      'Усі ілюстрації зберігаються в застосунку. Для відсутніх або неперевірених відповідностей використовується оригінальне зображення. Зменшення руху залежить від налаштування продуктивності.';
 
   @override
-  String get imageMissing => 'Image missing';
+  String get imageMissing => 'Зображення відсутнє';
 
   @override
   String daysShort(int n) {
@@ -4884,206 +4884,208 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nutritionBetaHint => 'Їжа, вода й добавки';
 
   @override
-  String get foodOnlineLookupTitle => 'Online food lookup';
+  String get foodOnlineLookupTitle => 'Онлайн-пошук продуктів';
 
   @override
   String get foodOnlineLookupHint =>
-      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.';
+      'Якщо ввімкнено, Jesselicious надсилає штрихкоди й мову застосунку до Open Food Facts. Обробка камери й історія сканувань залишаються на цьому пристрої.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Optional online food lookup';
+  String get onboardingFoodPrivacyTitle => 'Необов’язковий онлайн-пошук продуктів';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'The barcode scanner works with local history and manual entry. Online product lookup is optional.';
+      'Сканер штрихкодів працює з локальною історією та ручним введенням. Онлайн-пошук продуктів необов’язковий.';
 
   @override
-  String get foodProductImagesTitle => 'Product images';
+  String get foodProductImagesTitle => 'Зображення продуктів';
 
   @override
   String get foodProductImagesHint =>
-      'Download the product image from Open Food Facts and keep it in app-private cache.';
+      'Завантажуй зображення продукту з Open Food Facts і зберігай його в приватному кеші застосунку.';
 
   @override
-  String get foodLookupPrivacyTitle => 'Food lookup privacy';
+  String get foodLookupPrivacyTitle => 'Конфіденційність під час пошуку продуктів';
 
   @override
-  String get foodLookupPrivacyHint => 'Review what barcode and product-image lookups disclose.';
+  String get foodLookupPrivacyHint =>
+      'Переглянь, які дані передаються під час пошуку за штрихкодом і зображенням продукту.';
 
   @override
-  String get foodPrivacySheetTitle => 'Food lookup and privacy';
+  String get foodPrivacySheetTitle => 'Пошук продуктів і конфіденційність';
 
   @override
   String get foodPrivacySheetSubtitle =>
-      'Choose each online feature separately. Jesselicious stays usable offline.';
+      'Вмикай кожну онлайн-функцію окремо. Jesselicious працює і без інтернету.';
 
   @override
-  String get foodPrivacyBarcodeTitle => 'Barcode lookup';
+  String get foodPrivacyBarcodeTitle => 'Пошук за штрихкодом';
 
   @override
   String get foodPrivacyBarcodeBody =>
-      'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.';
+      'Якщо ввімкнено, до Open Food Facts надсилаються штрихкод і мова застосунку, щоб знайти відкриті дані про поживну цінність продукту. Зображення з камери, дані про здоров’я, відомості профілю та решта історії не надсилаються.';
 
   @override
   String get foodPrivacyBarcodeFooter =>
-      'Without this option, you can still use the camera and manual entry with locally stored history.';
+      'Навіть без цього параметра можна користуватися камерою та ручним введенням, а історія зберігатиметься на пристрої.';
 
   @override
-  String get foodPrivacyImageTitle => 'Product images';
+  String get foodPrivacyImageTitle => 'Зображення продуктів';
 
   @override
   String get foodPrivacyImageBody =>
-      'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.';
+      'Якщо окремо ввімкнути цю функцію, Jesselicious завантажить невелике зображення переднього боку упаковки за адресою, наданою Open Food Facts. Сервер зображення може бачити твою IP-адресу й факт запиту цього зображення.';
 
   @override
   String get foodPrivacyImageFooter =>
-      'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.';
+      'Зображення зберігаються лише в приватному кеші застосунку. Вони не потрапляють у Фото, і дозвіл на сховище не запитується.';
 
   @override
-  String get foodPrivacyRetentionTitle => 'Retention and removal';
+  String get foodPrivacyRetentionTitle => 'Зберігання та видалення';
 
   @override
   String get foodPrivacyRetentionBody =>
-      'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.';
+      'Історія пошуку зберігається локально. Очищення історії сканувань також видаляє кешовані зображення продуктів. Вимкнення зображень зупиняє майбутні завантаження й очищує приватний кеш застосунку.';
 
   @override
   String get foodPrivacyRetentionFooter =>
-      'The operating system may clear private cache files automatically to recover space.';
+      'Операційна система може автоматично видаляти файли приватного кешу, щоб звільнити місце.';
 
   @override
   String get foodPrivacyRevenueNote =>
-      'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.';
+      'Рекламних доходів чи партнерських посилань немає. Онлайн-пошук можна залишити ввімкненим, а зображення продуктів — вимкненими.';
 
   @override
-  String get scannerLookupTitle => 'Look this product up online?';
+  String get scannerLookupTitle => 'Знайти цей продукт онлайн?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.';
+      'Jesselicious надсилає штрихкод і мову застосунку до Open Food Facts. Зображення з камери, дані про активність і профіль залишаються на цьому пристрої.';
 
   @override
-  String get scannerLookupAllow => 'Allow lookup';
+  String get scannerLookupAllow => 'Дозволити пошук';
 
   @override
-  String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
+  String get scannerLookupFailed => 'Не вдалося знайти продукт. Спробуй ще раз або введи його дані вручну.';
 
   @override
   String get scannerLookupTimeout =>
-      'The product service took too long to respond. Check your connection and try again.';
+      'Служба пошуку продуктів надто довго не відповідає. Перевір з’єднання й спробуй ще раз.';
 
   @override
   String get scannerLookupNetwork =>
-      'No connection is available for product lookup. You can still use a locally cached product or enter one manually.';
+      'Немає з’єднання для пошуку продуктів. Можна скористатися продуктом із локального кешу або ввести його вручну.';
 
   @override
-  String get scannerCameraPermissionTitle => 'Camera permission is off';
+  String get scannerCameraPermissionTitle => 'Доступ до камери вимкнено';
 
   @override
   String get scannerCameraPermissionBody =>
-      'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.';
+      'Дозволь доступ до камери в налаштуваннях застосунку, щоб сканувати штрихкоди. Ручне введення й локальна історія залишаються доступними.';
 
   @override
-  String get scannerCameraOpenSettings => 'Open app settings';
+  String get scannerCameraOpenSettings => 'Відкрити налаштування застосунку';
 
   @override
-  String get scannerCameraUnavailableTitle => 'Camera unavailable';
+  String get scannerCameraUnavailableTitle => 'Камера недоступна';
 
   @override
   String get scannerCameraUnavailable =>
-      'The camera could not start. Close other camera apps and try again, or enter the product manually.';
+      'Не вдалося запустити камеру. Закрий інші застосунки, що її використовують, і спробуй ще раз або введи продукт вручну.';
 
   @override
-  String get scannerHistoryTooltip => 'Scan history';
+  String get scannerHistoryTooltip => 'Історія сканувань';
 
   @override
-  String get scannerFlashTooltip => 'Toggle flash';
+  String get scannerFlashTooltip => 'Увімкнути або вимкнути спалах';
 
   @override
-  String get scannerAimBarcode => 'Aim the barcode inside the frame';
+  String get scannerAimBarcode => 'Розмісти штрихкод у рамці';
 
   @override
-  String get scannerEnterManually => 'Enter a product manually';
+  String get scannerEnterManually => 'Ввести продукт вручну';
 
   @override
-  String get scannerCameraLocal => 'Camera processing stays on this device. Online lookup is optional.';
+  String get scannerCameraLocal =>
+      'Обробка зображення з камери відбувається на цьому пристрої. Онлайн-пошук необов’язковий.';
 
   @override
-  String get scannerEnergy => 'Energy';
+  String get scannerEnergy => 'Енергетична цінність';
 
   @override
-  String get scannerProtein => 'Protein';
+  String get scannerProtein => 'Білки';
 
   @override
-  String get scannerCarbohydrates => 'Carbohydrates';
+  String get scannerCarbohydrates => 'Вуглеводи';
 
   @override
-  String get scannerFat => 'Fat';
+  String get scannerFat => 'Жири';
 
   @override
-  String get scannerFiber => 'Fiber';
+  String get scannerFiber => 'Клітковина';
 
   @override
-  String get scannerSugar => 'Sugar';
+  String get scannerSugar => 'Цукри';
 
   @override
-  String get scannerSodium => 'Sodium';
+  String get scannerSodium => 'Натрій';
 
   @override
-  String get scannerImageCached => 'Product image cached on this device.';
+  String get scannerImageCached => 'Зображення продукту збережено в кеші цього пристрою.';
 
   @override
   String scannerServing(String serving) {
-    return 'Serving: $serving';
+    return 'Порція: $serving';
   }
 
   @override
-  String get scannerNoValues => 'No nutrition values were listed. You can enter them in the food editor.';
+  String get scannerNoValues => 'Дані про поживну цінність не вказані. Їх можна додати в редакторі продукту.';
 
   @override
   String get scannerSource =>
-      'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.';
+      'Джерело: Open Food Facts (ODbL). Значення наведено на 100 г/мл; звір їх з упаковкою.';
 
   @override
-  String get scannerUseValues => 'Use these values';
+  String get scannerUseValues => 'Використати ці значення';
 
   @override
-  String get scannerClearTitle => 'Clear scan history?';
+  String get scannerClearTitle => 'Очистити історію сканувань?';
 
   @override
-  String get scannerClearBody => 'This removes locally saved scanner products from this device.';
+  String get scannerClearBody => 'Це видалить з цього пристрою локально збережені продукти зі сканера.';
 
   @override
-  String get scannerClearConfirm => 'Clear history';
+  String get scannerClearConfirm => 'Очистити історію';
 
   @override
-  String get scannerHistoryTitle => 'Scan history';
+  String get scannerHistoryTitle => 'Історія сканувань';
 
   @override
-  String get scannerHistorySubtitle => 'Stored locally for offline reuse';
+  String get scannerHistorySubtitle => 'Зберігається локально для повторного використання без інтернету';
 
   @override
-  String get scannerHistoryEmpty => 'No scanned products yet';
+  String get scannerHistoryEmpty => 'Ще немає відсканованих продуктів';
 
   @override
-  String get scannerManualInvalid => 'Enter a valid EAN/UPC barcode and product name.';
+  String get scannerManualInvalid => 'Введи коректний штрихкод EAN/UPC і назву продукту.';
 
   @override
-  String get scannerManualTitle => 'Enter a product manually';
+  String get scannerManualTitle => 'Ввести продукт вручну';
 
   @override
-  String get scannerManualSubtitle => 'No camera or online listing needed';
+  String get scannerManualSubtitle => 'Камера та онлайн-каталог не потрібні';
 
   @override
-  String get scannerBarcode => 'Barcode';
+  String get scannerBarcode => 'Штрихкод';
 
   @override
-  String get scannerProductName => 'Product name';
+  String get scannerProductName => 'Назва продукту';
 
   @override
-  String get scannerServingLabel => 'Serving';
+  String get scannerServingLabel => 'Порція';
 
   @override
-  String get scannerServingExample => 'e.g. 30 g or 250 ml';
+  String get scannerServingExample => 'наприклад, 30 г або 250 мл';
 
   @override
   String get nutritionAboutTitle => 'Про харчування';
@@ -5099,11 +5101,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. Jesselicious, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
 
   @override
-  String get nutritionAboutScanTitle => 'Scanning is your choice';
+  String get nutritionAboutScanTitle => 'Сканування — на твій вибір';
 
   @override
   String get nutritionAboutScan =>
-      'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.';
+      'Можна користуватися камерою локально, не надсилаючи зображення. Під час необов’язкового пошуку за штрихкодом до Open Food Facts надсилаються лише штрихкод і мова застосунку; завантаження зображень продуктів потребує окремої згоди. Ручне введення й локальна історія сканувань доступні, навіть якщо обидва параметри вимкнено.';
 
   @override
   String get nutritionAboutLocalTitle => 'Усе на твоєму телефоні';
@@ -5994,22 +5996,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthTitle => 'Здоров\'я';
 
   @override
-  String get healthDashboard => 'Health history';
+  String get healthDashboard => 'Історія показників здоров’я';
 
   @override
-  String get healthDashboardHint => 'Your health, at a glance';
+  String get healthDashboardHint => 'Твої показники здоров’я — одним поглядом';
 
   @override
-  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+  String get healthWeightSource =>
+      'Історія Jesselicious · ручні вимірювання, дані з ваг та імпортовані показники';
 
   @override
-  String get healthStress => 'Stress';
+  String get healthStress => 'Стрес';
 
   @override
-  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+  String get healthStressSource => 'Твої відмітки настрою · самооцінка від 1 до 5';
 
   @override
-  String get healthWorkoutHeart => 'Whole workout average heart rate';
+  String get healthWorkoutHeart => 'Середній пульс за все тренування';
 
   @override
   String get healthSetting => 'Дані про здоров\'я';
@@ -6058,16 +6061,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthTemperature => 'Температура тіла';
 
   @override
-  String get healthSkinTemperatureDelta => 'Skin temperature change';
+  String get healthSkinTemperatureDelta => 'Зміна температури шкіри';
 
   @override
   String get healthSleep => 'Сон';
 
   @override
-  String get healthDeepSleep => 'Deep sleep';
+  String get healthDeepSleep => 'Глибокий сон';
 
   @override
-  String get healthRemSleep => 'REM sleep';
+  String get healthRemSleep => 'Фаза швидкого сну (REM)';
 
   @override
   String get healthDistance => 'Дистанція';
@@ -6082,49 +6085,49 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthActiveKcal => 'Активні калорії';
 
   @override
-  String get healthTotalKcal => 'Total calories';
+  String get healthTotalKcal => 'Усього калорій';
 
   @override
-  String get heartRateWatchTitle => 'Watch heart rate';
+  String get heartRateWatchTitle => 'Пульс із годинника';
 
   @override
-  String get heartRateWatchWaiting => 'Waiting for a recent watch reading';
+  String get heartRateWatchWaiting => 'Очікування нещодавнього показника з годинника';
 
   @override
-  String get heartRateBelowZone => 'Below estimated training zones';
+  String get heartRateBelowZone => 'Нижче розрахованих тренувальних зон';
 
   @override
-  String get heartRateZoneRecovery => 'Recovery';
+  String get heartRateZoneRecovery => 'Відновлення';
 
   @override
-  String get heartRateZoneEasy => 'Easy';
+  String get heartRateZoneEasy => 'Легка';
 
   @override
-  String get heartRateZoneAerobic => 'Aerobic';
+  String get heartRateZoneAerobic => 'Аеробна';
 
   @override
-  String get heartRateZoneThreshold => 'Threshold';
+  String get heartRateZoneThreshold => 'Порогова';
 
   @override
-  String get heartRateZoneMaximum => 'Maximum';
+  String get heartRateZoneMaximum => 'Максимальна';
 
   @override
   String heartRateZoneRange(int zone, String name, int low, int high) {
-    return 'Zone $zone · $name · $low–$high bpm';
+    return 'Зона $zone · $name · $low–$high уд/хв';
   }
 
   @override
   String heartRateAgeEstimate(int age, int max) {
-    return 'Age $age: estimated max $max bpm. These zones are a general guide.';
+    return 'Вік $age: розрахунковий максимальний пульс — $max уд/хв. Ці зони є лише загальним орієнтиром.';
   }
 
   @override
   String get heartRateZoneDisclaimer =>
-      'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.';
+      'Це не індивідуальна ціль і не медична порада. Якщо тобі зле, зупинись, відпочинь і звернись по медичну допомогу.';
 
   @override
   String heartRateWorkoutSummary(int avg, int max) {
-    return '$avg bpm avg · $max bpm max';
+    return 'У середньому $avg уд/хв · максимум $max уд/хв';
   }
 
   @override
@@ -6137,7 +6140,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthAllow => 'Торкніться, щоб дозволити';
 
   @override
-  String get healthHeartPermission => 'Allow heart rate access';
+  String get healthHeartPermission => 'Дозволити доступ до даних про пульс';
 
   @override
   String get healthLast7 => 'Останні 7 днів';
@@ -9720,7 +9723,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of Jesselicious';
+  String get scannerKicker => 'Застосунок спільноти · не є частиною Jesselicious';
 
   @override
   String get scannerBody =>
@@ -9733,239 +9736,243 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scannerGet => 'Завантажити GymMane Scanner';
 
   @override
-  String get backupPreflightTitle => 'Review backup before replacing data';
+  String get backupPreflightTitle => 'Перевір резервну копію перед заміною даних';
 
   @override
   String get backupPreflightSubtitle =>
-      'Nothing changes until you confirm. Review the contents and any warnings below.';
+      'Дані не зміняться, доки ти не підтвердиш дію. Перевір вміст і наведені нижче попередження.';
 
   @override
-  String get backupPreflightInvalidTitle => 'Backup cannot be imported';
+  String get backupPreflightInvalidTitle => 'Не вдалося імпортувати резервну копію';
 
   @override
-  String get backupPreflightInvalidSubtitle =>
-      'The archive was inspected without changing your current data.';
+  String get backupPreflightInvalidSubtitle => 'Архів перевірено без змін твоїх поточних даних.';
 
   @override
-  String get backupPreflightSessions => 'Sessions';
+  String get backupPreflightSessions => 'Тренування';
 
   @override
-  String get backupPreflightRoutines => 'Routines';
+  String get backupPreflightRoutines => 'Програми';
 
   @override
-  String get backupPreflightNotes => 'Notes';
+  String get backupPreflightNotes => 'Нотатки';
 
   @override
-  String get backupPreflightMedia => 'Referenced media';
+  String get backupPreflightMedia => 'Пов’язані медіафайли';
 
   @override
-  String get backupPreflightFiles => 'Files';
+  String get backupPreflightFiles => 'Файли';
 
   @override
-  String get backupPreflightExpanded => 'Expanded size';
+  String get backupPreflightExpanded => 'Розмір після розпакування';
 
   @override
-  String get backupPreflightUnknown => 'Unknown';
+  String get backupPreflightUnknown => 'Невідомо';
 
   @override
-  String get backupPreflightReplace => 'Replace current data';
+  String get backupPreflightReplace => 'Замінити поточні дані';
 
   @override
-  String get aboutBasedOn => 'Based on GymMane by InlitX';
+  String get aboutBasedOn => 'На основі GymMane від InlitX';
 
   @override
-  String get homeSlowDown => 'Take it a little slower today';
+  String get homeSlowDown => 'Сьогодні спробуй трохи зменшити темп';
 
   @override
-  String get moodWriteAboutIt => 'Write about it?';
+  String get moodWriteAboutIt => 'Хочеш записати, що сталося?';
 
   @override
-  String get moodSavedJournalPrompt =>
-      'Your mood is saved. Would you like to continue in your private journal?';
+  String get moodSavedJournalPrompt => 'Твій настрій збережено. Хочеш продовжити в особистому щоденнику?';
 
   @override
-  String get openJournal => 'Open journal';
+  String get openJournal => 'Відкрити щоденник';
 
   @override
-  String get moodCheckIn => 'Mood check-in';
+  String get moodCheckIn => 'Відмітка настрою';
 
   @override
-  String get moodHowFeel => 'How do you feel?';
+  String get moodHowFeel => 'Що ти відчуваєш?';
 
   @override
-  String get moodRememberHint => 'Anything useful to remember?';
+  String get moodRememberHint => 'Що варто запам’ятати?';
 
   @override
-  String get moodTracking => 'Mood tracking';
+  String get moodTracking => 'Відстеження настрою';
 
   @override
-  String get periodTracking => 'Period tracking';
+  String get periodTracking => 'Відстеження менструального циклу';
 
   @override
-  String get periodLogTitle => 'Period log';
+  String get periodLogTitle => 'Записи про менструальний цикл';
 
   @override
   String get periodEstimateDisclaimer =>
-      'Calendar estimates only. They are not contraception or medical advice.';
+      'Це лише календарні оцінки. Вони не є засобом контрацепції чи медичною порадою.';
 
   @override
-  String get periodMarkOngoing => 'Mark ongoing';
+  String get periodMarkOngoing => 'Позначити як поточну менструацію';
 
   @override
-  String get periodAverageCycle => 'Average cycle';
+  String get periodAverageCycle => 'Середня тривалість циклу';
 
   @override
-  String get periodSymptoms => 'Symptoms';
+  String get periodSymptoms => 'Симптоми';
 
   @override
-  String get periodOptionalDetails => 'Optional details';
+  String get periodOptionalDetails => 'Необов’язкові подробиці';
 
   @override
   String get periodOngoing => 'Триває';
 
   @override
-  String get periodAddEntry => 'Add a new entry';
+  String get periodAddEntry => 'Додати запис';
 
   @override
-  String get draftRoutine => 'Draft routine';
+  String get draftRoutine => 'Чернетка програми';
 
   @override
-  String get routineNameRequired => 'Enter a routine name.';
+  String get routineNameRequired => 'Введи назву програми.';
 
   @override
-  String get routineUnavailableExercises => 'Remove or replace unavailable exercises.';
+  String get routineUnavailableExercises => 'Видали або заміни недоступні вправи.';
 
   @override
-  String get weeklyDebriefEmpty => 'Log a workout first, then review what changed.';
+  String get weeklyDebriefEmpty => 'Спочатку запиши тренування, а потім переглянь, що змінилося.';
 
   @override
-  String get weeklyDebriefSignals => 'Signals from your recorded week';
+  String get weeklyDebriefSignals => 'Сигнали за записами цього тижня';
 
   @override
   String get weeklyDebriefNoSignals =>
-      'No unusual signals this week. Keep using your recorded plan as a stable baseline.';
+      'Цього тижня незвичних сигналів немає. Продовжуй користуватися записаним планом як стабільною основою.';
 
   @override
-  String get weeklyDebriefDraft => 'Review a routine draft';
+  String get weeklyDebriefDraft => 'Переглянути чернетку програми';
 
   @override
   String get weeklyDebriefDraftDisclaimer =>
-      'The draft is a suggestion only. Nothing changes until you review and save it.';
+      'Ця чернетка — лише пропозиція. Нічого не зміниться, доки ти її не переглянеш і не збережеш.';
 
   @override
-  String get foodPackageWarning => 'Check them against the packaging before saving.';
+  String get foodPackageWarning => 'Перед збереженням звір значення з упаковкою.';
 
   @override
-  String get coachingEvidenceTitle => 'Why this signal?';
+  String get coachingEvidenceTitle => 'Чому з’явився цей сигнал?';
 
   @override
-  String get coachingEvidenceSubtitle => 'Reviewed sources and important limitations';
+  String get coachingEvidenceSubtitle => 'Перевірені джерела та важливі обмеження';
 
   @override
-  String get coachingEvidenceUnavailable => 'No current reviewed reference is available for this signal.';
+  String get coachingEvidenceUnavailable => 'Наразі для цього сигналу немає перевіреного джерела.';
 
   @override
   String coachingEvidenceStrength(String strength) {
-    return 'Evidence strength: $strength';
+    return 'Надійність доказів: $strength';
   }
 
   @override
-  String get coachingEvidenceConsensus => 'Consensus';
+  String get coachingEvidenceConsensus => 'Консенсус';
 
   @override
-  String get coachingEvidenceModerate => 'Moderate';
+  String get coachingEvidenceModerate => 'Помірна';
 
   @override
-  String get coachingEvidenceLimited => 'Limited';
+  String get coachingEvidenceLimited => 'Обмежена';
 
   @override
-  String get coachingEvidenceLimitations => 'LIMITATIONS';
+  String get coachingEvidenceLimitations => 'ОБМЕЖЕННЯ';
 
   @override
   String coachingEvidenceReviewed(String date) {
-    return 'Reviewed $date';
+    return 'Переглянуто $date';
   }
 
   @override
-  String get coachingEvidenceOpen => 'Open original source';
+  String get coachingEvidenceOpen => 'Відкрити першоджерело';
 
   @override
-  String get groceryListTitle => 'Grocery list';
+  String get groceryListTitle => 'Список покупок';
 
   @override
   String groceryListSubtitle(int plans, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       plans,
       locale: localeName,
-      other: '$plans scheduled plans',
-      one: '1 scheduled plan',
+      other: '$plans плану в розкладі',
+      many: '$plans планів у розкладі',
+      few: '$plans плани в розкладі',
+      one: '$plans план у розкладі',
     );
     String _temp1 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
-      other: '$left items left',
-      one: '1 item left',
+      other: 'залишилося $left товару',
+      many: 'залишилося $left товарів',
+      few: 'залишилося $left товари',
+      one: 'залишився $left товар',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get groceryListEmpty => 'Assign a meal plan to at least one day to build a grocery list.';
+  String get groceryListEmpty => 'Признач план харчування хоча б на один день, щоб створити список покупок.';
 
   @override
   String groceryRawCooked(String raw, String cooked) {
-    return '$raw raw · $cooked cooked';
+    return '$raw сирого · $cooked готового';
   }
 
   @override
   String groceryPortions(num portions) {
-    return '$portions portions';
+    return 'Порцій: $portions';
   }
 
   @override
-  String get groceryClearChecked => 'Reset checked items';
+  String get groceryClearChecked => 'Скинути позначки';
 
   @override
-  String get groceryOther => 'Other';
+  String get groceryOther => 'Інше';
 
   @override
   String readinessExerciseGap(int count, int days) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count exercises include one not logged for $days days',
-      one: '$count exercise has not been logged for $days days',
+      other: 'Серед $count вправ є вправа, яку не записували $days днів',
+      many: 'Серед $count вправ одну не записували $days днів',
+      few: 'Серед $count вправ одну не записували $days днів',
+      one: '$count вправа не записувалася $days днів',
     );
     return '$_temp0';
   }
 
   @override
   String readinessLowSleep(String value) {
-    return 'Recent sleep check-ins average $value.';
+    return 'Середня оцінка нещодавніх відміток про сон: $value.';
   }
 
   @override
   String readinessHealthSleep(String duration) {
-    return 'Health Connect shows $duration of recent sleep, which may affect today\'s training.';
+    return 'За даними Health Connect, нещодавній сон тривав $duration; це може вплинути на сьогоднішнє тренування.';
   }
 
   @override
   String readinessLowEnergy(String value) {
-    return 'Recent energy check-ins average $value.';
+    return 'Середня оцінка нещодавніх відміток про енергію: $value.';
   }
 
   @override
-  String get readinessBeforeStartTitle => 'Review before starting';
+  String get readinessBeforeStartTitle => 'Переглянь перед початком';
 
   @override
   String get readinessBeforeStartHint =>
-      'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.';
+      'Консервативний початок залишає програму без змін, але зменшує робочі підходи вдвічі (округлюючи вгору) і знижує зовнішню вагу на 10%. Нічого не зміниться, доки ти сам цього не вибереш, а сама програма залишиться незмінною.';
 
   @override
-  String get readinessStartPlanned => 'Start as planned';
+  String get readinessStartPlanned => 'Почати за планом';
 
   @override
-  String get readinessStartConservative => 'Start conservatively';
+  String get readinessStartConservative => 'Почати обережно';
 
   @override
   String get periodCalendarIntro =>

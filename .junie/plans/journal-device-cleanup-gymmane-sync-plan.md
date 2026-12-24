@@ -82,21 +82,21 @@ A reviewed crosswalk identifies which untranslated messages are shared upstream,
 - Reuse upstream wording only when the feature, meaning, placeholders, and context match; identify Jesselicious-specific messages for isolated translation work.
 - Leave both repositories unchanged during this audit and summarize the resulting key categories before proceeding to catalog edits.
 
-### * Step 2: Resolve the classified localization gaps
+### ✓ Step 2: Resolve the classified localization gaps
 User-facing localization gaps are fixed with the least GymMane divergence, and no pending/beta list hides a required translation.
 - For semantically matching shared keys, align with the appropriate GymMane translation; keep changes to shared catalogs focused and reviewable.
 - Translate Jesselicious-only user-facing messages in locale batches, preserving placeholders and product meaning; resolve any unclear copy rather than guessing.
 - Correct Russian and Ukrainian ICU selectors while retaining locale-specific plural behavior.
 - Remove or narrow pending/beta exemptions only after checking source usage; a visible beta feature still needs translation. Generate localization output with `flutter gen-l10n`.
 
-###   Step 3: Tighten localization safeguards and verify
+### ✓ Step 3: Tighten localization safeguards and verify
 Localization tests and generation reliably detect missing user-facing messages, placeholder drift, and plural regressions.
 - Update `test/i18n_test.dart` and pending/beta lists to reflect the audited key categories; only source-proven non-user-facing exceptions may remain documented.
 - Run focused i18n tests and `flutter gen-l10n`; require no untranslated-message or ICU-overlap warnings for supported catalogs.
 - Run `flutter test --no-pub` and `git diff --check`; review all changed keys against GymMane and confirm no upstream files or generated architecture artifacts were modified.
 - Record remaining analyzer infos and plugin notices as deferred follow-ups for the next sync review, not as failures of this localization task.
 
-###   Step 4: Record the upstream-compatible result
+### ✓ Step 4: Record the upstream-compatible result
 The localization delta is documented as small, reviewable, and suitable for future GymMane syncs or upstream contribution proposals.
 - Record the compared GymMane revision, shared keys aligned, Jesselicious-only additions, retained exceptions with evidence, and any strings needing fluent-speaker review.
 - Keep any future analyzer migration and plugin updates as separate sync-gated work; do not mix them into localization commits.

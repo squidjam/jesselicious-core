@@ -140,7 +140,7 @@ class SoftCard extends StatelessWidget {
       clipBehavior: clip ? Clip.antiAlias : Clip.none,
       decoration: BoxDecoration(
         color: color ?? gc.bgRaised,
-        border: Border.all(color: borderColor ?? gc.border),
+        border: borderColor == null ? null : Border.all(color: borderColor!),
         borderRadius: BorderRadius.circular(radius),
       ),
       child: child,

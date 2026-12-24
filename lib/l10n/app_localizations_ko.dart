@@ -1426,7 +1426,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get importHint => 'GymMane에서 내보낸 .zip(또는 이전 .json) 백업을 선택하세요. 미디어를 포함한 현재 데이터가 대체됩니다.';
 
   @override
-  String get importGymMane => 'Import from GymMane';
+  String get importGymMane => 'GymMane에서 가져오기';
 
   @override
   String get import => '가져오기';
@@ -1967,14 +1967,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get useDefaultArt => '기본 그림으로 돌아가기';
 
   @override
-  String get exerciseArtwork => 'Exercise artwork';
+  String get exerciseArtwork => '운동 일러스트';
 
   @override
   String get exerciseArtworkHint =>
-      'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.';
+      '모든 일러스트는 앱에 포함되어 있어요. 일치하는 이미지가 없거나 확인되지 않은 경우 원본 이미지가 사용돼요. 모션 줄이기는 성능 설정을 따라요.';
 
   @override
-  String get imageMissing => 'Image missing';
+  String get imageMissing => '이미지를 사용할 수 없어요';
 
   @override
   String daysShort(int n) {
@@ -4707,206 +4707,194 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nutritionBetaHint => '식사, 물, 보충제';
 
   @override
-  String get foodOnlineLookupTitle => 'Online food lookup';
+  String get foodOnlineLookupTitle => '온라인 음식 검색';
 
   @override
   String get foodOnlineLookupHint =>
-      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.';
+      '켜면 Jesselicious가 바코드와 앱 언어를 Open Food Facts에 보내요. 카메라 처리와 스캔 기록은 이 기기에 남아요.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Optional online food lookup';
+  String get onboardingFoodPrivacyTitle => '온라인 음식 검색은 선택 사항이에요';
 
   @override
-  String get onboardingFoodPrivacyWhy =>
-      'The barcode scanner works with local history and manual entry. Online product lookup is optional.';
+  String get onboardingFoodPrivacyWhy => '바코드 스캐너는 로컬 기록과 직접 입력만으로도 사용할 수 있어요. 온라인 음식 검색은 선택 사항이에요.';
 
   @override
-  String get foodProductImagesTitle => 'Product images';
+  String get foodProductImagesTitle => '식품 이미지';
 
   @override
-  String get foodProductImagesHint =>
-      'Download the product image from Open Food Facts and keep it in app-private cache.';
+  String get foodProductImagesHint => 'Open Food Facts에서 식품 이미지를 다운로드해 앱의 비공개 캐시에 저장해요.';
 
   @override
-  String get foodLookupPrivacyTitle => 'Food lookup privacy';
+  String get foodLookupPrivacyTitle => '음식 검색 개인정보 보호';
 
   @override
-  String get foodLookupPrivacyHint => 'Review what barcode and product-image lookups disclose.';
+  String get foodLookupPrivacyHint => '바코드와 식품 이미지로 검색할 때 어떤 데이터가 전송되는지 확인해요.';
 
   @override
-  String get foodPrivacySheetTitle => 'Food lookup and privacy';
+  String get foodPrivacySheetTitle => '음식 검색 및 개인정보 보호';
 
   @override
-  String get foodPrivacySheetSubtitle =>
-      'Choose each online feature separately. Jesselicious stays usable offline.';
+  String get foodPrivacySheetSubtitle => '온라인 기능은 각각 따로 켜세요. Jesselicious는 오프라인에서도 사용할 수 있어요.';
 
   @override
-  String get foodPrivacyBarcodeTitle => 'Barcode lookup';
+  String get foodPrivacyBarcodeTitle => '바코드 검색';
 
   @override
   String get foodPrivacyBarcodeBody =>
-      'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.';
+      '켜면 식품의 공개 영양 정보를 찾기 위해 바코드와 앱 언어가 Open Food Facts에 전송돼요. 카메라 이미지, 건강 데이터, 프로필 정보 및 나머지 기록은 전송되지 않아요.';
 
   @override
-  String get foodPrivacyBarcodeFooter =>
-      'Without this option, you can still use the camera and manual entry with locally stored history.';
+  String get foodPrivacyBarcodeFooter => '이 설정이 꺼져 있어도 카메라와 직접 입력을 사용할 수 있고 기록은 기기에 저장돼요.';
 
   @override
-  String get foodPrivacyImageTitle => 'Product images';
+  String get foodPrivacyImageTitle => '식품 이미지';
 
   @override
   String get foodPrivacyImageBody =>
-      'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.';
+      '별도로 켜면 Jesselicious가 Open Food Facts에서 제공한 이미지 주소를 따라 제품 앞면의 작은 이미지를 다운로드해요. 이미지 서버는 IP 주소와 이미지 요청 정보를 볼 수 있어요.';
 
   @override
-  String get foodPrivacyImageFooter =>
-      'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.';
+  String get foodPrivacyImageFooter => '이미지는 이 앱의 비공개 캐시에만 저장돼요. Photos에 추가되지 않으며 저장공간 권한도 요청하지 않아요.';
 
   @override
-  String get foodPrivacyRetentionTitle => 'Retention and removal';
+  String get foodPrivacyRetentionTitle => '보관 및 삭제';
 
   @override
   String get foodPrivacyRetentionBody =>
-      'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.';
+      '검색 기록은 기기에 저장돼요. 스캔 기록을 지우면 캐시된 식품 이미지도 삭제돼요. 이미지를 끄면 이후 다운로드가 중지되고 앱의 비공개 캐시가 비워져요.';
 
   @override
-  String get foodPrivacyRetentionFooter =>
-      'The operating system may clear private cache files automatically to recover space.';
+  String get foodPrivacyRetentionFooter => '운영체제가 공간을 확보하기 위해 비공개 캐시 파일을 자동으로 삭제할 수 있어요.';
 
   @override
-  String get foodPrivacyRevenueNote =>
-      'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.';
+  String get foodPrivacyRevenueNote => '광고 수익이나 제휴 링크는 없어요. 온라인 검색을 켜고 식품 이미지는 끌 수 있어요.';
 
   @override
-  String get scannerLookupTitle => 'Look this product up online?';
+  String get scannerLookupTitle => '이 제품을 온라인에서 검색할까요?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.';
+      'Jesselicious가 바코드와 앱 언어를 Open Food Facts에 보내요. 카메라 이미지, 활동 및 프로필 데이터는 이 기기에 남아요.';
 
   @override
-  String get scannerLookupAllow => 'Allow lookup';
+  String get scannerLookupAllow => '검색 허용';
 
   @override
-  String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
+  String get scannerLookupFailed => '제품을 찾지 못했어요. 다시 시도하거나 직접 입력해 주세요.';
 
   @override
-  String get scannerLookupTimeout =>
-      'The product service took too long to respond. Check your connection and try again.';
+  String get scannerLookupTimeout => '제품 검색 서비스의 응답이 너무 오래 걸려요. 연결을 확인하고 다시 시도해 주세요.';
 
   @override
-  String get scannerLookupNetwork =>
-      'No connection is available for product lookup. You can still use a locally cached product or enter one manually.';
+  String get scannerLookupNetwork => '제품을 검색할 연결이 없어요. 로컬에 저장된 제품을 사용하거나 직접 입력할 수 있어요.';
 
   @override
-  String get scannerCameraPermissionTitle => 'Camera permission is off';
+  String get scannerCameraPermissionTitle => '카메라 권한이 꺼져 있어요';
 
   @override
-  String get scannerCameraPermissionBody =>
-      'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.';
+  String get scannerCameraPermissionBody => '바코드를 스캔하려면 앱 설정에서 카메라 접근을 허용해 주세요. 직접 입력과 로컬 기록은 계속 사용할 수 있어요.';
 
   @override
-  String get scannerCameraOpenSettings => 'Open app settings';
+  String get scannerCameraOpenSettings => '앱 설정 열기';
 
   @override
-  String get scannerCameraUnavailableTitle => 'Camera unavailable';
+  String get scannerCameraUnavailableTitle => '카메라를 사용할 수 없어요';
 
   @override
-  String get scannerCameraUnavailable =>
-      'The camera could not start. Close other camera apps and try again, or enter the product manually.';
+  String get scannerCameraUnavailable => '카메라를 시작할 수 없어요. 카메라를 사용하는 다른 앱을 닫고 다시 시도하거나 제품을 직접 입력해 주세요.';
 
   @override
-  String get scannerHistoryTooltip => 'Scan history';
+  String get scannerHistoryTooltip => '스캔 기록';
 
   @override
-  String get scannerFlashTooltip => 'Toggle flash';
+  String get scannerFlashTooltip => '플래시 켜기 또는 끄기';
 
   @override
-  String get scannerAimBarcode => 'Aim the barcode inside the frame';
+  String get scannerAimBarcode => '바코드를 프레임 안에 맞춰 주세요';
 
   @override
-  String get scannerEnterManually => 'Enter a product manually';
+  String get scannerEnterManually => '제품 직접 입력';
 
   @override
-  String get scannerCameraLocal => 'Camera processing stays on this device. Online lookup is optional.';
+  String get scannerCameraLocal => '카메라 이미지는 이 기기에서 처리돼요. 온라인 검색은 선택 사항이에요.';
 
   @override
-  String get scannerEnergy => 'Energy';
+  String get scannerEnergy => '에너지';
 
   @override
-  String get scannerProtein => 'Protein';
+  String get scannerProtein => '단백질';
 
   @override
-  String get scannerCarbohydrates => 'Carbohydrates';
+  String get scannerCarbohydrates => '탄수화물';
 
   @override
-  String get scannerFat => 'Fat';
+  String get scannerFat => '지방';
 
   @override
-  String get scannerFiber => 'Fiber';
+  String get scannerFiber => '식이섬유';
 
   @override
-  String get scannerSugar => 'Sugar';
+  String get scannerSugar => '당류';
 
   @override
-  String get scannerSodium => 'Sodium';
+  String get scannerSodium => '나트륨';
 
   @override
-  String get scannerImageCached => 'Product image cached on this device.';
+  String get scannerImageCached => '제품 이미지가 이 기기의 캐시에 저장됐어요.';
 
   @override
   String scannerServing(String serving) {
-    return 'Serving: $serving';
+    return '1회 제공량: $serving';
   }
 
   @override
-  String get scannerNoValues => 'No nutrition values were listed. You can enter them in the food editor.';
+  String get scannerNoValues => '영양 정보가 제공되지 않았어요. 음식 편집기에서 추가할 수 있어요.';
 
   @override
-  String get scannerSource =>
-      'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.';
+  String get scannerSource => '출처: Open Food Facts (ODbL). 100g/ml 기준이며 포장에 표시된 정보와 확인해 주세요.';
 
   @override
-  String get scannerUseValues => 'Use these values';
+  String get scannerUseValues => '이 값 사용';
 
   @override
-  String get scannerClearTitle => 'Clear scan history?';
+  String get scannerClearTitle => '스캔 기록을 지울까요?';
 
   @override
-  String get scannerClearBody => 'This removes locally saved scanner products from this device.';
+  String get scannerClearBody => '이 기기의 스캐너에 로컬로 저장된 제품이 삭제돼요.';
 
   @override
-  String get scannerClearConfirm => 'Clear history';
+  String get scannerClearConfirm => '기록 지우기';
 
   @override
-  String get scannerHistoryTitle => 'Scan history';
+  String get scannerHistoryTitle => '스캔 기록';
 
   @override
-  String get scannerHistorySubtitle => 'Stored locally for offline reuse';
+  String get scannerHistorySubtitle => '오프라인에서 다시 사용할 수 있도록 로컬에 저장돼요';
 
   @override
-  String get scannerHistoryEmpty => 'No scanned products yet';
+  String get scannerHistoryEmpty => '아직 스캔한 제품이 없어요';
 
   @override
-  String get scannerManualInvalid => 'Enter a valid EAN/UPC barcode and product name.';
+  String get scannerManualInvalid => '올바른 EAN/UPC 바코드와 제품명을 입력해 주세요.';
 
   @override
-  String get scannerManualTitle => 'Enter a product manually';
+  String get scannerManualTitle => '제품 직접 입력';
 
   @override
-  String get scannerManualSubtitle => 'No camera or online listing needed';
+  String get scannerManualSubtitle => '카메라나 온라인 카탈로그가 필요 없어요';
 
   @override
-  String get scannerBarcode => 'Barcode';
+  String get scannerBarcode => '바코드';
 
   @override
-  String get scannerProductName => 'Product name';
+  String get scannerProductName => '제품명';
 
   @override
-  String get scannerServingLabel => 'Serving';
+  String get scannerServingLabel => '1회 제공량';
 
   @override
-  String get scannerServingExample => 'e.g. 30 g or 250 ml';
+  String get scannerServingExample => '예: 30g 또는 250ml';
 
   @override
   String get nutritionAboutTitle => '식단 정보';
@@ -4922,11 +4910,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '식사, 물, 단백질, 보충제를 운동 바로 옆에 기록하는 간단한 방법입니다. Jesselicious은 무엇보다 헬스 앱입니다. 식단은 모든 것을 한곳에 모으기 위한 것이지, 다이어트 앱을 대신하려는 것이 아닙니다.';
 
   @override
-  String get nutritionAboutScanTitle => 'Scanning is your choice';
+  String get nutritionAboutScanTitle => '스캔은 선택 사항이에요';
 
   @override
   String get nutritionAboutScan =>
-      'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.';
+      '이미지를 공유하지 않고 카메라를 로컬에서 사용할 수 있어요. 선택적 바코드 검색은 바코드와 앱 언어만 Open Food Facts에 보내요. 식품 이미지 다운로드에는 별도의 동의가 필요해요. 두 설정을 모두 꺼도 직접 입력과 로컬 스캔 기록을 사용할 수 있어요.';
 
   @override
   String get nutritionAboutLocalTitle => '모든 것은 휴대폰 안에';
@@ -5767,22 +5755,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthTitle => '건강';
 
   @override
-  String get healthDashboard => 'Health history';
+  String get healthDashboard => '건강 지표 기록';
 
   @override
-  String get healthDashboardHint => 'Your health, at a glance';
+  String get healthDashboardHint => '건강 상태를 한눈에 확인해요';
 
   @override
-  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+  String get healthWeightSource => 'Jesselicious 기록 · 직접 측정, 체중계 측정 및 가져온 데이터';
 
   @override
-  String get healthStress => 'Stress';
+  String get healthStress => '스트레스';
 
   @override
-  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+  String get healthStressSource => '기분 기록 · 1~5 자기 평가';
 
   @override
-  String get healthWorkoutHeart => 'Whole workout average heart rate';
+  String get healthWorkoutHeart => '전체 운동의 평균 심박수';
 
   @override
   String get healthSetting => '건강 데이터';
@@ -5816,7 +5804,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthHrv => '심박 변이도';
 
   @override
-  String get healthVo2Max => 'VO₂ max';
+  String get healthVo2Max => 'VO₂ 최대';
 
   @override
   String get healthSpo2 => '혈중 산소';
@@ -5831,16 +5819,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthTemperature => '체온';
 
   @override
-  String get healthSkinTemperatureDelta => 'Skin temperature change';
+  String get healthSkinTemperatureDelta => '피부 온도 변화';
 
   @override
   String get healthSleep => '수면';
 
   @override
-  String get healthDeepSleep => 'Deep sleep';
+  String get healthDeepSleep => '깊은 수면';
 
   @override
-  String get healthRemSleep => 'REM sleep';
+  String get healthRemSleep => '렘수면';
 
   @override
   String get healthDistance => '거리';
@@ -5855,49 +5843,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthActiveKcal => '활동 칼로리';
 
   @override
-  String get healthTotalKcal => 'Total calories';
+  String get healthTotalKcal => '총 칼로리';
 
   @override
-  String get heartRateWatchTitle => 'Watch heart rate';
+  String get heartRateWatchTitle => '시계의 심박수';
 
   @override
-  String get heartRateWatchWaiting => 'Waiting for a recent watch reading';
+  String get heartRateWatchWaiting => '시계의 최근 측정값을 기다리는 중';
 
   @override
-  String get heartRateBelowZone => 'Below estimated training zones';
+  String get heartRateBelowZone => '추정 운동 구간 미만';
 
   @override
-  String get heartRateZoneRecovery => 'Recovery';
+  String get heartRateZoneRecovery => '회복';
 
   @override
-  String get heartRateZoneEasy => 'Easy';
+  String get heartRateZoneEasy => '가벼움';
 
   @override
-  String get heartRateZoneAerobic => 'Aerobic';
+  String get heartRateZoneAerobic => '유산소';
 
   @override
-  String get heartRateZoneThreshold => 'Threshold';
+  String get heartRateZoneThreshold => '역치';
 
   @override
-  String get heartRateZoneMaximum => 'Maximum';
+  String get heartRateZoneMaximum => '최대';
 
   @override
   String heartRateZoneRange(int zone, String name, int low, int high) {
-    return 'Zone $zone · $name · $low–$high bpm';
+    return '구간 $zone · $name · $low~$high bpm';
   }
 
   @override
   String heartRateAgeEstimate(int age, int max) {
-    return 'Age $age: estimated max $max bpm. These zones are a general guide.';
+    return '나이 $age: 추정 최대 심박수 $max bpm. 이 구간은 일반적인 참고 정보예요.';
   }
 
   @override
-  String get heartRateZoneDisclaimer =>
-      'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.';
+  String get heartRateZoneDisclaimer => '개인별 목표나 의료 조언이 아니에요. 몸이 좋지 않으면 운동을 멈추고 쉬면서 의료진의 도움을 받으세요.';
 
   @override
   String heartRateWorkoutSummary(int avg, int max) {
-    return '$avg bpm avg · $max bpm max';
+    return '평균 $avg bpm · 최대 $max bpm';
   }
 
   @override
@@ -5910,7 +5897,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthAllow => '탭해서 허용';
 
   @override
-  String get healthHeartPermission => 'Allow heart rate access';
+  String get healthHeartPermission => '심박수 데이터 접근 허용';
 
   @override
   String get healthLast7 => '최근 7일';
@@ -7582,7 +7569,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get voiceAnd => '';
+  String get voiceAnd => '그리고';
 
   @override
   String get repRecordsTitle => '반복 횟수별 최고 무게';
@@ -8099,70 +8086,69 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'AI로 음식 정보 채우기';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => '라벨, 스크린샷 또는 링크에서';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'AI 음식 입력';
 
   @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+  String get foodAiHow => '요청을 복사해 영양 라벨 사진, 제품 스크린샷 또는 링크와 함께 챗봇에 붙여 넣으세요. 답변을 여기에 붙여 넣으면 돼요.';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck => '양식이 자동으로 채워져요. 저장하기 전에 라벨의 값과 비교해 주세요.';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => '음식 정보 채우기';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => '음식 정보가 채워졌어요';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => '저장하기 전에 값을 확인해 주세요';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => '지난 단식 추가';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => '단식 추가';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => '단식 수정';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => '시작';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => '종료';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => '단식을 언제 끝냈나요?';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return '기간: $time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => '종료 시간은 미래일 수 없어요';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => '종료 시간은 시작 시간 이후여야 해요';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => '단식은 최소 10분 이상이어야 해요';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => '이 시간이 다른 단식과 겹쳐요';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => '단식이 저장됐어요';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => '조정';
 
   @override
   String get keepCounting => '계속 세기';
@@ -8438,22 +8424,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get watchTip => '베타: 아직 모든 워치에서 시험하지 않았어요. 안 되면 GitHub에 알려 주세요.';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => '철분 및 칼륨';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => '철분';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => '칼륨';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return '오늘 음식 $total개 중 $known개에 철분 및 칼륨 정보가 있어요';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      '목록에 있는 음식 중 철분과 칼륨 정보가 있는 것은 일부뿐이라 해당 정보가 있는 음식만 합계에 포함돼요. 음식에 정보를 추가하거나 AI로 채워 보세요.';
 
   @override
   String get qsRow => '빠른 설정 타일';
@@ -8670,17 +8656,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get breathDone => '완료';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'AI가 데이터 없이 텍스트로만 답했어요';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      '전체 요청을 다시 붙여 넣으세요. 사진을 볼 수 없거나 식사가 명확하지 않으면 답변하지 않는 도우미도 있어요. 식사를 한 문장으로 설명해 보세요.';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => '답변이 중간에 잘렸어요';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint => '나머지를 보내거나 음식 수를 줄여 답하도록 요청하세요.';
 
   @override
   String get recoveryGoal => '목표';
@@ -8930,70 +8916,69 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineGroupHint => '그룹은 루틴을 정리하는 폴더예요. 운동은 루틴에 그대로 있어요.';
 
   @override
-  String get ramadanSuhoor => 'Suhoor';
+  String get ramadanSuhoor => '수후르';
 
   @override
-  String get ramadanIftar => 'Iftar';
+  String get ramadanIftar => '이프타르';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => '라마단 모드';
 
   @override
-  String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+  String get ramadanModeHint => '매일 수후르부터 이프타르까지 단식하고 단식한 날과 보충해야 할 날을 기록해요. 아침 식사와 저녁 식사는 수후르와 이프타르로 바뀌어요.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => '거주 지역의 시간을 사용하고 며칠마다 조정해 주세요.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return '라마단 · $n일째';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => '이프타르까지';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => '식사할 수 있어요';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return '이프타르 $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return '수후르 종료 $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => '오늘은 단식하지 않음';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => '보충해야 할 하루로 계산돼요';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '단식 $n일', one: '단식 1일');
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return '보충할 날 $n일';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => '오늘 단식하지 않기';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => '오늘 단식하기';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => '새 라마단 시작';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => '단식한 날과 보충할 날의 수가 0으로 초기화돼요.';
 
   @override
   String get trendFullView => '전체 보기';
@@ -9172,305 +9157,294 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => '영양제 복용 기록';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => '모든 영양제';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => '현재 연속 기록';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => '최고 연속 기록';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => '이번 달';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일', one: '1일');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => '모두 복용함';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => '일부 복용함';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => '복용하지 않음';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => '영양제별 최근 30일';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => '복용 시작';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => '총 복용 횟수';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => '최근 30일';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => '아직 복용할 영양제가 없어요';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => '바코드 스캔';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'GymMane Scanner 사용';
 
   @override
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of Jesselicious';
+  String get scannerKicker => '커뮤니티 앱 · Jesselicious의 일부가 아니에요';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => '바코드를 스캔하면 제품이 표시되어 확인할 수 있어요.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => '제품을 온라인으로 검색하므로 별도 앱으로 제공돼요.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'GymMane Scanner 다운로드';
 
   @override
-  String get backupPreflightTitle => 'Review backup before replacing data';
+  String get backupPreflightTitle => '데이터를 바꾸기 전에 백업 확인';
 
   @override
-  String get backupPreflightSubtitle =>
-      'Nothing changes until you confirm. Review the contents and any warnings below.';
+  String get backupPreflightSubtitle => '확인하기 전에는 데이터가 바뀌지 않아요. 아래 내용과 경고를 확인해 주세요.';
 
   @override
-  String get backupPreflightInvalidTitle => 'Backup cannot be imported';
+  String get backupPreflightInvalidTitle => '백업을 가져올 수 없어요';
 
   @override
-  String get backupPreflightInvalidSubtitle =>
-      'The archive was inspected without changing your current data.';
+  String get backupPreflightInvalidSubtitle => '현재 데이터를 바꾸지 않고 보관 파일을 확인했어요.';
 
   @override
-  String get backupPreflightSessions => 'Sessions';
+  String get backupPreflightSessions => '세션';
 
   @override
-  String get backupPreflightRoutines => 'Routines';
+  String get backupPreflightRoutines => '루틴';
 
   @override
-  String get backupPreflightNotes => 'Notes';
+  String get backupPreflightNotes => '메모';
 
   @override
-  String get backupPreflightMedia => 'Referenced media';
+  String get backupPreflightMedia => '첨부 미디어';
 
   @override
-  String get backupPreflightFiles => 'Files';
+  String get backupPreflightFiles => '파일';
 
   @override
-  String get backupPreflightExpanded => 'Expanded size';
+  String get backupPreflightExpanded => '압축 해제 후 크기';
 
   @override
-  String get backupPreflightUnknown => 'Unknown';
+  String get backupPreflightUnknown => '알 수 없음';
 
   @override
-  String get backupPreflightReplace => 'Replace current data';
+  String get backupPreflightReplace => '현재 데이터 바꾸기';
 
   @override
-  String get aboutBasedOn => 'Based on GymMane by InlitX';
+  String get aboutBasedOn => 'InlitX의 GymMane 기반';
 
   @override
-  String get homeSlowDown => 'Take it a little slower today';
+  String get homeSlowDown => '오늘은 조금 천천히 해 보세요';
 
   @override
-  String get moodWriteAboutIt => 'Write about it?';
+  String get moodWriteAboutIt => '무슨 일이 있었는지 적어 볼까요?';
 
   @override
-  String get moodSavedJournalPrompt =>
-      'Your mood is saved. Would you like to continue in your private journal?';
+  String get moodSavedJournalPrompt => '기분이 저장됐어요. 개인 일기에 이어서 적을까요?';
 
   @override
-  String get openJournal => 'Open journal';
+  String get openJournal => '일기 열기';
 
   @override
-  String get moodCheckIn => 'Mood check-in';
+  String get moodCheckIn => '기분 기록';
 
   @override
-  String get moodHowFeel => 'How do you feel?';
+  String get moodHowFeel => '지금 기분이 어떤가요?';
 
   @override
-  String get moodRememberHint => 'Anything useful to remember?';
+  String get moodRememberHint => '기억해 두고 싶은 것이 있나요?';
 
   @override
-  String get moodTracking => 'Mood tracking';
+  String get moodTracking => '기분 추적';
 
   @override
-  String get periodTracking => 'Period tracking';
+  String get periodTracking => '월경 주기 추적';
 
   @override
-  String get periodLogTitle => 'Period log';
+  String get periodLogTitle => '월경 기록';
 
   @override
-  String get periodEstimateDisclaimer =>
-      'Calendar estimates only. They are not contraception or medical advice.';
+  String get periodEstimateDisclaimer => '달력 기반 예상일일 뿐 피임 방법이나 의료 조언이 아니에요.';
 
   @override
-  String get periodMarkOngoing => 'Mark ongoing';
+  String get periodMarkOngoing => '진행 중인 월경으로 표시';
 
   @override
-  String get periodAverageCycle => 'Average cycle';
+  String get periodAverageCycle => '평균 주기 길이';
 
   @override
-  String get periodSymptoms => 'Symptoms';
+  String get periodSymptoms => '증상';
 
   @override
-  String get periodOptionalDetails => 'Optional details';
+  String get periodOptionalDetails => '선택 세부 정보';
 
   @override
   String get periodOngoing => '진행 중';
 
   @override
-  String get periodAddEntry => 'Add a new entry';
+  String get periodAddEntry => '기록 추가';
 
   @override
-  String get draftRoutine => 'Draft routine';
+  String get draftRoutine => '루틴 초안';
 
   @override
-  String get routineNameRequired => 'Enter a routine name.';
+  String get routineNameRequired => '루틴 이름을 입력해 주세요.';
 
   @override
-  String get routineUnavailableExercises => 'Remove or replace unavailable exercises.';
+  String get routineUnavailableExercises => '사용할 수 없는 운동을 삭제하거나 바꿔 주세요.';
 
   @override
-  String get weeklyDebriefEmpty => 'Log a workout first, then review what changed.';
+  String get weeklyDebriefEmpty => '먼저 운동을 기록한 다음 달라진 점을 확인해 보세요.';
 
   @override
-  String get weeklyDebriefSignals => 'Signals from your recorded week';
+  String get weeklyDebriefSignals => '기록한 이번 주 신호';
 
   @override
-  String get weeklyDebriefNoSignals =>
-      'No unusual signals this week. Keep using your recorded plan as a stable baseline.';
+  String get weeklyDebriefNoSignals => '이번 주에는 특이한 신호가 없어요. 기록한 계획을 안정적인 기준으로 계속 사용하세요.';
 
   @override
-  String get weeklyDebriefDraft => 'Review a routine draft';
+  String get weeklyDebriefDraft => '루틴 초안 검토';
 
   @override
-  String get weeklyDebriefDraftDisclaimer =>
-      'The draft is a suggestion only. Nothing changes until you review and save it.';
+  String get weeklyDebriefDraftDisclaimer => '이 초안은 제안일 뿐이에요. 검토하고 저장하기 전에는 아무것도 바뀌지 않아요.';
 
   @override
-  String get foodPackageWarning => 'Check them against the packaging before saving.';
+  String get foodPackageWarning => '저장하기 전에 포장에 표시된 값과 비교해 주세요.';
 
   @override
-  String get coachingEvidenceTitle => 'Why this signal?';
+  String get coachingEvidenceTitle => '이 신호가 표시된 이유';
 
   @override
-  String get coachingEvidenceSubtitle => 'Reviewed sources and important limitations';
+  String get coachingEvidenceSubtitle => '검토된 자료와 중요한 한계';
 
   @override
-  String get coachingEvidenceUnavailable => 'No current reviewed reference is available for this signal.';
+  String get coachingEvidenceUnavailable => '현재 이 신호에 대해 검토된 참고 자료가 없어요.';
 
   @override
   String coachingEvidenceStrength(String strength) {
-    return 'Evidence strength: $strength';
+    return '근거 수준: $strength';
   }
 
   @override
-  String get coachingEvidenceConsensus => 'Consensus';
+  String get coachingEvidenceConsensus => '합의됨';
 
   @override
-  String get coachingEvidenceModerate => 'Moderate';
+  String get coachingEvidenceModerate => '보통';
 
   @override
-  String get coachingEvidenceLimited => 'Limited';
+  String get coachingEvidenceLimited => '제한적';
 
   @override
-  String get coachingEvidenceLimitations => 'LIMITATIONS';
+  String get coachingEvidenceLimitations => '제한 사항';
 
   @override
   String coachingEvidenceReviewed(String date) {
-    return 'Reviewed $date';
+    return '검토일 $date';
   }
 
   @override
-  String get coachingEvidenceOpen => 'Open original source';
+  String get coachingEvidenceOpen => '원문 열기';
 
   @override
-  String get groceryListTitle => 'Grocery list';
+  String get groceryListTitle => '장보기 목록';
 
   @override
   String groceryListSubtitle(int plans, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       plans,
       locale: localeName,
-      other: '$plans scheduled plans',
-      one: '1 scheduled plan',
+      other: '예약된 계획 $plans개',
+      one: '예약된 계획 1개',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      left,
-      locale: localeName,
-      other: '$left items left',
-      one: '1 item left',
-    );
+    String _temp1 = intl.Intl.pluralLogic(left, locale: localeName, other: '남은 항목 $left개', one: '남은 항목 1개');
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get groceryListEmpty => 'Assign a meal plan to at least one day to build a grocery list.';
+  String get groceryListEmpty => '장보기 목록을 만들려면 하루 이상 식단을 지정해 주세요.';
 
   @override
   String groceryRawCooked(String raw, String cooked) {
-    return '$raw raw · $cooked cooked';
+    return '$raw 생것 · $cooked 조리됨';
   }
 
   @override
   String groceryPortions(num portions) {
-    return '$portions portions';
+    return '$portions인분';
   }
 
   @override
-  String get groceryClearChecked => 'Reset checked items';
+  String get groceryClearChecked => '체크한 항목 초기화';
 
   @override
-  String get groceryOther => 'Other';
+  String get groceryOther => '기타';
 
   @override
   String readinessExerciseGap(int count, int days) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count exercises include one not logged for $days days',
-      one: '$count exercise has not been logged for $days days',
+      other: '$count개 운동 중 하나를 $days일 동안 기록하지 않았어요',
+      one: '$count개 운동을 $days일 동안 기록하지 않았어요',
     );
     return '$_temp0';
   }
 
   @override
   String readinessLowSleep(String value) {
-    return 'Recent sleep check-ins average $value.';
+    return '최근 수면 기록의 평균은 $value예요.';
   }
 
   @override
   String readinessHealthSleep(String duration) {
-    return 'Health Connect shows $duration of recent sleep, which may affect today\'s training.';
+    return 'Health Connect에 따르면 최근 수면 시간은 $duration이며 오늘 운동에 영향을 줄 수 있어요.';
   }
 
   @override
   String readinessLowEnergy(String value) {
-    return 'Recent energy check-ins average $value.';
+    return '최근 에너지 기록의 평균은 $value예요.';
   }
 
   @override
-  String get readinessBeforeStartTitle => 'Review before starting';
+  String get readinessBeforeStartTitle => '시작하기 전에 검토해 주세요';
 
   @override
   String get readinessBeforeStartHint =>
-      'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.';
+      '보수적으로 시작해도 루틴은 유지되지만 작업 세트는 절반(올림)으로 줄고 외부 중량은 10% 낮아져요. 직접 선택하기 전에는 아무것도 바뀌지 않으며 루틴 자체도 그대로예요.';
 
   @override
-  String get readinessStartPlanned => 'Start as planned';
+  String get readinessStartPlanned => '계획대로 시작';
 
   @override
-  String get readinessStartConservative => 'Start conservatively';
+  String get readinessStartConservative => '보수적으로 시작';
 
   @override
   String get periodCalendarIntro => '날짜를 선택해 생리와 선택적 일일 세부 정보를 기록하세요.';

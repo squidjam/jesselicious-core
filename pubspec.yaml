@@ -31,6 +31,14 @@ dependencies:
   xml: ^7.0.1
   sync:
     path: packages/sync
+  jesselicious_contracts:
+    path: packages/jesselicious_contracts
+  jesselicious_journal_insights:
+    path: packages/jesselicious_journal_insights
+  jesselicious_sync:
+    path: packages/jesselicious_sync
+  jesselicious_training:
+    path: packages/jesselicious_training
   barcode: ^2.2.9
   zxing2: ^0.2.4
   app_settings: ^9.0.1

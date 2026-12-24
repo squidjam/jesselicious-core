@@ -6,9 +6,9 @@ import 'dart:math' as math;
 import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:sync/sync.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../features/sync/jesselicious_sync_adapter.dart';
 import '../state/fit_state.dart';
 import 'backup_zip.dart';
 import 'local_store.dart';

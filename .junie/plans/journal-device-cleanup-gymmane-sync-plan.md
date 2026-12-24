@@ -5,97 +5,124 @@ sessionId: session-261223-154006-fk81
 # Requirements
 
 ### Overview & Goals
-Deliver the requested work in sequence: verify the current announcer volume and music-duck behavior; establish that no Tuya/Silvergear APIs or SDKs are implemented; add journal context that relates training performance to existing mood and period data; remove the rejected scale integration; then perform a read-only GymMane comparison and recommend a sustainable compatibility-layer sync approach.
+**Jesselicious modularization** will keep GymMane as the maintained base while moving Jesselicious-only behavior behind small, explicit feature boundaries. The goal is to reduce recurring upstream merge conflicts, preserve the current user-facing behavior and stored data, and make suitable enhancements separable as focused proposals GymMane can evaluate. The previous plan recommended a sync strategy; this plan adds the concrete extraction and compatibility work that recommendation did not cover.
+
+“Full compatibility” means keeping the app compatible with the selected GymMane baseline and checking each later upstream update against explicit build, data, and behavior contracts. No architecture can guarantee zero conflicts with unknown future upstream edits; the plan minimizes overlap and makes remaining conflicts visible and testable.
 
 ### Scope
-- Keep the existing saved announcer slider at its honest native-TTS range of 10–100%. Do not display or promise 150%: both platform TTS bridges clamp to the native 0–1 range. Verify the setting reaches speech and that music ducking remains requested.
-- Compute journal/workout/mood/period context locally and on demand from existing records. Preserve separate storage, existing entries, and current opt-ins; do not migrate or rewrite data. Describe observed associations, not medical causes or diagnoses.
-- Verify there is no Tuya/Silvergear implementation or SDK dependency. Remove their remaining current-tree references as part of the final cleanup so those product names are absent from maintained source, docs, and tests.
-- Remove standalone weight-only CSV and ZIP import support associated with the rejected scale workflow. Preserve manual weight entry, Health Connect, GymMane backup import, and unrelated workout imports/exports.
-- Do not change weight-entry precision yet. After the upstream comparison, report whether GymMane already supports tenths of a unit; if not, leave precision changes as a separately approved follow-up.
-- The final GymMane step is verification and design only: compare the handoff’s documented source revision and existing Jesselicious code, classify what remains, and propose compatibility-layer boundaries and a repeatable sync workflow. Do not port features, modify GymMane, push, or deploy.
+- Compare against the GymMane revision pinned in `gymmane_sync_handoff.md` (`782a9960eac14ac7009f43ea1987556c5fada6d7`) and classify current differences before moving code. Record later source revisions as separate update batches.
+- Keep GymMane-owned files and package paths in place wherever possible. Use internal packages for genuinely separable Jesselicious logic and thin `lib/features/<feature>/` host adapters for UI, state, storage, and platform access that remain coupled to the app.
+- Establish small, directional contracts for features. Feature packages must not import `FitState`, app-global `fit`, private persistence helpers, or native implementation details; host adapters translate between stable feature contracts and existing app services.
+- Isolate retained Jesselicious feature families incrementally: folder-sync policy; journal/mood/period context; workout, routine, exercise-catalog and progression additions; and health, wearable, voice, notification, media, and other platform-facing behavior identified by the inventory.
+- Preserve existing serialized keys, record identifiers, backup/archive compatibility, opt-ins, permissions, and behavior unless a separately approved migration is necessary. Preserve manual weight entry and Health Connect; do not reintroduce the rejected Tuya/openScale scale workflow.
+- For every extracted feature, document whether it is directly suitable for GymMane, needs product-neutralization, or is intentionally fork-specific. Prepare clean, separately reviewable upstream proposal material where appropriate; do not submit or push it without authorization.
 
 ### Out of Scope
-- A software audio amplification pipeline above native TTS volume.
-- Merging tracker records into journal records, changing tracker opt-ins, or adding cloud/third-party analytics.
-- Implementing upstream features during the final comparison.
+- Moving the GymMane application wholesale into a new shared-core package or redesigning every shared screen.
+- Replacing Jesselicious persistence, renaming existing data formats, or changing feature behavior merely to obtain a package boundary.
+- Making every Jesselicious feature an independently publishable plugin; packages remain internal path dependencies unless separately approved.
+- Editing the separate GymMane checkout, automatically opening upstream PRs, or promising that future upstream changes will never conflict.
+- Restoring the rejected scale/device integration or changing weight precision, which already matches the compared GymMane revision.
 
 # Technical Design
 
 ### Current Implementation
-- `lib/widgets/voice_sheet.dart` exposes a 10–100% slider. `lib/state/settings_state.dart` clamps and persists it; `lib/state/fit_state.dart` loads and backs it up. `android/.../VoiceBridge.kt` clamps TTS gain and requests `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`; `ios/Runner/Bridges/VoiceBridge.swift` clamps utterance volume and uses `.duckOthers`. `test/settings_test.dart` covers persistence, bounds, and backup behavior.
-- `GymNote.date`, `MoodEntry.date`, `PeriodEntry.startDate`, and workout-session dates are independent. `MoodState` and `PeriodState` retain explicit enable switches. `StatsState.weekInsights` and `fit.homeInsight` already provide a derived-history pattern; `NotesScreen` currently renders journal notes without this context.
-- `lib/services/workout_import.dart` contains standalone weight-only format parsing and `weightCsvFromZip`; `lib/screens/settings_screen.dart` dispatches that ZIP fallback and applies imported weights. The GymMane backup parser is separate and should remain. Current repository text references for the rejected device paths are concentrated in `docs/feature-implementation-roadmap.md` and the handoff, with related UI/test references; no device SDK/API implementation was found in the initial source scan.
-- The current `main` checkout has existing staged and unstaged work in `gymmane_sync_handoff.md`, modified `.codebase-memory` artifacts, and an untracked `devtools_options.yaml`. Preserve these; do not reset, regenerate, or overwrite them incidentally.
+- The handoff `gymmane_sync_handoff.md` pins GymMane at `782a9960eac14ac7009f43ea1987556c5fada6d7` and contains the existing feature-level comparison and compatibility-boundary recommendation. It identifies many Jesselicious adaptations, but the prior comparison is not a line-by-line ownership map for modular extraction.
+- GymMane and Jesselicious use the same broad `lib/` layout. Both compose `FitState` from many `part` files; Jesselicious `FitCore` is a broad mutable state/persistence boundary. For example, `MoodState` in `lib/state/mood_state.dart` is a mixin on `FitCore` and directly calls `_persist`, listeners, and `TrackingReminder`. Moving such code into a package unchanged would preserve the coupling, not isolate it.
+- The root `pubspec.yaml` depends on `packages/sync` by local path. That package path is a direct collision with GymMane’s package of the same name: Jesselicious uses `jesselicious-auto-` and a different local-only policy, while the compared GymMane package uses `gymmane-auto-` and includes `detailed_muscles.dart` and `merged_exercises.dart`. The local package currently has only `sync.dart` and `merge_test.dart`. This is a concrete first extraction target, not something to resolve by blindly overwriting one implementation.
+- Journal/tracker data, workout/routine state, health integrations, and UI/native bridges currently cross `FitState`, the `lib/` screens and services, `main.dart`, and Android/iOS bridge code. The voice, health, and platform code therefore needs app-side adapters even when pure calculations or policy move into packages.
+- The previous assessment found manual bodyweight entry already uses tenths in both projects. The plan preserves existing audio, journal, scale-removal, and data-retention decisions; it does not reopen those features as redesign tasks.
 
 ### Key Decisions
-- Retain native TTS and its 100% ceiling; verify that saved volume and music ducking pass through both platform bridges instead of adding a misleading 150% control.
-- Derive same-day context and longer-term comparisons only when requested, using existing records and tracker enablement. Persist no derived results and make no schema or migration changes.
-- Evaluate the user-selected compatibility-layer approach only after earlier work: compare upstream responsibilities and Jesselicious-specific overlays, then recommend boundaries and a repeatable sync workflow without implementing adapters in this task.
+- Use a hybrid boundary, as requested: create a distinct internal Dart package when code can stand alone behind a small contract; keep app-coupled composition in `lib/features/<feature>/` until it can be separated without changing shared behavior. Do not create a package for every screen or extract the entire upstream core.
+- Keep GymMane-owned source paths canonical and make the app shell the integration point. Packages depend inward on small Jesselicious contracts; the host supplies persistence, permissions, routing, native services, and existing domain records through adapters.
+- Resolve the `packages/sync` collision explicitly. Move Jesselicious archive identity/schema policy behind a distinct `packages/jesselicious_sync/` boundary and keep `packages/sync/` aligned with GymMane’s contract. Reuse upstream merge code only where its public API preserves Jesselicious behavior; otherwise keep the fork-specific implementation isolated and protect its intentional delta with parity fixtures until a generic upstream API is accepted.
+- Preserve the existing persisted format and independent tracker opt-ins. New feature interfaces exchange derived inputs/results; they do not merge records or silently migrate storage.
+- Treat every extracted module as a contribution candidate with its own API, tests, and portability classification. Only product-neutral, tested changes are proposed upstream; fork-only behavior remains an overlay.
 
 ### Proposed Changes
-Add an on-demand journal context/insights view using existing workout statistics as the calculation pattern. Present date-matched performance alongside available mood dimensions and cycle context, with quick routes to the existing tracker screens. Suppress tracker-derived context when its corresponding tracker is disabled, show no conclusions for insufficient data, and keep language non-causal. Remove standalone weight-only CSV/ZIP paths and their tests/UI while preserving unrelated imports. Scrub rejected product references from maintained documentation, including the handoff, with surgical edits that retain its useful comparison notes.
+Create an ownership/compatibility matrix from the pinned upstream tree before moving code. Add a small contracts package and dependency-direction checks, then isolate the conflicting sync policy and extract feature families in order: local journal/mood/period analysis; training/routine/catalog logic; and platform-facing health, wearable, voice, notification, media, and related services. For each family, leave the shared app entry points thin, route existing UI and stored data through adapters, and extract only logic with a stable independent API. Retain the current implementation if an extraction would require breaking a data contract or altering upstream-owned behavior; record that boundary for a later safe slice.
 
 ### Architecture Diagram
 ```mermaid
 graph LR
-  N[GymNote dates] --> S[On-demand StatsState join]
-  W[Workout sessions] --> S
-  M[Enabled mood entries] --> S
-  P[Enabled period entries] --> S
-  S --> J[NotesScreen context]
-  J --> T[Existing tracker screens]
+  G[GymMane shared app] --> H[Jesselicious host composition]
+  H --> P[Jesselicious feature packages]
+  P --> C[Small feature contracts]
+  H --> A[Thin in-app adapters]
+  A --> C
+  A --> S[Existing state and platform services]
 ```
 
+The host remains the only layer that knows both GymMane app internals and Jesselicious services. A feature package can be tested independently against its contract; it cannot reach into `FitState` or bypass the adapters.
+
 ### File Structure
-- Update in place as needed: `lib/widgets/voice_sheet.dart`, `lib/state/settings_state.dart`, `lib/state/fit_state.dart`, `android/app/src/main/kotlin/com/jesselicious/app/VoiceBridge.kt`, `ios/Runner/Bridges/VoiceBridge.swift`, and `test/settings_test.dart`.
-- Journal integration: `lib/state/stats_state.dart`, `lib/screens/notes_screen.dart`, localization ARB catalogs under `lib/l10n/`, and focused tests such as `test/stats_totals_test.dart` plus journal widget tests.
-- Scale cleanup: `lib/services/workout_import.dart`, `lib/screens/settings_screen.dart`, focused import tests, `docs/feature-implementation-roadmap.md`, and `gymmane_sync_handoff.md`. Audit `pubspec.yaml` and native dependency manifests; change them only if an actual rejected dependency is found.
+- Preserve upstream-owned paths in `lib/state/`, `lib/screens/`, `lib/models/`, and existing platform folders wherever possible; add thin adapters under `lib/features/<feature>/` rather than relocating shared entry points.
+- Add `packages/jesselicious_contracts/` for the minimum stable DTOs/ports, and named internal packages such as `packages/jesselicious_sync/` or `packages/jesselicious_<feature>/` only for isolated logic. Each package owns its focused tests and API documentation.
+- Keep `packages/sync/` as the GymMane-compatible package boundary; update root `pubspec.yaml` and lock data for distinct path dependencies only as needed. Do not let a Jesselicious package depend on files under the app’s `lib/` tree.
+- Add `docs/jesselicious-modularization.md` for feature ownership, the pinned baseline, package rules, migration order, and upstream candidacy. Keep Android/Kotlin and iOS/Swift bridge files in their platform projects and access them through app-owned adapters.
 
 ### Risks
-- Audio ducking depends on the platform and the media app honoring audio-focus/session requests; source-level checks cannot prove perceived loudness on every device.
-- Mood and cycle records are sensitive. Opt-in state must gate their use and display; generated insights must not imply causation or provide medical advice.
-- The handoff is already staged and further modified. Documentation cleanup must preserve its existing unrelated edits and comparison evidence.
+- `FitCore` and its `part` mixins expose many implicit state and persistence dependencies; forced package extraction can create a large API or change serialization. Start with pure logic and adapt one seam at a time.
+- The same-named `sync` package has meaningful format and behavior differences. Keeping a fork-specific implementation may temporarily duplicate merge logic; parity tests and a documented delta are safer than silently changing archive compatibility.
+- Package boundaries can become a new source of friction if contracts mirror the whole app. Keep contracts small, version the boundary through focused tests, and add no abstraction without a demonstrated feature need.
+- Health, wearable, notifications, audio, and background behavior depend on native lifecycle and hardware. Package-level unit tests cannot establish device behavior; retain platform checks and mark hardware validation explicitly.
+- GymMane evolves. This plan reduces merge surface and supplies a compatibility gate; it cannot promise conflict-free automatic updates or guarantee that GymMane accepts every proposal.
 
 # Testing
 
 ### Validation Approach
-- Run focused Flutter tests for settings, tracker-derived calculations, journal rendering, and import behavior; run analysis and `git diff --check` after implementation.
-- Verify Android/iOS bridge parameters statically and compile the relevant native targets where the environment permits. Actual mixed-audio behavior remains a device-level confirmation, not a claim based only on unit tests.
-- After the cleanup, scan maintained source, tests, manifests, docs, and filenames for the removed vendor/integration terms; confirm no SDK dependency remains and unrelated backup/workout imports still work.
-- Keep the final upstream comparison read-only and report its source revision, categorized feature findings, compatibility seams, unresolved validation gaps, and whether decimal weight precision already exists upstream.
+- Capture the pinned GymMane baseline and current Jesselicious behavior before each feature moves. Preserve representative persisted JSON, backup, archive, and sync fixtures and compare old/new behavior at the adapter boundary.
+- Run each package’s focused unit tests and static analysis, then the app’s focused widget/state tests and full Flutter suite after each feature family. Add an architecture test that rejects imports from feature packages into app-private `lib/state`, `lib/services`, or screen implementation paths.
+- Verify package dependency direction, localization coverage, backup round-trips, record IDs, tracker opt-ins, and root app composition. Run Android build checks where available; iOS, Health Connect, Apple Health, BLE/watch, audio ducking, notifications, and background behavior require platform/device validation where available.
+- For upstream compatibility, compare against the pinned source and rerun the documented tests after each adopted GymMane revision. Report environmental blockers and unverified hardware behavior rather than marking them passed.
+
+### Key Scenarios
+- Both GymMane-format and Jesselicious-format sync archives remain identifiable and merge according to their respective local-only, media, deletion, and conflict policies; older Jesselicious archives remain readable.
+- Journal insight inputs honor mood/period enable switches and missing dates; derived values do not alter source entries or imply causation.
+- Extracted workout/routine/catalog behavior preserves session restore, existing routine/workout JSON, custom-exercise matching, and existing routes.
+- App-owned adapters preserve Health Connect/Apple Health permissions and opt-ins, wearable/source identity, notification action lifecycle, and native voice behavior.
+- A package can be tested without initializing the global app state; app UI integration can still reach the current storage and platform services through the declared adapter.
+
+### Test Changes
+- Extend `packages/sync/test/merge_test.dart` and add package-specific tests with fixtures for upstream/Jesselicious format compatibility and intentional policy differences.
+- Add focused package tests for each extracted pure feature and app adapter tests for serialization, opt-ins, missing/disabled data, and route/lifecycle integration.
+- Add a dependency-boundary check for `packages/jesselicious_*` and `lib/features/`; retain existing tests rather than replacing them with package-only tests.
+- Do not treat successful compilation as proof of hardware behavior; list any device-only acceptance checks that could not be run.
 
 # Delivery Steps
 
-### ✓ Step 1: Verify announcer volume and audio ducking
-The existing announcer setting is confirmed end-to-end at its supported 10–100% range, with music ducking retained on Android and iOS.
-- Check the `voice_sheet.dart` slider, `SettingsState` clamping/persistence, and backup round-trip in `test/settings_test.dart`.
-- Verify `VoiceBridge.kt` and `VoiceBridge.swift` receive the saved volume and retain their current music-duck requests.
-- Fix only a demonstrated wiring or persistence defect; do not add a 150% control that native TTS cannot honor.
+### ✓ Step 1: Map feature ownership and compatibility baseline
+A pinned upstream-to-fork ownership matrix identifies which Jesselicious changes can be isolated and what behavior must remain compatible.
+- Compare the current checkout with GymMane revision `782a9960eac14ac7009f43ea1987556c5fada6d7` recorded in `gymmane_sync_handoff.md`.
+- Classify each retained delta as shared/upstream-owned, Jesselicious-only, a shared-file adaptation, or a known gap; map its state, persistence, route, localization, and platform dependencies.
+- Record package candidates, app-coupled boundaries, upstream proposal status, and existing tests in `docs/jesselicious-modularization.md`.
+- Capture baseline fixtures for current persisted data, backups, sync, and representative feature behavior before extraction; do not relocate code in this stage.
 
-### ✓ Step 2: Verify Tuya and Silvergear are not implemented
-No Tuya/Silvergear API or SDK implementation or dependency is present in maintained runtime code and manifests.
-- Search Dart, Android/iOS native sources, dependency manifests, and generated dependency metadata for implementation or SDK references.
-- Remove any executable integration or dependency if the broader check finds one; current source search found only planning/documentation references.
-- Leave documentation scrubbing for the later scale-cleanup stage to preserve the user’s requested order.
+### ✓ Step 2: Establish feature contracts and dependency boundaries
+The app has a minimal contract layer that lets new modules be tested without importing its global state or private services.
+- Add `packages/jesselicious_contracts/` for only the DTOs and ports required by the first extraction slices.
+- Define the dependency rule: app composition may depend on feature packages; feature packages may depend on contracts, but not on `FitState`, `fit`, app-private storage, screens, or native files.
+- Add thin `lib/features/<feature>/` adapter scaffolding and an architecture test that catches reverse dependencies.
+- Keep `lib/state/fit_state.dart`, `FitCore`, and existing records in place until a specific extraction has a tested adapter and no serialization break.
 
-### ✓ Step 3: Add on-demand journal performance context
-The journal presents locally derived context relating workout performance to available mood and period records without changing stored entries.
-- Extend the existing derived-insight pattern in `StatsState` and render date-specific summaries/insights in `NotesScreen`.
-- Read existing `GymNote`, workout-session, `MoodEntry`, and `PeriodEntry` records only when the view is requested; gate mood and cycle inputs by their existing enable switches.
-- Add quick navigation to current mood/period screens, localized copy, and focused tests for date matching, missing/disabled data, and non-causal language.
-- Do not add a new persisted record, migrate data, or infer medical explanations.
+### ✓ Step 3: Separate Jesselicious sync policy from GymMane’s package path
+`packages/sync` remains compatible with GymMane while Jesselicious folder-sync identity and policy live behind a distinct package boundary with preserved behavior.
+- Move Jesselicious-specific archive naming and schema/local-only policy into `packages/jesselicious_sync/`; align `packages/sync/` with the pinned GymMane package rather than carrying a product-specific replacement at the same path.
+- Reuse the upstream merge API only if it can represent Jesselicious policy without changing GymMane behavior; otherwise isolate the necessary implementation and document that intentional duplicate until a generic upstream contract is available.
+- Update the root path dependencies and app adapter while preserving the `jesselicious-auto-` archive identity and compatibility with existing Jesselicious archives.
+- Extend sync tests with fixtures for both package contracts, old archive names, media/deletion behavior, and deterministic conflict resolution.
 
-### ✓ Step 4: Remove standalone scale imports and references
-Standalone weight-only CSV/ZIP import and its product-specific references are removed while unrelated weight and workout flows remain intact.
-- Remove the weight-only format/parser and `weightCsvFromZip` fallback from `workout_import.dart` and its dispatch in `settings_screen.dart`.
-- Update related tests/UI while preserving manual entry, Health Connect, GymMane backup ingestion, and unrelated workout import/export behavior.
-- Scrub rejected vendor and scale-integration names from `docs/feature-implementation-roadmap.md`, `gymmane_sync_handoff.md`, maintained code, tests, manifests, and file names as applicable; preserve all other staged and unstaged handoff content.
-- Defer tenths-of-a-unit weight entry until the upstream check determines whether GymMane already provides it.
+### ✓ Step 4: Extract local tracking and training-domain feature slices
+Journal/tracker analysis and selected workout/routine/catalog additions are isolated behind package or feature APIs without changing current records or app flows.
+- Extract pure journal-performance correlation from `StatsState` into a focused `packages/jesselicious_journal_insights/` module; adapt `GymNote`, workout sessions, enabled `MoodEntry`, and `PeriodEntry` through `lib/features/journal/`.
+- Keep existing journal, mood, and period screens and persistence in the app host; preserve opt-ins, IDs, JSON fields, and non-causal insight wording.
+- For workout/session/routine/exercise-catalog/progression differences found in Step 1, move standalone calculations and policies to named modules and keep coupled `FitState` mixins/screens in `lib/features/training/` adapters until contract tests prove safe extraction.
+- Add focused unit and widget/regression tests for calculations, session restore, routine behavior, data round-trips, and upstream-owned flows that must not change.
 
-### ✓ Step 5: Assess GymMane compatibility-layer sync strategy
-A read-only comparison produces a categorized upstream gap report and a practical compatibility-layer/sync recommendation, with no features ported.
-- After the earlier stages, inspect the GymMane source and the current handoff’s documented revision; use the documented comparison baseline unless the user later requests a newer source revision.
-- Classify upstream changes against current Jesselicious code as present, missing, fork-specific, or requiring risk/validation review.
-- Recommend stable adapter boundaries and a repeatable update workflow that preserves Jesselicious-only behavior; do not edit the GymMane repository or implement those adapters.
-- Report whether decimal weight entry is already upstream or belongs in a separately approved follow-up.
+### ✓ Step 5: Isolate platform-facing features and prepare upstream candidates
+Health, wearable, voice, notification, and other retained platform-facing additions have explicit app adapters, and each extracted feature has a compatibility-tested contribution classification.
+- Place Dart-side feature logic behind `lib/features/health/`, `lib/features/voice/`, or equivalent app adapters; keep existing Kotlin, Swift, Health Connect, Apple Health, BLE/Wear, alarm, and notification implementations in their platform-owned locations.
+- Route permissions, opt-ins, source identity, callbacks, and lifecycle-sensitive operations through small contracts without letting packages bypass existing state or native bridges.
+- For each module, document `upstream-ready`, `needs product-neutralization`, or `fork-only` status with its API, tests, and focused proposal notes; do not submit or push proposals without authorization.
+- Run package tests, architecture checks, focused app tests, localization validation, the full Flutter suite, and available Android builds; list iOS/device-only checks and any blocked verification explicitly.

@@ -7,6 +7,9 @@ import 'package:app_settings/app_settings.dart';
 import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:jesselicious_contracts/journal_insights.dart';
+
+import '../features/journal/journal_insights_adapter.dart';
 
 import '../widgets/glass.dart';
 import '../catalog/exercise_catalog.dart';
@@ -50,6 +53,9 @@ import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
 import '../services/workout_import.dart';
 import '../services/tracking_reminder.dart';
+
+export 'package:jesselicious_contracts/journal_insights.dart';
+export '../features/journal/journal_insights_adapter.dart' show JournalDayContext;
 
 part 'awards_state.dart';
 part 'circuit_state.dart';

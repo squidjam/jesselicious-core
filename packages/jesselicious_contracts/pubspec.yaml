@@ -1,0 +1,10 @@
+name: jesselicious_contracts
+description: "Small contracts for internal Jesselicious feature modules."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.5
+
+dev_dependencies:
+  test: ^1.25.0

@@ -4,8 +4,8 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart' show compute, debugPrint;
-import 'package:sync/sync.dart';
 
+import '../features/sync/jesselicious_sync_adapter.dart';
 import '../models/exercise.dart';
 import '../models/nutrition.dart';
 import '../models/note.dart';

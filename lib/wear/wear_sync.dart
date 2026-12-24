@@ -6,8 +6,8 @@ import 'dart:math' as math;
 import 'package:archive/archive_io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sync/sync.dart';
 
+import '../features/sync/jesselicious_sync_adapter.dart';
 import '../services/backup_zip.dart';
 import '../services/local_store.dart';
 import '../services/watch_link.dart';

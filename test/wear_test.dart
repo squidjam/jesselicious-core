@@ -15,7 +15,7 @@ import 'package:jesselicious/wear/wear_shell.dart';
 import 'package:jesselicious/wear/wear_sync.dart';
 import 'package:jesselicious/widgets/ui_kit.dart' show sentenceCase;
 import 'package:jesselicious/widgets/heart_monitor_scope.dart';
-import 'package:sync/sync.dart';
+import 'package:jesselicious/features/sync/jesselicious_sync_adapter.dart';
 
 void _reset() {
   fit.saveAndExit();

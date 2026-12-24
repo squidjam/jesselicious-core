@@ -40,6 +40,15 @@ class WorkoutViewScreen extends StatelessWidget {
         eyebrow: t.longDate(s.day),
         onBack: fit.popRoute,
         actions: [
+          if (s.exercises.any((e) => fit.exerciseById(e.id) != null))
+            RoundAction(
+              label: t.saveAsRoutine,
+              onTap: () {
+                final id = fit.routineFromLogged(s, s.name ?? '');
+                if (id.isNotEmpty) fit.openRoutine(id);
+              },
+              child: Icon(PhosphorIconsRegular.plus, size: 17, color: gc.text),
+            ),
           RoundAction(
             label: t.copyWorkout,
             onTap: () {

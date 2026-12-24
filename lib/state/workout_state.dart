@@ -299,8 +299,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return sets;
   }
 
+  bool? _routineSides(SessionExercise e) {
+    if (e.swappedFrom != null) return null;
+    final routineId = session?.routineId;
+    if (routineId == null) return null;
+    return routineById(routineId)?.sides[e.routineSlot];
+  }
+
+  bool sidedRepsIn(SessionExercise e) =>
+      !isTimed(e.id) && modeOf(e.id) != 'cardio' && (_routineSides(e) ?? isSidedReps(e.id));
+
+  bool eachSideIn(SessionExercise e) => isTimed(e.id) && (_routineSides(e) ?? isEachSide(e.id));
+
   void syncSides(SessionExercise e) {
-    final sided = isSidedReps(e.id);
+    final sided = sidedRepsIn(e);
     for (final st in e.sets) {
       if (sided) {
         st.repsR ??= st.reps;
@@ -598,6 +610,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     countdownUntil = startCountdown && !s.manual ? DateTime.now().add(countdownLength) : null;
     _startTicking(from: countdownUntil);
     session = s;
+    for (final e in s.exercises) {
+      syncSides(e);
+    }
     route = 'session';
     persistNow();
     notifyListeners();
@@ -772,12 +787,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   bool get sessionParked => session != null && !session!.complete && route != 'session';
 
   void stepOutOfSession() {
-    if (!sessionPaused && !(session?.manual ?? false)) toggleSessionPause();
     parkSession();
   }
 
   void stepBackIntoSession() {
-    if (sessionPaused) toggleSessionPause();
     resumeSession();
   }
 
@@ -841,7 +854,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         st.repsR != null &&
         exIdx >= 0 &&
         exIdx < s.exercises.length &&
-        isSidedReps(s.exercises[exIdx].id);
+        sidedRepsIn(s.exercises[exIdx]);
   }
 
   void toggleSet(int exIdx, int setIdx) {
@@ -1537,7 +1550,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     holdEx = exIdx;
     holdSet = setIdx;
     holdSide = 0;
-    holdSides = isEachSide(s.exercises[exIdx].id) ? 2 : 1;
+    holdSides = eachSideIn(s.exercises[exIdx]) ? 2 : 1;
     holdTotal = secs;
     holdOverFrom = null;
     final now = DateTime.now();
@@ -1595,8 +1608,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     });
   }
 
-  String holdLength(String exId, int sec) =>
-      isEachSide(exId) ? '${durationLabel(sec)} × 2' : durationLabel(sec);
+  String holdLength(String exId, int sec, {SessionExercise? exercise}) =>
+      (exercise == null ? isEachSide(exId) : eachSideIn(exercise)) ? '${durationLabel(sec)} × 2' : durationLabel(sec);
 
   bool get switchingSides => holdSide > 0 && holdLead > 0;
 

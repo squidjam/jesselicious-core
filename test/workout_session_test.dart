@@ -464,17 +464,21 @@ void main() {
       return fit.routines.firstWhere((r) => r.id == id);
     }
 
-    test('salir pausa y deja volver donde estabas', () {
+    test('salir conserva la sesión y el descanso activos', () {
       fit.startRoutine(routineOf(['Barbell Bench Press']));
       fit.endCountdown();
+      fit.startRest(seconds: 90);
+      final restEndsAt = fit.restEndsAt;
       fit.stepOutOfSession();
       expect(fit.route, 'home');
-      expect(fit.sessionPaused, isTrue);
+      expect(fit.sessionPaused, isFalse);
       expect(fit.sessionParked, isTrue);
+      expect(fit.restEndsAt, restEndsAt);
 
       fit.stepBackIntoSession();
       expect(fit.route, 'session');
       expect(fit.sessionPaused, isFalse);
+      expect(fit.restEndsAt, restEndsAt);
     });
 
     test('empezar otra cosa con uno aparcado vuelve al aparcado', () {

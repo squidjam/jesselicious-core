@@ -16,6 +16,7 @@ sessionId: session-261223-154006-fk81
 - Isolate retained Jesselicious feature families incrementally: folder-sync policy; journal/mood/period context; workout, routine, exercise-catalog and progression additions; and health, wearable, voice, notification, media, and other platform-facing behavior identified by the inventory.
 - Preserve existing serialized keys, record identifiers, backup/archive compatibility, opt-ins, permissions, and behavior unless a separately approved migration is necessary. Preserve manual weight entry and Health Connect; do not reintroduce the rejected Tuya/openScale scale workflow.
 - For every extracted feature, document whether it is directly suitable for GymMane, needs product-neutralization, or is intentionally fork-specific. Prepare clean, separately reviewable upstream proposal material where appropriate; do not submit or push it without authorization.
+- For the current sync batch, use the available GymMane source revision and adopt selected missing features as focused changes; do not merge the entire divergent upstream history or overwrite Jesselicious persistence/platform behavior.
 
 ### Out of Scope
 - Moving the GymMane application wholesale into a new shared-core package or redesigning every shared screen.
@@ -126,3 +127,29 @@ Health, wearable, voice, notification, and other retained platform-facing additi
 - Route permissions, opt-ins, source identity, callbacks, and lifecycle-sensitive operations through small contracts without letting packages bypass existing state or native bridges.
 - For each module, document `upstream-ready`, `needs product-neutralization`, or `fork-only` status with its API, tests, and focused proposal notes; do not submit or push proposals without authorization.
 - Run package tests, architecture checks, focused app tests, localization validation, the full Flutter suite, and available Android builds; list iOS/device-only checks and any blocked verification explicitly.
+
+### * Step 6: Adopt selected GymMane training behavior
+The first implementation batch adopts four focused GymMane training improvements while preserving Jesselicious persistence, global defaults, and existing session behavior outside these seams.
+- Add a history-detail action that creates a routine from a logged workout, retaining known exercise sets and ignoring exercises no longer in the library.
+- Add backward-compatible per-routine, per-slot side settings with the existing global choice as the fallback.
+- Keep an active workout and its rest timer running when the trainee parks it outside the session screen.
+- Rank the trainee’s own active exercises ahead of built-in exercises in Similar suggestions.
+- Add focused regression tests and update `gymmane_sync_handoff.md` with the adopted features and the pinned GymMane SHA; do not modify GymMane, push, or deploy.
+
+### ✓ Step 6: Identify a bounded GymMane feature sync
+The current upstream delta is classified at feature level, and the first sync batch is selected without a wholesale merge.
+- Use the GymMane source ref `gymmane-sync/main` at `782a9960eac14ac7009f43ea1987556c5fada6d7`; leave the separate GymMane checkout and its untracked review artifacts untouched.
+- Compare the source and Jesselicious behavior for creating routines from workout history, routine-specific side settings, rest continuing when leaving a session, and prioritizing the trainee’s own exercises in Similar results.
+- Record the current shared-base divergence and exclude unrelated upstream-only features from this batch unless they are demonstrably small and compatible.
+
+### ✓ Step 7: Port the selected training feature batch
+Selected GymMane training behavior is adopted in Jesselicious with backward-compatible records and focused regression tests.
+- Keep existing app entry points and Jesselicious adapters; change only the relevant training state, routine/session UI, and matching policy.
+- Preserve older routine data and existing workout/session restore behavior when adding per-routine settings or history-based routine creation.
+- Add targeted tests for each adopted behavior and its legacy-data or lifecycle edge cases.
+
+### ✓ Step 8: Validate and record the sync
+The adopted feature batch is checked against existing Jesselicious contracts and documented with its exact source revision and remaining verification gaps.
+- Run focused tests, relevant package tests, static analysis, and diff checks where the installed tooling permits; do not claim device behavior without device validation.
+- Update `gymmane_sync_handoff.md` with what was adopted, source SHA, compatibility decisions, and anything intentionally deferred.
+- Preserve pre-existing `.codebase-memory` edits and all GymMane review artifacts; do not push or modify the GymMane checkout.

@@ -543,5 +543,36 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
     });
+
+    testWidgets('a logged workout can be saved as a routine', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final bench = fit.matchExerciseByName('Barbell Bench Press')!;
+      final logged = LoggedSession(DateTime(2026, 3, 10), 1800, [
+        LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 60)]),
+      ], name: 'Past Push');
+      fit.sessions.add(logged);
+      fit.resetRoute('history');
+      fit.openWorkout(logged);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      final action = find.bySemanticsLabel(t.saveAsRoutine);
+      expect(action, findsOneWidget);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+
+      expect(fit.route, 'routine-edit');
+      final routine = fit.routineById(fit.activeRoutineId!)!;
+      expect(routine.name, 'Past Push');
+      expect(routine.plan[bench.id]!.single.reps, 8);
+      expect(routine.plan[bench.id]!.single.weightKg, 60);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
   });
 }

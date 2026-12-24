@@ -244,6 +244,25 @@ mixin RoutinesState on FitCore, LibraryState {
 
   Routine? routineById(String id) => _routine(id);
 
+  bool sidesInRoutine(String routineId, String slot) {
+    final id = slotExercise(slot);
+    return routineById(routineId)?.sides[slot] ?? (isTimed(id) ? isEachSide(id) : isSidedReps(id));
+  }
+
+  void toggleRoutineSides(String routineId, String slot) {
+    final r = _routine(routineId);
+    if (r == null || !r.exerciseIds.contains(slot)) return;
+    r.sides[slot] = !sidesInRoutine(routineId, slot);
+    final s = session;
+    if (s != null && !s.complete && s.routineId == routineId) {
+      for (final e in s.exercises) {
+        if (e.routineSlot == slot) syncSides(e);
+      }
+    }
+    _persist();
+    notifyListeners();
+  }
+
   @override
   bool get rotating => rotation && rotationRoutines.isNotEmpty;
 
@@ -661,11 +680,32 @@ mixin RoutinesState on FitCore, LibraryState {
     made.rest.addAll(source.rest);
     made.alts.addAll({for (final e in source.alts.entries) e.key: [...e.value]});
     made.exerciseNotes.addAll(source.exerciseNotes);
+    made.sides.addAll(source.sides);
     made.group = source.group;
     made.color = source.color;
     _persist();
     notifyListeners();
     return copy;
+  }
+
+  String routineFromLogged(LoggedSession logged, String name) {
+    final entries = [for (final e in logged.exercises) if (exerciseById(e.id) != null) e];
+    if (entries.isEmpty) return '';
+    final id = createRoutine(name.trim().isEmpty ? t.newRoutineName : name.trim());
+    final routine = _routine(id)!;
+    for (final entry in entries) {
+      final slot = routine.freeSlot(entry.id);
+      routine.exerciseIds.add(slot);
+      if (entry.sets.isNotEmpty) {
+        routine.plan[slot] = [
+          for (final set in entry.sets)
+            PlannedSet(reps: set.reps, weightKg: set.weight, kind: set.kind, sec: set.sec, km: set.km),
+        ];
+      }
+    }
+    _persist();
+    notifyListeners();
+    return id;
   }
 
   void reorderRoutines(String group, int from, int to) {
@@ -775,6 +815,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (r.plan[like] case final p?) r.plan[slot] = List.unmodifiable(p);
       if (r.rest[like] case final v?) r.rest[slot] = v;
       if (r.alts[like] case final a?) r.alts[slot] = [...a];
+      if (r.sides[like] case final v?) r.sides[slot] = v;
     }
     _persist();
     notifyListeners();
@@ -843,10 +884,12 @@ mixin RoutinesState on FitCore, LibraryState {
     if (r.chained.remove(from)) r.chained.add(slot);
     if (r.jumped.remove(from)) r.jumped.add(slot);
     final alts = r.alts.remove(from);
+    final sides = r.sides.remove(from);
     if (alts != null) {
       final kept = [for (final a in alts) if (a != to) a];
       if (kept.isNotEmpty) r.alts[slot] = kept;
     }
+    if (sides != null) r.sides[slot] = sides;
     _persist();
     notifyListeners();
     return slot;
@@ -885,6 +928,7 @@ mixin RoutinesState on FitCore, LibraryState {
     final jumped = r.jumped.contains(exId);
     final alts = r.alts[exId];
     final note = r.exerciseNotes[exId];
+    final sides = r.sides[exId];
     r.dropSlot(exId);
     _persist();
     notifyListeners();
@@ -899,6 +943,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (jumped) back.jumped.add(exId);
       if (alts != null) back.alts[exId] = alts;
       if (note != null) back.exerciseNotes[exId] = note;
+      if (sides != null) back.sides[exId] = sides;
       _persist();
       notifyListeners();
     };

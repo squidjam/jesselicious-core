@@ -1,9 +1,8 @@
 # GymMane synchronization handoff
 
-Status: **assessment complete; not pushed**. No GymMane code was changed and no
-additional upstream feature was ported for this assessment. This report is the
-feature-level comparison and sync design requested before separate
-implementation work.
+Status: **selected feature sync applied; validation incomplete; not pushed**.
+No GymMane code was changed. This update adopts four bounded training behaviors
+from the pinned source; it is not a wholesale merge of GymMane's changes.
 
 The comparison uses the fixed GymMane revision below. It covers 149 commits and
 988 changed paths (77,029 insertions and 4,146 deletions) at the feature-area
@@ -11,25 +10,22 @@ level; it is not a line-by-line audit of every changed path.
 
 ## Scope and working location
 
-- This task is a read-only comparison of the documented GymMane revision and a
-  recommendation for a sustainable compatibility-layer sync workflow. Do not
-  port upstream features until a separate implementation task is approved.
+- This update ports a selected feature batch after the documented comparison;
+  the rest of the upstream delta remains subject to separate review.
 - Work in the primary Jesselicious checkout and preserve its pre-existing
   changes. Keep GymMane read-only.
-- GymMane at `C:\Projects\GymMane` is **read-only**. Do not use Git there;
-  inspect source files or the Jesselicious ref `gymmane-sync/main`.
+- GymMane at `C:\Projects\GymMane` was inspected read-only. Do not modify its
+  source checkout or its untracked review artifacts.
 - The compared GymMane revision is
   `782a9960eac14ac7009f43ea1987556c5fada6d7`, also represented by
   `gymmane-sync/main`. The shared baseline was
   `de325c94d4bb5bcc8461bb52754b66494a2c229c`. Confirm whether the user
   requests a newer source revision before changing this comparison.
-- The Jesselicious implementation checkpoint is `ac821f1` on
-  `feat/journal-device-cleanup-gymmane-sync`; this assessment is recorded as a
-  follow-on commit on that branch. No push has been authorized.
-- Preserve unrelated Jesselicious working-tree changes in `.codebase-memory`,
-  `test/nutrition_test.dart`, and `devtools_options.yaml`. The GymMane checkout
-  also has untracked `.archify/architecture-gymmane/` review artifacts; leave
-  them untouched.
+- The Jesselicious base checkpoint is `5a3a9a1` on
+  `feat/journal-device-cleanup-gymmane-sync`; this feature batch is uncommitted.
+  No push has been authorized.
+- Preserve the local `.codebase-memory` changes and plan updates. The GymMane
+  checkout has untracked `.archify/` review artifacts; leave them untouched.
 - Do not deploy to or use a physical device without explicit authorization.
   Windows cannot compile the iOS app.
 - The pinned source revision and direct source inspection are authoritative;
@@ -96,22 +92,27 @@ catalog additions, Wear support, seasonal UI, and folder sync have Jesselicious
 implementations. Their hardware, data-integrity, and lifecycle limits remain
 separate validation items below.
 
-### Missing or materially different
+### Adopted in this sync batch
 
-- **Routine creation from workout history:** upstream `08a6cb3` adds a path to
-  create a routine from a past logged workout. Jesselicious can save the
-  current session as a routine, but the reviewed `workout_state.dart` does not
-  provide that history-to-routine flow. Upstream warm-up/history display and
-  full-library alternatives are otherwise substantially represented in this
-  fork; verify their edge cases when implementing the missing action.
-- **Routine-specific side settings:** upstream `2b64a41` stores sided-exercise
-  choices on each routine. Jesselicious currently stores `eachSide` and
-  `eachSideOff` globally in `fit_core.dart`/`fit_state.dart`, so a preference
-  does not vary by routine. Leaving a workout pauses the session and freezes its
-  rest timer, unlike upstream's keep-running behavior. The Similar
-  exercise results do not prioritize a trainee's own exercises. These are
-  explicit behavior gaps in `workout_state.dart`, `routines_state.dart`,
-  `session_screen.dart`, and `exercise_match.dart`.
+- **Create routine from workout history:** workout details now offer a localized
+  action that creates an editable routine from known exercises and logged set
+  values. A widget test covers the route and set data.
+- **Routine-specific sided settings:** the routine model stores an optional
+  per-slot `sd` map, and the editor/session use that choice for rep- and
+  time-based exercises. Older routine JSON without `sd` remains valid and falls
+  back to the existing global preference; copy/duplicate and slot removal keep
+  the new setting coherent.
+- **Parked sessions:** stepping out no longer pauses an active workout or
+  cancels its rest timer. Returning restores the same session; a regression test
+  checks the route and rest deadline.
+- **Similar suggestions:** the trainee's own active custom exercises are ranked
+  before built-ins, while archived custom exercises remain excluded.
+- This batch is deliberately selective: no GymMane files were changed, and the
+  wider 149-commit/988-path upstream delta was not merged. The optional `sd`
+  routine field is additive; no existing logged-session record was rewritten.
+
+### Still missing or materially different
+
 - **Health features:** Health Connect nutrition export with explicit opt-in and
   safe edit/deletion behavior is not present. The blood-pressure page and its
   local/Health Connect readings are also not present; any later work needs
@@ -190,11 +191,11 @@ push or deploy until reviewed and explicitly authorized.
 
 ## Validation status and remaining risks
 
-- This assessment changed documentation only; no runtime tests or builds were
-  run for it. Prior implementation/testing activity predates this assessment
-  and is not fresh validation of the current branch. In the current environment
-  Flutter/Dart are unavailable on `PATH`, and system Gradle points to an
-  invalid `JAVA_HOME`; Windows cannot compile the iOS app.
+- This sync changed routine/session models, state, UI, tests, and this report.
+  `git diff --check` passed. Focused Flutter tests and Dart analysis were
+  attempted but could not run because Flutter and Dart are unavailable on
+  `PATH`; system Gradle points to an invalid `JAVA_HOME`, and Windows cannot
+  compile the iOS app. No device build or hardware test was run.
 - The comparison is feature-level across the full 149-commit/988-path change
   set, with targeted source checks for the named workout gaps, weight precision,
   and MCP/day-boundary presence. It is not a line-by-line audit of every asset,

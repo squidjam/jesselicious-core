@@ -32,6 +32,55 @@ void main() {
       return fit.routines.firstWhere((r) => r.id == id);
     }
 
+    test('routines can be created from logged workouts without stale exercises', () {
+      final bench = idOf('Barbell Bench Press');
+      final logged = LoggedSession(
+        DateTime(2026, 1, 2),
+        900,
+        [
+          LoggedExercise(bench, 'Barbell Bench Press', 'chest', [
+            LoggedSet(10, 30, kind: SetKind.warmup),
+            LoggedSet(8, 60, sec: 35, km: 1.2),
+          ]),
+          LoggedExercise('removed-exercise', 'Removed exercise', 'chest', [LoggedSet(5, 20)]),
+        ],
+      );
+
+      final id = fit.routineFromLogged(logged, 'From workout');
+
+      expect(id, isNotEmpty);
+      final routine = fit.routineById(id)!;
+      expect(routine.name, 'From workout');
+      expect(routine.exerciseIds, [bench]);
+      expect(routine.plan[bench]!.map((set) => (set.reps, set.weightKg, set.kind, set.sec, set.km)), [
+        (10, 30, SetKind.warmup, null, null),
+        (8, 60, SetKind.normal, 35, 1.2),
+      ]);
+    });
+
+    test('routine side choices are slot-specific and legacy data defaults cleanly', () {
+      final bench = idOf('Barbell Bench Press');
+      final routine = routineWith([bench]);
+      routine.sides[bench] = false;
+      final second = fit.addRoutineSlot(routine.id, bench, like: bench);
+      expect(routine.sides[second], false);
+      routine.sides[second] = true;
+
+      final restored = Routine.fromJson(routine.toJson());
+      expect(restored.sides, {bench: false, second: true});
+      expect(Routine.fromJson({'id': 'legacy', 'n': 'Legacy', 'ex': [bench]}).sides, isEmpty);
+      final duplicate = fit.duplicateRoutine(routine.id);
+      expect(fit.routineById(duplicate)!.sides, routine.sides);
+
+      fit.toggleSidedReps(bench);
+      fit.startRoutine(routine);
+      final exercises = fit.session!.exercises;
+      expect(fit.sidedRepsIn(exercises[0]), isFalse);
+      expect(fit.sidedRepsIn(exercises[1]), isTrue);
+      expect(exercises[0].sets.first.repsR, isNull);
+      expect(exercises[1].sets.first.repsR, isNotNull);
+    });
+
     test('planned sets open the workout with their type, reps and weight', () {
       final bench = idOf('Barbell Bench Press');
       final r = routineWith([bench]);

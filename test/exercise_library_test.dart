@@ -36,6 +36,19 @@ void main() {
     expect(fit.exInRoutinesOnly, isFalse);
   });
 
+  test('similar exercise suggestions prioritize custom exercises', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    final target = kExercises.firstWhere((exercise) => exercise.primary == 'chest');
+    final custom = fit.addCustomExercise(name: 'My chest press', primary: 'chest', equipment: 'Barbell');
+
+    expect(fit.similarExercises(target, 1).first.id, custom);
+
+    fit.toggleArchived(custom);
+    expect(fit.similarExercises(target, 20).map((exercise) => exercise.id), isNot(contains(custom)));
+  });
+
   testWidgets('routine exercise filter is available from the filter sheet', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();

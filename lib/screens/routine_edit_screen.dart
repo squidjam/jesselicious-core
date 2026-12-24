@@ -962,7 +962,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   ],
                   if (mode.isEmpty || mode == 'time') ...[
                     const SizedBox(height: 8),
-                    _sidesRow(gc, ex, mode),
+                    _sidesRow(gc, routine, slot, mode),
                   ],
                   const SizedBox(height: 8),
                   _altsRow(sheet, gc, routine, slot, ex),
@@ -983,12 +983,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _sidesRow(GymColors gc, Exercise ex, String mode) {
+  Widget _sidesRow(GymColors gc, Routine routine, String slot, String mode) {
     final timed = mode == 'time';
-    final on = timed ? fit.isEachSide(ex.id) : fit.isSidedReps(ex.id);
+    final on = fit.sidesInRoutine(routine.id, slot);
     return Pressable(
       scale: 0.98,
-      onTap: () => timed ? fit.toggleEachSide(ex.id) : fit.toggleSidedReps(ex.id),
+      onTap: () => fit.toggleRoutineSides(routine.id, slot),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),

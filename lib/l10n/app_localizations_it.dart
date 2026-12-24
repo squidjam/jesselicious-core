@@ -55,6 +55,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cancel => 'Annulla';
 
   @override
+  String get close => 'Chiudi';
+
+  @override
   String get cancelCaps => 'ANNULLA';
 
   @override
@@ -6095,6 +6098,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get healthFrom => 'Da Health Connect · ultimi 30 giorni';
 
   @override
+  String get healthPeriodSources => 'Registro Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Leggi i dati del ciclo';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Importa i cicli registrati dalle altre app per la salute.';
+
+  @override
+  String get healthLinkWritePeriods => 'Condividi i cicli con Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Invia i dati del ciclo di Jesselicious a Health Connect.';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9609,6 +9627,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'In corso';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9751,4 +9772,263 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro =>
+      'Scegli un giorno per registrare il ciclo e i dettagli quotidiani facoltativi.';
+
+  @override
+  String get periodLegendLogged => 'Ciclo registrato';
+
+  @override
+  String get periodLegendProjected => 'Ciclo previsto';
+
+  @override
+  String get periodLegendFertile => 'Finestra fertile stimata';
+
+  @override
+  String get periodLegendDetails => 'Dettagli del giorno registrati';
+
+  @override
+  String get periodShowPeriodForecast => 'Mostra il ciclo previsto';
+
+  @override
+  String get periodShowFertilityForecast => 'Mostra la finestra fertile stimata';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Non c’è ancora una stima personale. Registra almeno due inizi di ciclo e due cicli completati.';
+
+  @override
+  String get periodNextExpected => 'Prossimo ciclo stimato';
+
+  @override
+  String get periodEstimatedPhase => 'Fase stimata per questo giorno';
+
+  @override
+  String get periodLearnPhases => 'Informazioni sulle fasi';
+
+  @override
+  String get periodPhasesTitle => 'Fasi del ciclo';
+
+  @override
+  String get periodPhasesIntro =>
+      'Solo una guida generale. I tempi delle fasi variano da persona a persona e tra i cicli.';
+
+  @override
+  String get periodPhaseMenstrual => 'Fase mestruale';
+
+  @override
+  String get periodPhaseFollicular => 'Fase follicolare';
+
+  @override
+  String get periodPhaseOvulatory => 'Fase ovulatoria';
+
+  @override
+  String get periodPhaseLuteal => 'Fase luteale';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Durante il sanguinamento mestruale viene espulso il rivestimento uterino.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'I follicoli si sviluppano e il rivestimento uterino può ricostituirsi.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'L’ovulazione può avvenire in questa fase; una stima del calendario non può confermarla.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Questa fase segue l’ovulazione; durata e sintomi possono variare.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Queste descrizioni sono informative, non una diagnosi né un modo per determinare la fertilità. Rivolgiti a un professionista sanitario per dubbi sulla salute.';
+
+  @override
+  String get periodSelectedDay => 'Giorno selezionato';
+
+  @override
+  String get periodEndOnSelectedDay => 'Segna la fine del ciclo in questo giorno';
+
+  @override
+  String get periodStartOnSelectedDay => 'Segna l’inizio del ciclo in questo giorno';
+
+  @override
+  String get periodAlreadyStarted => 'È già registrato l’inizio di un ciclo in questo giorno.';
+
+  @override
+  String get periodAlreadyRecorded => 'Questo giorno è già compreso in un ciclo registrato.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Dettagli giornalieri';
+
+  @override
+  String get periodFromHealthConnect => 'Da Health Connect';
+
+  @override
+  String get periodFlow => 'Flusso';
+
+  @override
+  String get periodFlowIntensity => 'Intensità del flusso';
+
+  @override
+  String get periodFlowSpotting => 'Perdite leggere';
+
+  @override
+  String get periodFlowLight => 'Leggero';
+
+  @override
+  String get periodFlowMedium => 'Medio';
+
+  @override
+  String get periodFlowHeavy => 'Abbondante';
+
+  @override
+  String get periodClots => 'Coaguli osservati';
+
+  @override
+  String get periodClotsNone => 'Nessuno';
+
+  @override
+  String get periodClotsSmall => 'Piccoli';
+
+  @override
+  String get periodClotsMedium => 'Medi';
+
+  @override
+  String get periodClotsLarge => 'Grandi';
+
+  @override
+  String get periodPainLevel => 'Dolore o crampi (0–10)';
+
+  @override
+  String get periodNone => 'nessuno';
+
+  @override
+  String get periodCervicalMucus => 'Muco cervicale';
+
+  @override
+  String get periodMucusDry => 'Secco';
+
+  @override
+  String get periodMucusSticky => 'Appiccicoso';
+
+  @override
+  String get periodMucusCreamy => 'Cremoso';
+
+  @override
+  String get periodMucusWatery => 'Acquoso';
+
+  @override
+  String get periodMucusEggWhite => 'Simile all’albume';
+
+  @override
+  String get periodProduct => 'Prodotto mestruale';
+
+  @override
+  String get periodProductPad => 'Assorbente';
+
+  @override
+  String get periodProductTampon => 'Tampone';
+
+  @override
+  String get periodProductCup => 'Coppetta mestruale';
+
+  @override
+  String get periodProductDisc => 'Disco mestruale';
+
+  @override
+  String get periodProductOther => 'Altro';
+
+  @override
+  String get periodCheckProduct => 'Controlla il prodotto';
+
+  @override
+  String get periodChangeProduct => 'Cambia / svuota';
+
+  @override
+  String get periodProductChecked => 'Controllato';
+
+  @override
+  String get periodProductChanged => 'Cambiato o svuotato';
+
+  @override
+  String get periodPrivateNotes => 'Note';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Se attivata, la sincronizzazione con Health Connect include solo i dati supportati su flusso e muco cervicale. Note e altri dettagli restano in Jesselicious.';
+
+  @override
+  String get periodOptional => 'Facoltativo';
+
+  @override
+  String get periodNotRecorded => 'Non registrato';
+
+  @override
+  String get periodDaySaved => 'Dettagli giornalieri salvati.';
+
+  @override
+  String get periodCycleDetails => 'Dettagli del ciclo';
+
+  @override
+  String get periodCycleNotes => 'Note sul ciclo';
+
+  @override
+  String get periodCycleLength => 'Durata del ciclo';
+
+  @override
+  String periodDays(int days) {
+    return '$days giorni';
+  }
+
+  @override
+  String get periodCycleRecord => 'Dati del ciclo';
+
+  @override
+  String get periodStarted => 'Iniziato';
+
+  @override
+  String get periodEnded => 'Terminato';
+
+  @override
+  String get periodEditCycle => 'Modifica i dettagli del ciclo';
+
+  @override
+  String get periodSymptomCramps => 'Crampi';
+
+  @override
+  String get periodSymptomBloating => 'Gonfiore';
+
+  @override
+  String get periodSymptomHeadache => 'Mal di testa';
+
+  @override
+  String get periodSymptomFatigue => 'Stanchezza';
+
+  @override
+  String get periodSymptomLowMood => 'Umore basso';
+
+  @override
+  String get periodSymptomNausea => 'Nausea';
+
+  @override
+  String get periodSymptomBackPain => 'Mal di schiena';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Sensibilità al seno';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diarrea';
+
+  @override
+  String get periodSymptomCravings => 'Voglie di cibo';
+
+  @override
+  String get periodSymptomInsomnia => 'Difficoltà a dormire';
+
+  @override
+  String get periodSymptomDizziness => 'Vertigini';
 }

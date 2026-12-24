@@ -55,6 +55,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cancel => 'キャンセル';
 
   @override
+  String get close => '閉じる';
+
+  @override
   String get cancelCaps => 'キャンセル';
 
   @override
@@ -5914,6 +5917,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get healthFrom => 'Health Connect より · 過去30日間';
 
   @override
+  String get healthPeriodSources => 'Jesselicious の記録 · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => '月経記録を読み込む';
+
+  @override
+  String get healthLinkReadPeriodsHint => '他の健康アプリで記録された月経を取り込みます。';
+
+  @override
+  String get healthLinkWritePeriods => '月経記録を Health Connect と共有';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious の月経記録を Health Connect に送信します。';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9295,6 +9313,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => '継続中';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9437,4 +9458,256 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => '日付を選んで月経と任意の日ごとの詳細を記録します。';
+
+  @override
+  String get periodLegendLogged => '記録済みの月経';
+
+  @override
+  String get periodLegendProjected => '予測される月経';
+
+  @override
+  String get periodLegendFertile => '推定される妊娠しやすい期間';
+
+  @override
+  String get periodLegendDetails => '日ごとの詳細を記録済み';
+
+  @override
+  String get periodShowPeriodForecast => '月経予測を表示';
+
+  @override
+  String get periodShowFertilityForecast => '妊娠しやすい期間の推定を表示';
+
+  @override
+  String get periodForecastNeedsHistory => '個人向けの推定はまだありません。少なくとも2回の周期開始日と、終了した月経を2回記録してください。';
+
+  @override
+  String get periodNextExpected => '次回月経の推定';
+
+  @override
+  String get periodEstimatedPhase => 'この日の推定周期段階';
+
+  @override
+  String get periodLearnPhases => '周期の段階について';
+
+  @override
+  String get periodPhasesTitle => '月経周期の段階';
+
+  @override
+  String get periodPhasesIntro => '一般的な目安です。段階の時期は人や周期によって異なります。';
+
+  @override
+  String get periodPhaseMenstrual => '月経期';
+
+  @override
+  String get periodPhaseFollicular => '卵胞期';
+
+  @override
+  String get periodPhaseOvulatory => '排卵期';
+
+  @override
+  String get periodPhaseLuteal => '黄体期';
+
+  @override
+  String get periodPhaseMenstrualInfo => '月経出血中に子宮内膜が剥がれます。';
+
+  @override
+  String get periodPhaseFollicularInfo => '卵胞が発達し、子宮内膜が再び厚くなることがあります。';
+
+  @override
+  String get periodPhaseOvulatoryInfo => 'この段階の前後に排卵することがありますが、カレンダーの推定では確認できません。';
+
+  @override
+  String get periodPhaseLutealInfo => '排卵後の段階です。期間や症状には個人差があります。';
+
+  @override
+  String get periodPhaseCaveat => 'これらは教育目的の説明であり、診断や妊娠可能性の判定には使えません。健康上の懸念は医療専門家に相談してください。';
+
+  @override
+  String get periodSelectedDay => '選択した日';
+
+  @override
+  String get periodEndOnSelectedDay => 'この日に月経が終了したと記録';
+
+  @override
+  String get periodStartOnSelectedDay => 'この日に月経が始まったと記録';
+
+  @override
+  String get periodAlreadyStarted => 'この日はすでに月経開始日として記録されています。';
+
+  @override
+  String get periodAlreadyRecorded => 'この日は記録済みの月経期間に含まれています。';
+
+  @override
+  String get periodDailyDetailsTitle => '日ごとの詳細';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect から';
+
+  @override
+  String get periodFlow => '経血量';
+
+  @override
+  String get periodFlowIntensity => '経血量の強さ';
+
+  @override
+  String get periodFlowSpotting => '少量の出血';
+
+  @override
+  String get periodFlowLight => '少ない';
+
+  @override
+  String get periodFlowMedium => '普通';
+
+  @override
+  String get periodFlowHeavy => '多い';
+
+  @override
+  String get periodClots => '血の塊';
+
+  @override
+  String get periodClotsNone => 'なし';
+
+  @override
+  String get periodClotsSmall => '小さい';
+
+  @override
+  String get periodClotsMedium => '中くらい';
+
+  @override
+  String get periodClotsLarge => '大きい';
+
+  @override
+  String get periodPainLevel => '痛み・けいれん (0～10)';
+
+  @override
+  String get periodNone => 'なし';
+
+  @override
+  String get periodCervicalMucus => '子宮頸管粘液';
+
+  @override
+  String get periodMucusDry => '乾燥';
+
+  @override
+  String get periodMucusSticky => '粘り気がある';
+
+  @override
+  String get periodMucusCreamy => 'クリーム状';
+
+  @override
+  String get periodMucusWatery => '水っぽい';
+
+  @override
+  String get periodMucusEggWhite => '卵白のよう';
+
+  @override
+  String get periodProduct => '生理用品';
+
+  @override
+  String get periodProductPad => 'ナプキン';
+
+  @override
+  String get periodProductTampon => 'タンポン';
+
+  @override
+  String get periodProductCup => '月経カップ';
+
+  @override
+  String get periodProductDisc => '月経ディスク';
+
+  @override
+  String get periodProductOther => 'その他';
+
+  @override
+  String get periodCheckProduct => '用品を確認';
+
+  @override
+  String get periodChangeProduct => '交換・空にする';
+
+  @override
+  String get periodProductChecked => '確認済み';
+
+  @override
+  String get periodProductChanged => '交換または空にした';
+
+  @override
+  String get periodPrivateNotes => 'メモ';
+
+  @override
+  String get periodHealthConnectHint =>
+      '有効にすると、対応する経血量と子宮頸管粘液の記録を Health Connect と同期できます。メモなどの詳細は Jesselicious 内に保存されます。';
+
+  @override
+  String get periodOptional => '任意';
+
+  @override
+  String get periodNotRecorded => '未記録';
+
+  @override
+  String get periodDaySaved => '日ごとの詳細を保存しました。';
+
+  @override
+  String get periodCycleDetails => '周期の詳細';
+
+  @override
+  String get periodCycleNotes => '周期のメモ';
+
+  @override
+  String get periodCycleLength => '周期の長さ';
+
+  @override
+  String periodDays(int days) {
+    return '$days 日';
+  }
+
+  @override
+  String get periodCycleRecord => '月経の記録';
+
+  @override
+  String get periodStarted => '開始';
+
+  @override
+  String get periodEnded => '終了';
+
+  @override
+  String get periodEditCycle => '周期の詳細を編集';
+
+  @override
+  String get periodSymptomCramps => 'けいれん';
+
+  @override
+  String get periodSymptomBloating => '膨満感';
+
+  @override
+  String get periodSymptomHeadache => '頭痛';
+
+  @override
+  String get periodSymptomFatigue => '疲労';
+
+  @override
+  String get periodSymptomLowMood => '気分の落ち込み';
+
+  @override
+  String get periodSymptomNausea => '吐き気';
+
+  @override
+  String get periodSymptomBackPain => '腰痛';
+
+  @override
+  String get periodSymptomBreastTenderness => '胸の張り';
+
+  @override
+  String get periodSymptomDiarrhea => '下痢';
+
+  @override
+  String get periodSymptomCravings => '食べ物への強い欲求';
+
+  @override
+  String get periodSymptomInsomnia => '寝つきにくさ';
+
+  @override
+  String get periodSymptomDizziness => 'めまい';
 }

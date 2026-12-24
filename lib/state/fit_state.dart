@@ -81,7 +81,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, HealthState, StatsState, StepsState, RecoveryState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, MoodState, PeriodState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, HealthState, MoodState, PeriodState, StatsState, StepsState, RecoveryState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }

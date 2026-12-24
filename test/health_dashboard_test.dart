@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/mood.dart';
+import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/screens/profile_screen.dart';
 import 'package:jesselicious/screens/trend_screen.dart';
@@ -53,6 +54,22 @@ void main() {
     expect(charts[3].values, [null, null, null, null, null, 4, null]);
     expect(find.text(t.healthWeightSource), findsOneWidget);
     expect(find.text(t.healthStressSource), findsOneWidget);
+  });
+
+  testWidgets('dashboard links the period summary to the calendar when tracking is enabled', (tester) async {
+    final start = day(3);
+    fit.periodTrackingEnabled = true;
+    fit.periodEntries.add(PeriodEntry(id: 'local-period', startDate: start, endDate: day(1)));
+
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: HealthScreen())));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byKey(const ValueKey('health-period-history')), findsOneWidget);
+    expect(find.text(t.periodTracking), findsOneWidget);
+    expect(find.text(t.healthPeriodSources), findsOneWidget);
+    expect(find.text(t.shortDate(start)), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('health-period-history')));
+    expect(fit.route, 'period');
   });
 
   testWidgets('unselected health and missing local data are not displayed as zero', (tester) async {

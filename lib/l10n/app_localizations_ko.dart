@@ -55,6 +55,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cancel => '취소';
 
   @override
+  String get close => '닫기';
+
+  @override
   String get cancelCaps => '취소';
 
   @override
@@ -5925,6 +5928,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthFrom => 'Health Connect에서 · 최근 30일';
 
   @override
+  String get healthPeriodSources => 'Jesselicious 기록 · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => '생리 기록 읽기';
+
+  @override
+  String get healthLinkReadPeriodsHint => '다른 건강 앱에 기록된 생리 기간을 가져옵니다.';
+
+  @override
+  String get healthLinkWritePeriods => '생리 기록을 Health Connect와 공유';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious의 생리 기록을 Health Connect로 보냅니다.';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9308,6 +9326,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => '진행 중';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9450,4 +9471,256 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => '날짜를 선택해 생리와 선택적 일일 세부 정보를 기록하세요.';
+
+  @override
+  String get periodLegendLogged => '기록된 생리';
+
+  @override
+  String get periodLegendProjected => '예상 생리';
+
+  @override
+  String get periodLegendFertile => '예상 가임 기간';
+
+  @override
+  String get periodLegendDetails => '날짜 세부 정보 기록됨';
+
+  @override
+  String get periodShowPeriodForecast => '예상 생리 표시';
+
+  @override
+  String get periodShowFertilityForecast => '예상 가임 기간 표시';
+
+  @override
+  String get periodForecastNeedsHistory => '아직 개인 예측이 없습니다. 최소 두 번의 주기 시작과 완료된 생리 두 번을 기록하세요.';
+
+  @override
+  String get periodNextExpected => '다음 생리 예상일';
+
+  @override
+  String get periodEstimatedPhase => '이 날짜의 예상 단계';
+
+  @override
+  String get periodLearnPhases => '주기 단계 알아보기';
+
+  @override
+  String get periodPhasesTitle => '주기 단계';
+
+  @override
+  String get periodPhasesIntro => '일반적인 안내일 뿐입니다. 단계의 시기는 사람과 주기에 따라 다릅니다.';
+
+  @override
+  String get periodPhaseMenstrual => '월경기';
+
+  @override
+  String get periodPhaseFollicular => '난포기';
+
+  @override
+  String get periodPhaseOvulatory => '배란기';
+
+  @override
+  String get periodPhaseLuteal => '황체기';
+
+  @override
+  String get periodPhaseMenstrualInfo => '월경 출혈 중 자궁 내막이 탈락합니다.';
+
+  @override
+  String get periodPhaseFollicularInfo => '난포가 발달하고 자궁 내막이 다시 형성될 수 있습니다.';
+
+  @override
+  String get periodPhaseOvulatoryInfo => '이 단계 무렵 배란이 일어날 수 있지만 달력 예측으로 확인할 수는 없습니다.';
+
+  @override
+  String get periodPhaseLutealInfo => '배란 뒤에 이어지는 단계이며 기간과 증상은 다를 수 있습니다.';
+
+  @override
+  String get periodPhaseCaveat => '이 설명은 교육용이며 진단이나 가임 여부를 판단하는 방법이 아닙니다. 건강 문제가 있으면 의료 전문가와 상담하세요.';
+
+  @override
+  String get periodSelectedDay => '선택한 날짜';
+
+  @override
+  String get periodEndOnSelectedDay => '이 날짜에 생리가 끝난 것으로 표시';
+
+  @override
+  String get periodStartOnSelectedDay => '이 날짜에 생리가 시작된 것으로 표시';
+
+  @override
+  String get periodAlreadyStarted => '이 날짜에 생리 시작 기록이 이미 있습니다.';
+
+  @override
+  String get periodAlreadyRecorded => '이 날짜는 이미 기록된 생리 기간에 포함됩니다.';
+
+  @override
+  String get periodDailyDetailsTitle => '일일 세부 정보';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect에서 가져옴';
+
+  @override
+  String get periodFlow => '출혈량';
+
+  @override
+  String get periodFlowIntensity => '출혈 강도';
+
+  @override
+  String get periodFlowSpotting => '점상 출혈';
+
+  @override
+  String get periodFlowLight => '적음';
+
+  @override
+  String get periodFlowMedium => '보통';
+
+  @override
+  String get periodFlowHeavy => '많음';
+
+  @override
+  String get periodClots => '혈전 관찰';
+
+  @override
+  String get periodClotsNone => '없음';
+
+  @override
+  String get periodClotsSmall => '작음';
+
+  @override
+  String get periodClotsMedium => '중간';
+
+  @override
+  String get periodClotsLarge => '큼';
+
+  @override
+  String get periodPainLevel => '통증 또는 경련 (0–10)';
+
+  @override
+  String get periodNone => '없음';
+
+  @override
+  String get periodCervicalMucus => '자궁경부 점액';
+
+  @override
+  String get periodMucusDry => '건조함';
+
+  @override
+  String get periodMucusSticky => '끈적임';
+
+  @override
+  String get periodMucusCreamy => '크림 같음';
+
+  @override
+  String get periodMucusWatery => '묽음';
+
+  @override
+  String get periodMucusEggWhite => '달걀흰자 같음';
+
+  @override
+  String get periodProduct => '생리용품';
+
+  @override
+  String get periodProductPad => '패드';
+
+  @override
+  String get periodProductTampon => '탐폰';
+
+  @override
+  String get periodProductCup => '생리컵';
+
+  @override
+  String get periodProductDisc => '생리 디스크';
+
+  @override
+  String get periodProductOther => '기타';
+
+  @override
+  String get periodCheckProduct => '제품 확인';
+
+  @override
+  String get periodChangeProduct => '교체 / 비우기';
+
+  @override
+  String get periodProductChecked => '확인함';
+
+  @override
+  String get periodProductChanged => '교체하거나 비움';
+
+  @override
+  String get periodPrivateNotes => '메모';
+
+  @override
+  String get periodHealthConnectHint =>
+      '사용 설정하면 지원되는 출혈량 및 자궁경부 점액 기록을 Health Connect와 동기화할 수 있습니다. 메모와 기타 세부 정보는 Jesselicious에만 저장됩니다.';
+
+  @override
+  String get periodOptional => '선택 사항';
+
+  @override
+  String get periodNotRecorded => '기록되지 않음';
+
+  @override
+  String get periodDaySaved => '일일 세부 정보를 저장했습니다.';
+
+  @override
+  String get periodCycleDetails => '주기 세부 정보';
+
+  @override
+  String get periodCycleNotes => '주기 메모';
+
+  @override
+  String get periodCycleLength => '주기 길이';
+
+  @override
+  String periodDays(int days) {
+    return '$days일';
+  }
+
+  @override
+  String get periodCycleRecord => '생리 기록';
+
+  @override
+  String get periodStarted => '시작';
+
+  @override
+  String get periodEnded => '종료';
+
+  @override
+  String get periodEditCycle => '주기 세부 정보 수정';
+
+  @override
+  String get periodSymptomCramps => '경련';
+
+  @override
+  String get periodSymptomBloating => '복부 팽만';
+
+  @override
+  String get periodSymptomHeadache => '두통';
+
+  @override
+  String get periodSymptomFatigue => '피로';
+
+  @override
+  String get periodSymptomLowMood => '기분 저하';
+
+  @override
+  String get periodSymptomNausea => '메스꺼움';
+
+  @override
+  String get periodSymptomBackPain => '허리 통증';
+
+  @override
+  String get periodSymptomBreastTenderness => '유방 압통';
+
+  @override
+  String get periodSymptomDiarrhea => '설사';
+
+  @override
+  String get periodSymptomCravings => '음식이 당김';
+
+  @override
+  String get periodSymptomInsomnia => '수면 곤란';
+
+  @override
+  String get periodSymptomDizziness => '어지러움';
 }

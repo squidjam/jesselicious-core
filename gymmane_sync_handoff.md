@@ -201,6 +201,12 @@ push or deploy until reviewed and explicitly authorized.
 - Regression tests for the four adopted behaviors are present, including
   legacy routine JSON and session lifecycle cases, but were not executable in
   this environment. Do not describe this refresh as a newly passing test run.
+- **Follow-up build validation (2026-12-24):** Resolved the app compilation
+  blockers and added the missing translated `close` label. The full Flutter
+  suite passed 1,465 tests with 3 skipped; analysis completed without
+  warning/error-level findings (185 info-level lints remain); and the Android
+  debug APK built successfully. Installation and device checks remain pending
+  at the user's request; wireless ADB has not been paired.
 - The comparison is feature-level across the full 149-commit/988-path change
   set, with targeted source checks for the named training gaps, Health Connect
   nutrition export, pressure screen, day-boundary setting, progression methods,

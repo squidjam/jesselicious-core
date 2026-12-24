@@ -55,6 +55,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cancel => 'Abbrechen';
 
   @override
+  String get close => 'Schließen';
+
+  @override
   String get cancelCaps => 'ABBRECHEN';
 
   @override
@@ -6111,6 +6114,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthFrom => 'Aus Health Connect · letzte 30 Tage';
 
   @override
+  String get healthPeriodSources => 'Jesselicious-Protokoll · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Periodendaten lesen';
+
+  @override
+  String get healthLinkReadPeriodsHint =>
+      'Importiere Perioden, die von anderen Gesundheits-Apps erfasst wurden.';
+
+  @override
+  String get healthLinkWritePeriods => 'Periodendaten mit Health Connect teilen';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Sende Periodeneinträge aus Jesselicious an Health Connect.';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9630,6 +9649,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Laufend';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9772,4 +9794,264 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro =>
+      'Wähle einen Tag, um deine Periode und optionale Tagesdetails einzutragen.';
+
+  @override
+  String get periodLegendLogged => 'Eingetragene Periode';
+
+  @override
+  String get periodLegendProjected => 'Voraussichtliche Periode';
+
+  @override
+  String get periodLegendFertile => 'Geschätztes fruchtbares Zeitfenster';
+
+  @override
+  String get periodLegendDetails => 'Tagesdetails eingetragen';
+
+  @override
+  String get periodShowPeriodForecast => 'Voraussichtliche Periode anzeigen';
+
+  @override
+  String get periodShowFertilityForecast => 'Geschätztes fruchtbares Zeitfenster anzeigen';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Noch keine persönliche Schätzung. Trage mindestens zwei Zyklusstarts und zwei abgeschlossene Perioden ein.';
+
+  @override
+  String get periodNextExpected => 'Geschätzte nächste Periode';
+
+  @override
+  String get periodEstimatedPhase => 'Geschätzte Phase für diesen Tag';
+
+  @override
+  String get periodLearnPhases => 'Mehr über die Phasen erfahren';
+
+  @override
+  String get periodPhasesTitle => 'Zyklusphasen';
+
+  @override
+  String get periodPhasesIntro =>
+      'Nur eine allgemeine Orientierung. Der Zeitpunkt der Phasen variiert zwischen Personen und Zyklen.';
+
+  @override
+  String get periodPhaseMenstrual => 'Menstruationsphase';
+
+  @override
+  String get periodPhaseFollicular => 'Follikelphase';
+
+  @override
+  String get periodPhaseOvulatory => 'Eisprungphase';
+
+  @override
+  String get periodPhaseLuteal => 'Lutealphase';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Während der Menstruationsblutung wird die Gebärmutterschleimhaut abgestoßen.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Follikel entwickeln sich und die Gebärmutterschleimhaut kann sich erneut aufbauen.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Der Eisprung kann ungefähr in dieser Phase stattfinden; eine Kalenderschätzung kann ihn nicht bestätigen.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Diese Phase folgt auf den Eisprung; ihre Dauer und Symptome können variieren.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Diese Beschreibungen dienen der Information, nicht der Diagnose oder Fruchtbarkeitsbestimmung. Wende dich bei gesundheitlichen Fragen an medizinisches Fachpersonal.';
+
+  @override
+  String get periodSelectedDay => 'Ausgewählter Tag';
+
+  @override
+  String get periodEndOnSelectedDay => 'Periode an diesem Tag als beendet markieren';
+
+  @override
+  String get periodStartOnSelectedDay => 'Periode an diesem Tag als begonnen markieren';
+
+  @override
+  String get periodAlreadyStarted => 'Für diesen Tag ist bereits ein Periodenbeginn eingetragen.';
+
+  @override
+  String get periodAlreadyRecorded => 'Dieser Tag liegt bereits innerhalb einer eingetragenen Periode.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Tagesdetails';
+
+  @override
+  String get periodFromHealthConnect => 'Aus Health Connect';
+
+  @override
+  String get periodFlow => 'Blutung';
+
+  @override
+  String get periodFlowIntensity => 'Blutungsstärke';
+
+  @override
+  String get periodFlowSpotting => 'Schmierblutung';
+
+  @override
+  String get periodFlowLight => 'Leicht';
+
+  @override
+  String get periodFlowMedium => 'Mittel';
+
+  @override
+  String get periodFlowHeavy => 'Stark';
+
+  @override
+  String get periodClots => 'Blutgerinnsel bemerkt';
+
+  @override
+  String get periodClotsNone => 'Keine';
+
+  @override
+  String get periodClotsSmall => 'Klein';
+
+  @override
+  String get periodClotsMedium => 'Mittel';
+
+  @override
+  String get periodClotsLarge => 'Groß';
+
+  @override
+  String get periodPainLevel => 'Schmerzen oder Krämpfe (0–10)';
+
+  @override
+  String get periodNone => 'keine';
+
+  @override
+  String get periodCervicalMucus => 'Zervixschleim';
+
+  @override
+  String get periodMucusDry => 'Trocken';
+
+  @override
+  String get periodMucusSticky => 'Klebrig';
+
+  @override
+  String get periodMucusCreamy => 'Cremig';
+
+  @override
+  String get periodMucusWatery => 'Wässrig';
+
+  @override
+  String get periodMucusEggWhite => 'Eiweißartig';
+
+  @override
+  String get periodProduct => 'Menstruationsprodukt';
+
+  @override
+  String get periodProductPad => 'Binde';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Menstruationstasse';
+
+  @override
+  String get periodProductDisc => 'Menstruationsdisc';
+
+  @override
+  String get periodProductOther => 'Sonstiges';
+
+  @override
+  String get periodCheckProduct => 'Produkt prüfen';
+
+  @override
+  String get periodChangeProduct => 'Wechseln / entleeren';
+
+  @override
+  String get periodProductChecked => 'Geprüft';
+
+  @override
+  String get periodProductChanged => 'Gewechselt oder entleert';
+
+  @override
+  String get periodPrivateNotes => 'Notizen';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Wenn aktiviert, können unterstützte Blutungs- und Zervixschleimdaten mit Health Connect synchronisiert werden. Notizen und andere Details bleiben in Jesselicious.';
+
+  @override
+  String get periodOptional => 'Optional';
+
+  @override
+  String get periodNotRecorded => 'Nicht erfasst';
+
+  @override
+  String get periodDaySaved => 'Tagesdetails gespeichert.';
+
+  @override
+  String get periodCycleDetails => 'Zyklusdetails';
+
+  @override
+  String get periodCycleNotes => 'Zyklusnotizen';
+
+  @override
+  String get periodCycleLength => 'Zykluslänge';
+
+  @override
+  String periodDays(int days) {
+    return '$days Tage';
+  }
+
+  @override
+  String get periodCycleRecord => 'Periodeneintrag';
+
+  @override
+  String get periodStarted => 'Begonnen';
+
+  @override
+  String get periodEnded => 'Beendet';
+
+  @override
+  String get periodEditCycle => 'Zyklusdetails bearbeiten';
+
+  @override
+  String get periodSymptomCramps => 'Krämpfe';
+
+  @override
+  String get periodSymptomBloating => 'Blähungen';
+
+  @override
+  String get periodSymptomHeadache => 'Kopfschmerzen';
+
+  @override
+  String get periodSymptomFatigue => 'Müdigkeit';
+
+  @override
+  String get periodSymptomLowMood => 'Niedergeschlagenheit';
+
+  @override
+  String get periodSymptomNausea => 'Übelkeit';
+
+  @override
+  String get periodSymptomBackPain => 'Rückenschmerzen';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Brustspannen';
+
+  @override
+  String get periodSymptomDiarrhea => 'Durchfall';
+
+  @override
+  String get periodSymptomCravings => 'Heißhunger';
+
+  @override
+  String get periodSymptomInsomnia => 'Schlafprobleme';
+
+  @override
+  String get periodSymptomDizziness => 'Schwindel';
 }

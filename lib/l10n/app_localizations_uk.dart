@@ -56,6 +56,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cancel => 'Скасувати';
 
   @override
+  String get close => 'Закрити';
+
+  @override
   String get cancelCaps => 'СКАСУВАТИ';
 
   @override
@@ -6152,6 +6155,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get healthFrom => 'З Health Connect · останні 30 днів';
 
   @override
+  String get healthPeriodSources => 'Записи Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Читати дані про менструацію';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Імпортувати менструації, записані в інших медичних застосунках.';
+
+  @override
+  String get healthLinkWritePeriods => 'Ділитися менструаціями з Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Надсилати записи Jesselicious про менструацію до Health Connect.';
+
+  @override
   String get healthBpm => 'уд/хв';
 
   @override
@@ -9786,6 +9804,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Триває';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9928,4 +9949,264 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro =>
+      'Виберіть день, щоб записати менструацію та необов’язкові щоденні деталі.';
+
+  @override
+  String get periodLegendLogged => 'Записана менструація';
+
+  @override
+  String get periodLegendProjected => 'Очікувана менструація';
+
+  @override
+  String get periodLegendFertile => 'Орієнтовне фертильне вікно';
+
+  @override
+  String get periodLegendDetails => 'Деталі дня записано';
+
+  @override
+  String get periodShowPeriodForecast => 'Показувати очікувану менструацію';
+
+  @override
+  String get periodShowFertilityForecast => 'Показувати орієнтовне фертильне вікно';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Особистого прогнозу ще немає. Запишіть щонайменше два початки циклу та дві завершені менструації.';
+
+  @override
+  String get periodNextExpected => 'Орієнтовна наступна менструація';
+
+  @override
+  String get periodEstimatedPhase => 'Орієнтовна фаза цього дня';
+
+  @override
+  String get periodLearnPhases => 'Дізнатися про фази циклу';
+
+  @override
+  String get periodPhasesTitle => 'Фази циклу';
+
+  @override
+  String get periodPhasesIntro =>
+      'Це лише загальна інформація. Час фаз відрізняється у різних людей і циклах.';
+
+  @override
+  String get periodPhaseMenstrual => 'Менструальна фаза';
+
+  @override
+  String get periodPhaseFollicular => 'Фолікулярна фаза';
+
+  @override
+  String get periodPhaseOvulatory => 'Фаза овуляції';
+
+  @override
+  String get periodPhaseLuteal => 'Лютеїнова фаза';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Під час менструальної кровотечі відшаровується слизова оболонка матки.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Фолікули розвиваються, а слизова оболонка матки може знову наростати.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Овуляція може відбуватися приблизно в цю фазу; календарний прогноз не може її підтвердити.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Ця фаза настає після овуляції; її тривалість і симптоми можуть відрізнятися.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Ці описи мають освітній характер, це не діагноз і не спосіб визначення фертильності. Зверніться до медичного фахівця з питаннями про здоров’я.';
+
+  @override
+  String get periodSelectedDay => 'Вибраний день';
+
+  @override
+  String get periodEndOnSelectedDay => 'Позначити завершення менструації цього дня';
+
+  @override
+  String get periodStartOnSelectedDay => 'Позначити початок менструації цього дня';
+
+  @override
+  String get periodAlreadyStarted => 'Початок менструації цього дня вже записано.';
+
+  @override
+  String get periodAlreadyRecorded => 'Цей день уже входить до записаної менструації.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Щоденні деталі';
+
+  @override
+  String get periodFromHealthConnect => 'З Health Connect';
+
+  @override
+  String get periodFlow => 'Виділення';
+
+  @override
+  String get periodFlowIntensity => 'Інтенсивність виділень';
+
+  @override
+  String get periodFlowSpotting => 'Мажучі виділення';
+
+  @override
+  String get periodFlowLight => 'Слабкі';
+
+  @override
+  String get periodFlowMedium => 'Помірні';
+
+  @override
+  String get periodFlowHeavy => 'Рясні';
+
+  @override
+  String get periodClots => 'Помічені згустки';
+
+  @override
+  String get periodClotsNone => 'Немає';
+
+  @override
+  String get periodClotsSmall => 'Малі';
+
+  @override
+  String get periodClotsMedium => 'Середні';
+
+  @override
+  String get periodClotsLarge => 'Великі';
+
+  @override
+  String get periodPainLevel => 'Біль або спазми (0–10)';
+
+  @override
+  String get periodNone => 'немає';
+
+  @override
+  String get periodCervicalMucus => 'Цервікальний слиз';
+
+  @override
+  String get periodMucusDry => 'Сухий';
+
+  @override
+  String get periodMucusSticky => 'Липкий';
+
+  @override
+  String get periodMucusCreamy => 'Кремоподібний';
+
+  @override
+  String get periodMucusWatery => 'Водянистий';
+
+  @override
+  String get periodMucusEggWhite => 'Як яєчний білок';
+
+  @override
+  String get periodProduct => 'Засіб менструальної гігієни';
+
+  @override
+  String get periodProductPad => 'Прокладка';
+
+  @override
+  String get periodProductTampon => 'Тампон';
+
+  @override
+  String get periodProductCup => 'Менструальна чаша';
+
+  @override
+  String get periodProductDisc => 'Менструальний диск';
+
+  @override
+  String get periodProductOther => 'Інше';
+
+  @override
+  String get periodCheckProduct => 'Перевірити засіб';
+
+  @override
+  String get periodChangeProduct => 'Замінити / спорожнити';
+
+  @override
+  String get periodProductChecked => 'Перевірено';
+
+  @override
+  String get periodProductChanged => 'Замінено або спорожнено';
+
+  @override
+  String get periodPrivateNotes => 'Нотатки';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Якщо ввімкнено, підтримувані дані про виділення та цервікальний слиз можна синхронізувати з Health Connect. Нотатки й інші деталі залишаються в Jesselicious.';
+
+  @override
+  String get periodOptional => 'Необов’язково';
+
+  @override
+  String get periodNotRecorded => 'Не записано';
+
+  @override
+  String get periodDaySaved => 'Щоденні деталі збережено.';
+
+  @override
+  String get periodCycleDetails => 'Деталі циклу';
+
+  @override
+  String get periodCycleNotes => 'Нотатки про цикл';
+
+  @override
+  String get periodCycleLength => 'Тривалість циклу';
+
+  @override
+  String periodDays(int days) {
+    return '$days дн.';
+  }
+
+  @override
+  String get periodCycleRecord => 'Запис менструації';
+
+  @override
+  String get periodStarted => 'Початок';
+
+  @override
+  String get periodEnded => 'Завершення';
+
+  @override
+  String get periodEditCycle => 'Редагувати деталі циклу';
+
+  @override
+  String get periodSymptomCramps => 'Спазми';
+
+  @override
+  String get periodSymptomBloating => 'Здуття';
+
+  @override
+  String get periodSymptomHeadache => 'Головний біль';
+
+  @override
+  String get periodSymptomFatigue => 'Втома';
+
+  @override
+  String get periodSymptomLowMood => 'Поганий настрій';
+
+  @override
+  String get periodSymptomNausea => 'Нудота';
+
+  @override
+  String get periodSymptomBackPain => 'Біль у спині';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Чутливість грудей';
+
+  @override
+  String get periodSymptomDiarrhea => 'Діарея';
+
+  @override
+  String get periodSymptomCravings => 'Потяг до їжі';
+
+  @override
+  String get periodSymptomInsomnia => 'Проблеми зі сном';
+
+  @override
+  String get periodSymptomDizziness => 'Запаморочення';
 }

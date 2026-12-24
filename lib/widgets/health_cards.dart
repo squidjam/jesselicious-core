@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -323,8 +324,21 @@ class HealthScreen extends StatelessWidget {
       ];
 }
 
-class _HealthHistoryCharts extends StatelessWidget {
+class _HealthHistoryCharts extends StatefulWidget {
   const _HealthHistoryCharts();
+
+  @override
+  State<_HealthHistoryCharts> createState() => _HealthHistoryChartsState();
+}
+
+class _HealthHistoryChartsState extends State<_HealthHistoryCharts> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(fit.syncHealthConnectPeriods());
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -332,6 +346,7 @@ class _HealthHistoryCharts extends StatelessWidget {
     final days = fit.healthLastDays(7);
     final weights = [...fit.bodyweight]..sort((a, b) => a.date.compareTo(b.date));
     final moods = [...fit.moodEntries]..sort((a, b) => a.date.compareTo(b.date));
+    final latestPeriod = fit.lastPeriod;
     final weightPoints = [
       for (final e in weights) (date: e.date, value: fit.toDisplayWeight(e.kg)),
     ];
@@ -408,6 +423,28 @@ class _HealthHistoryCharts extends StatelessWidget {
             : () => openLocal(titleCase(t.bodyweight), fit.units, weightPoints, gc.teal, t.healthWeightSource),
       ),
       const SizedBox(height: 12),
+      if (fit.periodTrackingEnabled) ...[
+        KeyedSubtree(
+          key: const ValueKey('health-period-history'),
+          child: _HistoryChart(
+            title: t.periodTracking,
+            source: t.healthPeriodSources,
+            value: latestPeriod == null ? null : t.shortDate(latestPeriod.startDate),
+            when: latestPeriod == null
+                ? null
+                : latestPeriod.endDate == null
+                    ? t.periodOngoing
+                    : healthWhen(latestPeriod.endDate!),
+            empty: t.healthNoData,
+            values: [for (final day in days) if (fit.isPeriodDay(day)) 1 else null],
+            labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+            format: (_) => t.periodTracking,
+            color: gc.lavender,
+            onTap: () => fit.pushRoute('period'),
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
       healthChart(HealthMetric.sleep, gc.lavender),
       if (fit.healthShown.contains(HealthMetric.heartRate)) ...[
         const SizedBox(height: 12),
@@ -1094,6 +1131,14 @@ class _HealthLinksState extends State<_HealthLinks> {
         child: Column(children: [
           row(PhosphorIconsRegular.scales, t.healthLinkWeight, t.healthLinkWeightHint, fit.hcWeights, fit.setHcWeights),
           Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+          if (HealthMetrics.supportsPeriodSync) ...[
+            row(PhosphorIconsRegular.moon, t.healthLinkReadPeriods, t.healthLinkReadPeriodsHint,
+                fit.hcPeriodsRead, fit.setHcPeriodsRead),
+            Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+            row(PhosphorIconsRegular.moonStars, t.healthLinkWritePeriods, t.healthLinkWritePeriodsHint,
+                fit.hcPeriodsWrite, fit.setHcPeriodsWrite),
+            Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+          ],
           row(PhosphorIconsRegular.barbell, t.healthLinkWrite, health(t.healthLinkWriteHint), fit.hcWrite, fit.setHcWrite),
         ]),
       ),

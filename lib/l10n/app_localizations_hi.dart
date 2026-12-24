@@ -55,6 +55,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancel => 'रद्द करें';
 
   @override
+  String get close => 'बंद करें';
+
+  @override
   String get cancelCaps => 'रद्द करें';
 
   @override
@@ -6063,6 +6066,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get healthFrom => 'Health Connect से · पिछले 30 दिन';
 
   @override
+  String get healthPeriodSources => 'Jesselicious लॉग · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'माहवारी रिकॉर्ड पढ़ें';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'अपने अन्य स्वास्थ्य ऐप्स में दर्ज माहवारी आयात करें।';
+
+  @override
+  String get healthLinkWritePeriods => 'Health Connect के साथ माहवारी साझा करें';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious के माहवारी रिकॉर्ड Health Connect को भेजें।';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9542,6 +9560,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'जारी';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9684,4 +9705,261 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'माहवारी और वैकल्पिक दैनिक विवरण दर्ज करने के लिए दिन चुनें।';
+
+  @override
+  String get periodLegendLogged => 'दर्ज माहवारी';
+
+  @override
+  String get periodLegendProjected => 'अनुमानित माहवारी';
+
+  @override
+  String get periodLegendFertile => 'अनुमानित उर्वरता अवधि';
+
+  @override
+  String get periodLegendDetails => 'दिन का विवरण दर्ज है';
+
+  @override
+  String get periodShowPeriodForecast => 'अनुमानित माहवारी दिखाएँ';
+
+  @override
+  String get periodShowFertilityForecast => 'अनुमानित उर्वरता अवधि दिखाएँ';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'अभी कोई व्यक्तिगत अनुमान नहीं है। कम से कम दो चक्रों की शुरुआत और दो पूर्ण माहवारी दर्ज करें।';
+
+  @override
+  String get periodNextExpected => 'अगली अनुमानित माहवारी';
+
+  @override
+  String get periodEstimatedPhase => 'इस दिन का अनुमानित चरण';
+
+  @override
+  String get periodLearnPhases => 'चक्र के चरण जानें';
+
+  @override
+  String get periodPhasesTitle => 'चक्र के चरण';
+
+  @override
+  String get periodPhasesIntro =>
+      'यह केवल सामान्य जानकारी है। लोगों और चक्रों के अनुसार चरणों का समय बदलता है।';
+
+  @override
+  String get periodPhaseMenstrual => 'मासिक धर्म चरण';
+
+  @override
+  String get periodPhaseFollicular => 'फॉलिक्युलर चरण';
+
+  @override
+  String get periodPhaseOvulatory => 'ओव्यूलेशन चरण';
+
+  @override
+  String get periodPhaseLuteal => 'ल्यूटियल चरण';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'मासिक रक्तस्राव के दौरान गर्भाशय की परत झड़ती है।';
+
+  @override
+  String get periodPhaseFollicularInfo => 'फॉलिकल विकसित होते हैं और गर्भाशय की परत फिर से बन सकती है।';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'इस चरण के आसपास ओव्यूलेशन हो सकता है; कैलेंडर का अनुमान इसकी पुष्टि नहीं कर सकता।';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'यह चरण ओव्यूलेशन के बाद आता है; इसकी अवधि और लक्षण अलग-अलग हो सकते हैं।';
+
+  @override
+  String get periodPhaseCaveat =>
+      'ये विवरण शैक्षिक हैं, निदान या उर्वरता तय करने का तरीका नहीं। स्वास्थ्य संबंधी चिंता पर योग्य चिकित्सक से बात करें।';
+
+  @override
+  String get periodSelectedDay => 'चुना हुआ दिन';
+
+  @override
+  String get periodEndOnSelectedDay => 'इस दिन माहवारी समाप्त हुई के रूप में दर्ज करें';
+
+  @override
+  String get periodStartOnSelectedDay => 'इस दिन माहवारी शुरू हुई के रूप में दर्ज करें';
+
+  @override
+  String get periodAlreadyStarted => 'इस दिन माहवारी शुरू होने का रिकॉर्ड पहले से है।';
+
+  @override
+  String get periodAlreadyRecorded => 'यह दिन पहले से दर्ज माहवारी के भीतर है।';
+
+  @override
+  String get periodDailyDetailsTitle => 'दैनिक विवरण';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect से';
+
+  @override
+  String get periodFlow => 'रक्तस्राव';
+
+  @override
+  String get periodFlowIntensity => 'रक्तस्राव की तीव्रता';
+
+  @override
+  String get periodFlowSpotting => 'धब्बे';
+
+  @override
+  String get periodFlowLight => 'हल्का';
+
+  @override
+  String get periodFlowMedium => 'मध्यम';
+
+  @override
+  String get periodFlowHeavy => 'अधिक';
+
+  @override
+  String get periodClots => 'थक्के दिखे';
+
+  @override
+  String get periodClotsNone => 'कोई नहीं';
+
+  @override
+  String get periodClotsSmall => 'छोटे';
+
+  @override
+  String get periodClotsMedium => 'मध्यम';
+
+  @override
+  String get periodClotsLarge => 'बड़े';
+
+  @override
+  String get periodPainLevel => 'दर्द या ऐंठन (0–10)';
+
+  @override
+  String get periodNone => 'कुछ नहीं';
+
+  @override
+  String get periodCervicalMucus => 'गर्भाशय ग्रीवा का म्यूकस';
+
+  @override
+  String get periodMucusDry => 'सूखा';
+
+  @override
+  String get periodMucusSticky => 'चिपचिपा';
+
+  @override
+  String get periodMucusCreamy => 'क्रीमी';
+
+  @override
+  String get periodMucusWatery => 'पानी जैसा';
+
+  @override
+  String get periodMucusEggWhite => 'अंडे की सफेदी जैसा';
+
+  @override
+  String get periodProduct => 'माहवारी उत्पाद';
+
+  @override
+  String get periodProductPad => 'पैड';
+
+  @override
+  String get periodProductTampon => 'टैम्पॉन';
+
+  @override
+  String get periodProductCup => 'मासिक कप';
+
+  @override
+  String get periodProductDisc => 'मासिक डिस्क';
+
+  @override
+  String get periodProductOther => 'अन्य';
+
+  @override
+  String get periodCheckProduct => 'उत्पाद जाँचें';
+
+  @override
+  String get periodChangeProduct => 'बदलें / खाली करें';
+
+  @override
+  String get periodProductChecked => 'जाँचा गया';
+
+  @override
+  String get periodProductChanged => 'बदला या खाली किया गया';
+
+  @override
+  String get periodPrivateNotes => 'नोट्स';
+
+  @override
+  String get periodHealthConnectHint =>
+      'चालू होने पर समर्थित रक्तस्राव और गर्भाशय ग्रीवा म्यूकस रिकॉर्ड Health Connect के साथ सिंक हो सकते हैं। नोट्स और अन्य विवरण Jesselicious में ही रहते हैं।';
+
+  @override
+  String get periodOptional => 'वैकल्पिक';
+
+  @override
+  String get periodNotRecorded => 'दर्ज नहीं';
+
+  @override
+  String get periodDaySaved => 'दैनिक विवरण सहेजे गए।';
+
+  @override
+  String get periodCycleDetails => 'चक्र विवरण';
+
+  @override
+  String get periodCycleNotes => 'चक्र नोट्स';
+
+  @override
+  String get periodCycleLength => 'चक्र की अवधि';
+
+  @override
+  String periodDays(int days) {
+    return '$days दिन';
+  }
+
+  @override
+  String get periodCycleRecord => 'माहवारी रिकॉर्ड';
+
+  @override
+  String get periodStarted => 'शुरू';
+
+  @override
+  String get periodEnded => 'समाप्त';
+
+  @override
+  String get periodEditCycle => 'चक्र विवरण संपादित करें';
+
+  @override
+  String get periodSymptomCramps => 'ऐंठन';
+
+  @override
+  String get periodSymptomBloating => 'पेट फूलना';
+
+  @override
+  String get periodSymptomHeadache => 'सिरदर्द';
+
+  @override
+  String get periodSymptomFatigue => 'थकान';
+
+  @override
+  String get periodSymptomLowMood => 'उदास मन';
+
+  @override
+  String get periodSymptomNausea => 'मतली';
+
+  @override
+  String get periodSymptomBackPain => 'पीठ दर्द';
+
+  @override
+  String get periodSymptomBreastTenderness => 'स्तनों में संवेदनशीलता';
+
+  @override
+  String get periodSymptomDiarrhea => 'दस्त';
+
+  @override
+  String get periodSymptomCravings => 'खाने की तीव्र इच्छा';
+
+  @override
+  String get periodSymptomInsomnia => 'नींद में कठिनाई';
+
+  @override
+  String get periodSymptomDizziness => 'चक्कर';
 }

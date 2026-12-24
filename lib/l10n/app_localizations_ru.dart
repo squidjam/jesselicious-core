@@ -55,6 +55,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancel => 'Отмена';
 
   @override
+  String get close => 'Закрыть';
+
+  @override
   String get cancelCaps => 'ОТМЕНА';
 
   @override
@@ -6260,6 +6263,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthFrom => 'Из Health Connect · последние 30 дней';
 
   @override
+  String get healthPeriodSources => 'Записи Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Читать данные о менструации';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Импортировать менструации из других приложений здоровья.';
+
+  @override
+  String get healthLinkWritePeriods => 'Передавать данные о менструации в Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Отправлять записи Jesselicious о менструации в Health Connect.';
+
+  @override
   String get healthBpm => 'уд/мин';
 
   @override
@@ -9896,6 +9914,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Продолжается';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -10038,4 +10059,264 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro =>
+      'Выберите день, чтобы записать менструацию и необязательные ежедневные сведения.';
+
+  @override
+  String get periodLegendLogged => 'Записанная менструация';
+
+  @override
+  String get periodLegendProjected => 'Ожидаемая менструация';
+
+  @override
+  String get periodLegendFertile => 'Предполагаемое фертильное окно';
+
+  @override
+  String get periodLegendDetails => 'Сведения за день записаны';
+
+  @override
+  String get periodShowPeriodForecast => 'Показывать ожидаемую менструацию';
+
+  @override
+  String get periodShowFertilityForecast => 'Показывать предполагаемое фертильное окно';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Личного прогноза пока нет. Запишите как минимум два начала цикла и две завершённые менструации.';
+
+  @override
+  String get periodNextExpected => 'Ожидаемая следующая менструация';
+
+  @override
+  String get periodEstimatedPhase => 'Предполагаемая фаза в этот день';
+
+  @override
+  String get periodLearnPhases => 'О фазах цикла';
+
+  @override
+  String get periodPhasesTitle => 'Фазы цикла';
+
+  @override
+  String get periodPhasesIntro =>
+      'Это только общая справка. Сроки фаз различаются у разных людей и в разных циклах.';
+
+  @override
+  String get periodPhaseMenstrual => 'Менструальная фаза';
+
+  @override
+  String get periodPhaseFollicular => 'Фолликулярная фаза';
+
+  @override
+  String get periodPhaseOvulatory => 'Фаза овуляции';
+
+  @override
+  String get periodPhaseLuteal => 'Лютеиновая фаза';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Во время менструального кровотечения слизистая оболочка матки отторгается.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Фолликулы развиваются, и слизистая оболочка матки может снова утолщаться.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Овуляция может произойти примерно в эту фазу; календарный прогноз не может её подтвердить.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Эта фаза следует за овуляцией; её длительность и симптомы могут различаться.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Это образовательная информация, а не диагноз или способ определить фертильность. При вопросах о здоровье обратитесь к медицинскому специалисту.';
+
+  @override
+  String get periodSelectedDay => 'Выбранный день';
+
+  @override
+  String get periodEndOnSelectedDay => 'Отметить окончание менструации в этот день';
+
+  @override
+  String get periodStartOnSelectedDay => 'Отметить начало менструации в этот день';
+
+  @override
+  String get periodAlreadyStarted => 'Начало менструации в этот день уже записано.';
+
+  @override
+  String get periodAlreadyRecorded => 'Этот день уже входит в записанный период менструации.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Ежедневные сведения';
+
+  @override
+  String get periodFromHealthConnect => 'Из Health Connect';
+
+  @override
+  String get periodFlow => 'Выделения';
+
+  @override
+  String get periodFlowIntensity => 'Интенсивность выделений';
+
+  @override
+  String get periodFlowSpotting => 'Мажущие выделения';
+
+  @override
+  String get periodFlowLight => 'Слабые';
+
+  @override
+  String get periodFlowMedium => 'Умеренные';
+
+  @override
+  String get periodFlowHeavy => 'Обильные';
+
+  @override
+  String get periodClots => 'Замечены сгустки';
+
+  @override
+  String get periodClotsNone => 'Нет';
+
+  @override
+  String get periodClotsSmall => 'Маленькие';
+
+  @override
+  String get periodClotsMedium => 'Средние';
+
+  @override
+  String get periodClotsLarge => 'Большие';
+
+  @override
+  String get periodPainLevel => 'Боль или спазмы (0–10)';
+
+  @override
+  String get periodNone => 'нет';
+
+  @override
+  String get periodCervicalMucus => 'Цервикальная слизь';
+
+  @override
+  String get periodMucusDry => 'Сухая';
+
+  @override
+  String get periodMucusSticky => 'Липкая';
+
+  @override
+  String get periodMucusCreamy => 'Кремообразная';
+
+  @override
+  String get periodMucusWatery => 'Водянистая';
+
+  @override
+  String get periodMucusEggWhite => 'Как яичный белок';
+
+  @override
+  String get periodProduct => 'Средство менструальной гигиены';
+
+  @override
+  String get periodProductPad => 'Прокладка';
+
+  @override
+  String get periodProductTampon => 'Тампон';
+
+  @override
+  String get periodProductCup => 'Менструальная чаша';
+
+  @override
+  String get periodProductDisc => 'Менструальный диск';
+
+  @override
+  String get periodProductOther => 'Другое';
+
+  @override
+  String get periodCheckProduct => 'Проверить средство';
+
+  @override
+  String get periodChangeProduct => 'Заменить / опорожнить';
+
+  @override
+  String get periodProductChecked => 'Проверено';
+
+  @override
+  String get periodProductChanged => 'Заменено или опорожнено';
+
+  @override
+  String get periodPrivateNotes => 'Заметки';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Если включено, поддерживаемые данные о выделениях и цервикальной слизи можно синхронизировать с Health Connect. Заметки и другие сведения остаются в Jesselicious.';
+
+  @override
+  String get periodOptional => 'Необязательно';
+
+  @override
+  String get periodNotRecorded => 'Не записано';
+
+  @override
+  String get periodDaySaved => 'Ежедневные сведения сохранены.';
+
+  @override
+  String get periodCycleDetails => 'Сведения о цикле';
+
+  @override
+  String get periodCycleNotes => 'Заметки о цикле';
+
+  @override
+  String get periodCycleLength => 'Длительность цикла';
+
+  @override
+  String periodDays(int days) {
+    return '$days дн.';
+  }
+
+  @override
+  String get periodCycleRecord => 'Запись о менструации';
+
+  @override
+  String get periodStarted => 'Начало';
+
+  @override
+  String get periodEnded => 'Окончание';
+
+  @override
+  String get periodEditCycle => 'Изменить сведения о цикле';
+
+  @override
+  String get periodSymptomCramps => 'Спазмы';
+
+  @override
+  String get periodSymptomBloating => 'Вздутие';
+
+  @override
+  String get periodSymptomHeadache => 'Головная боль';
+
+  @override
+  String get periodSymptomFatigue => 'Усталость';
+
+  @override
+  String get periodSymptomLowMood => 'Пониженное настроение';
+
+  @override
+  String get periodSymptomNausea => 'Тошнота';
+
+  @override
+  String get periodSymptomBackPain => 'Боль в спине';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Чувствительность груди';
+
+  @override
+  String get periodSymptomDiarrhea => 'Диарея';
+
+  @override
+  String get periodSymptomCravings => 'Тяга к еде';
+
+  @override
+  String get periodSymptomInsomnia => 'Проблемы со сном';
+
+  @override
+  String get periodSymptomDizziness => 'Головокружение';
 }

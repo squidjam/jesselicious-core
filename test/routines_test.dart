@@ -81,6 +81,23 @@ void main() {
       expect(exercises[1].sets.first.repsR, isNotNull);
     });
 
+    test('changing routine sides updates the active session', () {
+      final bench = idOf('Barbell Bench Press');
+      final routine = routineWith([bench]);
+      routine.sides[bench] = false;
+      fit.startRoutine(routine);
+      final exercise = fit.session!.exercises.single;
+
+      expect(fit.sidedRepsIn(exercise), isFalse);
+      expect(exercise.sets.first.repsR, isNull);
+
+      fit.toggleRoutineSides(routine.id, bench);
+
+      expect(routine.sides[bench], isTrue);
+      expect(fit.sidedRepsIn(exercise), isTrue);
+      expect(exercise.sets.first.repsR, exercise.sets.first.reps);
+    });
+
     test('planned sets open the workout with their type, reps and weight', () {
       final bench = idOf('Barbell Bench Press');
       final r = routineWith([bench]);

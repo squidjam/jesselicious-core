@@ -5,151 +5,98 @@ sessionId: session-261223-154006-fk81
 # Requirements
 
 ### Overview & Goals
-**Jesselicious modularization** will keep GymMane as the maintained base while moving Jesselicious-only behavior behind small, explicit feature boundaries. The goal is to reduce recurring upstream merge conflicts, preserve the current user-facing behavior and stored data, and make suitable enhancements separable as focused proposals GymMane can evaluate. The previous plan recommended a sync strategy; this plan adds the concrete extraction and compatibility work that recommendation did not cover.
+Resolve the Flutter analyzer, Android plugin, and localization diagnostics found in the warning audit, without suppressing diagnostics or changing app behavior. Keep the cleanup reviewable and compatible with the GymMane shared base; do not edit the separate GymMane checkout.
 
-“Full compatibility” means keeping the app compatible with the selected GymMane baseline and checking each later upstream update against explicit build, data, and behavior contracts. No architecture can guarantee zero conflicts with unknown future upstream edits; the plan minimizes overlap and makes remaining conflicts visible and testable.
+### Execution Gate
+- Do not begin any delivery-plan stage until the current Jesselicious worktree is committed as-is. The latest status showed 68 changed entries (2 staged additions and 66 unstaged modifications), primarily period/Health UI, platform integration, tests, and translations.
+- That checkpoint is a prerequisite supplied by the user, not implementation work in this plan. Keep the existing feature batch separate from warning cleanup; preserve the branch and user changes without resetting or discarding anything.
 
 ### Scope
-- Compare against the GymMane revision pinned in `gymmane_sync_handoff.md` (`782a9960eac14ac7009f43ea1987556c5fada6d7`) and classify current differences before moving code. Record later source revisions as separate update batches.
-- Keep GymMane-owned files and package paths in place wherever possible. Use internal packages for genuinely separable Jesselicious logic and thin `lib/features/<feature>/` host adapters for UI, state, storage, and platform access that remain coupled to the app.
-- Establish small, directional contracts for features. Feature packages must not import `FitState`, app-global `fit`, private persistence helpers, or native implementation details; host adapters translate between stable feature contracts and existing app services.
-- Isolate retained Jesselicious feature families incrementally: folder-sync policy; journal/mood/period context; workout, routine, exercise-catalog and progression additions; and health, wearable, voice, notification, media, and other platform-facing behavior identified by the inventory.
-- Preserve existing serialized keys, record identifiers, backup/archive compatibility, opt-ins, permissions, and behavior unless a separately approved migration is necessary. Preserve manual weight entry and Health Connect; do not reintroduce the rejected Tuya/openScale scale workflow.
-- For every extracted feature, document whether it is directly suitable for GymMane, needs product-neutralization, or is intentionally fork-specific. Prepare clean, separately reviewable upstream proposal material where appropriate; do not submit or push it without authorization.
-- For the current sync batch, use the available GymMane source revision and adopt selected missing features as focused changes; do not merge the entire divergent upstream history or overwrite Jesselicious persistence/platform behavior.
+- Address the audited 188 Dart analyzer infos: 182 deprecated-member diagnostics, 4 missing-curly-braces diagnostics, 1 single-quote preference, and 1 super-parameters suggestion. The Flutter 3.50.2 / Dart 3.14.2 design-widget dry run proposed 168 fixes across 167 files; inspect the broad migration before applying it and manually review anything it does not cover.
+- Resolve Kotlin Gradle Plugin compatibility notices for `app_settings`, `file_picker`, `share_plus`, and `home_widget` through compatible official releases. For `home_widget`, wait for the upstream fix as selected; do not fork or replace the integration. If no official release is available, document that warning as an external blocker rather than hiding it or claiming a clean build.
+- Remove all current untranslated-message and ICU plural warnings from the supported ARB catalogs. Preserve placeholders, plural meanings, and locale-specific grammar; keep no untranslated strings silently exempted as pending or beta.
+- Preserve app behavior, supported Flutter/Dart constraints, widget integrations, settings/import/share behavior, and the current localization fallback contract where it is still intentionally needed for runtime locale selection.
+- Compare touched shared paths with the GymMane source before changing them. Prefer mechanical, behavior-neutral API fixes; record any generally useful shared-core fix as an upstream contribution candidate without editing GymMane.
 
 ### Out of Scope
-- Moving the GymMane application wholesale into a new shared-core package or redesigning every shared screen.
-- Replacing Jesselicious persistence, renaming existing data formats, or changing feature behavior merely to obtain a package boundary.
-- Making every Jesselicious feature an independently publishable plugin; packages remain internal path dependencies unless separately approved.
-- Editing the separate GymMane checkout, automatically opening upstream PRs, or promising that future upstream changes will never conflict.
-- Restoring the rejected scale/device integration or changing weight precision, which already matches the compared GymMane revision.
+- Disabling analyzer rules, adding broad `ignore` comments, or filtering build/localization output to make the logs appear clean.
+- Replacing the widget subsystem, maintaining a private `home_widget` fork, changing app features/data formats, or making unrelated dependency upgrades.
+- Rewriting the design system beyond the officially surfaced deprecated API migration, or changing localized product meaning to satisfy a generator.
+- Editing GymMane, pushing changes, or claiming the `home_widget` warning is fixed before an official compatible release exists.
 
 # Technical Design
 
 ### Current Implementation
-- The handoff `gymmane_sync_handoff.md` pins GymMane at `782a9960eac14ac7009f43ea1987556c5fada6d7` and contains the existing feature-level comparison and compatibility-boundary recommendation. It identifies many Jesselicious adaptations, but the prior comparison is not a line-by-line ownership map for modular extraction.
-- GymMane and Jesselicious use the same broad `lib/` layout. Both compose `FitState` from many `part` files; Jesselicious `FitCore` is a broad mutable state/persistence boundary. For example, `MoodState` in `lib/state/mood_state.dart` is a mixin on `FitCore` and directly calls `_persist`, listeners, and `TrackingReminder`. Moving such code into a package unchanged would preserve the coupling, not isolate it.
-- The root `pubspec.yaml` depends on `packages/sync` by local path. That package path is a direct collision with GymMane’s package of the same name: Jesselicious uses `jesselicious-auto-` and a different local-only policy, while the compared GymMane package uses `gymmane-auto-` and includes `detailed_muscles.dart` and `merged_exercises.dart`. The local package currently has only `sync.dart` and `merge_test.dart`. This is a concrete first extraction target, not something to resolve by blindly overwriting one implementation.
-- Journal/tracker data, workout/routine state, health integrations, and UI/native bridges currently cross `FitState`, the `lib/` screens and services, `main.dart`, and Android/iOS bridge code. The voice, health, and platform code therefore needs app-side adapters even when pure calculations or policy move into packages.
-- The previous assessment found manual bodyweight entry already uses tenths in both projects. The plan preserves existing audio, journal, scale-removal, and data-retention decisions; it does not reopen those features as redesign tasks.
+- The latest recorded analysis used Flutter 3.50.2 / Dart 3.14.2 and found 188 infos across 170 files: mostly Flutter design-widget deprecations. The design migration dry run proposed 168 edits across 167 files; this is broad enough to require staged review rather than blind application.
+- `analysis_options.yaml` uses `flutter_lints/flutter.yaml`; do not change lint policy to hide diagnostics. `pubspec.yaml` and `pubspec.lock` define the Flutter package versions; Android plugin warnings come from `app_settings`, `file_picker`, `home_widget`, and `share_plus`.
+- `lib/services/home_widget_bridge.dart`, Android widget providers, and iOS widget extensions use `home_widget` for shared storage/update/rendering behavior. The user selected waiting for an official upstream Kotlin configuration fix, not a local fork or replacement.
+- `l10n.yaml` generates from `lib/l10n/app_en.arb` and the other `app_*.arb` catalogs. `flutter gen-l10n` reported 223 untranslated messages for most locales, 151 for Spanish, 193 for Vietnamese, and ICU plural-overlap warnings in Russian and Ukrainian. `test/i18n_test.dart` currently accounts for pending/beta key lists.
 
 ### Key Decisions
-- Use a hybrid boundary, as requested: create a distinct internal Dart package when code can stand alone behind a small contract; keep app-coupled composition in `lib/features/<feature>/` until it can be separated without changing shared behavior. Do not create a package for every screen or extract the entire upstream core.
-- Keep GymMane-owned source paths canonical and make the app shell the integration point. Packages depend inward on small Jesselicious contracts; the host supplies persistence, permissions, routing, native services, and existing domain records through adapters.
-- Resolve the `packages/sync` collision explicitly. Move Jesselicious archive identity/schema policy behind a distinct `packages/jesselicious_sync/` boundary and keep `packages/sync/` aligned with GymMane’s contract. Reuse upstream merge code only where its public API preserves Jesselicious behavior; otherwise keep the fork-specific implementation isolated and protect its intentional delta with parity fixtures until a generic upstream API is accepted.
-- Preserve the existing persisted format and independent tracker opt-ins. New feature interfaces exchange derived inputs/results; they do not merge records or silently migrate storage.
-- Treat every extracted module as a contribution candidate with its own API, tests, and portability classification. Only product-neutral, tested changes are proposed upstream; fork-only behavior remains an overlay.
+- Use the official Flutter design-widget migration as a reviewed API migration; retain existing app behavior and test coverage. Do not use global ignores or analyzer rule changes.
+- Upgrade plugins only to official stable releases compatible with this app. Preserve `HomeWidgetBridge` and native widget contracts; wait for `home_widget` upstream support and treat its warning as unresolved if no release is available.
+- Translate every current user-facing ARB message and remove ICU overlaps while preserving placeholders and locale-specific plural semantics. A successful generator run must not rely on the current pending/beta exemptions.
+- Keep shared-code changes mechanical and product-neutral. Compare changed shared paths with GymMane and record possible upstream contributions; do not edit the GymMane checkout.
 
 ### Proposed Changes
-Create an ownership/compatibility matrix from the pinned upstream tree before moving code. Add a small contracts package and dependency-direction checks, then isolate the conflicting sync policy and extract feature families in order: local journal/mood/period analysis; training/routine/catalog logic; and platform-facing health, wearable, voice, notification, media, and related services. For each family, leave the shared app entry points thin, route existing UI and stored data through adapters, and extract only logic with a stable independent API. Retain the current implementation if an extraction would require breaking a data contract or altering upstream-owned behavior; record that boundary for a later safe slice.
-
-### Architecture Diagram
-```mermaid
-graph LR
-  G[GymMane shared app] --> H[Jesselicious host composition]
-  H --> P[Jesselicious feature packages]
-  P --> C[Small feature contracts]
-  H --> A[Thin in-app adapters]
-  A --> C
-  A --> S[Existing state and platform services]
-```
-
-The host remains the only layer that knows both GymMane app internals and Jesselicious services. A feature package can be tested independently against its contract; it cannot reach into `FitState` or bypass the adapters.
+Review the analyzer migration, apply and manually complete behavior-neutral Dart fixes, then update compatible official plugin releases and repair localization catalogs. Add verification that prevents pending-key lists or generator warnings from being mistaken for completion. If the official `home_widget` fix is not yet released, record the exact external blocker and do not claim the Android build is warning-clean.
 
 ### File Structure
-- Preserve upstream-owned paths in `lib/state/`, `lib/screens/`, `lib/models/`, and existing platform folders wherever possible; add thin adapters under `lib/features/<feature>/` rather than relocating shared entry points.
-- Add `packages/jesselicious_contracts/` for the minimum stable DTOs/ports, and named internal packages such as `packages/jesselicious_sync/` or `packages/jesselicious_<feature>/` only for isolated logic. Each package owns its focused tests and API documentation.
-- Keep `packages/sync/` as the GymMane-compatible package boundary; update root `pubspec.yaml` and lock data for distinct path dependencies only as needed. Do not let a Jesselicious package depend on files under the app’s `lib/` tree.
-- Add `docs/jesselicious-modularization.md` for feature ownership, the pinned baseline, package rules, migration order, and upstream candidacy. Keep Android/Kotlin and iOS/Swift bridge files in their platform projects and access them through app-owned adapters.
+- Analyzer fixes: existing `lib/**/*.dart`, `test/**/*.dart`, and `analysis_options.yaml` only if a real rule defect is found; do not weaken lint settings.
+- Dependency fixes: `pubspec.yaml`, `pubspec.lock`, and only the call sites affected by official plugin API changes, including `lib/services/home_widget_bridge.dart` if required.
+- Localization: `lib/l10n/app_*.arb`, generated localization output under `lib/l10n/`, `test/i18n_test.dart`, pending/beta key lists under `test/`, and `TRANSLATING.md` if the catalog workflow needs clarification.
+- Android validation: existing Gradle/plugin configuration and widget integration only if an official dependency upgrade requires a compatibility adjustment; no private plugin copy or replacement bridge.
 
 ### Risks
-- `FitCore` and its `part` mixins expose many implicit state and persistence dependencies; forced package extraction can create a large API or change serialization. Start with pure logic and adapt one seam at a time.
-- The same-named `sync` package has meaningful format and behavior differences. Keeping a fork-specific implementation may temporarily duplicate merge logic; parity tests and a documented delta are safer than silently changing archive compatibility.
-- Package boundaries can become a new source of friction if contracts mirror the whole app. Keep contracts small, version the boundary through focused tests, and add no abstraction without a demonstrated feature need.
-- Health, wearable, notifications, audio, and background behavior depend on native lifecycle and hardware. Package-level unit tests cannot establish device behavior; retain platform checks and mark hardware validation explicitly.
-- GymMane evolves. This plan reduces merge surface and supplies a compatibility gate; it cannot promise conflict-free automatic updates or guarantee that GymMane accepts every proposal.
+- The design-widget migration spans many files; automated edits can change styling or behavior if an API has different defaults. Review by component family and run widget tests.
+- Plugin upgrades may contain breaking Dart APIs, especially file selection and sharing. Keep the changes limited to affected call sites and retain existing import/share/settings behavior.
+- The `home_widget` notice depends on a third-party release; no local fork or suppression is permitted by the selected approach, so a fully clean build may remain externally blocked.
+- Completing thousands of locale/message combinations risks placeholder, plural, or meaning errors. Validate placeholder parity and ICU branches mechanically and review translated copy in context.
+- Changes to common files can increase upstream merge conflicts. Keep fixes mechanical, document overlap, and avoid Jesselicious-only abstractions in GymMane-owned paths.
 
 # Testing
 
 ### Validation Approach
-- Capture the pinned GymMane baseline and current Jesselicious behavior before each feature moves. Preserve representative persisted JSON, backup, archive, and sync fixtures and compare old/new behavior at the adapter boundary.
-- Run each package’s focused unit tests and static analysis, then the app’s focused widget/state tests and full Flutter suite after each feature family. Add an architecture test that rejects imports from feature packages into app-private `lib/state`, `lib/services`, or screen implementation paths.
-- Verify package dependency direction, localization coverage, backup round-trips, record IDs, tracker opt-ins, and root app composition. Run Android build checks where available; iOS, Health Connect, Apple Health, BLE/watch, audio ducking, notifications, and background behavior require platform/device validation where available.
-- For upstream compatibility, compare against the pinned source and rerun the documented tests after each adopted GymMane revision. Report environmental blockers and unverified hardware behavior rather than marking them passed.
+- Run focused tests after each domain change, then `flutter test --no-pub`, `flutter analyze --no-pub`, `flutter gen-l10n`, and `flutter build apk --debug --no-pub`.
+- Require zero analyzer diagnostics, zero untranslated-message/ICU generator warnings, and no Kotlin plugin warnings from packages whose official fixes are available. If `home_widget` has no official fixed release, report its warning as a blocker rather than suppressing it.
+- Verify locale placeholder/plural parity, behavior preservation for affected settings/import/share/widget flows, `git diff --check`, and a scoped comparison of touched shared files against GymMane. Leave GymMane untouched.
 
 ### Key Scenarios
-- Both GymMane-format and Jesselicious-format sync archives remain identifiable and merge according to their respective local-only, media, deletion, and conflict policies; older Jesselicious archives remain readable.
-- Journal insight inputs honor mood/period enable switches and missing dates; derived values do not alter source entries or imply causation.
-- Extracted workout/routine/catalog behavior preserves session restore, existing routine/workout JSON, custom-exercise matching, and existing routes.
-- App-owned adapters preserve Health Connect/Apple Health permissions and opt-ins, wearable/source identity, notification action lifecycle, and native voice behavior.
-- A package can be tested without initializing the global app state; app UI integration can still reach the current storage and platform services through the declared adapter.
+- Existing UI and behavior remain unchanged after replacing deprecated Flutter APIs, including affected widget defaults and interactions.
+- Plugin dependency updates retain file picking, settings navigation, sharing, Android/iOS widget updates, and existing widget storage/rendering behavior.
+- Every required translation exists in each supported locale; plural counts in Russian/Ukrainian select the intended branches without generator overlap warnings.
+- Full tests, static analysis, localization generation, and Android debug build complete without new errors; any unresolved third-party warning is explicitly identified.
 
 ### Test Changes
-- Extend `packages/sync/test/merge_test.dart` and add package-specific tests with fixtures for upstream/Jesselicious format compatibility and intentional policy differences.
-- Add focused package tests for each extracted pure feature and app adapter tests for serialization, opt-ins, missing/disabled data, and route/lifecycle integration.
-- Add a dependency-boundary check for `packages/jesselicious_*` and `lib/features/`; retain existing tests rather than replacing them with package-only tests.
-- Do not treat successful compilation as proof of hardware behavior; list any device-only acceptance checks that could not be run.
+- Update `test/i18n_test.dart` so missing translations cannot pass solely because keys appear in pending/beta lists; retain an explicit exemption only for a documented non-user-facing key, if one is proven necessary.
+- Add focused localization checks for placeholder sets and representative plural boundaries, especially Russian and Ukrainian counts.
+- Run existing file-picker, share, settings, and widget tests affected by dependency upgrades; add regressions only where API behavior changes.
 
 # Delivery Steps
 
-### ✓ Step 1: Map feature ownership and compatibility baseline
-A pinned upstream-to-fork ownership matrix identifies which Jesselicious changes can be isolated and what behavior must remain compatible.
-- Compare the current checkout with GymMane revision `782a9960eac14ac7009f43ea1987556c5fada6d7` recorded in `gymmane_sync_handoff.md`.
-- Classify each retained delta as shared/upstream-owned, Jesselicious-only, a shared-file adaptation, or a known gap; map its state, persistence, route, localization, and platform dependencies.
-- Record package candidates, app-coupled boundaries, upstream proposal status, and existing tests in `docs/jesselicious-modularization.md`.
-- Capture baseline fixtures for current persisted data, backups, sync, and representative feature behavior before extraction; do not relocate code in this stage.
+###   Step 1: Remove Dart analyzer diagnostics without suppressions
+The Dart application has no remaining analyzer infos after reviewed, behavior-neutral Flutter API and style fixes.
+- Compare affected shared source files with the GymMane counterpart before editing; keep common changes mechanical and record any useful upstream candidate without modifying GymMane.
+- Review the `dart fix --dry-run --code=migrate_design_widgets` output in component-sized batches; apply only API substitutions that preserve layout and behavior, and manually address diagnostics not covered by the fixer.
+- Resolve the four curly-brace findings, single-quote preference, and super-parameters suggestion; leave `analysis_options.yaml` intact unless a specific configuration defect is demonstrated.
+- Run focused affected widget tests and `flutter analyze --no-pub`; verify the diagnostic count is zero rather than relying on `--no-fatal-infos`.
 
-### ✓ Step 2: Establish feature contracts and dependency boundaries
-The app has a minimal contract layer that lets new modules be tested without importing its global state or private services.
-- Add `packages/jesselicious_contracts/` for only the DTOs and ports required by the first extraction slices.
-- Define the dependency rule: app composition may depend on feature packages; feature packages may depend on contracts, but not on `FitState`, `fit`, app-private storage, screens, or native files.
-- Add thin `lib/features/<feature>/` adapter scaffolding and an architecture test that catches reverse dependencies.
-- Keep `lib/state/fit_state.dart`, `FitCore`, and existing records in place until a specific extraction has a tested adapter and no serialization break.
+###   Step 2: Upgrade warning-producing plugins using official releases
+Available official plugin updates remove their Kotlin compatibility notices without changing app-facing widget, settings, file-selection, or sharing behavior.
+- Check stable releases for `app_settings`, `file_picker`, and `share_plus`; update `pubspec.yaml`/`pubspec.lock` and adapt only call sites affected by breaking API changes.
+- Keep `lib/services/home_widget_bridge.dart`, Android widget providers, and iOS widget integrations on the official `home_widget` package; wait for an upstream Kotlin configuration fix and do not create a fork or replacement.
+- Build Android and run settings, file import/export, sharing, and widget tests. If no fixed official `home_widget` release is available, record the precise remaining warning and upstream dependency as a blocker; do not suppress it or claim full warning clearance.
 
-### ✓ Step 3: Separate Jesselicious sync policy from GymMane’s package path
-`packages/sync` remains compatible with GymMane while Jesselicious folder-sync identity and policy live behind a distinct package boundary with preserved behavior.
-- Move Jesselicious-specific archive naming and schema/local-only policy into `packages/jesselicious_sync/`; align `packages/sync/` with the pinned GymMane package rather than carrying a product-specific replacement at the same path.
-- Reuse the upstream merge API only if it can represent Jesselicious policy without changing GymMane behavior; otherwise isolate the necessary implementation and document that intentional duplicate until a generic upstream contract is available.
-- Update the root path dependencies and app adapter while preserving the `jesselicious-auto-` archive identity and compatibility with existing Jesselicious archives.
-- Extend sync tests with fixtures for both package contracts, old archive names, media/deletion behavior, and deterministic conflict resolution.
+###   Step 3: Clear ARB untranslated-message and ICU warnings
+All supported locale catalogs generate without untranslated-message or plural-overlap warnings, with placeholders and locale-specific meaning preserved.
+- Complete every missing user-facing translation in `lib/l10n/app_*.arb`, including keys currently listed as pending or beta; retain a pending exemption only if it is proven not user-facing and documented.
+- Correct Russian and Ukrainian ICU plural selectors to eliminate overlapping branches while preserving the correct locale-specific outputs for representative counts.
+- Update `test/i18n_test.dart` and pending/beta key lists so missing strings cannot pass silently; generate localization accessors through `flutter gen-l10n` rather than manual edits.
+- Run localization tests and check placeholder parity, plural branches, translated labels, and generator output across all supported catalogs.
 
-### ✓ Step 4: Extract local tracking and training-domain feature slices
-Journal/tracker analysis and selected workout/routine/catalog additions are isolated behind package or feature APIs without changing current records or app flows.
-- Extract pure journal-performance correlation from `StatsState` into a focused `packages/jesselicious_journal_insights/` module; adapt `GymNote`, workout sessions, enabled `MoodEntry`, and `PeriodEntry` through `lib/features/journal/`.
-- Keep existing journal, mood, and period screens and persistence in the app host; preserve opt-ins, IDs, JSON fields, and non-causal insight wording.
-- For workout/session/routine/exercise-catalog/progression differences found in Step 1, move standalone calculations and policies to named modules and keep coupled `FitState` mixins/screens in `lib/features/training/` adapters until contract tests prove safe extraction.
-- Add focused unit and widget/regression tests for calculations, session restore, routine behavior, data round-trips, and upstream-owned flows that must not change.
-
-### ✓ Step 5: Isolate platform-facing features and prepare upstream candidates
-Health, wearable, voice, notification, and other retained platform-facing additions have explicit app adapters, and each extracted feature has a compatibility-tested contribution classification.
-- Place Dart-side feature logic behind `lib/features/health/`, `lib/features/voice/`, or equivalent app adapters; keep existing Kotlin, Swift, Health Connect, Apple Health, BLE/Wear, alarm, and notification implementations in their platform-owned locations.
-- Route permissions, opt-ins, source identity, callbacks, and lifecycle-sensitive operations through small contracts without letting packages bypass existing state or native bridges.
-- For each module, document `upstream-ready`, `needs product-neutralization`, or `fork-only` status with its API, tests, and focused proposal notes; do not submit or push proposals without authorization.
-- Run package tests, architecture checks, focused app tests, localization validation, the full Flutter suite, and available Android builds; list iOS/device-only checks and any blocked verification explicitly.
-
-### ✓ Step 6: Adopt selected GymMane training behavior
-The first implementation batch adopts four focused GymMane training improvements while preserving Jesselicious persistence, global defaults, and existing session behavior outside these seams.
-- Add a history-detail action that creates a routine from a logged workout, retaining known exercise sets and ignoring exercises no longer in the library.
-- Add backward-compatible per-routine, per-slot side settings with the existing global choice as the fallback.
-- Keep an active workout and its rest timer running when the trainee parks it outside the session screen.
-- Rank the trainee’s own active exercises ahead of built-in exercises in Similar suggestions.
-- Add focused regression tests and update `gymmane_sync_handoff.md` with the adopted features and the pinned GymMane SHA; do not modify GymMane, push, or deploy.
-
-### ✓ Step 7: Identify a bounded GymMane feature sync
-The current upstream delta is classified at feature level, and the first sync batch is selected without a wholesale merge.
-- Use the GymMane source ref `gymmane-sync/main` at `782a9960eac14ac7009f43ea1987556c5fada6d7`; leave the separate GymMane checkout and its untracked review artifacts untouched.
-- Compare the source and Jesselicious behavior for creating routines from workout history, routine-specific side settings, rest continuing when leaving a session, and prioritizing the trainee’s own exercises in Similar results.
-- Record the current shared-base divergence and exclude unrelated upstream-only features from this batch unless they are demonstrably small and compatible.
-
-### ✓ Step 8: Port the selected training feature batch
-Selected GymMane training behavior is adopted in Jesselicious with backward-compatible records and focused regression tests.
-- Keep existing app entry points and Jesselicious adapters; change only the relevant training state, routine/session UI, and matching policy.
-- Preserve older routine data and existing workout/session restore behavior when adding per-routine settings or history-based routine creation.
-- Add targeted tests for each adopted behavior and its legacy-data or lifecycle edge cases.
-
-### ✓ Step 9: Validate and record the sync
-The adopted feature batch is checked against existing Jesselicious contracts and documented with its exact source revision and remaining verification gaps.
-- Run focused tests, relevant package tests, static analysis, and diff checks where the installed tooling permits; do not claim device behavior without device validation.
-- Update `gymmane_sync_handoff.md` with what was adopted, source SHA, compatibility decisions, and anything intentionally deferred.
-- Preserve pre-existing `.codebase-memory` edits and all GymMane review artifacts; do not push or modify the GymMane checkout.
+###   Step 4: Verify the full cleanup and GymMane compatibility boundary
+The cleanup is validated end-to-end, and shared-source edits are recorded as narrow, upstream-compatible deltas.
+- Run the full Flutter suite, strict analyzer output review, localization generation, Android debug build, formatting check, and `git diff --check`.
+- Confirm app settings, file-picker imports, sharing, and native widget behavior remain covered; inspect Android plugin warnings and distinguish fixed package releases from the externally blocked `home_widget` notice.
+- Compare touched shared paths with GymMane and document any behavior-neutral changes suitable for upstream; do not edit the GymMane checkout or expand the work into unrelated synchronization.
+- Report remaining external blockers and any unavailable platform validation explicitly; mark complete only when all locally resolvable diagnostics are clear.

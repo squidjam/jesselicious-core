@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState, HealthState {
+mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState, HealthState, MoodState, PeriodState {
   final _journalInsightsAdapter = const JournalInsightsAdapter();
 
   List<Exercise> recommendedExercises(int n) {

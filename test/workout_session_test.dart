@@ -468,17 +468,17 @@ void main() {
       fit.startRoutine(routineOf(['Barbell Bench Press']));
       fit.endCountdown();
       fit.startRest(seconds: 90);
-      final restEndsAt = fit.restEndsAt;
+      final restEndsAt = fit.session!.restEndsAt;
       fit.stepOutOfSession();
       expect(fit.route, 'home');
       expect(fit.sessionPaused, isFalse);
       expect(fit.sessionParked, isTrue);
-      expect(fit.restEndsAt, restEndsAt);
+      expect(fit.session!.restEndsAt, restEndsAt);
 
       fit.stepBackIntoSession();
       expect(fit.route, 'session');
       expect(fit.sessionPaused, isFalse);
-      expect(fit.restEndsAt, restEndsAt);
+      expect(fit.session!.restEndsAt, restEndsAt);
     });
 
     test('empezar otra cosa con uno aparcado vuelve al aparcado', () {

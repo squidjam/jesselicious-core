@@ -48,22 +48,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('period screen saves and deletes the local cycle entry', (tester) async {
+  testWidgets('period calendar saves and deletes a local cycle entry', (tester) async {
+    fit.periodTrackingEnabled = true;
     await tester.pumpWidget(host(const PeriodScreen()));
-    await tester.enterText(find.byType(TextField), 'Mild cramps');
-    await tester.tap(find.text('Cramps'));
-    await tester.scrollUntilVisible(find.byType(PrimaryButton), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
-    await tester.ensureVisible(find.byType(PrimaryButton));
-    await tester.tap(find.byType(PrimaryButton));
+    final startButton = find.byKey(const ValueKey('period-start'));
+    await tester.scrollUntilVisible(startButton, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(startButton);
     await tester.pump();
     expect(fit.periodEntries, hasLength(1));
-    expect(fit.periodEntries.single.symptoms, ['Cramps']);
-
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(host(const PeriodScreen()));
-    await tester.pump();
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('period-delete')), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
-    await tester.tap(find.byKey(const ValueKey('period-delete')));
+    final deleteButton = find.byKey(const ValueKey('period-delete-cycle'));
+    await tester.scrollUntilVisible(deleteButton, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(deleteButton);
     await tester.pump();
     expect(fit.periodEntries, isEmpty);
     await tester.pump(const Duration(milliseconds: 500));

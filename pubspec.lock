@@ -480,28 +480,28 @@ packages:
   jesselicious_contracts:
     dependency: "direct main"
     description:
-      path: packages/jesselicious_contracts
+      path: "packages/jesselicious_contracts"
       relative: true
     source: path
     version: "1.0.0"
   jesselicious_journal_insights:
     dependency: "direct main"
     description:
-      path: packages/jesselicious_journal_insights
+      path: "packages/jesselicious_journal_insights"
       relative: true
     source: path
     version: "1.0.0"
   jesselicious_sync:
     dependency: "direct main"
     description:
-      path: packages/jesselicious_sync
+      path: "packages/jesselicious_sync"
       relative: true
     source: path
     version: "1.0.0"
   jesselicious_training:
     dependency: "direct main"
     description:
-      path: packages/jesselicious_training
+      path: "packages/jesselicious_training"
       relative: true
     source: path
     version: "1.0.0"

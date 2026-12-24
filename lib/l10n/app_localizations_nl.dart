@@ -55,6 +55,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cancel => 'Annuleren';
 
   @override
+  String get close => 'Sluiten';
+
+  @override
   String get cancelCaps => 'ANNULEREN';
 
   @override
@@ -6097,6 +6100,23 @@ class AppLocalizationsNl extends AppLocalizations {
   String get healthFrom => 'Uit Health Connect · laatste 30 dagen';
 
   @override
+  String get healthPeriodSources => 'Jesselicious-log · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Menstruatiegegevens lezen';
+
+  @override
+  String get healthLinkReadPeriodsHint =>
+      'Importeer menstruaties die door andere gezondheidsapps zijn geregistreerd.';
+
+  @override
+  String get healthLinkWritePeriods => 'Menstruaties delen met Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint =>
+      'Verstuur menstruatiegegevens van Jesselicious naar Health Connect.';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9609,6 +9629,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Lopend';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9751,4 +9774,261 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'Kies een dag om je menstruatie en optionele dagdetails vast te leggen.';
+
+  @override
+  String get periodLegendLogged => 'Geregistreerde menstruatie';
+
+  @override
+  String get periodLegendProjected => 'Verwachte menstruatie';
+
+  @override
+  String get periodLegendFertile => 'Geschat vruchtbaar venster';
+
+  @override
+  String get periodLegendDetails => 'Dagdetails geregistreerd';
+
+  @override
+  String get periodShowPeriodForecast => 'Verwachte menstruatie tonen';
+
+  @override
+  String get periodShowFertilityForecast => 'Geschat vruchtbaar venster tonen';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Nog geen persoonlijke schatting. Registreer minstens twee cyclusstarts en twee voltooide menstruaties.';
+
+  @override
+  String get periodNextExpected => 'Verwachte volgende menstruatie';
+
+  @override
+  String get periodEstimatedPhase => 'Geschatte fase voor deze dag';
+
+  @override
+  String get periodLearnPhases => 'Meer over de fasen';
+
+  @override
+  String get periodPhasesTitle => 'Cyclusfasen';
+
+  @override
+  String get periodPhasesIntro => 'Alleen een algemene richtlijn. De timing verschilt per persoon en cyclus.';
+
+  @override
+  String get periodPhaseMenstrual => 'Menstruatiefase';
+
+  @override
+  String get periodPhaseFollicular => 'Folliculaire fase';
+
+  @override
+  String get periodPhaseOvulatory => 'Ovulatiefase';
+
+  @override
+  String get periodPhaseLuteal => 'Luteale fase';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Tijdens de menstruatiebloeding wordt het baarmoederslijmvlies afgestoten.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Follikels ontwikkelen zich en het baarmoederslijmvlies kan opnieuw aangroeien.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Rond deze fase kan de ovulatie plaatsvinden; een kalenderinschatting kan dit niet bevestigen.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Deze fase volgt op de ovulatie; duur en symptomen kunnen variëren.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Deze beschrijvingen zijn informatief, geen diagnose of manier om vruchtbaarheid vast te stellen. Bespreek gezondheidsvragen met een zorgverlener.';
+
+  @override
+  String get periodSelectedDay => 'Geselecteerde dag';
+
+  @override
+  String get periodEndOnSelectedDay => 'Markeer dat de menstruatie op deze dag eindigde';
+
+  @override
+  String get periodStartOnSelectedDay => 'Markeer dat de menstruatie op deze dag begon';
+
+  @override
+  String get periodAlreadyStarted => 'Er is al een menstruatiestart voor deze dag geregistreerd.';
+
+  @override
+  String get periodAlreadyRecorded => 'Deze dag valt al binnen een geregistreerde menstruatie.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Dagdetails';
+
+  @override
+  String get periodFromHealthConnect => 'Van Health Connect';
+
+  @override
+  String get periodFlow => 'Bloedverlies';
+
+  @override
+  String get periodFlowIntensity => 'Hoeveelheid bloedverlies';
+
+  @override
+  String get periodFlowSpotting => 'Licht bloedverlies';
+
+  @override
+  String get periodFlowLight => 'Licht';
+
+  @override
+  String get periodFlowMedium => 'Gemiddeld';
+
+  @override
+  String get periodFlowHeavy => 'Hevig';
+
+  @override
+  String get periodClots => 'Bloedstolsels gezien';
+
+  @override
+  String get periodClotsNone => 'Geen';
+
+  @override
+  String get periodClotsSmall => 'Klein';
+
+  @override
+  String get periodClotsMedium => 'Gemiddeld';
+
+  @override
+  String get periodClotsLarge => 'Groot';
+
+  @override
+  String get periodPainLevel => 'Pijn of krampen (0–10)';
+
+  @override
+  String get periodNone => 'geen';
+
+  @override
+  String get periodCervicalMucus => 'Cervixslijm';
+
+  @override
+  String get periodMucusDry => 'Droog';
+
+  @override
+  String get periodMucusSticky => 'Plakkerig';
+
+  @override
+  String get periodMucusCreamy => 'Romig';
+
+  @override
+  String get periodMucusWatery => 'Waterig';
+
+  @override
+  String get periodMucusEggWhite => 'Als eiwit';
+
+  @override
+  String get periodProduct => 'Menstruatieproduct';
+
+  @override
+  String get periodProductPad => 'Maandverband';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Menstruatiecup';
+
+  @override
+  String get periodProductDisc => 'Menstruatiedisc';
+
+  @override
+  String get periodProductOther => 'Anders';
+
+  @override
+  String get periodCheckProduct => 'Product controleren';
+
+  @override
+  String get periodChangeProduct => 'Vervangen / legen';
+
+  @override
+  String get periodProductChecked => 'Gecontroleerd';
+
+  @override
+  String get periodProductChanged => 'Vervangen of geleegd';
+
+  @override
+  String get periodPrivateNotes => 'Notities';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Als dit is ingeschakeld, kunnen ondersteunde gegevens over bloedverlies en cervixslijm met Health Connect worden gesynchroniseerd. Notities en overige details blijven in Jesselicious.';
+
+  @override
+  String get periodOptional => 'Optioneel';
+
+  @override
+  String get periodNotRecorded => 'Niet geregistreerd';
+
+  @override
+  String get periodDaySaved => 'Dagdetails opgeslagen.';
+
+  @override
+  String get periodCycleDetails => 'Cyclusdetails';
+
+  @override
+  String get periodCycleNotes => 'Cyclusnotities';
+
+  @override
+  String get periodCycleLength => 'Cyclusduur';
+
+  @override
+  String periodDays(int days) {
+    return '$days dagen';
+  }
+
+  @override
+  String get periodCycleRecord => 'Menstruatieregistratie';
+
+  @override
+  String get periodStarted => 'Begonnen';
+
+  @override
+  String get periodEnded => 'Geëindigd';
+
+  @override
+  String get periodEditCycle => 'Cyclusdetails bewerken';
+
+  @override
+  String get periodSymptomCramps => 'Krampen';
+
+  @override
+  String get periodSymptomBloating => 'Opgeblazen gevoel';
+
+  @override
+  String get periodSymptomHeadache => 'Hoofdpijn';
+
+  @override
+  String get periodSymptomFatigue => 'Vermoeidheid';
+
+  @override
+  String get periodSymptomLowMood => 'Somber humeur';
+
+  @override
+  String get periodSymptomNausea => 'Misselijkheid';
+
+  @override
+  String get periodSymptomBackPain => 'Rugpijn';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Gevoelige borsten';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diarree';
+
+  @override
+  String get periodSymptomCravings => 'Eetbuien';
+
+  @override
+  String get periodSymptomInsomnia => 'Slaapproblemen';
+
+  @override
+  String get periodSymptomDizziness => 'Duizeligheid';
 }

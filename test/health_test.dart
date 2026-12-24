@@ -4,6 +4,7 @@ import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/services/health_metrics.dart';
 import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/health_cards.dart';
@@ -184,6 +185,37 @@ void main() {
       expect(fit.bodyweight.length, 1);
     });
 
+    test('external period records import once and preserve local notes', () {
+      final localStart = DateTime(2026, 10, 20);
+      final local = fit.addPeriodEntry(
+        startDate: localStart,
+        endDate: DateTime(2026, 10, 22),
+        cycleLength: 27,
+        notes: 'Keep my note',
+      );
+      final records = [
+        HealthPeriodRecord(
+          id: 'remote-1',
+          start: DateTime(2026, 10, 1),
+          end: DateTime(2026, 10, 4),
+        ),
+        HealthPeriodRecord(
+          id: 'remote-copy',
+          start: DateTime(2026, 10, 20),
+          end: DateTime(2026, 10, 23),
+        ),
+      ];
+
+      expect(fit.importHealthConnectPeriods(records), isTrue);
+      expect(fit.periodEntries, hasLength(2));
+      final imported = fit.periodEntries.singleWhere((entry) => entry.id == 'hc-period-remote-1');
+      expect(imported.startDate, DateTime(2026, 10, 1));
+      expect(imported.endDate, DateTime(2026, 10, 3), reason: 'Health Connect end times are exclusive');
+      expect(fit.periodEntries.singleWhere((entry) => entry.id == local.id).notes, 'Keep my note');
+      expect(fit.importHealthConnectPeriods(records), isFalse);
+      expect(fit.periodEntries, hasLength(2));
+    });
+
     test('previously recorded workout heart rates survive serialization', () {
       final end = DateTime(2026, 10, 20, 19);
       final s = LoggedSession(end, 3600, const [])..hrAvg = 145..hrMax = 165;
@@ -241,6 +273,34 @@ void main() {
       fit.loadHealth(j);
       expect(fit.hcWrite, isTrue);
     });
+  });
+
+  test('Health Connect-imported period records are not shared back', () async {
+    fit.hcPeriodsWrite = true;
+    final imported = PeriodEntry(
+      id: 'hc-period-source-record',
+      startDate: DateTime(2026, 12, 1),
+      endDate: DateTime(2026, 12, 4),
+    );
+
+    expect(await fit.sharePeriodEntry(imported), isFalse);
+  });
+
+  testWidgets('health dashboard shows period history and opens its log', (tester) async {
+    fit.periodTrackingEnabled = true;
+    final start = DateTime.now().subtract(const Duration(days: 3));
+    fit.addPeriodEntry(startDate: start, endDate: start.add(const Duration(days: 2)));
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const Scaffold(body: HealthScreen()),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.periodTracking), findsOneWidget);
+    await tester.tap(find.text(t.periodTracking));
+    expect(fit.route, 'period');
   });
 
   testWidgets('health picker excludes heart-rate imports but keeps other options', (tester) async {

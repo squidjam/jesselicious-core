@@ -55,6 +55,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
+  String get close => 'Tutup';
+
+  @override
   String get cancelCaps => 'BATAL';
 
   @override
@@ -5969,6 +5972,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get healthFrom => 'Dari Health Connect · 30 hari terakhir';
 
   @override
+  String get healthPeriodSources => 'Catatan Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Baca catatan menstruasi';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Impor menstruasi yang dicatat oleh aplikasi kesehatan lain.';
+
+  @override
+  String get healthLinkWritePeriods => 'Bagikan menstruasi ke Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Kirim catatan menstruasi Jesselicious ke Health Connect.';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9425,6 +9443,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Berlangsung';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9567,4 +9588,259 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'Pilih hari untuk mencatat menstruasi dan detail harian opsional.';
+
+  @override
+  String get periodLegendLogged => 'Menstruasi tercatat';
+
+  @override
+  String get periodLegendProjected => 'Perkiraan menstruasi';
+
+  @override
+  String get periodLegendFertile => 'Perkiraan masa subur';
+
+  @override
+  String get periodLegendDetails => 'Detail hari tercatat';
+
+  @override
+  String get periodShowPeriodForecast => 'Tampilkan perkiraan menstruasi';
+
+  @override
+  String get periodShowFertilityForecast => 'Tampilkan perkiraan masa subur';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Belum ada perkiraan pribadi. Catat setidaknya dua awal siklus dan dua menstruasi yang selesai.';
+
+  @override
+  String get periodNextExpected => 'Perkiraan menstruasi berikutnya';
+
+  @override
+  String get periodEstimatedPhase => 'Perkiraan fase untuk hari ini';
+
+  @override
+  String get periodLearnPhases => 'Pelajari fase siklus';
+
+  @override
+  String get periodPhasesTitle => 'Fase siklus';
+
+  @override
+  String get periodPhasesIntro => 'Ini hanya panduan umum. Waktu fase berbeda pada setiap orang dan siklus.';
+
+  @override
+  String get periodPhaseMenstrual => 'Fase menstruasi';
+
+  @override
+  String get periodPhaseFollicular => 'Fase folikular';
+
+  @override
+  String get periodPhaseOvulatory => 'Fase ovulasi';
+
+  @override
+  String get periodPhaseLuteal => 'Fase luteal';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'Lapisan rahim luruh selama perdarahan menstruasi.';
+
+  @override
+  String get periodPhaseFollicularInfo => 'Folikel berkembang dan lapisan rahim dapat terbentuk kembali.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Ovulasi mungkin terjadi di sekitar fase ini; perkiraan kalender tidak dapat memastikannya.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Fase ini mengikuti ovulasi; durasi dan gejalanya dapat berbeda.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Deskripsi ini bersifat edukatif, bukan diagnosis atau cara menentukan kesuburan. Tanyakan kepada tenaga kesehatan jika ada kekhawatiran.';
+
+  @override
+  String get periodSelectedDay => 'Hari yang dipilih';
+
+  @override
+  String get periodEndOnSelectedDay => 'Tandai menstruasi berakhir pada hari ini';
+
+  @override
+  String get periodStartOnSelectedDay => 'Tandai menstruasi dimulai pada hari ini';
+
+  @override
+  String get periodAlreadyStarted => 'Menstruasi sudah tercatat dimulai pada hari ini.';
+
+  @override
+  String get periodAlreadyRecorded => 'Hari ini sudah termasuk dalam menstruasi yang tercatat.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Detail harian';
+
+  @override
+  String get periodFromHealthConnect => 'Dari Health Connect';
+
+  @override
+  String get periodFlow => 'Aliran';
+
+  @override
+  String get periodFlowIntensity => 'Intensitas aliran';
+
+  @override
+  String get periodFlowSpotting => 'Flek';
+
+  @override
+  String get periodFlowLight => 'Ringan';
+
+  @override
+  String get periodFlowMedium => 'Sedang';
+
+  @override
+  String get periodFlowHeavy => 'Banyak';
+
+  @override
+  String get periodClots => 'Gumpalan terlihat';
+
+  @override
+  String get periodClotsNone => 'Tidak ada';
+
+  @override
+  String get periodClotsSmall => 'Kecil';
+
+  @override
+  String get periodClotsMedium => 'Sedang';
+
+  @override
+  String get periodClotsLarge => 'Besar';
+
+  @override
+  String get periodPainLevel => 'Nyeri atau kram (0–10)';
+
+  @override
+  String get periodNone => 'tidak ada';
+
+  @override
+  String get periodCervicalMucus => 'Lendir serviks';
+
+  @override
+  String get periodMucusDry => 'Kering';
+
+  @override
+  String get periodMucusSticky => 'Lengket';
+
+  @override
+  String get periodMucusCreamy => 'Seperti krim';
+
+  @override
+  String get periodMucusWatery => 'Encer';
+
+  @override
+  String get periodMucusEggWhite => 'Seperti putih telur';
+
+  @override
+  String get periodProduct => 'Produk menstruasi';
+
+  @override
+  String get periodProductPad => 'Pembalut';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Cangkir menstruasi';
+
+  @override
+  String get periodProductDisc => 'Cakram menstruasi';
+
+  @override
+  String get periodProductOther => 'Lainnya';
+
+  @override
+  String get periodCheckProduct => 'Periksa produk';
+
+  @override
+  String get periodChangeProduct => 'Ganti / kosongkan';
+
+  @override
+  String get periodProductChecked => 'Diperiksa';
+
+  @override
+  String get periodProductChanged => 'Diganti atau dikosongkan';
+
+  @override
+  String get periodPrivateNotes => 'Catatan';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Jika diaktifkan, catatan aliran dan lendir serviks yang didukung dapat disinkronkan ke Health Connect. Catatan pribadi dan detail lain tetap di Jesselicious.';
+
+  @override
+  String get periodOptional => 'Opsional';
+
+  @override
+  String get periodNotRecorded => 'Belum dicatat';
+
+  @override
+  String get periodDaySaved => 'Detail harian disimpan.';
+
+  @override
+  String get periodCycleDetails => 'Detail siklus';
+
+  @override
+  String get periodCycleNotes => 'Catatan siklus';
+
+  @override
+  String get periodCycleLength => 'Panjang siklus';
+
+  @override
+  String periodDays(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get periodCycleRecord => 'Catatan menstruasi';
+
+  @override
+  String get periodStarted => 'Mulai';
+
+  @override
+  String get periodEnded => 'Berakhir';
+
+  @override
+  String get periodEditCycle => 'Edit detail siklus';
+
+  @override
+  String get periodSymptomCramps => 'Kram';
+
+  @override
+  String get periodSymptomBloating => 'Kembung';
+
+  @override
+  String get periodSymptomHeadache => 'Sakit kepala';
+
+  @override
+  String get periodSymptomFatigue => 'Kelelahan';
+
+  @override
+  String get periodSymptomLowMood => 'Suasana hati rendah';
+
+  @override
+  String get periodSymptomNausea => 'Mual';
+
+  @override
+  String get periodSymptomBackPain => 'Sakit punggung';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Payudara terasa nyeri';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diare';
+
+  @override
+  String get periodSymptomCravings => 'Mengidam';
+
+  @override
+  String get periodSymptomInsomnia => 'Sulit tidur';
+
+  @override
+  String get periodSymptomDizziness => 'Pusing';
 }

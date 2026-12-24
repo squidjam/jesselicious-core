@@ -249,19 +249,6 @@ mixin RoutinesState on FitCore, LibraryState {
     return routineById(routineId)?.sides[slot] ?? (isTimed(id) ? isEachSide(id) : isSidedReps(id));
   }
 
-  void toggleRoutineSides(String routineId, String slot) {
-    final r = _routine(routineId);
-    if (r == null || !r.exerciseIds.contains(slot)) return;
-    r.sides[slot] = !sidesInRoutine(routineId, slot);
-    final s = session;
-    if (s != null && !s.complete && s.routineId == routineId) {
-      for (final e in s.exercises) {
-        if (e.routineSlot == slot) syncSides(e);
-      }
-    }
-    _persist();
-    notifyListeners();
-  }
 
   @override
   bool get rotating => rotation && rotationRoutines.isNotEmpty;

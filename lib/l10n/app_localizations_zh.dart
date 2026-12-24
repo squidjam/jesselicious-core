@@ -55,6 +55,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cancel => '取消';
 
   @override
+  String get close => '关闭';
+
+  @override
   String get cancelCaps => '取消';
 
   @override
@@ -5861,6 +5864,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthFrom => '来自 Health Connect · 最近 30 天';
 
   @override
+  String get healthPeriodSources => 'Jesselicious 记录 · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => '读取经期记录';
+
+  @override
+  String get healthLinkReadPeriodsHint => '导入其他健康应用记录的经期。';
+
+  @override
+  String get healthLinkWritePeriods => '与 Health Connect 分享经期记录';
+
+  @override
+  String get healthLinkWritePeriodsHint => '将 Jesselicious 的经期记录发送到 Health Connect。';
+
+  @override
   String get healthBpm => '次/分';
 
   @override
@@ -9229,6 +9247,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => '进行中';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9371,6 +9392,257 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => '选择一天记录经期和可选的每日详情。';
+
+  @override
+  String get periodLegendLogged => '已记录的经期';
+
+  @override
+  String get periodLegendProjected => '预计经期';
+
+  @override
+  String get periodLegendFertile => '预计易孕期';
+
+  @override
+  String get periodLegendDetails => '已记录当天详情';
+
+  @override
+  String get periodShowPeriodForecast => '显示预计经期';
+
+  @override
+  String get periodShowFertilityForecast => '显示预计易孕期';
+
+  @override
+  String get periodForecastNeedsHistory => '暂无个人估算。请至少记录两次周期开始和两次已结束的经期。';
+
+  @override
+  String get periodNextExpected => '预计下次经期';
+
+  @override
+  String get periodEstimatedPhase => '当天的预计阶段';
+
+  @override
+  String get periodLearnPhases => '了解周期阶段';
+
+  @override
+  String get periodPhasesTitle => '周期阶段';
+
+  @override
+  String get periodPhasesIntro => '这只是一般指南。阶段时间因人和周期而异。';
+
+  @override
+  String get periodPhaseMenstrual => '月经期';
+
+  @override
+  String get periodPhaseFollicular => '卵泡期';
+
+  @override
+  String get periodPhaseOvulatory => '排卵期';
+
+  @override
+  String get periodPhaseLuteal => '黄体期';
+
+  @override
+  String get periodPhaseMenstrualInfo => '月经期间，子宫内膜会脱落。';
+
+  @override
+  String get periodPhaseFollicularInfo => '卵泡发育，子宫内膜可能再次增厚。';
+
+  @override
+  String get periodPhaseOvulatoryInfo => '排卵可能发生在此阶段附近；日历估算无法确认排卵。';
+
+  @override
+  String get periodPhaseLutealInfo => '此阶段在排卵后，持续时间和症状可能不同。';
+
+  @override
+  String get periodPhaseCaveat => '这些说明仅用于科普，不是诊断或判断生育能力的方法。如有健康疑虑，请咨询合格的医疗专业人员。';
+
+  @override
+  String get periodSelectedDay => '所选日期';
+
+  @override
+  String get periodEndOnSelectedDay => '标记月经于当天结束';
+
+  @override
+  String get periodStartOnSelectedDay => '标记月经于当天开始';
+
+  @override
+  String get periodAlreadyStarted => '当天已经记录了月经开始。';
+
+  @override
+  String get periodAlreadyRecorded => '当天已在记录的经期范围内。';
+
+  @override
+  String get periodDailyDetailsTitle => '每日详情';
+
+  @override
+  String get periodFromHealthConnect => '来自 Health Connect';
+
+  @override
+  String get periodFlow => '经量';
+
+  @override
+  String get periodFlowIntensity => '经量强度';
+
+  @override
+  String get periodFlowSpotting => '点滴出血';
+
+  @override
+  String get periodFlowLight => '少';
+
+  @override
+  String get periodFlowMedium => '中';
+
+  @override
+  String get periodFlowHeavy => '多';
+
+  @override
+  String get periodClots => '观察到血块';
+
+  @override
+  String get periodClotsNone => '无';
+
+  @override
+  String get periodClotsSmall => '小';
+
+  @override
+  String get periodClotsMedium => '中';
+
+  @override
+  String get periodClotsLarge => '大';
+
+  @override
+  String get periodPainLevel => '疼痛或痉挛 (0–10)';
+
+  @override
+  String get periodNone => '无';
+
+  @override
+  String get periodCervicalMucus => '宫颈黏液';
+
+  @override
+  String get periodMucusDry => '干燥';
+
+  @override
+  String get periodMucusSticky => '黏稠';
+
+  @override
+  String get periodMucusCreamy => '乳霜状';
+
+  @override
+  String get periodMucusWatery => '水样';
+
+  @override
+  String get periodMucusEggWhite => '蛋清状';
+
+  @override
+  String get periodProduct => '经期用品';
+
+  @override
+  String get periodProductPad => '卫生巾';
+
+  @override
+  String get periodProductTampon => '卫生棉条';
+
+  @override
+  String get periodProductCup => '月经杯';
+
+  @override
+  String get periodProductDisc => '月经碟';
+
+  @override
+  String get periodProductOther => '其他';
+
+  @override
+  String get periodCheckProduct => '检查用品';
+
+  @override
+  String get periodChangeProduct => '更换 / 倒空';
+
+  @override
+  String get periodProductChecked => '已检查';
+
+  @override
+  String get periodProductChanged => '已更换或倒空';
+
+  @override
+  String get periodPrivateNotes => '备注';
+
+  @override
+  String get periodHealthConnectHint => '启用后，受支持的经量和宫颈黏液记录可与 Health Connect 同步。备注和其他详情保留在 Jesselicious 中。';
+
+  @override
+  String get periodOptional => '可选';
+
+  @override
+  String get periodNotRecorded => '未记录';
+
+  @override
+  String get periodDaySaved => '每日详情已保存。';
+
+  @override
+  String get periodCycleDetails => '周期详情';
+
+  @override
+  String get periodCycleNotes => '周期备注';
+
+  @override
+  String get periodCycleLength => '周期长度';
+
+  @override
+  String periodDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get periodCycleRecord => '经期记录';
+
+  @override
+  String get periodStarted => '开始';
+
+  @override
+  String get periodEnded => '结束';
+
+  @override
+  String get periodEditCycle => '编辑周期详情';
+
+  @override
+  String get periodSymptomCramps => '痉挛';
+
+  @override
+  String get periodSymptomBloating => '腹胀';
+
+  @override
+  String get periodSymptomHeadache => '头痛';
+
+  @override
+  String get periodSymptomFatigue => '疲劳';
+
+  @override
+  String get periodSymptomLowMood => '情绪低落';
+
+  @override
+  String get periodSymptomNausea => '恶心';
+
+  @override
+  String get periodSymptomBackPain => '背痛';
+
+  @override
+  String get periodSymptomBreastTenderness => '乳房胀痛';
+
+  @override
+  String get periodSymptomDiarrhea => '腹泻';
+
+  @override
+  String get periodSymptomCravings => '食欲渴望';
+
+  @override
+  String get periodSymptomInsomnia => '睡眠困难';
+
+  @override
+  String get periodSymptomDizziness => '头晕';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9422,6 +9694,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cancel => '取消';
+
+  @override
+  String get close => '關閉';
 
   @override
   String get cancelCaps => '取消';
@@ -14946,6 +15221,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get healthFrom => '來自 Health Connect · 最近 30 天';
 
   @override
+  String get healthPeriodSources => 'Jesselicious 記錄 · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => '讀取經期記錄';
+
+  @override
+  String get healthLinkReadPeriodsHint => '匯入其他健康應用程式記錄的經期。';
+
+  @override
+  String get healthLinkWritePeriods => '與 Health Connect 分享經期記錄';
+
+  @override
+  String get healthLinkWritePeriodsHint => '將 Jesselicious 的經期記錄傳送到 Health Connect。';
+
+  @override
   String get healthBpm => '次/分';
 
   @override
@@ -17995,4 +18285,258 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String forgotEndAction(String time) {
     return '在 $time 結束';
   }
+
+  @override
+  String get periodOngoing => '進行中';
+
+  @override
+  String get periodCalendarIntro => '選擇一天記錄經期和可選的每日詳細資料。';
+
+  @override
+  String get periodLegendLogged => '已記錄的經期';
+
+  @override
+  String get periodLegendProjected => '預計經期';
+
+  @override
+  String get periodLegendFertile => '預計易孕期';
+
+  @override
+  String get periodLegendDetails => '已記錄當日詳細資料';
+
+  @override
+  String get periodShowPeriodForecast => '顯示預計經期';
+
+  @override
+  String get periodShowFertilityForecast => '顯示預計易孕期';
+
+  @override
+  String get periodForecastNeedsHistory => '尚無個人估算。請至少記錄兩次週期開始和兩次已結束的經期。';
+
+  @override
+  String get periodNextExpected => '預計下次經期';
+
+  @override
+  String get periodEstimatedPhase => '當日的預計階段';
+
+  @override
+  String get periodLearnPhases => '了解週期階段';
+
+  @override
+  String get periodPhasesTitle => '週期階段';
+
+  @override
+  String get periodPhasesIntro => '這僅是一般指南。階段時間因人和週期而異。';
+
+  @override
+  String get periodPhaseMenstrual => '月經期';
+
+  @override
+  String get periodPhaseFollicular => '濾泡期';
+
+  @override
+  String get periodPhaseOvulatory => '排卵期';
+
+  @override
+  String get periodPhaseLuteal => '黃體期';
+
+  @override
+  String get periodPhaseMenstrualInfo => '月經期間，子宮內膜會脫落。';
+
+  @override
+  String get periodPhaseFollicularInfo => '濾泡發育，子宮內膜可能再次增厚。';
+
+  @override
+  String get periodPhaseOvulatoryInfo => '排卵可能發生在此階段附近；日曆估算無法確認排卵。';
+
+  @override
+  String get periodPhaseLutealInfo => '此階段在排卵後，持續時間和症狀可能不同。';
+
+  @override
+  String get periodPhaseCaveat => '這些說明僅供教育參考，不是診斷或判斷生育能力的方法。如有健康疑慮，請諮詢合格醫療專業人員。';
+
+  @override
+  String get periodSelectedDay => '所選日期';
+
+  @override
+  String get periodEndOnSelectedDay => '標記月經於當天結束';
+
+  @override
+  String get periodStartOnSelectedDay => '標記月經於當天開始';
+
+  @override
+  String get periodAlreadyStarted => '當天已記錄月經開始。';
+
+  @override
+  String get periodAlreadyRecorded => '當天已在記錄的經期範圍內。';
+
+  @override
+  String get periodDailyDetailsTitle => '每日詳細資料';
+
+  @override
+  String get periodFromHealthConnect => '來自 Health Connect';
+
+  @override
+  String get periodFlow => '經血量';
+
+  @override
+  String get periodFlowIntensity => '經血量強度';
+
+  @override
+  String get periodFlowSpotting => '點狀出血';
+
+  @override
+  String get periodFlowLight => '少';
+
+  @override
+  String get periodFlowMedium => '中';
+
+  @override
+  String get periodFlowHeavy => '多';
+
+  @override
+  String get periodClots => '觀察到血塊';
+
+  @override
+  String get periodClotsNone => '無';
+
+  @override
+  String get periodClotsSmall => '小';
+
+  @override
+  String get periodClotsMedium => '中';
+
+  @override
+  String get periodClotsLarge => '大';
+
+  @override
+  String get periodPainLevel => '疼痛或痙攣 (0–10)';
+
+  @override
+  String get periodNone => '無';
+
+  @override
+  String get periodCervicalMucus => '子宮頸黏液';
+
+  @override
+  String get periodMucusDry => '乾燥';
+
+  @override
+  String get periodMucusSticky => '黏稠';
+
+  @override
+  String get periodMucusCreamy => '乳霜狀';
+
+  @override
+  String get periodMucusWatery => '水狀';
+
+  @override
+  String get periodMucusEggWhite => '蛋清狀';
+
+  @override
+  String get periodProduct => '經期用品';
+
+  @override
+  String get periodProductPad => '衛生棉';
+
+  @override
+  String get periodProductTampon => '棉條';
+
+  @override
+  String get periodProductCup => '月經杯';
+
+  @override
+  String get periodProductDisc => '月經碟';
+
+  @override
+  String get periodProductOther => '其他';
+
+  @override
+  String get periodCheckProduct => '檢查用品';
+
+  @override
+  String get periodChangeProduct => '更換 / 倒空';
+
+  @override
+  String get periodProductChecked => '已檢查';
+
+  @override
+  String get periodProductChanged => '已更換或倒空';
+
+  @override
+  String get periodPrivateNotes => '備註';
+
+  @override
+  String get periodHealthConnectHint => '啟用後，支援的經血量和子宮頸黏液記錄可與 Health Connect 同步。備註和其他詳細資料會保留在 Jesselicious。';
+
+  @override
+  String get periodOptional => '選填';
+
+  @override
+  String get periodNotRecorded => '未記錄';
+
+  @override
+  String get periodDaySaved => '每日詳細資料已儲存。';
+
+  @override
+  String get periodCycleDetails => '週期詳細資料';
+
+  @override
+  String get periodCycleNotes => '週期備註';
+
+  @override
+  String get periodCycleLength => '週期長度';
+
+  @override
+  String periodDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get periodCycleRecord => '經期記錄';
+
+  @override
+  String get periodStarted => '開始';
+
+  @override
+  String get periodEnded => '結束';
+
+  @override
+  String get periodEditCycle => '編輯週期詳細資料';
+
+  @override
+  String get periodSymptomCramps => '痙攣';
+
+  @override
+  String get periodSymptomBloating => '腹脹';
+
+  @override
+  String get periodSymptomHeadache => '頭痛';
+
+  @override
+  String get periodSymptomFatigue => '疲勞';
+
+  @override
+  String get periodSymptomLowMood => '情緒低落';
+
+  @override
+  String get periodSymptomNausea => '噁心';
+
+  @override
+  String get periodSymptomBackPain => '背痛';
+
+  @override
+  String get periodSymptomBreastTenderness => '乳房脹痛';
+
+  @override
+  String get periodSymptomDiarrhea => '腹瀉';
+
+  @override
+  String get periodSymptomCravings => '食物渴望';
+
+  @override
+  String get periodSymptomInsomnia => '睡眠困難';
+
+  @override
+  String get periodSymptomDizziness => '頭暈';
 }

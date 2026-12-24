@@ -55,6 +55,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cancel => 'منسوخ';
 
   @override
+  String get close => 'بند کریں';
+
+  @override
   String get cancelCaps => 'منسوخ';
 
   @override
@@ -6039,6 +6042,21 @@ class AppLocalizationsUr extends AppLocalizations {
   String get healthFrom => 'Health Connect سے · پچھلے 30 دن';
 
   @override
+  String get healthPeriodSources => 'Jesselicious ریکارڈ · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'ماہواری کے ریکارڈ پڑھیں';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'دوسری صحت کی ایپس میں درج ماہواری درآمد کریں۔';
+
+  @override
+  String get healthLinkWritePeriods => 'ماہواری Health Connect کے ساتھ شیئر کریں';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious کے ماہواری ریکارڈ Health Connect کو بھیجیں۔';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9501,6 +9519,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'جاری';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9643,4 +9664,262 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'ماہواری اور اختیاری روزانہ تفصیلات درج کرنے کے لیے دن منتخب کریں۔';
+
+  @override
+  String get periodLegendLogged => 'درج شدہ ماہواری';
+
+  @override
+  String get periodLegendProjected => 'متوقع ماہواری';
+
+  @override
+  String get periodLegendFertile => 'تخمینی زرخیز مدت';
+
+  @override
+  String get periodLegendDetails => 'دن کی تفصیلات درج ہیں';
+
+  @override
+  String get periodShowPeriodForecast => 'متوقع ماہواری دکھائیں';
+
+  @override
+  String get periodShowFertilityForecast => 'تخمینی زرخیز مدت دکھائیں';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'ابھی ذاتی تخمینہ موجود نہیں۔ کم از کم دو سائیکلوں کے آغاز اور دو مکمل ماہواریاں درج کریں۔';
+
+  @override
+  String get periodNextExpected => 'اگلی متوقع ماہواری';
+
+  @override
+  String get periodEstimatedPhase => 'اس دن کا تخمینی مرحلہ';
+
+  @override
+  String get periodLearnPhases => 'سائیکل کے مراحل جانیں';
+
+  @override
+  String get periodPhasesTitle => 'سائیکل کے مراحل';
+
+  @override
+  String get periodPhasesIntro =>
+      'یہ صرف عمومی رہنمائی ہے۔ مراحل کا وقت ہر شخص اور سائیکل میں مختلف ہوتا ہے۔';
+
+  @override
+  String get periodPhaseMenstrual => 'حیض کا مرحلہ';
+
+  @override
+  String get periodPhaseFollicular => 'فولیکولر مرحلہ';
+
+  @override
+  String get periodPhaseOvulatory => 'بیضہ خارج ہونے کا مرحلہ';
+
+  @override
+  String get periodPhaseLuteal => 'لیوٹیل مرحلہ';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'حیض کے دوران رحم کی اندرونی تہہ خارج ہوتی ہے۔';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'فولیکلز نشوونما پاتے ہیں اور رحم کی اندرونی تہہ دوبارہ بن سکتی ہے۔';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'اس مرحلے کے آس پاس بیضہ خارج ہو سکتا ہے؛ کیلنڈر کا تخمینہ اس کی تصدیق نہیں کر سکتا۔';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'یہ مرحلہ بیضہ خارج ہونے کے بعد آتا ہے؛ اس کا دورانیہ اور علامات مختلف ہو سکتی ہیں۔';
+
+  @override
+  String get periodPhaseCaveat =>
+      'یہ وضاحتیں تعلیمی ہیں، تشخیص یا زرخیزی معلوم کرنے کا طریقہ نہیں۔ صحت سے متعلق تشویش پر ماہر سے رجوع کریں۔';
+
+  @override
+  String get periodSelectedDay => 'منتخب دن';
+
+  @override
+  String get periodEndOnSelectedDay => 'اس دن ماہواری ختم ہونے کا نشان لگائیں';
+
+  @override
+  String get periodStartOnSelectedDay => 'اس دن ماہواری شروع ہونے کا نشان لگائیں';
+
+  @override
+  String get periodAlreadyStarted => 'اس دن ماہواری شروع ہونے کا ریکارڈ پہلے سے موجود ہے۔';
+
+  @override
+  String get periodAlreadyRecorded => 'یہ دن پہلے سے درج ماہواری میں شامل ہے۔';
+
+  @override
+  String get periodDailyDetailsTitle => 'روزانہ تفصیلات';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect سے';
+
+  @override
+  String get periodFlow => 'خون کا بہاؤ';
+
+  @override
+  String get periodFlowIntensity => 'بہاؤ کی شدت';
+
+  @override
+  String get periodFlowSpotting => 'ہلکے دھبے';
+
+  @override
+  String get periodFlowLight => 'ہلکا';
+
+  @override
+  String get periodFlowMedium => 'درمیانہ';
+
+  @override
+  String get periodFlowHeavy => 'زیادہ';
+
+  @override
+  String get periodClots => 'خون کے لوتھڑے دیکھے گئے';
+
+  @override
+  String get periodClotsNone => 'کوئی نہیں';
+
+  @override
+  String get periodClotsSmall => 'چھوٹے';
+
+  @override
+  String get periodClotsMedium => 'درمیانے';
+
+  @override
+  String get periodClotsLarge => 'بڑے';
+
+  @override
+  String get periodPainLevel => 'درد یا مروڑ (0–10)';
+
+  @override
+  String get periodNone => 'کوئی نہیں';
+
+  @override
+  String get periodCervicalMucus => 'عنقِ رحم کی رطوبت';
+
+  @override
+  String get periodMucusDry => 'خشک';
+
+  @override
+  String get periodMucusSticky => 'چپچپی';
+
+  @override
+  String get periodMucusCreamy => 'کریم جیسی';
+
+  @override
+  String get periodMucusWatery => 'پانی جیسی';
+
+  @override
+  String get periodMucusEggWhite => 'انڈے کی سفیدی جیسی';
+
+  @override
+  String get periodProduct => 'ماہواری کی مصنوعات';
+
+  @override
+  String get periodProductPad => 'پیڈ';
+
+  @override
+  String get periodProductTampon => 'ٹیمپون';
+
+  @override
+  String get periodProductCup => 'ماہواری کپ';
+
+  @override
+  String get periodProductDisc => 'ماہواری ڈسک';
+
+  @override
+  String get periodProductOther => 'دیگر';
+
+  @override
+  String get periodCheckProduct => 'مصنوعات چیک کریں';
+
+  @override
+  String get periodChangeProduct => 'تبدیل / خالی کریں';
+
+  @override
+  String get periodProductChecked => 'چیک کیا گیا';
+
+  @override
+  String get periodProductChanged => 'تبدیل یا خالی کیا گیا';
+
+  @override
+  String get periodPrivateNotes => 'نوٹس';
+
+  @override
+  String get periodHealthConnectHint =>
+      'فعال ہونے پر، معاون بہاؤ اور عنقِ رحم کی رطوبت کے ریکارڈ Health Connect کے ساتھ مطابقت پذیر ہو سکتے ہیں۔ نوٹس اور دیگر تفصیلات Jesselicious میں رہتی ہیں۔';
+
+  @override
+  String get periodOptional => 'اختیاری';
+
+  @override
+  String get periodNotRecorded => 'درج نہیں';
+
+  @override
+  String get periodDaySaved => 'روزانہ تفصیلات محفوظ ہو گئیں۔';
+
+  @override
+  String get periodCycleDetails => 'سائیکل کی تفصیلات';
+
+  @override
+  String get periodCycleNotes => 'سائیکل کے نوٹس';
+
+  @override
+  String get periodCycleLength => 'سائیکل کا دورانیہ';
+
+  @override
+  String periodDays(int days) {
+    return '$days دن';
+  }
+
+  @override
+  String get periodCycleRecord => 'ماہواری کا ریکارڈ';
+
+  @override
+  String get periodStarted => 'آغاز';
+
+  @override
+  String get periodEnded => 'اختتام';
+
+  @override
+  String get periodEditCycle => 'سائیکل کی تفصیلات میں ترمیم کریں';
+
+  @override
+  String get periodSymptomCramps => 'مروڑ';
+
+  @override
+  String get periodSymptomBloating => 'پیٹ پھولنا';
+
+  @override
+  String get periodSymptomHeadache => 'سر درد';
+
+  @override
+  String get periodSymptomFatigue => 'تھکن';
+
+  @override
+  String get periodSymptomLowMood => 'اداس مزاج';
+
+  @override
+  String get periodSymptomNausea => 'متلی';
+
+  @override
+  String get periodSymptomBackPain => 'کمر درد';
+
+  @override
+  String get periodSymptomBreastTenderness => 'چھاتی میں حساسیت';
+
+  @override
+  String get periodSymptomDiarrhea => 'اسہال';
+
+  @override
+  String get periodSymptomCravings => 'کھانے کی طلب';
+
+  @override
+  String get periodSymptomInsomnia => 'نیند میں دشواری';
+
+  @override
+  String get periodSymptomDizziness => 'چکر آنا';
 }

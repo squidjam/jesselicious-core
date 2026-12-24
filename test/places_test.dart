@@ -215,11 +215,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.placeAll), findsOneWidget);
-    await tester.tap(find.text('Casa'));
+    final placeChip = find.text('Casa');
+    await tester.ensureVisible(placeChip);
+    await tester.pumpAndSettle();
+    await tester.tap(placeChip);
     await tester.pumpAndSettle();
     expect(fit.activePlace?.name, 'Casa');
 
-    await tester.tap(find.text(t.placeAll));
+    final allPlacesChip = find.text(t.placeAll);
+    await tester.ensureVisible(allPlacesChip);
+    await tester.pumpAndSettle();
+    await tester.tap(allPlacesChip);
     await tester.pumpAndSettle();
     expect(fit.activePlaceId, '');
     fit.persistNow();

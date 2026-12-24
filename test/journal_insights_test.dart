@@ -64,7 +64,7 @@ void main() {
     final start = DateTime(2026, 2, 1);
     for (var index = 0; index < 6; index++) {
       final date = start.add(Duration(days: index));
-      _addWorkout(date, 10 + index);
+      _addWorkout(date, 10.0 + index);
       fit.moodEntries.add(MoodEntry(id: 'm$index', date: date, mood: index < 3 ? 2 : 4));
     }
     fit.periodEntries.add(PeriodEntry(id: 'p', startDate: start, endDate: start.add(const Duration(days: 2)), cycleLength: 28));
@@ -113,7 +113,7 @@ void main() {
     fit.moodTrackingEnabled = true;
     for (var index = 0; index < 5; index++) {
       final date = start.add(Duration(days: index));
-      _addWorkout(date, 10 + index);
+      _addWorkout(date, 10.0 + index);
       fit.moodEntries.add(MoodEntry(id: 'm$index', date: date, mood: index < 2 ? 2 : 4));
     }
 

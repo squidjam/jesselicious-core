@@ -55,6 +55,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cancel => 'Hủy';
 
   @override
+  String get close => 'Đóng';
+
+  @override
   String get cancelCaps => 'HỦY';
 
   @override
@@ -5970,6 +5973,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthFrom => 'Từ Health Connect · 30 ngày qua';
 
   @override
+  String get healthPeriodSources => 'Nhật ký Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Đọc dữ liệu kỳ kinh';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Nhập kỳ kinh được ghi lại trong các ứng dụng sức khỏe khác.';
+
+  @override
+  String get healthLinkWritePeriods => 'Chia sẻ kỳ kinh với Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Gửi dữ liệu kỳ kinh của Jesselicious đến Health Connect.';
+
+  @override
   String get healthBpm => 'nhịp/phút';
 
   @override
@@ -9427,6 +9445,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Đang diễn ra';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9569,4 +9590,262 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'Chọn một ngày để ghi kỳ kinh và các chi tiết hằng ngày tùy chọn.';
+
+  @override
+  String get periodLegendLogged => 'Kỳ kinh đã ghi';
+
+  @override
+  String get periodLegendProjected => 'Kỳ kinh dự kiến';
+
+  @override
+  String get periodLegendFertile => 'Khoảng dễ thụ thai ước tính';
+
+  @override
+  String get periodLegendDetails => 'Đã ghi chi tiết ngày';
+
+  @override
+  String get periodShowPeriodForecast => 'Hiện kỳ kinh dự kiến';
+
+  @override
+  String get periodShowFertilityForecast => 'Hiện khoảng dễ thụ thai ước tính';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Chưa có ước tính cá nhân. Hãy ghi ít nhất hai lần bắt đầu chu kỳ và hai kỳ kinh đã kết thúc.';
+
+  @override
+  String get periodNextExpected => 'Kỳ kinh tiếp theo ước tính';
+
+  @override
+  String get periodEstimatedPhase => 'Giai đoạn ước tính trong ngày này';
+
+  @override
+  String get periodLearnPhases => 'Tìm hiểu các giai đoạn';
+
+  @override
+  String get periodPhasesTitle => 'Các giai đoạn chu kỳ';
+
+  @override
+  String get periodPhasesIntro =>
+      'Đây chỉ là hướng dẫn chung. Thời điểm các giai đoạn khác nhau giữa mỗi người và mỗi chu kỳ.';
+
+  @override
+  String get periodPhaseMenstrual => 'Giai đoạn hành kinh';
+
+  @override
+  String get periodPhaseFollicular => 'Giai đoạn nang trứng';
+
+  @override
+  String get periodPhaseOvulatory => 'Giai đoạn rụng trứng';
+
+  @override
+  String get periodPhaseLuteal => 'Giai đoạn hoàng thể';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'Niêm mạc tử cung bong ra trong thời gian hành kinh.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Các nang trứng phát triển và niêm mạc tử cung có thể dày lên trở lại.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Sự rụng trứng có thể xảy ra gần giai đoạn này; ước tính theo lịch không thể xác nhận điều đó.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Giai đoạn này theo sau sự rụng trứng; thời lượng và triệu chứng có thể khác nhau.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Các mô tả này mang tính giáo dục, không phải chẩn đoán hay cách xác định khả năng sinh sản. Hãy hỏi chuyên gia y tế nếu có lo ngại về sức khỏe.';
+
+  @override
+  String get periodSelectedDay => 'Ngày đã chọn';
+
+  @override
+  String get periodEndOnSelectedDay => 'Đánh dấu kỳ kinh kết thúc vào ngày này';
+
+  @override
+  String get periodStartOnSelectedDay => 'Đánh dấu kỳ kinh bắt đầu vào ngày này';
+
+  @override
+  String get periodAlreadyStarted => 'Đã có ghi nhận kỳ kinh bắt đầu vào ngày này.';
+
+  @override
+  String get periodAlreadyRecorded => 'Ngày này đã thuộc một kỳ kinh được ghi nhận.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Chi tiết hằng ngày';
+
+  @override
+  String get periodFromHealthConnect => 'Từ Health Connect';
+
+  @override
+  String get periodFlow => 'Lượng kinh';
+
+  @override
+  String get periodFlowIntensity => 'Mức độ ra kinh';
+
+  @override
+  String get periodFlowSpotting => 'Ra máu lấm tấm';
+
+  @override
+  String get periodFlowLight => 'Ít';
+
+  @override
+  String get periodFlowMedium => 'Vừa';
+
+  @override
+  String get periodFlowHeavy => 'Nhiều';
+
+  @override
+  String get periodClots => 'Có cục máu đông';
+
+  @override
+  String get periodClotsNone => 'Không có';
+
+  @override
+  String get periodClotsSmall => 'Nhỏ';
+
+  @override
+  String get periodClotsMedium => 'Vừa';
+
+  @override
+  String get periodClotsLarge => 'Lớn';
+
+  @override
+  String get periodPainLevel => 'Đau hoặc co thắt (0–10)';
+
+  @override
+  String get periodNone => 'không có';
+
+  @override
+  String get periodCervicalMucus => 'Dịch nhầy cổ tử cung';
+
+  @override
+  String get periodMucusDry => 'Khô';
+
+  @override
+  String get periodMucusSticky => 'Dính';
+
+  @override
+  String get periodMucusCreamy => 'Dạng kem';
+
+  @override
+  String get periodMucusWatery => 'Loãng như nước';
+
+  @override
+  String get periodMucusEggWhite => 'Như lòng trắng trứng';
+
+  @override
+  String get periodProduct => 'Sản phẩm dùng trong kỳ kinh';
+
+  @override
+  String get periodProductPad => 'Băng vệ sinh';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Cốc nguyệt san';
+
+  @override
+  String get periodProductDisc => 'Đĩa nguyệt san';
+
+  @override
+  String get periodProductOther => 'Khác';
+
+  @override
+  String get periodCheckProduct => 'Kiểm tra sản phẩm';
+
+  @override
+  String get periodChangeProduct => 'Thay / đổ';
+
+  @override
+  String get periodProductChecked => 'Đã kiểm tra';
+
+  @override
+  String get periodProductChanged => 'Đã thay hoặc đổ';
+
+  @override
+  String get periodPrivateNotes => 'Ghi chú';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Khi bật, dữ liệu được hỗ trợ về lượng kinh và dịch nhầy cổ tử cung có thể đồng bộ với Health Connect. Ghi chú và chi tiết khác vẫn ở Jesselicious.';
+
+  @override
+  String get periodOptional => 'Không bắt buộc';
+
+  @override
+  String get periodNotRecorded => 'Chưa ghi';
+
+  @override
+  String get periodDaySaved => 'Đã lưu chi tiết hằng ngày.';
+
+  @override
+  String get periodCycleDetails => 'Chi tiết chu kỳ';
+
+  @override
+  String get periodCycleNotes => 'Ghi chú chu kỳ';
+
+  @override
+  String get periodCycleLength => 'Độ dài chu kỳ';
+
+  @override
+  String periodDays(int days) {
+    return '$days ngày';
+  }
+
+  @override
+  String get periodCycleRecord => 'Bản ghi kỳ kinh';
+
+  @override
+  String get periodStarted => 'Bắt đầu';
+
+  @override
+  String get periodEnded => 'Kết thúc';
+
+  @override
+  String get periodEditCycle => 'Chỉnh sửa chi tiết chu kỳ';
+
+  @override
+  String get periodSymptomCramps => 'Co thắt';
+
+  @override
+  String get periodSymptomBloating => 'Đầy hơi';
+
+  @override
+  String get periodSymptomHeadache => 'Đau đầu';
+
+  @override
+  String get periodSymptomFatigue => 'Mệt mỏi';
+
+  @override
+  String get periodSymptomLowMood => 'Tâm trạng thấp';
+
+  @override
+  String get periodSymptomNausea => 'Buồn nôn';
+
+  @override
+  String get periodSymptomBackPain => 'Đau lưng';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Căng tức ngực';
+
+  @override
+  String get periodSymptomDiarrhea => 'Tiêu chảy';
+
+  @override
+  String get periodSymptomCravings => 'Thèm ăn';
+
+  @override
+  String get periodSymptomInsomnia => 'Khó ngủ';
+
+  @override
+  String get periodSymptomDizziness => 'Chóng mặt';
 }

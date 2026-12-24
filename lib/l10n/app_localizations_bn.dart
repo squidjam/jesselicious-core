@@ -55,6 +55,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cancel => 'বাতিল';
 
   @override
+  String get close => 'বন্ধ করুন';
+
+  @override
   String get cancelCaps => 'বাতিল';
 
   @override
@@ -6076,6 +6079,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get healthFrom => 'Health Connect থেকে · শেষ 30 দিন';
 
   @override
+  String get healthPeriodSources => 'Jesselicious লগ · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'পিরিয়ডের রেকর্ড পড়ুন';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'অন্য স্বাস্থ্য অ্যাপে রেকর্ড করা পিরিয়ড আমদানি করুন।';
+
+  @override
+  String get healthLinkWritePeriods => 'Health Connect-এ পিরিয়ড শেয়ার করুন';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious-এর পিরিয়ড রেকর্ড Health Connect-এ পাঠান।';
+
+  @override
   String get healthBpm => 'bpm';
 
   @override
@@ -9565,6 +9583,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'চলমান';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9707,4 +9728,259 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro => 'পিরিয়ড ও ঐচ্ছিক দৈনিক বিবরণ নথিবদ্ধ করতে একটি দিন বেছে নিন।';
+
+  @override
+  String get periodLegendLogged => 'নথিবদ্ধ পিরিয়ড';
+
+  @override
+  String get periodLegendProjected => 'অনুমান করা পিরিয়ড';
+
+  @override
+  String get periodLegendFertile => 'আনুমানিক উর্বর সময়';
+
+  @override
+  String get periodLegendDetails => 'দিনের বিবরণ নথিবদ্ধ';
+
+  @override
+  String get periodShowPeriodForecast => 'অনুমান করা পিরিয়ড দেখান';
+
+  @override
+  String get periodShowFertilityForecast => 'আনুমানিক উর্বর সময় দেখান';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'এখনও ব্যক্তিগত অনুমান নেই। অন্তত দুইটি চক্রের শুরু এবং দুইটি সম্পূর্ণ পিরিয়ডের শেষ নথিবদ্ধ করুন।';
+
+  @override
+  String get periodNextExpected => 'পরবর্তী পিরিয়ডের আনুমানিক সময়';
+
+  @override
+  String get periodEstimatedPhase => 'এই দিনের আনুমানিক পর্যায়';
+
+  @override
+  String get periodLearnPhases => 'পর্যায়গুলো সম্পর্কে জানুন';
+
+  @override
+  String get periodPhasesTitle => 'চক্রের পর্যায়';
+
+  @override
+  String get periodPhasesIntro => 'এটি শুধু একটি সাধারণ নির্দেশিকা। ব্যক্তি ও চক্রভেদে পর্যায়ের সময় বদলায়।';
+
+  @override
+  String get periodPhaseMenstrual => 'মাসিক পর্যায়';
+
+  @override
+  String get periodPhaseFollicular => 'ফলিকুলার পর্যায়';
+
+  @override
+  String get periodPhaseOvulatory => 'ডিম্বস্ফোটন পর্যায়';
+
+  @override
+  String get periodPhaseLuteal => 'লুটিয়াল পর্যায়';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'মাসিকের রক্তপাতের সময় জরায়ুর আস্তরণ ঝরে যায়।';
+
+  @override
+  String get periodPhaseFollicularInfo => 'ফলিকল বিকশিত হয় এবং জরায়ুর আস্তরণ আবার তৈরি হতে পারে।';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'এই পর্যায়ের কাছাকাছি ডিম্বস্ফোটন হতে পারে; ক্যালেন্ডারের অনুমান তা নিশ্চিত করে না।';
+
+  @override
+  String get periodPhaseLutealInfo => 'এই পর্যায় ডিম্বস্ফোটনের পরে আসে; এর দৈর্ঘ্য ও উপসর্গ ভিন্ন হতে পারে।';
+
+  @override
+  String get periodPhaseCaveat =>
+      'এই বর্ণনাগুলো শিক্ষামূলক, রোগ নির্ণয় বা উর্বরতা নির্ধারণের উপায় নয়। স্বাস্থ্য নিয়ে উদ্বেগ থাকলে যোগ্য চিকিৎসকের পরামর্শ নিন।';
+
+  @override
+  String get periodSelectedDay => 'নির্বাচিত দিন';
+
+  @override
+  String get periodEndOnSelectedDay => 'এই দিনে পিরিয়ড শেষ হয়েছে হিসেবে চিহ্নিত করুন';
+
+  @override
+  String get periodStartOnSelectedDay => 'এই দিনে পিরিয়ড শুরু হয়েছে হিসেবে চিহ্নিত করুন';
+
+  @override
+  String get periodAlreadyStarted => 'এই দিনে পিরিয়ড শুরু হওয়ার রেকর্ড আছে।';
+
+  @override
+  String get periodAlreadyRecorded => 'এই দিনটি ইতিমধ্যে নথিবদ্ধ পিরিয়ডের মধ্যে রয়েছে।';
+
+  @override
+  String get periodDailyDetailsTitle => 'দৈনিক বিবরণ';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect থেকে';
+
+  @override
+  String get periodFlow => 'রক্তপ্রবাহ';
+
+  @override
+  String get periodFlowIntensity => 'রক্তপ্রবাহের মাত্রা';
+
+  @override
+  String get periodFlowSpotting => 'হালকা দাগ';
+
+  @override
+  String get periodFlowLight => 'হালকা';
+
+  @override
+  String get periodFlowMedium => 'মাঝারি';
+
+  @override
+  String get periodFlowHeavy => 'বেশি';
+
+  @override
+  String get periodClots => 'রক্তের জমাট লক্ষ্য করা গেছে';
+
+  @override
+  String get periodClotsNone => 'কিছুই নয়';
+
+  @override
+  String get periodClotsSmall => 'ছোট';
+
+  @override
+  String get periodClotsMedium => 'মাঝারি';
+
+  @override
+  String get periodClotsLarge => 'বড়';
+
+  @override
+  String get periodPainLevel => 'ব্যথা বা ক্র্যাম্প (০–১০)';
+
+  @override
+  String get periodNone => 'কিছুই নয়';
+
+  @override
+  String get periodCervicalMucus => 'জরায়ুমুখের শ্লেষ্মা';
+
+  @override
+  String get periodMucusDry => 'শুষ্ক';
+
+  @override
+  String get periodMucusSticky => 'আঠালো';
+
+  @override
+  String get periodMucusCreamy => 'ক্রিমের মতো';
+
+  @override
+  String get periodMucusWatery => 'পানির মতো';
+
+  @override
+  String get periodMucusEggWhite => 'ডিমের সাদার মতো';
+
+  @override
+  String get periodProduct => 'পিরিয়ডের পণ্য';
+
+  @override
+  String get periodProductPad => 'প্যাড';
+
+  @override
+  String get periodProductTampon => 'ট্যাম্পন';
+
+  @override
+  String get periodProductCup => 'মেনস্ট্রুয়াল কাপ';
+
+  @override
+  String get periodProductDisc => 'মেনস্ট্রুয়াল ডিস্ক';
+
+  @override
+  String get periodProductOther => 'অন্যান্য';
+
+  @override
+  String get periodCheckProduct => 'পণ্য পরীক্ষা করুন';
+
+  @override
+  String get periodChangeProduct => 'বদলান / খালি করুন';
+
+  @override
+  String get periodProductChecked => 'পরীক্ষা করা হয়েছে';
+
+  @override
+  String get periodProductChanged => 'বদলানো বা খালি করা হয়েছে';
+
+  @override
+  String get periodPrivateNotes => 'নোট';
+
+  @override
+  String get periodHealthConnectHint =>
+      'চালু থাকলে সমর্থিত রক্তপ্রবাহ ও জরায়ুমুখের শ্লেষ্মার রেকর্ড Health Connect-এর সঙ্গে সিঙ্ক হতে পারে। নোট ও অন্যান্য বিবরণ Jesselicious-এ থাকবে।';
+
+  @override
+  String get periodOptional => 'ঐচ্ছিক';
+
+  @override
+  String get periodNotRecorded => 'নথিবদ্ধ নয়';
+
+  @override
+  String get periodDaySaved => 'দৈনিক বিবরণ সংরক্ষিত হয়েছে।';
+
+  @override
+  String get periodCycleDetails => 'চক্রের বিবরণ';
+
+  @override
+  String get periodCycleNotes => 'চক্রের নোট';
+
+  @override
+  String get periodCycleLength => 'চক্রের দৈর্ঘ্য';
+
+  @override
+  String periodDays(int days) {
+    return '$days দিন';
+  }
+
+  @override
+  String get periodCycleRecord => 'পিরিয়ডের রেকর্ড';
+
+  @override
+  String get periodStarted => 'শুরু';
+
+  @override
+  String get periodEnded => 'শেষ';
+
+  @override
+  String get periodEditCycle => 'চক্রের বিবরণ সম্পাদনা করুন';
+
+  @override
+  String get periodSymptomCramps => 'ক্র্যাম্প';
+
+  @override
+  String get periodSymptomBloating => 'পেট ফাঁপা';
+
+  @override
+  String get periodSymptomHeadache => 'মাথাব্যথা';
+
+  @override
+  String get periodSymptomFatigue => 'ক্লান্তি';
+
+  @override
+  String get periodSymptomLowMood => 'মন খারাপ';
+
+  @override
+  String get periodSymptomNausea => 'বমি বমি ভাব';
+
+  @override
+  String get periodSymptomBackPain => 'পিঠে ব্যথা';
+
+  @override
+  String get periodSymptomBreastTenderness => 'স্তনে ব্যথা';
+
+  @override
+  String get periodSymptomDiarrhea => 'ডায়রিয়া';
+
+  @override
+  String get periodSymptomCravings => 'খাবারের আকাঙ্ক্ষা';
+
+  @override
+  String get periodSymptomInsomnia => 'ঘুমের অসুবিধা';
+
+  @override
+  String get periodSymptomDizziness => 'মাথা ঘোরা';
 }

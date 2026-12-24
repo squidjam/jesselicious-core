@@ -323,6 +323,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
   }
 
+  void toggleRoutineSides(String routineId, String slot) {
+    final routine = routineById(routineId);
+    if (routine == null || !routine.exerciseIds.contains(slot)) return;
+    routine.sides[slot] = !sidesInRoutine(routineId, slot);
+    final s = session;
+    if (s != null && !s.complete && s.routineId == routineId) {
+      for (final e in s.exercises) {
+        if (e.routineSlot == slot) syncSides(e);
+      }
+    }
+    _persist();
+    notifyListeners();
+  }
+
   void toggleSidedReps(String id) {
     if (isSidedReps(id)) {
       eachSide.remove(id);

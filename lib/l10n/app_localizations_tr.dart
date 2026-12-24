@@ -55,6 +55,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancel => 'İptal';
 
   @override
+  String get close => 'Kapat';
+
+  @override
   String get cancelCaps => 'İPTAL';
 
   @override
@@ -6082,6 +6085,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get healthFrom => 'Health Connect\'ten · son 30 gün';
 
   @override
+  String get healthPeriodSources => 'Jesselicious kaydı · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Adet kayıtlarını oku';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Diğer sağlık uygulamalarında kaydedilen adetleri içe aktarın.';
+
+  @override
+  String get healthLinkWritePeriods => 'Adet kayıtlarını Health Connect ile paylaş';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious adet kayıtlarını Health Connect\'e gönderin.';
+
+  @override
   String get healthBpm => 'atım/dk';
 
   @override
@@ -9572,6 +9590,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get periodOptionalDetails => 'Optional details';
 
   @override
+  String get periodOngoing => 'Devam ediyor';
+
+  @override
   String get periodAddEntry => 'Add a new entry';
 
   @override
@@ -9714,4 +9735,261 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get readinessStartConservative => 'Start conservatively';
+
+  @override
+  String get periodCalendarIntro =>
+      'Adetinizi ve isteğe bağlı günlük ayrıntıları kaydetmek için bir gün seçin.';
+
+  @override
+  String get periodLegendLogged => 'Kaydedilen adet';
+
+  @override
+  String get periodLegendProjected => 'Tahmini adet';
+
+  @override
+  String get periodLegendFertile => 'Tahmini doğurganlık dönemi';
+
+  @override
+  String get periodLegendDetails => 'Gün ayrıntıları kaydedildi';
+
+  @override
+  String get periodShowPeriodForecast => 'Tahmini adeti göster';
+
+  @override
+  String get periodShowFertilityForecast => 'Tahmini doğurganlık dönemini göster';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Henüz kişisel tahmin yok. En az iki döngü başlangıcı ve tamamlanmış iki adet dönemi kaydedin.';
+
+  @override
+  String get periodNextExpected => 'Tahmini sonraki adet';
+
+  @override
+  String get periodEstimatedPhase => 'Bu gün için tahmini evre';
+
+  @override
+  String get periodLearnPhases => 'Döngü evreleri hakkında bilgi';
+
+  @override
+  String get periodPhasesTitle => 'Döngü evreleri';
+
+  @override
+  String get periodPhasesIntro =>
+      'Yalnızca genel bir rehberdir. Evrelerin zamanı kişiye ve döngüye göre değişir.';
+
+  @override
+  String get periodPhaseMenstrual => 'Adet evresi';
+
+  @override
+  String get periodPhaseFollicular => 'Foliküler evre';
+
+  @override
+  String get periodPhaseOvulatory => 'Yumurtlama evresi';
+
+  @override
+  String get periodPhaseLuteal => 'Luteal evre';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'Adet kanaması sırasında rahim iç tabakası dökülür.';
+
+  @override
+  String get periodPhaseFollicularInfo => 'Foliküller gelişir ve rahim iç tabakası yeniden kalınlaşabilir.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Yumurtlama bu evre civarında gerçekleşebilir; takvim tahmini bunu doğrulayamaz.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Bu evre yumurtlamadan sonra gelir; süresi ve belirtileri değişebilir.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Bu açıklamalar bilgilendirme amaçlıdır; tanı koymaz ve doğurganlığı belirlemez. Sağlık endişeleriniz için bir sağlık uzmanına danışın.';
+
+  @override
+  String get periodSelectedDay => 'Seçilen gün';
+
+  @override
+  String get periodEndOnSelectedDay => 'Adetin bu gün bittiğini işaretle';
+
+  @override
+  String get periodStartOnSelectedDay => 'Adetin bu gün başladığını işaretle';
+
+  @override
+  String get periodAlreadyStarted => 'Bu gün için adet başlangıcı zaten kaydedilmiş.';
+
+  @override
+  String get periodAlreadyRecorded => 'Bu gün zaten kaydedilmiş bir adet döneminin içinde.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Günlük ayrıntılar';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect\'ten';
+
+  @override
+  String get periodFlow => 'Akış';
+
+  @override
+  String get periodFlowIntensity => 'Akış yoğunluğu';
+
+  @override
+  String get periodFlowSpotting => 'Lekelenme';
+
+  @override
+  String get periodFlowLight => 'Hafif';
+
+  @override
+  String get periodFlowMedium => 'Orta';
+
+  @override
+  String get periodFlowHeavy => 'Yoğun';
+
+  @override
+  String get periodClots => 'Pıhtı gözlemi';
+
+  @override
+  String get periodClotsNone => 'Yok';
+
+  @override
+  String get periodClotsSmall => 'Küçük';
+
+  @override
+  String get periodClotsMedium => 'Orta';
+
+  @override
+  String get periodClotsLarge => 'Büyük';
+
+  @override
+  String get periodPainLevel => 'Ağrı veya kramp (0–10)';
+
+  @override
+  String get periodNone => 'yok';
+
+  @override
+  String get periodCervicalMucus => 'Rahim ağzı mukusu';
+
+  @override
+  String get periodMucusDry => 'Kuru';
+
+  @override
+  String get periodMucusSticky => 'Yapışkan';
+
+  @override
+  String get periodMucusCreamy => 'Kremsi';
+
+  @override
+  String get periodMucusWatery => 'Sulu';
+
+  @override
+  String get periodMucusEggWhite => 'Yumurta akı gibi';
+
+  @override
+  String get periodProduct => 'Adet ürünü';
+
+  @override
+  String get periodProductPad => 'Ped';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Adet kabı';
+
+  @override
+  String get periodProductDisc => 'Adet diski';
+
+  @override
+  String get periodProductOther => 'Diğer';
+
+  @override
+  String get periodCheckProduct => 'Ürünü kontrol et';
+
+  @override
+  String get periodChangeProduct => 'Değiştir / boşalt';
+
+  @override
+  String get periodProductChecked => 'Kontrol edildi';
+
+  @override
+  String get periodProductChanged => 'Değiştirildi veya boşaltıldı';
+
+  @override
+  String get periodPrivateNotes => 'Notlar';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Açıldığında, desteklenen akış ve rahim ağzı mukusu kayıtları Health Connect ile eşitlenebilir. Notlar ve diğer ayrıntılar Jesselicious\'ta kalır.';
+
+  @override
+  String get periodOptional => 'İsteğe bağlı';
+
+  @override
+  String get periodNotRecorded => 'Kaydedilmedi';
+
+  @override
+  String get periodDaySaved => 'Günlük ayrıntılar kaydedildi.';
+
+  @override
+  String get periodCycleDetails => 'Döngü ayrıntıları';
+
+  @override
+  String get periodCycleNotes => 'Döngü notları';
+
+  @override
+  String get periodCycleLength => 'Döngü uzunluğu';
+
+  @override
+  String periodDays(int days) {
+    return '$days gün';
+  }
+
+  @override
+  String get periodCycleRecord => 'Adet kaydı';
+
+  @override
+  String get periodStarted => 'Başlangıç';
+
+  @override
+  String get periodEnded => 'Bitiş';
+
+  @override
+  String get periodEditCycle => 'Döngü ayrıntılarını düzenle';
+
+  @override
+  String get periodSymptomCramps => 'Kramplar';
+
+  @override
+  String get periodSymptomBloating => 'Şişkinlik';
+
+  @override
+  String get periodSymptomHeadache => 'Baş ağrısı';
+
+  @override
+  String get periodSymptomFatigue => 'Yorgunluk';
+
+  @override
+  String get periodSymptomLowMood => 'Düşük ruh hâli';
+
+  @override
+  String get periodSymptomNausea => 'Mide bulantısı';
+
+  @override
+  String get periodSymptomBackPain => 'Sırt ağrısı';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Göğüs hassasiyeti';
+
+  @override
+  String get periodSymptomDiarrhea => 'İshal';
+
+  @override
+  String get periodSymptomCravings => 'Yeme isteği';
+
+  @override
+  String get periodSymptomInsomnia => 'Uyku güçlüğü';
+
+  @override
+  String get periodSymptomDizziness => 'Baş dönmesi';
 }

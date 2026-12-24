@@ -1337,7 +1337,7 @@ void main() {
       expect((c.known, c.total), (1, 2));
     });
 
-    test('las metas salen del perfil hasta que pones las tuyas, y viajan en la copia', () {
+    test('las metas salen del perfil hasta que defines las personalizadas, y viajan en la copia', () {
       for (final gender in ['female', 'male', 'both', 'none']) {
         fit.updateProfile(gender: gender);
         expect(fit.ironGoal(fit.nutritionGoals), 13);

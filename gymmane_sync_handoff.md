@@ -1,7 +1,13 @@
 # GymMane synchronization handoff
 
-Status: **in progress; not ready to commit or push**. This document records the
-state on 2026-12-19 so work can resume after an interruption.
+Status: **assessment complete; not pushed**. No GymMane code was changed and no
+additional upstream feature was ported for this assessment. This report is the
+feature-level comparison and sync design requested before separate
+implementation work.
+
+The comparison uses the fixed GymMane revision below. It covers 149 commits and
+988 changed paths (77,029 insertions and 4,146 deletions) at the feature-area
+level; it is not a line-by-line audit of every changed path.
 
 ## Scope and working location
 
@@ -17,16 +23,18 @@ state on 2026-12-19 so work can resume after an interruption.
   `gymmane-sync/main`. The shared baseline was
   `de325c94d4bb5bcc8461bb52754b66494a2c229c`. Confirm whether the user
   requests a newer source revision before changing this comparison.
-- Local `main` contains initial sync commit `8e46916`, one commit ahead of the
-  **last-fetched** `origin/main`. Extensive subsequent changes are
-  uncommitted. No push has been authorized for this sync.
-- Preserve unrelated untracked `assets\docs\context\` and
-  `jesselicious.code-workspace`.
+- The Jesselicious implementation checkpoint is `ac821f1` on
+  `feat/journal-device-cleanup-gymmane-sync`; this assessment is recorded as a
+  follow-on commit on that branch. No push has been authorized.
+- Preserve unrelated Jesselicious working-tree changes in `.codebase-memory`,
+  `test/nutrition_test.dart`, and `devtools_options.yaml`. The GymMane checkout
+  also has untracked `.archify/architecture-gymmane/` review artifacts; leave
+  them untouched.
 - Do not deploy to or use a physical device without explicit authorization.
   Windows cannot compile the iOS app.
-- The target codebase-memory index was last indexed at 2026-12-19 14:01:22 UTC
-  and is stale. Prior reindexing changed tracked `.codebase-memory` artifacts;
-  protect those artifacts and verify current source before relying on it.
+- The pinned source revision and direct source inspection are authoritative;
+  indexed graph data is only supporting context. Do not regenerate or overwrite
+  the pre-existing `.codebase-memory` changes.
 
 ## Implemented or substantially adapted
 
@@ -35,15 +43,13 @@ upstream edge cases have been verified.
 
 - Heart rate: BLE strap, watch and LibrePods integrations; separately opted-in
   daily and workout heart metrics via Health Connect or Apple Health.
-- Workouts: repeatable timed holds with separate side targets; routine-specific
-  sided settings including repeated slots; independent voice language;
-  warm-up-aware previous summaries; final-set cue handling; parking a workout
-  without pausing its clock or rest; session continuation preserves health,
-  route, deload and check-in data.
-- Routines: selective saving of workout changes; create a routine from a past
-  workout; full-library alternate selection; automatic muscle arrangement and
-  superset pairing with guarded undo; routine-editor muscle map; pinned
-  exercise filters; stopwatch; repeated rotation routines.
+- Workouts: repeatable timed holds with separate side targets; independent
+  voice language; warm-up-aware previous summaries; final-set cue handling;
+  session continuation preserves health, route, deload and check-in data.
+- Routines: selective saving of workout changes; full-library alternate
+  selection; automatic muscle arrangement and superset pairing with guarded
+  undo; routine-editor muscle map; pinned exercise filters; stopwatch;
+  repeated rotation routines.
 - Exercise catalog: 44 upstream-only exercises and artwork, bringing the
   built-in catalog to 515; aliases, progression chains, timing and equipment
   metadata; Russian and Ukrainian catalogs; three detailed calisthenics
@@ -79,78 +85,127 @@ The initial commit also includes chart precision, recovery editing and refresh,
 weekly-goal streak, voice cues, imported-cardio defaults, recovery timers and
 other baseline adaptations. Do not treat this summary as an exhaustive list.
 
-## Confirmed missing or incomplete
+## Completed feature classification
 
-1. Health Connect nutrition export, including safe edit/deletion handling and
-   an explicit opt-in.
-2. Blood-pressure page, including local and Health Connect readings. Review
-   health-category wording carefully; do not present low readings as inherently
-   normal without assessment.
-3. Actionable recovery notifications and lock-screen controls.
-4. Workout notification persistence and safe action replay after process
-   death. Android currently cancels the notification when Dart is absent.
-   The upstream implementation is reference material, not proof of safe
-   exactly-once replay. Verify session identity, stale actions, ordered and
-   repeated actions, durable acknowledgement and crash windows.
-5. Additional upstream share/sticker styles, trained-muscle visuals and video
-   sharing. Compare privacy, platform support and device behavior.
-6. Medal rendering parity and celebration performance: upstream textured
-   rendering, prewarming, frame rebuilds, resource disposal and stale work
-   need assessment while preserving Jesselicious branding.
-7. Startup performance: assess dependencies and measure before parallelizing
-   initializers. The current startup is sequential; `Store.init()` sets the
-   SharedPreferences prefix before accessing preferences. No startup or
-   notification-replay changes were made during the latest investigation.
-8. Complete the upstream change-set classification, including remaining
-   `08a6cb3` and `2b64a41` workout changes. The session SQL feature tracker
-   was **selected and non-exhaustive**, and is not a permanent source of truth.
+### Present or substantially adapted
 
-## Areas requiring comparison before classification
+The feature inventory above is present in the Jesselicious branch as adapted
+code, not as proof of upstream edge-case parity. In particular, health and
+workout integrations, routes, workout imports, nutrition/progress views,
+catalog additions, Wear support, seasonal UI, and folder sync have Jesselicious
+implementations. Their hardware, data-integrity, and lifecycle limits remain
+separate validation items below.
 
-- Configurable day boundary and its effects on statistics, nutrition,
-  reminders, widgets, native code and migration.
-- Detailed muscle tracking, resizable/transparent home widgets, seasonal
-  celebration and year recap, and GymMane weight-entry precision behavior.
-- Read-only MCP training-log server and its deployment/security contract.
-- Onboarding/profile behavior, workout note and number presentation, watch
-  distribution/documentation, catalog artwork updates and translations.
-- GymMane's configurable third navigation tab was introduced and then
-  removed; it is absent from the compared latest checkout.
+### Missing or materially different
 
-## Validation and known risks
+- **Routine creation from workout history:** upstream `08a6cb3` adds a path to
+  create a routine from a past logged workout. Jesselicious can save the
+  current session as a routine, but the reviewed `workout_state.dart` does not
+  provide that history-to-routine flow. Upstream warm-up/history display and
+  full-library alternatives are otherwise substantially represented in this
+  fork; verify their edge cases when implementing the missing action.
+- **Routine-specific side settings:** upstream `2b64a41` stores sided-exercise
+  choices on each routine. Jesselicious currently stores `eachSide` and
+  `eachSideOff` globally in `fit_core.dart`/`fit_state.dart`, so a preference
+  does not vary by routine. Leaving a workout pauses the session and freezes its
+  rest timer, unlike upstream's keep-running behavior. The Similar
+  exercise results do not prioritize a trainee's own exercises. These are
+  explicit behavior gaps in `workout_state.dart`, `routines_state.dart`,
+  `session_screen.dart`, and `exercise_match.dart`.
+- **Health features:** Health Connect nutrition export with explicit opt-in and
+  safe edit/deletion behavior is not present. The blood-pressure page and its
+  local/Health Connect readings are also not present; any later work needs
+  careful health-category wording and must not imply a diagnosis.
+- **Recovery and durable workout actions:** actionable recovery notifications
+  and lock-screen controls are incomplete. Android workout notification
+  actions do not yet have a demonstrated safe replay contract when the Dart
+  process is absent or killed.
+- **Configurable day boundary:** no equivalent user setting was found in the
+  Jesselicious Dart/native sources reviewed. This remains a gap; it affects
+  date grouping, stats, nutrition, reminders, widgets, Health Connect windows,
+  and historical interpretation.
+- **Progress, sharing, and presentation parity:** current muscle heatmaps,
+  share cards, stickers, and medal effects do not establish parity with
+  upstream's optional detailed muscle picker/breakdown, all share/sticker/video
+  styles, or textured medal rendering/performance. Classify as partial pending
+  design and platform review, not as a safe bulk port.
+- **Training-log MCP server:** the upstream read-only MCP service is not found
+  in Jesselicious' `server/` package. It is a separate product/security
+  surface, not a dependency of the mobile app; evaluate auth, read-only
+  enforcement, data minimization, and deployment before any implementation.
 
-- Last full Flutter suite: **1,619 passed, 3 skipped**. It predates the final
-  notification action fix and the newest muscle navigation/activity work.
-  Those changes passed focused suites separately.
-- Standalone `packages\sync` tests: **14 passed**.
-- Latest focused library/progress navigation tests and calculator/profile
-  activity-guidance tests passed. Focused `flutter analyze --no-fatal-infos`
-  passed with existing informational deprecation/style diagnostics.
-- Localization generation succeeded, with existing ICU and untranslated-key
-  warnings. New activity keys and `{level}` placeholder were checked in all
-  22 catalogs. Assistant-authored translations need native-speaker review.
-- `git diff --check` passed, with existing CRLF warnings.
-- Earlier Android debug build passed before the latest UI changes. Real
-  Health Connect, headphone, watch and other hardware behavior is unverified.
-- GymKeeper tests use synthetic fixtures, not a real backup. Folder sync needs
-  crash-durability, concurrency, migration and real multi-device testing;
-  `Store.setNote` does not await SharedPreferences writes, and old peers may
-  reintroduce deletions. Do not describe it as proven crash-safe.
-- Review sheet height with nested safe areas, Wear lifecycle, timed holds and
-  voice-language load/reset paths for additional edge cases. Voice-language
-  state exists in both settings and the localization global.
+### Fork-specific or intentionally excluded
 
-## Resume sequence
+- Jesselicious branding, local storage/backup semantics, opt-ins, Health
+  Connect/Apple Health and native bridges, and app-specific UI should remain
+  overlays rather than being overwritten by upstream defaults.
+- The legacy scale/openScale workflow is intentionally excluded from this
+  branch. Keep manual weight entry and Health Connect weight reads; do not
+  restore the standalone scale CSV/ZIP importer.
+- The optional third navigation tab appeared in upstream history but was
+  removed before the selected target revision; there is no latest-revision
+  feature to port.
+- Upstream Proxmox/self-host deployment adjustments are infrastructure-specific
+  and should be assessed against Jesselicious' own `server/` and self-host
+  contract, separately from mobile feature sync.
 
-1. Recheck worktree status and this handoff; preserve all existing changes.
-2. Continue source-versus-target classification and document the compatibility
-   boundaries and repeatable sync workflow. Do not port features during this
-   comparison.
-3. Resolve the data-integrity and lifecycle risks above; retain explicit
-   hardware and iOS limitations until they can be verified.
-4. When all requested sync work is complete, regenerate localizations and run
-   targeted analysis, `git diff --check`, the full Flutter suite, standalone
-   sync tests from `packages\sync`, and an Android debug APK build. Do not run
-   Flutter commands concurrently; they share the SDK cache.
-5. Report remaining unverified behavior and obtain authorization before
-   deploying or pushing. Do not commit incomplete work as a completed sync.
+### Weight precision
+
+No precision follow-up is needed. Both current Jesselicious and the selected
+GymMane revision's `lib/screens/progress_screen.dart` log manual bodyweight
+with a one-decimal display and a `RulerPicker` step of `0.1` in the selected
+unit. The workout-load increments in `FitCore` are a separate setting and do
+not limit manual bodyweight precision. Health Connect reading remains a
+separate input path.
+
+## Compatibility boundaries and recommended sync workflow
+
+Keep the common workout/domain core close to GymMane and isolate fork behavior
+behind narrow, tested boundaries:
+
+- **Persistence and backup adapter:** map shared domain records to Jesselicious
+  local storage and backup formats; preserve migrations, stable IDs, opt-ins,
+  tombstones, conflict resolution, and device-local preferences.
+- **Health/device adapters:** own Health Connect, Apple Health, BLE/watch data,
+  permissions, source identities, deduplication, deletion, and platform-specific
+  capability checks.
+- **Platform services:** wrap notifications/actions, background execution,
+  audio/TTS, routing, media, and sharing so upstream UI/state changes do not
+  bypass Jesselicious lifecycle and safety contracts.
+- **Fork UI overlay:** keep branding, navigation, translations, and explicitly
+  fork-only or rejected features out of shared upstream logic where possible.
+  Avoid a broad abstraction layer over ordinary shared widgets or workout
+  calculations; add an adapter only at a real persistence/platform seam.
+
+For each update batch: pin the GymMane source SHA; compare from the last accepted
+SHA and group changes by feature; classify each group as present, missing,
+fork-specific, or risk/validation review; merge clean shared-core changes and
+keep selected feature adaptations in small, separate commits; resolve conflicts
+through the adapter contracts rather than editing Jesselicious storage or
+platform behavior into upstream code; run focused contract/migration/import
+tests, localization checks, analysis, the full Flutter suite, and Android
+build; then run the relevant hardware checks and record the source SHA, accepted
+commits, rejected features, conflict resolutions, and outstanding risks. Do not
+push or deploy until reviewed and explicitly authorized.
+
+## Validation status and remaining risks
+
+- This assessment changed documentation only; no runtime tests or builds were
+  run for it. Prior implementation/testing activity predates this assessment
+  and is not fresh validation of the current branch. In the current environment
+  Flutter/Dart are unavailable on `PATH`, and system Gradle points to an
+  invalid `JAVA_HOME`; Windows cannot compile the iOS app.
+- The comparison is feature-level across the full 149-commit/988-path change
+  set, with targeted source checks for the named workout gaps, weight precision,
+  and MCP/day-boundary presence. It is not a line-by-line audit of every asset,
+  translation, or source change.
+- Folder sync still needs crash-durability, concurrency, migration, and real
+  multi-device testing. `Store.setNote` does not await SharedPreferences writes,
+  and old peers may reintroduce deletions; do not call the sync crash-safe.
+- Notification action work needs durable acknowledgements, stable session/action
+  identities, rejection of stale/repeated actions, and crash-window tests.
+- Health Connect, BLE/headphone/watch behavior, Wear lifecycle, timed holds,
+  nested safe-area sizing, and voice-language load/reset paths need their
+  respective device or focused validation before release.
+- Existing translations and generated localization warnings need review;
+  assistant-authored text requires native-speaker review.

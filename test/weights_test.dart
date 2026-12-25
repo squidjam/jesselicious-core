@@ -252,8 +252,133 @@ void main() {
     await tester.enterText(find.byType(TextField), '37.4');
     await tester.tap(find.text(t.set).last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.set).first);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 600));
     expect(picked, 37.4);
+  });
+
+  group('workout ruler input', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.setUnits('kg');
+      setAppLanguage('en');
+    });
+
+    testWidgets('weight ruler switches units without changing the saved base value', (tester) async {
+      double? picked;
+      String? pickedUnit;
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () async => picked = await askRuler(
+                  context,
+                  title: 'Weight (KG)',
+                  value: 100,
+                  min: 0,
+                  max: 700,
+                  step: fit.rulerStepFor('bench'),
+                  unit: 'kg',
+                  units: [
+                    RulerUnit('kg', max: 700, step: fit.rulerStepIn(false), toBase: (v) => v, fromBase: (v) => v),
+                    RulerUnit('lb', max: 1540, step: fit.rulerStepIn(true), toBase: fit.lbToKg, fromBase: fit.kgToLb),
+                  ],
+                  onUnit: (unit) => pickedUnit = unit,
+                ),
+                child: const Text('open units'),
+              ),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('open units'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('lb'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.set).first);
+      await tester.pumpAndSettle();
+
+      expect(pickedUnit, 'lb');
+      expect(picked, 220);
+    });
+
+    testWidgets('type-first mode opens number entry and keeps the selected preference', (tester) async {
+      fit.setTypeNumbers(true);
+      double? picked;
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () async => picked = await askRuler(
+                  context,
+                  title: 'Weight',
+                  value: 30,
+                  min: 0,
+                  max: 700,
+                  step: 0.5,
+                  typedDecimals: true,
+                  typeFirst: true,
+                ),
+                child: const Text('open typed'),
+              ),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('open typed'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.byType(RulerPicker), findsNothing);
+      await tester.enterText(find.byType(TextField), '37.4');
+      await tester.tap(find.text(t.set).last);
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pumpAndSettle();
+
+      expect(picked, 37.4);
+      expect(fit.typeNumbers, isTrue);
+    });
+
+    testWidgets('typed-first input can switch back to the ruler', (tester) async {
+      fit.setTypeNumbers(true);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => askRuler(
+                  context,
+                  title: 'Reps',
+                  value: 8,
+                  min: 0,
+                  max: 100,
+                  step: 1,
+                  typeFirst: true,
+                ),
+                child: const Text('open ruler'),
+              ),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('open ruler'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(PhosphorIconsRegular.ruler));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RulerPicker), findsOneWidget);
+      expect(fit.typeNumbers, isFalse);
+      await tester.tap(find.text(t.set).first);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 600));
+    });
   });
 }

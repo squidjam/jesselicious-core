@@ -3077,6 +3077,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stickerSaved => 'حُفظت في معرض الصور';
 
   @override
+  String get stickerAnimated => 'فيديو متحرك';
+
+  @override
+  String get stickerMakingVideo => 'جارٍ إنشاء الفيديو…';
+
+  @override
+  String get stickerVideoSaved => 'حُفظ الفيديو في معرض الصور';
+
+  @override
+  String get stickerStory => 'قصة Instagram';
+
+  @override
+  String get useRuler => 'استخدم المسطرة';
+
+  @override
   String get stickerWeek => 'هذا الأسبوع';
 
   @override

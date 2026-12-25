@@ -5609,6 +5609,36 @@ abstract class AppLocalizations {
   /// **'Saved to your gallery'**
   String get stickerSaved;
 
+  /// No description provided for @stickerAnimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated video'**
+  String get stickerAnimated;
+
+  /// No description provided for @stickerMakingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the video…'**
+  String get stickerMakingVideo;
+
+  /// No description provided for @stickerVideoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Video saved to your gallery'**
+  String get stickerVideoSaved;
+
+  /// No description provided for @stickerStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram Story'**
+  String get stickerStory;
+
+  /// No description provided for @useRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Use ruler'**
+  String get useRuler;
+
   /// No description provided for @stickerWeek.
   ///
   /// In en, this message translates to:

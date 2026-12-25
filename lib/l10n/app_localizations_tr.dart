@@ -3092,6 +3092,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stickerSaved => 'Galeriye kaydedildi';
 
   @override
+  String get stickerAnimated => 'Animasyonlu video';
+
+  @override
+  String get stickerMakingVideo => 'Video hazırlanıyor…';
+
+  @override
+  String get stickerVideoSaved => 'Video galerine kaydedildi';
+
+  @override
+  String get stickerStory => 'Instagram Hikayesi';
+
+  @override
+  String get useRuler => 'Cetveli kullan';
+
+  @override
   String get stickerWeek => 'Bu hafta';
 
   @override

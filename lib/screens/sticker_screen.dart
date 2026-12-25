@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -11,6 +12,8 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
+import '../features/workout_video_share/instagram_story.dart';
+import '../features/workout_video_share/video_export.dart';
 import '../models/workout.dart';
 import '../services/gallery.dart';
 import '../state/fit_state.dart';
@@ -61,6 +64,19 @@ class _StickerEditorState extends State<StickerEditor> {
   double _startScale = 1;
   double _startTurn = 0;
   bool _busy = false;
+  bool _videoMode = false;
+  bool _makingVideo = false;
+  bool _cancelVideo = false;
+  bool _instagramAvailable = false;
+  double _videoProgress = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    instagramInstalled().then((available) {
+      if (mounted) setState(() => _instagramAvailable = available);
+    });
+  }
 
   List<Color> _swatches(GymColors gc) => [
         Colors.white,
@@ -106,14 +122,14 @@ class _StickerEditorState extends State<StickerEditor> {
     }
   }
 
-  Future<void> _share() => _run((png) async {
+  Future<void> _share() => _videoMode ? _runVideo(_shareVideoFile) : _run((png) async {
         final dir = await getTemporaryDirectory();
         final file = File('${dir.path}/jesselicious-sticker.png');
         await file.writeAsBytes(png, flush: true);
         await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Jesselicious'));
       });
 
-  Future<void> _save() => _run((png) async {
+  Future<void> _save() => _videoMode ? _runVideo(_saveVideoFile) : _run((png) async {
         final ok = await saveImageToGallery(png, 'jesselicious-${DateTime.now().millisecondsSinceEpoch}.png');
         if (!ok) throw StateError('save');
         HapticFeedback.lightImpact();
@@ -123,6 +139,96 @@ class _StickerEditorState extends State<StickerEditor> {
         }
       });
 
+  Future<void> _saveVideoFile(String path) async {
+    final ok = await saveVideoToGallery(path, 'jesselicious-${DateTime.now().millisecondsSinceEpoch}.mp4');
+    if (!ok) throw StateError('save video');
+    HapticFeedback.lightImpact();
+    if (mounted) {
+      showNotchToast(context, t.stickerVideoSaved,
+          icon: PhosphorIconsFill.checkCircle, accent: context.gc.lavender);
+    }
+  }
+
+  Future<void> _shareVideoFile(String path) async {
+    await SharePlus.instance.share(ShareParams(files: [XFile(path)], subject: 'Jesselicious'));
+  }
+
+  Future<VideoFrame> _captureVideoFrame(int frame, int total) async {
+    if (_cancelVideo) throw StateError('Video export cancelled.');
+    final boundary = _canvas.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) throw StateError('Sticker canvas is unavailable.');
+    if (mounted) setState(() => _videoProgress = total < 2 ? 0 : frame / (total - 1));
+    await WidgetsBinding.instance.endOfFrame;
+    final image = await boundary.toImage(pixelRatio: 720 / boundary.size.width);
+    final width = image.width;
+    final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    image.dispose();
+    if (data == null) throw StateError('Could not render a video frame.');
+    return VideoFrame(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), width);
+  }
+
+  Future<void> _runVideo(Future<void> Function(String path) action) async {
+    if (_busy || !videoExportAvailable) return;
+    setState(() {
+      _busy = true;
+      _makingVideo = true;
+      _cancelVideo = false;
+      _videoProgress = 0;
+    });
+    try {
+      final directory = await getTemporaryDirectory();
+      final path = '${directory.path}/jesselicious-${DateTime.now().millisecondsSinceEpoch}.mp4';
+      final videoPath = await const WorkoutVideoExporter().render(
+        path: path,
+        width: 720,
+        height: 1280,
+        fps: 15,
+        frameCount: 60,
+        captureFrame: _captureVideoFrame,
+        isCancelled: () => _cancelVideo,
+        onProgress: (progress) {
+          if (mounted) setState(() => _videoProgress = progress);
+        },
+      );
+      if (_cancelVideo) {
+        await File(videoPath).delete();
+        return;
+      }
+      await action(videoPath);
+    } catch (_) {
+      if (mounted && !_cancelVideo) {
+        showNotchToast(context, t.shareFailed,
+            icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _makingVideo = false;
+          _cancelVideo = false;
+          _videoProgress = 0;
+        });
+      }
+    }
+  }
+
+  Future<void> _shareStory() {
+    if (_busy || !_instagramAvailable) return Future<void>.value();
+    if (_videoMode) {
+      return _runVideo((path) async {
+        final ok = await shareInstagramStory(null, background: File(path));
+        if (!ok) throw StateError('Instagram Story share failed.');
+      });
+    }
+    return _run((png) async {
+      final directory = await getTemporaryDirectory();
+      final file = File('${directory.path}/jesselicious-story-${DateTime.now().millisecondsSinceEpoch}.png');
+      await file.writeAsBytes(png, flush: true);
+      final ok = await shareInstagramStory(null, background: file);
+      if (!ok) throw StateError('Instagram Story share failed.');
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -130,39 +236,74 @@ class _StickerEditorState extends State<StickerEditor> {
     return Scaffold(
       backgroundColor: gc.bg,
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Row(children: [
-                RoundAction(
-                  label: MaterialLocalizations.of(context).closeButtonLabel,
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Icon(PhosphorIconsRegular.x, size: 18, color: gc.text),
+            Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: Row(children: [
+                    RoundAction(
+                      label: MaterialLocalizations.of(context).closeButtonLabel,
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Icon(PhosphorIconsRegular.x, size: 18, color: gc.text),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(t.stickerHint,
+                          maxLines: 2,
+                          style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
+                    ),
+                  ]),
                 ),
-                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(t.stickerHint,
-                      maxLines: 2,
-                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.3)),
-                ),
-              ]),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: 9 / 16,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(22),
-                      child: LayoutBuilder(builder: (context, c) => _stage(gc, c.biggest, color)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: 9 / 16,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(22),
+                          child: LayoutBuilder(builder: (context, c) => _stage(gc, c.biggest, color)),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
+                _controls(gc),
+              ],
             ),
-            _controls(gc),
+            if (_makingVideo)
+              Positioned.fill(
+                child: ColoredBox(
+                  color: gc.bg.withValues(alpha: 0.92),
+                  child: Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: CircularProgressIndicator(
+                          value: _videoProgress,
+                          color: gc.teal,
+                          backgroundColor: gc.bgRaised2,
+                          strokeWidth: 3,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(t.stickerMakingVideo,
+                          style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                      const SizedBox(height: 6),
+                      Text('${(_videoProgress * 100).round()}%',
+                          style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                      TextButton(
+                        onPressed: () => setState(() => _cancelVideo = true),
+                        style: TextButton.styleFrom(foregroundColor: gc.textSecondary),
+                        child: Text(t.cancel),
+                      ),
+                    ]),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -171,6 +312,7 @@ class _StickerEditorState extends State<StickerEditor> {
 
   Widget _stage(GymColors gc, Size size, Color color) {
     final unit = size.width / _base;
+    final videoPulse = _makingVideo ? 1 + 0.025 * math.sin(_videoProgress * math.pi * 2) : 1.0;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onScaleStart: (_) {
@@ -198,6 +340,7 @@ class _StickerEditorState extends State<StickerEditor> {
               fit: StackFit.expand,
               children: [
                 if (_photo != null) Image.file(_photo!, fit: BoxFit.cover),
+                if (_photo == null && _makingVideo) ColoredBox(color: gc.bgRaised2),
                 Positioned(
                   left: _pos.dx * size.width,
                   top: _pos.dy * size.height,
@@ -206,7 +349,7 @@ class _StickerEditorState extends State<StickerEditor> {
                     child: Transform.rotate(
                       angle: _turn,
                       child: Transform.scale(
-                        scale: _scale * unit,
+                        scale: _scale * unit * videoPulse,
                         child: _Sticker(
                           session: widget.session,
                           prs: widget.prs,
@@ -243,6 +386,23 @@ class _StickerEditorState extends State<StickerEditor> {
             _chip(gc, PhosphorIconsRegular.checkerboard, t.stickerNoPhoto, _photo == null,
                 () => setState(() => _photo = null)),
           ]),
+          if (videoExportAvailable) ...[
+            const SizedBox(height: 8),
+            Row(children: [
+              Icon(PhosphorIconsRegular.video, size: 18, color: gc.textSecondary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(t.stickerAnimated,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+              ),
+              Switch.adaptive(
+                value: _videoMode,
+                onChanged: _busy ? null : (value) => setState(() => _videoMode = value),
+              ),
+            ]),
+          ],
           const SizedBox(height: 12),
           Row(children: [
             SegToggle([
@@ -312,6 +472,14 @@ class _StickerEditorState extends State<StickerEditor> {
             ),
             const SizedBox(width: 10),
             Expanded(child: PrimaryButton(label: t.share, height: 52, onTap: _share)),
+            if (_instagramAvailable) ...[
+              const SizedBox(width: 8),
+              RoundAction(
+                label: t.stickerStory,
+                onTap: _shareStory,
+                child: Icon(Icons.send_outlined, size: 18, color: gc.text),
+              ),
+            ],
           ]),
         ],
       ),

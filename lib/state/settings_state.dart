@@ -67,6 +67,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showMiniBody = true;
   bool askCheckIn = true;
   bool muscleTune = true;
+  bool typeNumbers = false;
 
   bool voiceCoach = false;
   double voiceVolume = 1;
@@ -95,6 +96,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     strapName = name;
     _persist();
     notifyListeners();
+  }
+
+  void setTypeNumbers(bool on) {
+    if (typeNumbers == on) return;
+    typeNumbers = on;
+    _persist();
   }
 
   int get deloadWeekIndex {

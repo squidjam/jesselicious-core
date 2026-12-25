@@ -1074,6 +1074,11 @@
   "stickerDate": "Date",
   "stickerHint": "Drag to move it, pinch to resize or turn it",
   "stickerSaved": "Saved to your gallery",
+  "stickerAnimated": "Animated video",
+  "stickerMakingVideo": "Making the video…",
+  "stickerVideoSaved": "Video saved to your gallery",
+  "stickerStory": "Instagram Story",
+  "useRuler": "Use ruler",
   "stickerWeek": "This week",
 
   "getReady": "Get ready",

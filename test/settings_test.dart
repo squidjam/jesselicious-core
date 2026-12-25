@@ -121,6 +121,23 @@ void main() {
       expect(fit.voiceVolume, 1);
     });
 
+    test('typed-first workout entry preference survives restart and backup', () {
+      expect(fit.typeNumbers, isFalse);
+      fit.setTypeNumbers(true);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.typeNumbers, isTrue);
+      expect(fit.toJson()['typeNumbers'], isTrue);
+
+      final backup = fit.toJson();
+      fit.setTypeNumbers(false);
+      expect(fit.typeNumbers, isFalse);
+      fit.applyBackup(backup);
+      expect(fit.typeNumbers, isTrue);
+      fit.resetAllData();
+      expect(fit.typeNumbers, isFalse);
+    });
+
     test('online food lookup is opt-in and the choice is persisted', () {
       expect(fit.foodOnlineLookup, isFalse);
       fit.setFoodOnlineLookup(true);

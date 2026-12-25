@@ -3104,6 +3104,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stickerSaved => 'Enregistrée dans ta galerie';
 
   @override
+  String get stickerAnimated => 'Vidéo animée';
+
+  @override
+  String get stickerMakingVideo => 'Création de la vidéo…';
+
+  @override
+  String get stickerVideoSaved => 'Vidéo enregistrée dans ta galerie';
+
+  @override
+  String get stickerStory => 'Story Instagram';
+
+  @override
+  String get useRuler => 'Utiliser la règle';
+
+  @override
   String get stickerWeek => 'Cette semaine';
 
   @override

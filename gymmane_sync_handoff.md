@@ -1,8 +1,10 @@
 # GymMane synchronization handoff
 
-Status: **feature comparison refreshed; local `main` fast-forwarded; not pushed**.
-No GymMane code was changed. The four selected training behaviors are committed
-in Jesselicious; the remaining gaps and verification limits are listed below.
+Status: **sync execution in progress; current Jesselicious batch is uncommitted and not deployed**.
+The target starts at `3edb4a4` on `feat/journal-device-cleanup-gymmane-sync`;
+this batch adds the shared sheet-scroll primitive, ruler input modes, and the
+Android workout-video/Instagram Story source port. GymMane remains read-only;
+the remaining upstream gaps and device-validation limits are listed below.
 
 The comparison uses the fixed GymMane revision below. It covers 149 commits and
 988 changed paths (77,029 insertions and 4,146 deletions) at the feature-area
@@ -35,8 +37,10 @@ level; it is not a line-by-line audit of every changed path.
   was cleared so local `main` could be advanced; no files existed at that path.
   The GymMane checkout still has untracked `.archify/` review artifacts; leave
   them untouched.
-- Do not deploy to or use a physical device without explicit authorization.
-  Windows cannot compile the iOS app.
+- A visual home-screen comparison of the already-installed apps was performed
+  at the user's request. The new APK was not installed and no video/Story
+  export was launched; seek explicit approval before either action. Windows
+  cannot compile the iOS app.
 - The pinned source revision and direct source inspection are authoritative;
   indexed graph data is only supporting context. Do not regenerate or overwrite
   the pre-existing `.codebase-memory` changes.
@@ -130,8 +134,10 @@ paths changed since the common baseline.
 | Configurable time when a training day starts (`cdc3a03`) | **No** | Introduce a small day-key policy and keep persisted timestamps unchanged. Route stats, nutrition, reminders, widgets, and Health Connect date windows through it only after cross-feature and daylight-saving tests; avoid scattered local-midnight edits. |
 | Detailed muscle selection/breakdown (`32f0754`, `71ca846`) | **Partial** | Muscle maps, heat colors, and filtered readouts exist; parity with the searchable detailed picker and breakdown is not confirmed. Compare the DTO/data model first, then add a separate UI slice and tests without replacing existing muscle statistics. |
 | Widgets: resize, transparent background, blur, One UI behavior (`3ef9224`, `6c5d637`, `18d780d`, `d019840`) | **Partial** | Home/nutrition widget bridges exist, but visual and launcher-resize parity is not certified. Diff provider capabilities and native layouts; retain Jesselicious data/branding, then test Android launchers and widget refresh lifecycle. |
-| Sharing, stickers/video, seasonal presentation, year recap, and 3D medal rendering | **Partial** | Share cards, stickers, monthly recaps, and medal effects exist; exact video/share variants, annual/seasonal flows, and textured rendering are not parity-checked. Port each independently after privacy, performance, small-screen, landscape, and resource-disposal review; retain fork branding. |
+| Workout share cards/sticker editor and rendered MP4/Instagram Story (`89e59b1`, `6f72571`) | **Video/story ported; device validation pending** | Kept Jesselicious' independent PNG editor and added animated MP4 capture plus Android save/Story adapters in `lib/features/workout_video_share/`. Protocol tests cover frame order, progress, failure, and cancellation; an Android build passes. Verify actual codec output, gallery playback, Instagram Story handoff, and export performance on device before claiming runtime parity. |
 | Profile/onboarding, exercise notes, number presentation, and localization polish | **Mostly present; not exhaustively audited** | Profile data, onboarding, workout notes, and many translated catalogs exist. Review individual upstream changes by screen/key, keep Jesselicious navigation and branding, and merge translation changes without replacing local strings wholesale. |
+| Ruler input modes and switching kg/lb in workout load picker (`0d0efcb`, `a1d733a`) | **Ported; device validation pending** | Added `RulerUnit`, saved typed-first mode, and unit conversion to the shared picker; workout reps and loads opt in. Focused tests cover conversion and mode switching; verify the UI and session persistence on device. Bodyweight entry remains unchanged at 0.1-unit increments. |
+| Fading sheet scroll affordance (`11f1846`) | **Partial; reusable component present** | Ported `SheetScroll`/`ScrollFade` into `lib/widgets/ui_kit.dart` and adopted it in `AppSheet` and `share_sheet.dart`; additional direct GymMane call sites still need review. Focused tests cover non-overflow and scrolling content. This does not establish a performance improvement; compare frames on-device before making that claim. |
 | Wear OS, watch workout activity, and heart-rate integrations | **Present/adapted; device parity unverified** | Watch links, workout activity, notes, weight controls, BLE/Health integrations exist. Preserve source identity and retry/lifecycle contracts; verify with supported devices before claiming parity. |
 | Shared-folder synchronization with deletions (`d759999`) | **Present/adapted; durability unverified** | Keep GymMane-compatible `packages/sync` separate from Jesselicious archive identity/policy in `packages/jesselicious_sync`. Before accepting upstream changes, test crash durability, concurrent edits, tombstones, older peers, and backup round-trips. |
 | Read-only training-log MCP server (`9d98080`) | **No** | Treat it as a separate optional server, not mobile sync. Before implementation, review authentication, strict read-only enforcement, data minimization, rate limits, and deployment exposure; add security and authorization tests. |
@@ -142,6 +148,76 @@ paths changed since the common baseline.
 
 The third navigation tab appeared in upstream history but is absent from the
 pinned target revision, so it is not a sync item.
+
+### Sync policy classification
+
+This applies the current base-first rule to the `v2.5.0..v2.9.0` comparison:
+
+- The source and target both changed 229 of the same paths (GymMane changed 988
+  paths; Jesselicious changed 1,766 since the common baseline). This is only a
+  path-overlap measure, not a reason to overwrite those files. Generated
+  localization accessors, branding, app identity, and deliberate privacy/data
+  changes must be reviewed separately.
+- **Refresh shared base, then restore only incidental local edits:** begin with
+  shared files whose Jesselicious delta is small relative to GymMane's change.
+  Hunk review of `lib/screens/share_sheet.dart` (2 changed Jesselicious lines
+  vs. 303 upstream), `lib/screens/moments_screen.dart` (2 vs. 872),
+  `lib/widgets/ruler_picker.dart`, `lib/widgets/medal.dart`,
+  `lib/services/quick_tiles.dart`, and the Android widget layout found
+  deliberate Jesselicious branding, palette, and channel-name changes—not safe
+  candidates for wholesale restoration. Apply GymMane's missing shared behavior
+  while carrying those intentional hunks forward; inspect any other low-churn
+  path separately before removing a local change. Defer analyzer/configuration
+  churn.
+- **Keep as Jesselicious overlays:** preserve journal/mood/period analysis in
+  `packages/jesselicious_journal_insights` and its contracts; retain
+  Jesselicious identity, food-scanner privacy, and Health Connect opt-ins. Use
+  existing feature packages/adapters where their API is stable. Do not extract
+  unrelated code merely to create packages.
+- **Port missing or incomplete upstream behavior after the base refresh:**
+  advanced progression/warm-up modes, meal export to Health Connect, the
+  dedicated blood-pressure screen, configurable training-day start, the
+  detailed muscle picker, widget presentation parity, annual/seasonal/3D
+  presentation, and safe notification replay need feature-specific ports or
+  completion. Keep stable calculations in `jesselicious_training` where they
+  fit its contract; use focused platform adapters for native behavior.
+- **Share/video port status:** Jesselicious retains its substantial PNG editor
+  and now adds frame animation, `video_export.dart`, Android `VideoBridge`, and
+  the Instagram Story bridge under `lib/features/workout_video_share/`. The
+  source is ported; actual device encoding, playback, and Story handoff still
+  need verification. Do not replace the Jesselicious editor with GymMane's
+  larger screen.
+- **Ruler utility follow-up:** GymMane's `RulerUnit` / typed-input preference
+  is a cross-cutting shared picker feature (`0d0efcb`, `a1d733a`), not a small
+  visual hunk. Port only after the preference is given a Jesselicious-owned
+  persistence contract; preserve the current 0.1 bodyweight increment.
+- **Keep present/adapted behavior and validate rather than re-porting blindly:**
+  routine/session adaptations, import/route flows, health/watch integrations,
+  widgets, and folder sync are listed above; hardware parity and folder-sync
+  durability remain unverified.
+- **Live home-screen cross-check:** on the connected Samsung, the installed
+  GymMane home shows routine/week/steps/activity cards; Jesselicious retains
+  that shared structure and adds weight, mood, period, and readiness cards.
+  Treat those added cards as intentional Jesselicious overlays. GymMane's Steps
+  Today card still has a visible outline, so the earlier removal of the default
+  `SoftCard` border does not imply that every explicit upstream border should
+  be removed. The installed APK's exact source SHA was not verified, and this
+  visual comparison is not a performance benchmark.
+- **Keep excluded/separate:** do not restore Tuya/Silvergear or openScale and
+  weight-only CSV/ZIP import. Treat the MCP server and Proxmox work as separate
+  security/infrastructure reviews, not mobile feature ports.
+
+### Current batch validation
+
+- `flutter gen-l10n` completed successfully for the new localized labels.
+- `flutter test --no-pub`: 1,489 passed, 3 skipped.
+- `flutter analyze --no-pub --no-fatal-infos`: exit 0, no errors, 188 deferred
+  informational diagnostics.
+- `flutter build apk --debug --no-pub` succeeded. Existing Kotlin Gradle Plugin
+  notices remain for `app_settings`, `file_picker`, `home_widget`, and
+  `share_plus`; the build also emitted a `medal.frag` shader warning.
+- `git diff --check` passed. No APK was installed; video codec, gallery playback,
+  Instagram Story handoff, and ruler controls remain device-unverified.
 
 ### Weight precision
 

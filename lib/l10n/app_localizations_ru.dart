@@ -3175,6 +3175,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stickerSaved => 'Сохранено в галерею';
 
   @override
+  String get stickerAnimated => 'Анимированное видео';
+
+  @override
+  String get stickerMakingVideo => 'Создаём видео…';
+
+  @override
+  String get stickerVideoSaved => 'Видео сохранено в галерее';
+
+  @override
+  String get stickerStory => 'История Instagram';
+
+  @override
+  String get useRuler => 'Использовать шкалу';
+
+  @override
   String get stickerWeek => 'Эта неделя';
 
   @override

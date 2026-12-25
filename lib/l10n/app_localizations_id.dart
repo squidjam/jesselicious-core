@@ -3020,6 +3020,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get stickerSaved => 'Tersimpan di galerimu';
 
   @override
+  String get stickerAnimated => 'Video animasi';
+
+  @override
+  String get stickerMakingVideo => 'Membuat video…';
+
+  @override
+  String get stickerVideoSaved => 'Video tersimpan di galerimu';
+
+  @override
+  String get stickerStory => 'Instagram Story';
+
+  @override
+  String get useRuler => 'Gunakan penggaris';
+
+  @override
   String get stickerWeek => 'Minggu ini';
 
   @override

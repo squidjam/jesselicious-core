@@ -2961,6 +2961,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stickerSaved => '已保存到相册';
 
   @override
+  String get stickerAnimated => '动态视频';
+
+  @override
+  String get stickerMakingVideo => '正在制作视频…';
+
+  @override
+  String get stickerVideoSaved => '视频已保存到相册';
+
+  @override
+  String get stickerStory => 'Instagram 快拍';
+
+  @override
+  String get useRuler => '使用刻度尺';
+
+  @override
   String get stickerWeek => '本周';
 
   @override
@@ -12584,6 +12599,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get stickerSaved => '已儲存到相簿';
+
+  @override
+  String get stickerAnimated => '動態影片';
+
+  @override
+  String get stickerMakingVideo => '正在製作影片…';
+
+  @override
+  String get stickerVideoSaved => '影片已儲存到相簿';
+
+  @override
+  String get stickerStory => 'Instagram 限時動態';
+
+  @override
+  String get useRuler => '使用刻度尺';
 
   @override
   String get stickerWeek => '本週';

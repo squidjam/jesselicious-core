@@ -3001,6 +3001,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stickerSaved => 'ギャラリーに保存しました';
 
   @override
+  String get stickerAnimated => 'アニメーション動画';
+
+  @override
+  String get stickerMakingVideo => '動画を作成中…';
+
+  @override
+  String get stickerVideoSaved => '動画をギャラリーに保存しました';
+
+  @override
+  String get stickerStory => 'Instagramストーリーズ';
+
+  @override
+  String get useRuler => 'ルーラーを使う';
+
+  @override
   String get stickerWeek => '今週';
 
   @override

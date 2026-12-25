@@ -94,6 +94,9 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        VideoBridge.attach(this, MethodChannel(messenger, VideoBridge.CHANNEL))
+        StoryBridge.attach(this, MethodChannel(messenger, StoryBridge.CHANNEL))
+
         MethodChannel(messenger, "jesselicious/screen").setMethodCallHandler { call, result ->
             val on = call.argument<Boolean>("on") ?: false
             when (call.method) {

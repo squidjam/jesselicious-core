@@ -3085,6 +3085,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stickerSaved => 'Saved to your gallery';
 
   @override
+  String get stickerAnimated => 'Animated video';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerStory => 'Instagram Story';
+
+  @override
+  String get useRuler => 'Use ruler';
+
+  @override
   String get stickerWeek => 'This week';
 
   @override

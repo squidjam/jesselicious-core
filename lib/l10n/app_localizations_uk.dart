@@ -3091,6 +3091,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get stickerSaved => 'Збережено в галерею';
 
   @override
+  String get stickerAnimated => 'Анімоване відео';
+
+  @override
+  String get stickerMakingVideo => 'Створюємо відео…';
+
+  @override
+  String get stickerVideoSaved => 'Відео збережено в галерею';
+
+  @override
+  String get stickerStory => 'Історія Instagram';
+
+  @override
+  String get useRuler => 'Використати шкалу';
+
+  @override
   String get stickerWeek => 'Цей тиждень';
 
   @override

@@ -3010,6 +3010,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stickerSaved => '갤러리에 저장했어요';
 
   @override
+  String get stickerAnimated => '애니메이션 동영상';
+
+  @override
+  String get stickerMakingVideo => '동영상 만드는 중…';
+
+  @override
+  String get stickerVideoSaved => '동영상을 갤러리에 저장했어요';
+
+  @override
+  String get stickerStory => '인스타그램 스토리';
+
+  @override
+  String get useRuler => '눈금자를 사용해요';
+
+  @override
   String get stickerWeek => '이번 주';
 
   @override

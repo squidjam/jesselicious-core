@@ -3071,6 +3071,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get stickerSaved => 'در گالری ذخیره شد';
 
   @override
+  String get stickerAnimated => 'ویدیوی متحرک';
+
+  @override
+  String get stickerMakingVideo => 'در حال ساخت ویدئو…';
+
+  @override
+  String get stickerVideoSaved => 'ویدئو در گالری ذخیره شد';
+
+  @override
+  String get stickerStory => 'استوری اینستاگرام';
+
+  @override
+  String get useRuler => 'استفاده از خط‌کش';
+
+  @override
   String get stickerWeek => 'این هفته';
 
   @override

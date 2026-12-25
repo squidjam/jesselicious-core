@@ -3089,6 +3089,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get stickerSaved => 'তোমার গ্যালারিতে সেভ হয়েছে';
 
   @override
+  String get stickerAnimated => 'অ্যানিমেটেড ভিডিও';
+
+  @override
+  String get stickerMakingVideo => 'ভিডিও তৈরি হচ্ছে…';
+
+  @override
+  String get stickerVideoSaved => 'ভিডিও গ্যালারিতে সংরক্ষিত হয়েছে';
+
+  @override
+  String get stickerStory => 'Instagram স্টোরি';
+
+  @override
+  String get useRuler => 'রুলার ব্যবহার করুন';
+
+  @override
   String get stickerWeek => 'এই সপ্তাহ';
 
   @override

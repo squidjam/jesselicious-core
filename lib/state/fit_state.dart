@@ -402,6 +402,7 @@ class FitState extends FitCore
     showMiniBody = data['miniBody'] as bool? ?? true;
     askCheckIn = data['checkIn'] as bool? ?? true;
     muscleTune = data['mTune'] as bool? ?? true;
+    typeNumbers = data['typeNumbers'] == true;
     voiceCoach = data['voice'] as bool? ?? false;
     voiceVolume = ((data['voiceVolume'] as num?)?.toDouble() ?? 1).clamp(0.1, 1.0).toDouble();
     VoiceCoach.volume = voiceVolume;
@@ -698,6 +699,7 @@ class FitState extends FitCore
         if (!showMiniBody) 'miniBody': false,
         if (!askCheckIn) 'checkIn': false,
         if (!muscleTune) 'mTune': false,
+        if (typeNumbers) 'typeNumbers': true,
         if (voiceCoach) 'voice': true,
         if (voiceVolume < 1) 'voiceVolume': voiceVolume,
         if (nfcTag) 'nfc': true,
@@ -970,6 +972,7 @@ class FitState extends FitCore
     heatmapLabels = true;
     hideShots = false;
     voiceVolume = 1;
+    typeNumbers = false;
     VoiceCoach.volume = voiceVolume;
     weekStartDay = DateTime.monday;
     autoAdvance = true;

@@ -3086,6 +3086,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get stickerSaved => 'गैलरी में सेव हुआ';
 
   @override
+  String get stickerAnimated => 'एनिमेटेड वीडियो';
+
+  @override
+  String get stickerMakingVideo => 'वीडियो बनाया जा रहा है…';
+
+  @override
+  String get stickerVideoSaved => 'वीडियो गैलरी में सेव हुआ';
+
+  @override
+  String get stickerStory => 'इंस्टाग्राम स्टोरी';
+
+  @override
+  String get useRuler => 'रूलर इस्तेमाल करें';
+
+  @override
   String get stickerWeek => 'इस हफ़्ते';
 
   @override

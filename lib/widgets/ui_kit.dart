@@ -45,8 +45,128 @@ class AppSheet extends StatelessWidget {
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SingleChildScrollView(child: column) : column,
+        child: scroll ? SheetScroll(child: column) : column,
       ),
+    );
+  }
+}
+
+class SheetScroll extends StatefulWidget {
+  const SheetScroll({super.key, required this.child, this.controller, this.padding, this.physics, this.fade = 36});
+
+  final Widget child;
+  final ScrollController? controller;
+  final EdgeInsetsGeometry? padding;
+  final ScrollPhysics? physics;
+  final double fade;
+
+  @override
+  State<SheetScroll> createState() => _SheetScrollState();
+}
+
+class _SheetScrollState extends State<SheetScroll> {
+  ScrollController? _own;
+
+  ScrollController get _scroll => widget.controller ?? (_own ??= ScrollController());
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollFade(
+        controller: _scroll,
+        fade: widget.fade,
+        child: SingleChildScrollView(
+          controller: _scroll,
+          padding: widget.padding,
+          physics: widget.physics,
+          child: widget.child,
+        ),
+      );
+}
+
+class ScrollFade extends StatefulWidget {
+  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36});
+
+  final Widget child;
+  final ScrollController? controller;
+  final double fade;
+
+  @override
+  State<ScrollFade> createState() => _ScrollFadeState();
+}
+
+class _ScrollFadeState extends State<ScrollFade> {
+  double _top = 0;
+  double _bottom = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final controller = widget.controller;
+      if (mounted && controller != null && controller.hasClients && controller.positions.length == 1 && controller.position.hasContentDimensions) {
+        _measure(controller.position);
+      }
+    });
+  }
+
+  void _measure(ScrollMetrics metrics) {
+    if (metrics.axis != Axis.vertical) return;
+    final top = (metrics.pixels / widget.fade).clamp(0.0, 1.0);
+    final bottom = ((metrics.maxScrollExtent - metrics.pixels) / widget.fade).clamp(0.0, 1.0);
+    if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0)) return;
+    setState(() {
+      _top = top;
+      _bottom = bottom;
+    });
+  }
+
+  bool _onMetrics(ScrollMetricsNotification notification) {
+    if (notification.depth == 0) _measure(notification.metrics);
+    return false;
+  }
+
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.depth == 0) _measure(notification.metrics);
+    return false;
+  }
+
+  final _body = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final body = KeyedSubtree(
+      key: _body,
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: _onMetrics,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: RepaintBoundary(child: widget.child),
+        ),
+      ),
+    );
+    if (_top == 0 && _bottom == 0) return body;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        return LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1 - _bottom),
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(rect);
+      },
+      child: body,
     );
   }
 }

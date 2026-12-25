@@ -1451,6 +1451,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionReps(exIdx, j, v.round()),
           ),
         );
@@ -1478,6 +1479,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionReps(exIdx, j, v.round()),
           ),
         );
@@ -1494,6 +1496,7 @@ class SessionScreen extends StatelessWidget {
             max: 100,
             step: 1,
             majorEvery: 5,
+            typeFirst: true,
             onSave: (v) => fit.setSessionRepsRight(exIdx, j, v.round()),
           ),
         );
@@ -1511,6 +1514,13 @@ class SessionScreen extends StatelessWidget {
             step: fit.rulerStepFor(exId),
             majorEvery: 10,
             unit: fit.unitsFor(exId),
+            typedDecimals: true,
+            typeFirst: true,
+            units: [
+              RulerUnit('kg', max: 700, step: fit.rulerStepIn(false), toBase: (v) => v, fromBase: (v) => v),
+              RulerUnit('lb', max: 1540, step: fit.rulerStepIn(true), toBase: fit.lbToKg, fromBase: fit.kgToLb),
+            ],
+            onUnit: (unit) => fit.setExerciseUnits(exId, unit),
             onSave: (v) => fit.setSessionWeightShown(exIdx, j, v),
           ),
         );
@@ -2023,8 +2033,14 @@ class SessionScreen extends StatelessWidget {
     int majorEvery = 10,
     String unit = '',
     String Function(double)? format,
+    bool typedDecimals = false,
+    bool typeFirst = false,
+    List<RulerUnit> units = const [],
+    ValueChanged<String>? onUnit,
   }) async {
     final v = await askRuler(context,
+        units: units,
+        onUnit: onUnit,
         title: title,
         value: value,
         min: 0,
@@ -2033,7 +2049,9 @@ class SessionScreen extends StatelessWidget {
         unit: unit,
         majorEvery: majorEvery,
         format: format,
-        tickLabel: format);
+        tickLabel: format,
+        typedDecimals: typedDecimals,
+        typeFirst: typeFirst);
     if (v != null) onSave(v);
   }
 

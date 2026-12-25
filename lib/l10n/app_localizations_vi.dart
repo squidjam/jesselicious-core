@@ -3024,6 +3024,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stickerSaved => 'Đã lưu vào thư viện ảnh';
 
   @override
+  String get stickerAnimated => 'Video hoạt ảnh';
+
+  @override
+  String get stickerMakingVideo => 'Đang tạo video…';
+
+  @override
+  String get stickerVideoSaved => 'Đã lưu video vào thư viện ảnh';
+
+  @override
+  String get stickerStory => 'Tin Instagram';
+
+  @override
+  String get useRuler => 'Dùng thước';
+
+  @override
   String get stickerWeek => 'Tuần này';
 
   @override

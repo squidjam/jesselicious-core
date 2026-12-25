@@ -3069,6 +3069,21 @@ class AppLocalizationsUr extends AppLocalizations {
   String get stickerSaved => 'تمہاری گیلری میں محفوظ ہو گئی';
 
   @override
+  String get stickerAnimated => 'متحرک ویڈیو';
+
+  @override
+  String get stickerMakingVideo => 'ویڈیو بنائی جا رہی ہے…';
+
+  @override
+  String get stickerVideoSaved => 'ویڈیو تمہاری گیلری میں محفوظ ہو گئی';
+
+  @override
+  String get stickerStory => 'Instagram اسٹوری';
+
+  @override
+  String get useRuler => 'اسکیل استعمال کرو';
+
+  @override
   String get stickerWeek => 'اس ہفتے';
 
   @override

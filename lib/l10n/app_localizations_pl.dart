@@ -3092,6 +3092,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get stickerSaved => 'Zapisano w galerii';
 
   @override
+  String get stickerAnimated => 'Animowany film';
+
+  @override
+  String get stickerMakingVideo => 'Tworzenie filmu…';
+
+  @override
+  String get stickerVideoSaved => 'Film zapisany w galerii';
+
+  @override
+  String get stickerStory => 'Relacja na Instagramie';
+
+  @override
+  String get useRuler => 'Użyj linijki';
+
+  @override
   String get stickerWeek => 'Ten tydzień';
 
   @override

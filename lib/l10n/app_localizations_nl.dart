@@ -3093,6 +3093,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get stickerSaved => 'Opgeslagen in je galerij';
 
   @override
+  String get stickerAnimated => 'Geanimeerde video';
+
+  @override
+  String get stickerMakingVideo => 'Video maken…';
+
+  @override
+  String get stickerVideoSaved => 'Video opgeslagen in je galerij';
+
+  @override
+  String get stickerStory => 'Instagram-verhaal';
+
+  @override
+  String get useRuler => 'Liniaal gebruiken';
+
+  @override
   String get stickerWeek => 'Deze week';
 
   @override

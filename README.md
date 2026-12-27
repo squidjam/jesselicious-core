@@ -26,10 +26,9 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 
 ## Attribution
 
-Jesselicious is a fork of [GymMane](https://github.com/InlitX/GymMane) by [InlitX](https://github.com/InlitX).
-The original app is excellent — this fork extends it with a trainer marketplace, AI coaching, and optional
-cloud features while keeping the core experience usable offline and private. Connected AI, camera intelligence,
-sync, and other network-enabled capabilities are separate opt-ins with clear disclosure rather than hidden dependencies.
+Jesselicious is based on [GymMane](https://github.com/InlitX/GymMane) by [InlitX](https://github.com/InlitX).
+It is maintained as a separate project with its own identity, features, and roadmap. The app builds on the
+original training log with additional capabilities; connected features are optional and clearly disclosed.
 
 Full attribution details are in [ATTRIBUTION.md](ATTRIBUTION.md). The code is licensed under
 [GPL-3.0](LICENSE) with an [additional term](ADDITIONAL_TERMS.md) requiring this credit. Third-party
@@ -86,7 +85,6 @@ asset licenses are listed in [CREDITS.md](CREDITS.md).
 - **CSV** export and a full **ZIP backup**
 - Save backups and workout CSV files directly to a chosen location on your device, or share them
 - Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
-- **Import from GymMane** — bring your existing GymMane backup into Jesselicious
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
 - **Profile health history** combines local and imported weigh-ins and self-reported stress with opted-in Health Connect sleep and heart-rate charts. Health Connect charts use the latest 30 days; exercise history labels available heart-rate averages as workout-wide, not exercise-specific.
 - No account, no ads, no analytics, no **internet permission**
@@ -105,13 +103,9 @@ and dishes, water, supplements with dose and stock, meal plans and meal prep.
 food, with nothing sent from the app. No scanner and no online database. Don't
 need it? Turn it off in **Settings › Beta**.
 
-Want to scan barcodes? [GymMane Scanner](https://github.com/KingMezzo/GymMane-Scanner)
-is a separate community app (MIT) that looks the product up and sends it to
-Jesselicious as a new food.
-
 ## Planned features
 
-Jesselicious will grow beyond the original GymMane with optional cloud and connected features.
+Jesselicious continues to develop optional cloud and connected features.
 The core training log remains usable without opting in; connected features require an explicit choice and applicable consent
 at [jesselicious.com](https://jesselicious.com).
 
@@ -123,24 +117,10 @@ at [jesselicious.com](https://jesselicious.com).
 
 The server architecture is outlined in [docs/server-architecture.md](docs/server-architecture.md).
 
-## Import from GymMane
-
-If you're migrating from GymMane, Jesselicious can import your existing backup:
-
-1. In GymMane, go to **Settings › Data & backup** and export a ZIP backup
-2. Transfer the backup file to your device
-3. In Jesselicious, go to **Settings › Data & backup › Import from GymMane**
-4. Select the backup and check its contents and any missing-media warnings
-5. Confirm **Replace current data** to restore the backup, including media. This replaces existing Jesselicious data, so export a Jesselicious backup first if you need to keep it.
-
-You can also select a GymMane ZIP or older JSON backup under **Import from another app**.
-Importing a backup replaces the current data. To move in the other direction, use
-**Export to GymMane**, then import the resulting ZIP in GymMane. Data specific to
-Jesselicious may not be supported by GymMane.
-
 ## Download
 
 Jesselicious is available for Android and iOS. Web and self-hosted versions are also supported.
+Source code: [github.com/squidjam/jesselicious-core](https://github.com/squidjam/jesselicious-core).
 
 | Platform | Status |
 |---|---|
@@ -155,7 +135,7 @@ The full app also runs in the browser from your own server, laid out for big
 screens, with your data in one folder on that machine:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/InlitX/GymMane/main/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/squidjam/jesselicious-core/main/compose.yaml
 docker compose up -d
 ```
 
@@ -178,43 +158,13 @@ issue first. Want to translate? Edit your language's file and send a pull
 request, [TRANSLATING.md](TRANSLATING.md) shows how.
 
 ```bash
-git clone https://github.com/InlitX/GymMane.git
+git clone https://github.com/squidjam/jesselicious-core.git
 cd jesselicious-core
 flutter pub get
 flutter build apk --release
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
-
-## Support the original project
-
-Jesselicious exists because of the excellent work by InlitX on GymMane. If you
-enjoy this app, consider supporting the original creator:
-
-<div align="center">
-
-<a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support InlitX on Ko-fi" height="38" /></a>
-
-<table align="center">
-  <tr>
-    <td align="center" width="130"><img src="docs/crypto/bitcoin.svg" width="22" alt="Bitcoin" /><br/><sub><b>Bitcoin</b></sub></td>
-    <td><code>bc1qm0r4pg8nknnjh3a7n2t63ckafhsz8jdd6qer29</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="docs/crypto/ethereum.svg" width="22" alt="Ethereum" /><br/><sub><b>Ethereum</b></sub></td>
-    <td><code>0x34b7A5552132cBca150Ae29c1E632faA49430e1a</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="docs/crypto/solana.svg" width="22" alt="Solana" /><br/><sub><b>Solana</b></sub></td>
-    <td><code>DC8dNEUNJhWdtBHBZAn4FTheVC3W4PtkGhbazvtk17Jo</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="docs/crypto/monero.svg" width="22" alt="Monero" /><br/><sub><b>Monero</b></sub></td>
-    <td><code>44SECMEf3rfV228kpy3Gs48wLmLXnq231gAMG7ULYoCWBWLYLHdwYV7YFkhMk31DR5P7SRAyRPyhkYaehtgEoajASz7qubq</code></td>
-  </tr>
-</table>
-
-</div>
 
 ## License
 

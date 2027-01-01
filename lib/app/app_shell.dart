@@ -684,7 +684,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'nutrition' => t.nutrition,
         'recovery' => t.recoveryTitle,
         'mood' => 'Mood check-in',
-        'period' => 'Period log',
+        'period' => t.periodLogTitle,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
       };
@@ -742,7 +742,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       case 'mood':
         return MoodScreen();
       case 'period':
-        return PeriodScreen();
+        return fit.periodTrackingEnabled ? const PeriodScreen() : const SettingsScreen(section: 'beta');
       case 'recovery':
         return RecoveryScreen();
       case 'health':

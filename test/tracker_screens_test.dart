@@ -19,13 +19,20 @@ void main() {
     setAppLanguage('en');
   });
 
-  Widget host(Widget child) => MaterialApp(theme: AppTheme.dark, home: Scaffold(body: child));
+  Widget host(Widget child) => MaterialApp(
+    theme: AppTheme.dark,
+    home: Scaffold(body: child),
+  );
 
   testWidgets('mood screen saves, replaces, and deletes the day entry', (tester) async {
     await tester.pumpWidget(host(const MoodScreen()));
     await tester.tap(find.byKey(const ValueKey('mood-5')));
     await tester.enterText(find.byType(TextField), 'Good session');
-    await tester.scrollUntilVisible(find.byType(PrimaryButton), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
+    await tester.scrollUntilVisible(
+      find.byType(PrimaryButton),
+      300,
+      scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
+    );
     await tester.ensureVisible(find.byType(PrimaryButton));
     await tester.tap(find.byType(PrimaryButton));
     await tester.pumpAndSettle();
@@ -41,7 +48,11 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(host(const MoodScreen()));
     await tester.pump();
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('mood-delete')), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('mood-delete')),
+      300,
+      scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
+    );
     await tester.tap(find.byKey(const ValueKey('mood-delete')));
     await tester.pump();
     expect(fit.moodEntries, isEmpty);
@@ -50,21 +61,17 @@ void main() {
 
   testWidgets('period screen saves and deletes the local cycle entry', (tester) async {
     await tester.pumpWidget(host(const PeriodScreen()));
-    await tester.enterText(find.byType(TextField), 'Mild cramps');
-    await tester.tap(find.text('Cramps'));
-    await tester.scrollUntilVisible(find.byType(PrimaryButton), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
-    await tester.ensureVisible(find.byType(PrimaryButton));
-    await tester.tap(find.byType(PrimaryButton));
+    final start = find.byKey(const ValueKey('period-start'));
+    await tester.scrollUntilVisible(start, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(start);
     await tester.pump();
     expect(fit.periodEntries, hasLength(1));
-    expect(fit.periodEntries.single.symptoms, ['Cramps']);
-
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(host(const PeriodScreen()));
-    await tester.pump();
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('period-delete')), 300, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
-    await tester.tap(find.byKey(const ValueKey('period-delete')));
-    await tester.pump();
+    final delete = find.byKey(const ValueKey('period-delete-cycle'));
+    await tester.scrollUntilVisible(delete, 300, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(delete);
+    await tester.pumpAndSettle();
+    await tester.tap(delete);
+    await tester.pumpAndSettle();
     expect(fit.periodEntries, isEmpty);
     await tester.pump(const Duration(milliseconds: 500));
   });

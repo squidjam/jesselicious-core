@@ -58,12 +58,14 @@ class CheckInRow extends StatelessWidget {
     required this.value,
     required this.color,
     required this.onPick,
+    this.optionKeyPrefix,
   });
   final IconData icon;
   final String label;
   final int? value;
   final Color color;
   final ValueChanged<int?> onPick;
+  final String? optionKeyPrefix;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +94,7 @@ class CheckInRow extends StatelessWidget {
               selected: v == i,
               label: '$label ${checkInWord(i)}',
               child: GestureDetector(
+                key: optionKeyPrefix == null ? null : ValueKey('$optionKeyPrefix-$i'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   HapticFeedback.selectionClick();

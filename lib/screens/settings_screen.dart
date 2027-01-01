@@ -17,6 +17,8 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/graphics_mode.dart';
+import '../services/period_history_export.dart';
+import '../services/health_metrics.dart';
 import '../services/exercise_artwork.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
@@ -995,13 +997,22 @@ class SettingsScreen extends StatelessWidget {
               ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled),
+              onTap: () async {
+                if (fit.periodTrackingEnabled) {
+                  fit.setPeriodTrackingEnabled(false);
+                  return;
+                }
+                if (await askPeriodTrackingPrivacyWarning(context)) {
+                  fit.setPeriodTrackingEnabled(true);
+                }
+              },
               child: _prefRow(
                 gc,
                 PhosphorIconsRegular.drop,
-                'Period tracking',
+                t.periodTracking,
                 TinySwitch(on: fit.periodTrackingEnabled),
-                hint: 'Store cycle dates and symptoms on this device only.',
+                hint: t.periodTrackingPrivacyBody,
+                badge: BetaTag(t.sectionBeta, small: true),
               ),
             ),
             if (fit.periodTrackingEnabled)
@@ -1011,11 +1022,83 @@ class SettingsScreen extends StatelessWidget {
                 child: _prefRow(
                   gc,
                   PhosphorIconsRegular.drop,
-                  'Open period log',
+                  t.periodLogTitle,
                   const Icon(PhosphorIconsBold.caretRight),
                   hint: fit.lastPeriod == null ? 'No cycle recorded.' : 'Cycle history is available locally.',
                 ),
               ),
+            if (fit.periodTrackingEnabled && HealthMetrics.supportsPeriodSync) ...[
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.setHcPeriodsRead(!fit.hcPeriodsRead),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.arrowSquareDown,
+                  t.healthLinkReadPeriods,
+                  TinySwitch(on: fit.hcPeriodsRead),
+                  hint: t.healthLinkReadPeriodsHint,
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  if (fit.hcPeriodsWrite) {
+                    await fit.setHcPeriodsWrite(false);
+                    return;
+                  }
+                  if (await askPeriodHealthConnectWriteWarning(context)) {
+                    await fit.setHcPeriodsWrite(true);
+                  }
+                },
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.arrowSquareUp,
+                  t.healthLinkWritePeriods,
+                  TinySwitch(on: fit.hcPeriodsWrite),
+                  hint: t.healthLinkWritePeriodsHint,
+                ),
+              ),
+            ],
+            if (fit.periodTrackingEnabled) ...[
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => shareFile(
+                  t.periodExportFilename,
+                  utf8Bytes(exportLocalPeriodHistory(fit)),
+                  mime: 'application/json',
+                  subject: t.periodExportSubject,
+                ),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.export,
+                  t.periodExportTitle,
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: t.periodExportHint,
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  if (!await askConfirm(
+                    context,
+                    title: t.periodDeleteLocalTitle,
+                    body: t.periodDeleteLocalBody,
+                    confirmLabel: t.deleteEntry,
+                    danger: true,
+                  )) {
+                    return;
+                  }
+                  fit.clearLocalPeriodHistory();
+                },
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.trash,
+                  t.periodDeleteLocalTitle,
+                  const Icon(PhosphorIconsBold.caretRight),
+                  hint: t.periodDeleteLocalHint,
+                ),
+              ),
+            ],
           ]),
           const SizedBox(height: 28),
           Padding(
@@ -1136,7 +1219,11 @@ class SettingsScreen extends StatelessWidget {
             (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
             (PhosphorIconsRegular.fileZip, t.exportGymMane, () => _exportBackup(context, gymMane: true)),
             (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
-            (PhosphorIconsRegular.arrowSquareIn, t.importGymMane, () => _importBackup(context, gymMane: true)),
+            (
+              PhosphorIconsRegular.arrowSquareIn,
+              t.importGymMane,
+              () => _importBackup(context, gymMane: true),
+            ),
             if (AutoBackup.instance.supported)
               (PhosphorIconsRegular.clockCounterClockwise, t.autoBackup, () => showAutoBackupSheet(context)),
             if (WatchLink.instance.available)
@@ -1747,26 +1834,34 @@ class SettingsScreen extends StatelessWidget {
       context,
       destination,
       () async => ShareItem(
-          '${gymMane ? 'gymmane' : 'jesselicious'}-backup-$stamp.zip',
-          await buildBackupZip(gymManeCompatible: gymMane),
-          mime: 'application/zip'),
+        '${gymMane ? 'gymmane' : 'jesselicious'}-backup-$stamp.zip',
+        await buildBackupZip(gymManeCompatible: gymMane),
+        mime: 'application/zip',
+      ),
       subject: gymMane ? 'GymMane backup' : 'Jesselicious backup',
     );
   }
 
-  Future<_ExportDestination?> _chooseExportDestination(BuildContext context) => showAppSheet<_ExportDestination>(
+  Future<_ExportDestination?> _chooseExportDestination(BuildContext context) =>
+      showAppSheet<_ExportDestination>(
         context: context,
         backgroundColor: Colors.transparent,
-        builder: (sheet) => AppSheet(children: [
-          OptionGroup([
-            OptionItem(t.saveToDevice,
+        builder: (sheet) => AppSheet(
+          children: [
+            OptionGroup([
+              OptionItem(
+                t.saveToDevice,
                 icon: PhosphorIconsRegular.downloadSimple,
-                onTap: () => Navigator.pop(sheet, _ExportDestination.device)),
-            OptionItem(t.shareAsFile,
+                onTap: () => Navigator.pop(sheet, _ExportDestination.device),
+              ),
+              OptionItem(
+                t.shareAsFile,
                 icon: PhosphorIconsRegular.shareNetwork,
-                onTap: () => Navigator.pop(sheet, _ExportDestination.share)),
-          ]),
-        ]),
+                onTap: () => Navigator.pop(sheet, _ExportDestination.share),
+              ),
+            ]),
+          ],
+        ),
       );
 
   Future<void> _exportFile(
@@ -1787,7 +1882,12 @@ class SettingsScreen extends StatelessWidget {
     } catch (error, stack) {
       debugPrint('File export failed: $error\n$stack');
       if (context.mounted) {
-        showNotchToast(context, t.fileSaveFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+        showNotchToast(
+          context,
+          t.fileSaveFailed,
+          icon: PhosphorIconsFill.warningCircle,
+          accent: context.gc.warn,
+        );
       }
     }
   }
@@ -1824,9 +1924,7 @@ class SettingsScreen extends StatelessWidget {
     }
     final BackupPreflight preflight;
     try {
-      preflight = path != null
-          ? await compute(inspectBackupFile, path)
-          : inspectBackupBytes(bytes!);
+      preflight = path != null ? await compute(inspectBackupFile, path) : inspectBackupBytes(bytes!);
     } catch (error) {
       debugPrint('Backup inspection failed: $error');
       if (context.mounted) _snack(context, t.backupFailed);
@@ -1839,8 +1937,8 @@ class SettingsScreen extends StatelessWidget {
     try {
       success = preflight.isZip
           ? path != null
-              ? await restoreBackupFile(path)
-              : await restoreBackupZip(bytes!)
+                ? await restoreBackupFile(path)
+                : await restoreBackupZip(bytes!)
           : fit.importJson(utf8.decode(bytes ?? await File(path!).readAsBytes(), allowMalformed: true));
     } catch (error) {
       debugPrint('Backup restore failed: $error');
@@ -2036,12 +2134,7 @@ class SettingsScreen extends StatelessWidget {
     }
     if (!context.mounted) return;
     if (bytes != null && fits.isEmpty && looksLikeGymManeBackup(bytes)) {
-      final ok = await askConfirm(
-        context,
-        title: t.importBackup,
-        body: t.importHint,
-        confirmLabel: t.import,
-      );
+      final ok = await askConfirm(context, title: t.importBackup, body: t.importHint, confirmLabel: t.import);
       if (!ok || !context.mounted) return;
       final success = looksLikeZip(bytes)
           ? await restoreBackupZip(bytes)

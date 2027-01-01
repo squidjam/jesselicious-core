@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../l10n/l10n.dart';
+import 'period_product_timer.dart';
 import 'notif_sound.dart';
 import 'train_reminder.dart';
 
@@ -10,33 +12,66 @@ class TrackingReminder {
 
   static const _moodId = 1120;
   static const _periodId = 1121;
+  static const productCheckLeadId = 1122;
+  static const productCheckOverdueId = 1123;
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool enabled = true;
 
   Future<void> cancelMood() async {
-    try { await _plugin.cancel(id: _moodId); } catch (_) {}
+    try {
+      await _plugin.cancel(id: _moodId);
+    } catch (_) {}
   }
 
   Future<void> cancelPeriod() async {
-    try { await _plugin.cancel(id: _periodId); } catch (_) {}
+    try {
+      await _plugin.cancel(id: _periodId);
+    } catch (_) {}
+  }
+
+  Future<void> cancelPeriodProduct() async {
+    try {
+      await _plugin.cancel(id: productCheckLeadId);
+    } catch (_) {}
+    try {
+      await _plugin.cancel(id: productCheckOverdueId);
+    } catch (_) {}
   }
 
   Future<void> scheduleMood(DateTime at) => _schedule(
-        id: _moodId,
-        at: at,
-        title: 'Mood check-in',
-        body: 'A quiet reminder to log how today felt.',
-        channel: 'mood_reminder',
-      );
+    id: _moodId,
+    at: at,
+    title: 'Mood check-in',
+    body: 'A quiet reminder to log how today felt.',
+    channel: 'mood_reminder',
+  );
 
   Future<void> schedulePeriod(DateTime at) => _schedule(
-        id: _periodId,
-        at: at,
-        title: 'Period log',
-        body: 'Review or update your local cycle log if anything changed.',
-        channel: 'period_reminder',
+    id: _periodId,
+    at: at,
+    title: 'Period log',
+    body: 'Review or update your local cycle log if anything changed.',
+    channel: 'period_reminder',
+  );
+
+  Future<void> syncProductCheck({
+    required DateTime? dueAt,
+    required int leadMinutes,
+    required DateTime now,
+  }) async {
+    await cancelPeriodProduct();
+    for (final reminder in planPeriodProductReminders(dueAt: dueAt, now: now, leadMinutes: leadMinutes)) {
+      final isOverdue = reminder.kind == PeriodProductReminderKind.overdue;
+      await _schedule(
+        id: isOverdue ? productCheckOverdueId : productCheckLeadId,
+        at: reminder.at,
+        title: isOverdue ? t.periodProductReminderOverdueTitle : t.periodProductReminderLeadTitle,
+        body: isOverdue ? t.periodProductReminderOverdueBody : t.periodProductReminderLeadBody,
+        channel: 'period_product_reminder',
       );
+    }
+  }
 
   Future<void> _schedule({
     required int id,

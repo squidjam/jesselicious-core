@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher;
@@ -41,6 +41,7 @@ import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
 import '../services/notif_sound.dart';
+import '../services/period_product_timer.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';
@@ -228,6 +229,7 @@ class FitState extends FitCore
     _stampMemberSince();
     _seedCalculatorsFromProfile();
     _loading = false;
+    syncPeriodProductReminder();
     refreshAwards(silent: true);
     pendingAwards.clear();
     if (gamification) pendingAwards.addAll(unseenAwards);
@@ -848,6 +850,7 @@ class FitState extends FitCore
     loadRecovery(null);
     loadMood(null);
     loadPeriod(null);
+    syncPeriodProductReminder();
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
@@ -1089,6 +1092,7 @@ class FitState extends FitCore
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();
+    syncPeriodProductReminder();
     syncTrainReminder();
     syncPhotoReminder();
     syncMeasureReminder();

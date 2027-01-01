@@ -7518,7 +7518,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get voiceAnd => '';
+  String get voiceAnd => '그리고';
 
   @override
   String get repRecordsTitle => '반복 횟수별 최고 무게';

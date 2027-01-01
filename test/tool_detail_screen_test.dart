@@ -32,19 +32,19 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(t.bfAbdomen), findsOneWidget);
-    expect(find.text(t.bfHipWide), findsNothing);
+    expect(find.text(t.bfWaistNarrow), findsOneWidget);
+    expect(find.text(t.bfHipWide), findsOneWidget);
     expect(find.text(t.ageLabel), findsNothing);
     expect(find.text(t.weightLabel), findsNothing);
 
-    final female = find.text(t.female);
-    await tester.ensureVisible(female);
-    await tester.tap(female);
+    final male = find.text(t.male);
+    await tester.ensureVisible(male);
+    await tester.tap(male);
     await tester.pumpAndSettle();
 
-    expect(fit.bfSex, 'female');
-    expect(find.text(t.bfWaistNarrow), findsOneWidget);
-    expect(find.text(t.bfHipWide), findsOneWidget);
+    expect(fit.bfSex, 'male');
+    expect(find.text(t.bfAbdomen), findsOneWidget);
+    expect(find.text(t.bfHipWide), findsNothing);
   });
 
   testWidgets('calorie activity recommendations can be applied', (tester) async {

@@ -24,7 +24,7 @@ void main() {
       final restored = Profile.fromJson(profile.toJson());
       expect(restored.bodyVariant, variant);
       expect(restored.gender, 'male');
-      expect(profile.toJson().containsKey('sex'), isFalse);
+      expect(profile.toJson()['sex'], 'male');
     }
   });
 

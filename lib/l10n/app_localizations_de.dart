@@ -10584,19 +10584,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get helpStreakQ => 'Warum ist meine Serie abgebrochen?';
+  String get helpStreakQ => 'Why did my streak break?';
 
   @override
   String helpStreakA(String section, String row) {
-    return 'Bei einem Wochenplan unterbricht ein geplanter Tag ohne Training die Serie. Halte den Tag auf der Startseite gedrückt, um ihn als Ruhetag zu markieren, oder aktiviere Einstellungen › $section › $row, damit nur dein Wochenziel zählt.';
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
   }
 
   @override
-  String get notifRecoveryGoal => 'Erholungsziel erreicht';
+  String get notifRecoveryGoal => 'Recovery goal reached';
 
   @override
   String notifRecoveryPhaseNow(String ended, String next) {
-    return '$ended abgeschlossen · $next beginnt';
+    return '$ended complete · $next begins';
   }
 
   @override

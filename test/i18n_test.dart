@@ -482,6 +482,7 @@ void main() {
     const allowed = {
       'Jesselicious',
       'JESSELICIOUS',
+      'Hevy',
       'GYM · MANE',
       'M',
       'F',

@@ -253,7 +253,7 @@ bool _shelfWarm = false;
 void warmMedalSpins(List<AwardId> ids) {
   if (_shelfWarm || ids.isEmpty) return;
   _shelfWarm = true;
-  Future<void>.delayed(const Duration(milliseconds: 1200), () async {
+  Future<void>.microtask(() async {
     for (final id in ids.take(_maxCachedSpinParts)) {
       await prepareMedalSpin(id);
     }

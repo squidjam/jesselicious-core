@@ -3332,7 +3332,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String planBody(String gender, int age, String height, String weight, Object sex) {
-    return '$sex, $age років, зріст $height, вага $weight.';
+    return '$gender, $sex, $age ?????, ????? $height, ???? $weight.';
   }
 
   @override

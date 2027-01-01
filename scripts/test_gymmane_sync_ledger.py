@@ -1298,7 +1298,7 @@ class ScenarioLedgerValidationTests(unittest.TestCase):
             for field in local_fields
             for path in ledger._scenario_reference_paths(row[field])
         }
-        local_paths.intersection_update(ledger._git_path_set(ledger.ROOT, ledger.LOCAL_HEAD))
+        local_paths.intersection_update(ledger._git_path_set(ledger.ROOT, ledger.SCENARIO_LOCAL_HEAD))
         return source_paths, local_paths
 
     def test_seed_has_stable_test_and_behavior_inventory(self):

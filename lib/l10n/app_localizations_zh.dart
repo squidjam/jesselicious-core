@@ -7442,7 +7442,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get voiceAnd => '';
+  String get voiceAnd => '和';
 
   @override
   String get repRecordsTitle => '各次数的最佳重量';
@@ -18386,7 +18386,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get voiceAnd => '';
+  String get voiceAnd => '和';
 
   @override
   String get repRecordsTitle => '各次數的最佳重量';
@@ -20073,7 +20073,51 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeSlowDown => '今天試著放慢一點步調';
 
   @override
+  String get moodWriteAboutIt => 'Write about it?';
+
+  @override
+  String get moodSavedJournalPrompt =>
+      'Your mood is saved. Would you like to continue in your private journal?';
+
+  @override
   String get openJournal => '開啟日記';
+
+  @override
+  String get moodCheckIn => 'Mood check-in';
+
+  @override
+  String get moodHowFeel => 'How do you feel?';
+
+  @override
+  String get moodRememberHint => 'Anything useful to remember?';
+
+  @override
+  String get moodTracking => 'Mood tracking';
+
+  @override
+  String get periodTracking => 'Period tracking';
+
+  @override
+  String get periodLogTitle => 'Period log';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Calendar estimates only. They are not contraception or medical advice.';
+
+  @override
+  String get periodMarkOngoing => 'Mark ongoing';
+
+  @override
+  String get periodAverageCycle => 'Average cycle';
+
+  @override
+  String get periodSymptoms => 'Symptoms';
+
+  @override
+  String get periodOptionalDetails => 'Optional details';
+
+  @override
+  String get periodAddEntry => 'Add a new entry';
 
   @override
   String get draftRoutine => '訓練計畫草稿';
@@ -20209,6 +20253,634 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get readinessStartConservative => '謹慎開始';
 
   @override
+  String get periodOngoing => 'Ongoing';
+
+  @override
+  String get periodCalendarIntro => 'Choose a day to log your period and optional daily details.';
+
+  @override
+  String get periodLegendLogged => 'Logged period';
+
+  @override
+  String get periodLegendProjected => 'Projected period';
+
+  @override
+  String get periodLegendFertile => 'Estimated fertile window';
+
+  @override
+  String get periodLegendDetails => 'Day details logged';
+
+  @override
+  String get periodShowPeriodForecast => 'Show projected period';
+
+  @override
+  String get periodShowFertilityForecast => 'Show estimated fertile window';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'No personal estimate yet. Log at least two cycle starts and two completed periods.';
+
+  @override
+  String get periodNextExpected => 'Estimated next period';
+
+  @override
+  String get periodEstimatedPhase => 'Estimated phase for this day';
+
+  @override
+  String get periodLearnPhases => 'Learn about phases';
+
+  @override
+  String get periodPhasesTitle => 'Cycle phases';
+
+  @override
+  String get periodPhasesIntro => 'A general guide only. Phase timing varies between people and cycles.';
+
+  @override
+  String get periodPhaseMenstrual => 'Menstrual phase';
+
+  @override
+  String get periodPhaseFollicular => 'Follicular phase';
+
+  @override
+  String get periodPhaseOvulatory => 'Ovulatory phase';
+
+  @override
+  String get periodPhaseLuteal => 'Luteal phase';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'The uterine lining is shed during menstrual bleeding.';
+
+  @override
+  String get periodPhaseFollicularInfo => 'Follicles develop and the uterine lining may build again.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Ovulation may occur around this phase; a calendar estimate cannot confirm it.';
+
+  @override
+  String get periodPhaseLutealInfo => 'This phase follows ovulation; its length and symptoms can vary.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.';
+
+  @override
+  String get periodSelectedDay => 'Selected day';
+
+  @override
+  String get periodEndOnSelectedDay => 'Mark period ended on this day';
+
+  @override
+  String get periodStartOnSelectedDay => 'Mark period started on this day';
+
+  @override
+  String get periodAlreadyStarted => 'A period is already recorded as starting on this day.';
+
+  @override
+  String get periodAlreadyRecorded => 'This day is already within a recorded period.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Daily details';
+
+  @override
+  String get periodFromHealthConnect => 'From Health Connect';
+
+  @override
+  String get periodFlow => 'Flow';
+
+  @override
+  String get periodFlowIntensity => 'Flow intensity';
+
+  @override
+  String get periodFlowSpotting => 'Spotting';
+
+  @override
+  String get periodFlowLight => 'Light';
+
+  @override
+  String get periodFlowMedium => 'Medium';
+
+  @override
+  String get periodFlowHeavy => 'Heavy';
+
+  @override
+  String get periodClots => 'Clots noticed';
+
+  @override
+  String get periodClotsNone => 'None';
+
+  @override
+  String get periodClotsSmall => 'Small';
+
+  @override
+  String get periodClotsMedium => 'Medium';
+
+  @override
+  String get periodClotsLarge => 'Large';
+
+  @override
+  String get periodPainLevel => 'Pain or cramps (0–10)';
+
+  @override
+  String get periodPainNone => 'No pain';
+
+  @override
+  String get periodPainSevere => 'Severe';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'none';
+
+  @override
+  String get periodAdditionalDetails => 'Additional details';
+
+  @override
+  String get periodCervicalMucus => 'Cervical mucus';
+
+  @override
+  String get periodMucusDry => 'Dry';
+
+  @override
+  String get periodMucusSticky => 'Sticky';
+
+  @override
+  String get periodMucusCreamy => 'Creamy';
+
+  @override
+  String get periodMucusWatery => 'Watery';
+
+  @override
+  String get periodMucusEggWhite => 'Egg-white-like';
+
+  @override
+  String get periodProduct => 'Period product';
+
+  @override
+  String get periodProductPad => 'Pad';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Cup';
+
+  @override
+  String get periodProductDisc => 'Disc';
+
+  @override
+  String get periodProductOther => 'Other';
+
+  @override
+  String get periodCheckProduct => 'Check product';
+
+  @override
+  String get periodProductEventTime => 'When did this product action happen?';
+
+  @override
+  String get periodChangeProduct => 'Changed / emptied';
+
+  @override
+  String get periodProductChecked => 'Checked';
+
+  @override
+  String get periodProductChanged => 'Changed or emptied';
+
+  @override
+  String get periodPrivateNotes => 'Notes';
+
+  @override
+  String get periodHealthConnectHint =>
+      'If enabled, supported flow and cervical mucus records can sync to Health Connect. Notes and other details stay in Jesselicious.';
+
+  @override
+  String get periodOptional => 'Optional';
+
+  @override
+  String get periodNotRecorded => 'Not recorded';
+
+  @override
+  String get periodTrainingReadiness => 'Training readiness (self-rated)';
+
+  @override
+  String get periodDaySaved => 'Daily details saved.';
+
+  @override
+  String get periodCycleDetails => 'Cycle details';
+
+  @override
+  String get periodCycleNotes => 'Cycle notes';
+
+  @override
+  String get periodCycleLength => 'Cycle length';
+
+  @override
+  String periodDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get periodCycleRecord => 'Period record';
+
+  @override
+  String get periodStarted => 'Started';
+
+  @override
+  String get periodEnded => 'Ended';
+
+  @override
+  String get periodEditCycle => 'Edit cycle details';
+
+  @override
+  String get periodSymptomCramps => 'Cramps';
+
+  @override
+  String get periodSymptomBloating => 'Bloating';
+
+  @override
+  String get periodSymptomHeadache => 'Headache';
+
+  @override
+  String get periodSymptomFatigue => 'Fatigue';
+
+  @override
+  String get periodSymptomLowMood => 'Low mood';
+
+  @override
+  String get periodSymptomNausea => 'Nausea';
+
+  @override
+  String get periodSymptomBackPain => 'Back pain';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Breast tenderness';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diarrhea';
+
+  @override
+  String get periodSymptomCravings => 'Cravings';
+
+  @override
+  String get periodSymptomInsomnia => 'Sleep difficulty';
+
+  @override
+  String get periodSymptomDizziness => 'Dizziness';
+
+  @override
+  String get periodDailyWellbeing => 'Daily wellbeing';
+
+  @override
+  String get periodInsightsTitle => 'Cycle insights';
+
+  @override
+  String get periodInsightsSubtitle => 'Daily ratings and workout-session check-ins are shown separately.';
+
+  @override
+  String get periodInsightsDailyTitle => 'Daily ratings · unique days';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'Workout-session ratings';
+
+  @override
+  String get periodInsightsNoData => 'No logged ratings or workout sessions have an estimated phase yet.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'No recorded data';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'Workout sessions: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'Average session length: $value min (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'Small sample — interpret cautiously';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'Cycle phases and cycle days are estimates. Patterns are associations, not causes; daily ratings count logged dates, and workout check-ins count sessions.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'Not included in phase summaries: $days daily-rating days and $sessions workout sessions without an estimated phase.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'Estimated phase: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'Product profile';
+
+  @override
+  String get periodProductAddProfile => 'Add profile';
+
+  @override
+  String get periodProductEditProfile => 'Edit profile';
+
+  @override
+  String get periodProductDeleteProfile => 'Delete profile';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return 'Remove “$name”? Logged events keep their saved product details.';
+  }
+
+  @override
+  String get periodProductProfileName => 'Profile name';
+
+  @override
+  String get periodProductProfileNameHint => 'e.g., Everyday cup';
+
+  @override
+  String get periodProductCapacity => 'Capacity (mL)';
+
+  @override
+  String get periodProductCapacityHint => 'Enter the stated capacity';
+
+  @override
+  String get periodProductCapacityInvalid => 'Enter a whole number above 0.';
+
+  @override
+  String get periodProductAbsorbency => 'Absorbency';
+
+  @override
+  String get periodProductAbsorbencyLight => 'Light';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'Regular';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'Maxi';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'Super Plus';
+
+  @override
+  String get periodProductRecordFullness => 'Record fullness / saturation';
+
+  @override
+  String get periodProductMeasurementHint => 'Optional rough observation, not a safety measure.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'Observed fullness / saturation: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'Stop use (no new product)';
+
+  @override
+  String get periodProductStopped => 'Stopped using';
+
+  @override
+  String get periodProductCancel => 'Cancel';
+
+  @override
+  String get periodProductTimerTitle => 'Product check estimate';
+
+  @override
+  String get periodProductTimerNone => 'No active product interval';
+
+  @override
+  String get periodProductTimerActive => 'Estimated check time';
+
+  @override
+  String get periodProductTimerOverdue => 'Estimated check time has passed';
+
+  @override
+  String get periodProductTimerStopped => 'Product use stopped';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'Not enough readings for an estimate';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'Estimated check: $date at $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'Estimated from your saved readings';
+
+  @override
+  String get periodProductTimerFallback => 'Using your manual interval';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'This is only an estimate, not a safety guarantee. Check or change products based on your needs.';
+
+  @override
+  String get periodProductReminderEnabled => 'Product check reminders';
+
+  @override
+  String get periodProductReminderDescription =>
+      'Optional reminder before the estimated time, with one bounded follow-up.';
+
+  @override
+  String get periodProductReminderLeadTime => 'Remind me before the estimate';
+
+  @override
+  String get periodProductManualInterval => 'Manual fallback interval';
+
+  @override
+  String get periodProductManualIntervalUnset => 'Not set';
+
+  @override
+  String get periodProductManualIntervalHint =>
+      'Used only when there are not enough measured readings to estimate a time.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'Product check reminder';
+
+  @override
+  String get periodProductReminderLeadBody => 'Your estimated product check time is approaching.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'Product check follow-up';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'Your estimated product check time has passed. Check based on your needs.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours hours', one: '1 hour');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'By phase';
+
+  @override
+  String get periodInsightsByCycleDay => 'By cycle day';
+
+  @override
+  String get periodInsightsDuration => 'Session length';
+
+  @override
+  String get periodInsightsNoCycleDays => 'No cycle-day estimates yet.';
+
+  @override
+  String get periodInsightsNoMetric => 'No observations for this measure yet.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'Estimated $phase: $value from $count observations';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'No observations for estimated $phase';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'Cycle day $day: $value from $count observations';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'Observations: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'Not included in the cycle-day chart: $days daily-rating days and $sessions workout sessions without a cycle-day estimate.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'Product-use observations';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'Events: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'Recorded fullness at change (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'Changes without a fullness reading: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'Not included in phase groups: $count product events without an estimated phase.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'Not included in cycle-day groups: $count product events without an estimated cycle day.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'Fullness entries are descriptive observations only; they do not represent blood volume or a product safety threshold.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'No Menstrual Pictogram result is shown; the instrument’s exact requirements and permission for use in this app have not been confirmed.';
+
+  @override
+  String get periodCycleComparisonTitle => 'Cycle-to-cycle comparison';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'Cycle starting $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'A note about period data';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Before enabling Health Connect writes';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'If you continue, Jesselicious will request permission to write period entries and daily logs to Health Connect. It may also add existing local period records. Apps you authorize in Health Connect may be able to access this data.';
+
+  @override
+  String get healthLinkReadPeriods => 'Read period records';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Import periods recorded by your other health apps.';
+
+  @override
+  String get healthLinkWritePeriods => 'Share periods with Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Send completed periods you log here to Health Connect.';
+
+  @override
+  String get periodExportFilename => 'jesselicious-period-history.json';
+
+  @override
+  String get periodExportSubject => 'Jesselicious period history';
+
+  @override
+  String get periodExportTitle => 'Export local period history';
+
+  @override
+  String get periodExportHint =>
+      'JSON export of local period records only; excludes workouts and Health Connect imports.';
+
+  @override
+  String get periodDeleteLocalTitle => 'Delete local period data';
+
+  @override
+  String get periodDeleteLocalHint =>
+      'Removes local entries, daily logs, profiles, and events; imported Health Connect records remain.';
+
+  @override
+  String get periodDeleteLocalBody =>
+      'Delete all locally recorded period history and product profiles from Jesselicious? This cannot be undone. Imported Health Connect records and Health Connect permissions are managed separately.';
+
+  @override
   String get seasonalDecorationsSetting => '季節性裝飾';
 
   @override
@@ -20286,6 +20958,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tplCalisSquat => '提升活動度、平衡與力量，為手槍深蹲做好準備。';
+
+  @override
+  String get awardWorkouts500Name => 'Five hundred';
+
+  @override
+  String get awardWorkouts500Line => 'Five hundred workouts logged.';
 
   @override
   String get awardWinterName => '冬日勇士';
@@ -20415,6 +21093,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String notifRecoveryPhaseNow(String ended, String next) {
     return '$ended已完成 · $next開始';
   }
+
+  @override
+  String get hcSection => 'Health Connect';
 
   @override
   String get hcFoodWrite => '與 Health Connect 分享餐點';
@@ -20637,6 +21318,508 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get detailTargetForearmSupinators => '前臂旋後肌群';
+
+  @override
+  String get detailTargetSupinator => 'Supinator';
+
+  @override
+  String get detailTargetWristFlexors => 'Wrist flexors';
+
+  @override
+  String get detailTargetFlexorCarpiRadialis => 'Flexor carpi radialis';
+
+  @override
+  String get detailTargetFlexorCarpiUlnaris => 'Flexor carpi ulnaris';
+
+  @override
+  String get detailTargetPalmarisLongus => 'Palmaris longus';
+
+  @override
+  String get detailTargetWristExtensors => 'Wrist extensors';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor carpi radialis longus';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor carpi radialis brevis';
+
+  @override
+  String get detailTargetExtensorCarpiUlnaris => 'Extensor carpi ulnaris';
+
+  @override
+  String get detailTargetExtrinsicFingerFlexors => 'Extrinsic finger flexors';
+
+  @override
+  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor digitorum superficialis';
+
+  @override
+  String get detailTargetFlexorDigitorumProfundus => 'Flexor digitorum profundus';
+
+  @override
+  String get detailTargetFlexorPollicisLongus => 'Flexor pollicis longus';
+
+  @override
+  String get detailTargetExtrinsicFingerExtensors => 'Extrinsic finger extensors';
+
+  @override
+  String get detailTargetExtensorDigitorum => 'Extensor digitorum';
+
+  @override
+  String get detailTargetExtensorIndicis => 'Extensor indicis';
+
+  @override
+  String get detailTargetExtensorDigitiMinimi => 'Extensor digiti minimi';
+
+  @override
+  String get detailTargetExtensorPollicisLongus => 'Extensor pollicis longus';
+
+  @override
+  String get detailTargetExtensorPollicisBrevis => 'Extensor pollicis brevis';
+
+  @override
+  String get detailTargetThenarMuscles => 'Thenar muscles';
+
+  @override
+  String get detailTargetHypothenarMuscles => 'Hypothenar muscles';
+
+  @override
+  String get detailTargetHandInterossei => 'Hand interossei';
+
+  @override
+  String get detailTargetHandLumbricals => 'Hand lumbricals';
+
+  @override
+  String get detailTargetAdductorPollicis => 'Adductor pollicis';
+
+  @override
+  String get detailTargetRectusAbdominis => 'Rectus abdominis';
+
+  @override
+  String get detailTargetAbdominalObliques => 'Abdominal obliques';
+
+  @override
+  String get detailTargetExternalOblique => 'External oblique';
+
+  @override
+  String get detailTargetInternalOblique => 'Internal oblique';
+
+  @override
+  String get detailTargetTransversusAbdominis => 'Transversus abdominis';
+
+  @override
+  String get detailTargetErectorSpinae => 'Erector spinae';
+
+  @override
+  String get detailTargetIliocostalis => 'Iliocostalis (erector spinae column)';
+
+  @override
+  String get detailTargetLongissimus => 'Longissimus (erector spinae column)';
+
+  @override
+  String get detailTargetSpinalis => 'Spinalis (erector spinae column)';
+
+  @override
+  String get detailTargetLumbarMultifidus => 'Lumbar multifidus';
+
+  @override
+  String get detailTargetSemispinalisThoracis => 'Semispinalis thoracis';
+
+  @override
+  String get detailTargetQuadratusLumborum => 'Quadratus lumborum';
+
+  @override
+  String get detailTargetQuadriceps => 'Quadriceps';
+
+  @override
+  String get detailTargetVasti => 'Vasti';
+
+  @override
+  String get detailTargetRectusFemoris => 'Rectus femoris';
+
+  @override
+  String get detailTargetVastusLateralis => 'Vastus lateralis';
+
+  @override
+  String get detailTargetVastusMedialis => 'Vastus medialis';
+
+  @override
+  String get detailTargetVastusIntermedius => 'Vastus intermedius';
+
+  @override
+  String get detailTargetHipExtendingHamstrings => 'Hip-extending hamstrings';
+
+  @override
+  String get detailTargetKneeFlexingHamstrings => 'Knee-flexing hamstrings';
+
+  @override
+  String get detailTargetBicepsFemorisLong => 'Biceps femoris (long head)';
+
+  @override
+  String get detailTargetBicepsFemorisShort => 'Biceps femoris (short head)';
+
+  @override
+  String get detailTargetSemitendinosus => 'Semitendinosus';
+
+  @override
+  String get detailTargetSemimembranosus => 'Semimembranosus';
+
+  @override
+  String get detailTargetGluteusMaximus => 'Gluteus maximus';
+
+  @override
+  String get detailTargetGluteusMedius => 'Gluteus medius';
+
+  @override
+  String get detailTargetGluteusMinimus => 'Gluteus minimus';
+
+  @override
+  String get detailTargetGlutealAbductors => 'Gluteal abductors';
+
+  @override
+  String get detailTargetTricepsSurae => 'Triceps surae';
+
+  @override
+  String get detailTargetGastrocnemiusMedial => 'Gastrocnemius (medial head)';
+
+  @override
+  String get detailTargetGastrocnemiusLateral => 'Gastrocnemius (lateral head)';
+
+  @override
+  String get detailTargetSoleus => 'Soleus';
+
+  @override
+  String get detailRegionChest => 'Chest';
+
+  @override
+  String get detailRegionShoulders => 'Shoulders and upper back';
+
+  @override
+  String get detailRegionArms => 'Arms and hands';
+
+  @override
+  String get detailRegionTrunk => 'Trunk and spine';
+
+  @override
+  String get detailRegionLegs => 'Glutes and legs';
+
+  @override
+  String get detailTargets => 'Muscles in detail';
+
+  @override
+  String get detailSets => 'Muscles in detail';
+
+  @override
+  String get detailEmptySelection => 'None yet';
+
+  @override
+  String get detailSearchTargets => 'Search muscles';
+
+  @override
+  String get detailClear => 'Clear all';
+
+  @override
+  String get detailReset => 'Restore default';
+
+  @override
+  String get detailCreate => 'Your own label';
+
+  @override
+  String get detailLabelName => 'New label';
+
+  @override
+  String get detailDuplicateLabel => 'That name is already in use';
+
+  @override
+  String get detailUnavailable => 'Removed label';
+
+  @override
+  String get detailExplain => 'A set counts for every muscle it works.';
+
+  @override
+  String get detailAnatomy => 'Muscles';
+
+  @override
+  String get detailGroups => 'Groups';
+
+  @override
+  String get detailCustom => 'Your labels';
+
+  @override
+  String get detailNoSets => 'No sets in this period yet';
+
+  @override
+  String get detailNoAssigned => 'Edit your exercises to sort these sets';
+
+  @override
+  String get detailShowZero => 'Show untrained ones';
+
+  @override
+  String get detailZero => 'No sets';
+
+  @override
+  String get detailTargetNeckFlexors => 'Neck flexors';
+
+  @override
+  String get detailTargetNeckExtensors => 'Neck extensors';
+
+  @override
+  String get detailTargetNeckLateralFlexors => 'Neck lateral flexors';
+
+  @override
+  String get detailTargetSternocleidomastoid => 'Sternocleidomastoid';
+
+  @override
+  String get detailTargetScaleneAnterior => 'Anterior scalene';
+
+  @override
+  String get detailTargetScaleneMiddle => 'Middle scalene';
+
+  @override
+  String get detailTargetScalenePosterior => 'Posterior scalene';
+
+  @override
+  String get detailTargetLongusColli => 'Longus colli';
+
+  @override
+  String get detailTargetLongusCapitis => 'Longus capitis';
+
+  @override
+  String get detailTargetSpleniusCapitis => 'Splenius capitis';
+
+  @override
+  String get detailTargetSpleniusCervicis => 'Splenius cervicis';
+
+  @override
+  String get detailTargetSemispinalisCapitis => 'Semispinalis capitis';
+
+  @override
+  String get detailTargetSemispinalisCervicis => 'Semispinalis cervicis';
+
+  @override
+  String get detailTargetCervicalMultifidus => 'Cervical multifidus';
+
+  @override
+  String get detailTargetHipAdductors => 'Hip adductors';
+
+  @override
+  String get detailTargetAdductorMagnus => 'Adductor magnus';
+
+  @override
+  String get detailTargetAdductorMagnusAdductor => 'Adductor magnus (adductor part)';
+
+  @override
+  String get detailTargetAdductorMagnusIschiocondylar => 'Adductor magnus (ischiocondylar part)';
+
+  @override
+  String get detailTargetAdductorLongus => 'Adductor longus';
+
+  @override
+  String get detailTargetAdductorBrevis => 'Adductor brevis';
+
+  @override
+  String get detailTargetGracilis => 'Gracilis';
+
+  @override
+  String get detailTargetPectineus => 'Pectineus';
+
+  @override
+  String get detailTargetHipFlexors => 'Hip flexors';
+
+  @override
+  String get detailTargetIliopsoas => 'Iliopsoas';
+
+  @override
+  String get detailTargetIliacus => 'Iliacus';
+
+  @override
+  String get detailTargetPsoasMajor => 'Psoas major';
+
+  @override
+  String get detailTargetSartorius => 'Sartorius';
+
+  @override
+  String get detailTargetTensorFasciaeLatae => 'Tensor fasciae latae';
+
+  @override
+  String get detailTargetDeepHipRotators => 'Deep hip rotators';
+
+  @override
+  String get detailTargetPiriformis => 'Piriformis';
+
+  @override
+  String get detailTargetObturatorInternus => 'Obturator internus';
+
+  @override
+  String get detailTargetObturatorExternus => 'Obturator externus';
+
+  @override
+  String get detailTargetGemellusSuperior => 'Superior gemellus';
+
+  @override
+  String get detailTargetGemellusInferior => 'Inferior gemellus';
+
+  @override
+  String get detailTargetQuadratusFemoris => 'Quadratus femoris';
+
+  @override
+  String get detailTargetAnkleDorsiflexors => 'Ankle dorsiflexors';
+
+  @override
+  String get detailTargetLateralFibularis => 'Lateral fibularis muscles';
+
+  @override
+  String get detailTargetTibialisAnterior => 'Tibialis anterior';
+
+  @override
+  String get detailTargetTibialisPosterior => 'Tibialis posterior';
+
+  @override
+  String get detailTargetFibularisLongus => 'Fibularis longus';
+
+  @override
+  String get detailTargetFibularisBrevis => 'Fibularis brevis';
+
+  @override
+  String get detailTargetFibularisTertius => 'Fibularis tertius';
+
+  @override
+  String get detailTargetExtrinsicToeFlexors => 'Extrinsic toe flexors';
+
+  @override
+  String get detailTargetExtrinsicToeExtensors => 'Extrinsic toe extensors';
+
+  @override
+  String get detailTargetFlexorHallucisLongus => 'Flexor hallucis longus';
+
+  @override
+  String get detailTargetFlexorDigitorumLongus => 'Flexor digitorum longus';
+
+  @override
+  String get detailTargetExtensorHallucisLongus => 'Extensor hallucis longus';
+
+  @override
+  String get detailTargetExtensorDigitorumLongus => 'Extensor digitorum longus';
+
+  @override
+  String get detailTargetIntrinsicFootMuscles => 'Intrinsic foot muscles';
+
+  @override
+  String get detailTargetAbductorHallucis => 'Abductor hallucis';
+
+  @override
+  String get detailTargetFlexorHallucisBrevis => 'Flexor hallucis brevis';
+
+  @override
+  String get detailTargetAdductorHallucis => 'Adductor hallucis';
+
+  @override
+  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor digiti minimi (foot)';
+
+  @override
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor digiti minimi brevis (foot)';
+
+  @override
+  String get detailTargetFlexorDigitorumBrevis => 'Flexor digitorum brevis';
+
+  @override
+  String get detailTargetQuadratusPlantae => 'Quadratus plantae';
+
+  @override
+  String get detailTargetFootLumbricals => 'Foot lumbricals';
+
+  @override
+  String get detailTargetPlantarInterossei => 'Plantar interossei';
+
+  @override
+  String get detailTargetDorsalFootInterossei => 'Dorsal foot interossei';
+
+  @override
+  String get detailTargetExtensorDigitorumBrevis => 'Extensor digitorum brevis';
+
+  @override
+  String get detailTargetExtensorHallucisBrevis => 'Extensor hallucis brevis';
+
+  @override
+  String get detailRegionNeck => 'Neck';
+
+  @override
+  String get detailRegionHip => 'Hip';
+
+  @override
+  String get detailRegionFoot => 'Lower leg and foot';
+
+  @override
+  String get detailNoMatches => 'Nothing found';
+
+  @override
+  String get detailSelected => 'Selected';
+
+  @override
+  String get detailTargetGastrocnemius => 'Gastrocnemius';
+
+  @override
+  String get detailManageLabel => 'Rename or delete';
+
+  @override
+  String get detailDeleteLabel => 'Delete label?';
+
+  @override
+  String detailDeleteLabelBody(String name) {
+    return '$name is removed from every exercise that uses it. Your workouts stay as they are.';
+  }
+
+  @override
+  String detailCustomName(String name) {
+    return '$name (yours)';
+  }
+
+  @override
+  String detailDuplicateName(String name, String index) {
+    return '$name ($index)';
+  }
+
+  @override
+  String get detailLabelHint => 'Grip, mobility…';
+
+  @override
+  String detailCreateNamed(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String detailUnclassifiedSets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets have no detail yet.',
+      one: '1 set has no detail yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailRenameLabel => 'Rename label';
+
+  @override
+  String get detailDeleteAction => 'Delete';
+
+  @override
+  String get detailPinTarget => 'Pin target';
+
+  @override
+  String get detailUnpinTarget => 'Unpin target';
+
+  @override
+  String get detailSaveTargets => 'Save targets';
+
+  @override
+  String get detailLast30Days => 'Last 30 days';
+
+  @override
+  String get detailPinnedTargets => 'Pinned targets';
+
+  @override
+  String get detailClearTargetFilter => 'Clear detailed target filter';
 
   @override
   String get routesTitle => '路線';

@@ -30,6 +30,7 @@ SOURCE_REPO_DEFAULT = ROOT.parent / "GymMane"
 SOURCE_BASE = "de325c94d4bb5bcc8461bb52754b66494a2c229c"
 SOURCE_HEAD = "782a9960eac14ac7009f43ea1987556c5fada6d7"
 LOCAL_HEAD = "afc00f2b9cedeef40601b981968b133ba2493188"
+SCENARIO_LOCAL_HEAD = "c5a994cf"
 EXPECTED_COUNTS = {"A": 563, "M": 424, "D": 1}
 EXPECTED_SOURCE_ONLY_TESTS = {
     "mcp/test/mcp_test.dart",
@@ -1053,8 +1054,8 @@ def validate_scenarios(scenarios: list[dict[str, str]], path_rows: list[Row]) ->
             raise LedgerError(f"{scenario_id}: invalid category {row['category']!r}")
         if row["source_revision"] != SOURCE_HEAD:
             raise LedgerError(f"{scenario_id}: source revision must be pinned to {SOURCE_HEAD}")
-        if row["local_revision"] != LOCAL_HEAD:
-            raise LedgerError(f"{scenario_id}: local revision must be pinned to {LOCAL_HEAD}")
+        if row["local_revision"] != SCENARIO_LOCAL_HEAD:
+            raise LedgerError(f"{scenario_id}: local revision must be pinned to {SCENARIO_LOCAL_HEAD}")
         if row["review_status"] not in SCENARIO_REVIEW_STATES:
             raise LedgerError(f"{scenario_id}: invalid review status {row['review_status']!r}")
         if row["parity_disposition"] not in SCENARIO_PARITY_DISPOSITIONS:
@@ -1157,7 +1158,7 @@ def validate_scenarios(scenarios: list[dict[str, str]], path_rows: list[Row]) ->
 
 def validate_scenario_references(scenarios: list[dict[str, str]], gymmane_repo: Path) -> None:
     source_paths = _git_path_set(gymmane_repo, SOURCE_HEAD)
-    local_paths = _git_path_set(ROOT, LOCAL_HEAD)
+    local_paths = _git_path_set(ROOT, SCENARIO_LOCAL_HEAD)
     changed_local_paths = _worktree_changed_path_set(ROOT)
     for row in scenarios:
         for field, available_paths in (
@@ -1183,7 +1184,7 @@ def validate_scenario_references(scenarios: list[dict[str, str]], gymmane_repo: 
             local_test = row["jesselicious_test_ref"].strip().upper()
             if local_test in {"ABSENT", "UNKNOWN"} and test_path in local_paths:
                 raise LedgerError(
-                    f"{row['scenario_id']}: source-only test unexpectedly exists at local {LOCAL_HEAD}: {test_path}"
+                    f"{row['scenario_id']}: source-only test unexpectedly exists at local {SCENARIO_LOCAL_HEAD}: {test_path}"
                 )
 
 

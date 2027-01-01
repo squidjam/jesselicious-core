@@ -131,6 +131,7 @@ void main() {
     Navigator.of(context).pop();
     await tester.pumpAndSettle();
     await sheet;
+    foundation.debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets('supplement progress uses the configured logical month and day', (tester) async {

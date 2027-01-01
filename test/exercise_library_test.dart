@@ -194,13 +194,15 @@ void main() {
       fit.resetAllData();
     });
 
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark,
-      home: ListenableBuilder(
-        listenable: fit,
-        builder: (_, _) => Scaffold(body: ExercisesScreen()),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: ListenableBuilder(
+          listenable: fit,
+          builder: (_, _) => Scaffold(body: ExercisesScreen()),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text(titleCase(t.filters)));
     await tester.pumpAndSettle();
@@ -276,13 +278,15 @@ void main() {
     addTearDown(fit.resetAllData);
     final semantics = tester.ensureSemantics();
 
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark,
-      home: ListenableBuilder(
-        listenable: fit,
-        builder: (_, _) => Scaffold(body: ExercisesScreen()),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: ListenableBuilder(
+          listenable: fit,
+          builder: (_, _) => Scaffold(body: ExercisesScreen()),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text(titleCase(t.filters)));
     await tester.pumpAndSettle();
@@ -290,12 +294,16 @@ void main() {
     final kind = kExerciseKinds.first;
     final label = titleCase(t.exerciseKind(kind));
     final option = find.text(label).last;
-    final pinSemantics = tester.widget<Semantics>(find.ancestor(
-      of: option,
-      matching: find.byWidgetPredicate(
-        (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
-      ),
-    ).first);
+    final pinSemantics = tester.widget<Semantics>(
+      find
+          .ancestor(
+            of: option,
+            matching: find.byWidgetPredicate(
+              (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
+            ),
+          )
+          .first,
+    );
     final pinAction = pinSemantics.properties.customSemanticsActions!.entries.single;
     expect(pinAction.key.label, t.exerciseFilterPin);
     pinAction.value();
@@ -303,17 +311,22 @@ void main() {
     expect(fit.isFilterPinned('kind:$kind'), isTrue);
     expect(fit.exKindFilter, isNull);
 
-    final unpinSemantics = tester.widget<Semantics>(find.ancestor(
-      of: find.text(label).last,
-      matching: find.byWidgetPredicate(
-        (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
-      ),
-    ).first);
+    final unpinSemantics = tester.widget<Semantics>(
+      find
+          .ancestor(
+            of: find.text(label).last,
+            matching: find.byWidgetPredicate(
+              (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
+            ),
+          )
+          .first,
+    );
     final unpinAction = unpinSemantics.properties.customSemanticsActions!.entries.single;
     expect(unpinAction.key.label, t.exerciseFilterUnpin);
     unpinAction.value();
     await tester.pumpAndSettle();
     expect(fit.isFilterPinned('kind:$kind'), isFalse);
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
     semantics.dispose();

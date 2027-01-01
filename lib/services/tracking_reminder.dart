@@ -16,6 +16,7 @@ class TrackingReminder {
   static const productCheckOverdueId = 1123;
 
   final _plugin = FlutterLocalNotificationsPlugin();
+  Future<void> _productQueue = Future<void>.value();
   bool enabled = true;
 
   Future<void> cancelMood() async {
@@ -30,7 +31,7 @@ class TrackingReminder {
     } catch (_) {}
   }
 
-  Future<void> cancelPeriodProduct() async {
+  Future<void> _cancelPeriodProduct() async {
     try {
       await _plugin.cancel(id: productCheckLeadId);
     } catch (_) {}
@@ -59,8 +60,8 @@ class TrackingReminder {
     required DateTime? dueAt,
     required int leadMinutes,
     required DateTime now,
-  }) async {
-    await cancelPeriodProduct();
+  }) => _enqueueProduct(() async {
+    await _cancelPeriodProduct();
     for (final reminder in planPeriodProductReminders(dueAt: dueAt, now: now, leadMinutes: leadMinutes)) {
       final isOverdue = reminder.kind == PeriodProductReminderKind.overdue;
       await _schedule(
@@ -71,6 +72,14 @@ class TrackingReminder {
         channel: 'period_product_reminder',
       );
     }
+  });
+
+  Future<void> cancelPeriodProduct() => _enqueueProduct(_cancelPeriodProduct);
+
+  Future<void> _enqueueProduct(Future<void> Function() action) {
+    final next = _productQueue.then((_) => action(), onError: (_) => action());
+    _productQueue = next.catchError((_) {});
+    return next;
   }
 
   Future<void> _schedule({

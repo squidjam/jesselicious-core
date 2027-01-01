@@ -822,6 +822,13 @@ class FitState extends FitCore
     notifyListeners();
   }
 
+  @override
+  Future<void> refreshHealth() async {
+    await super.refreshHealth();
+    await syncHealthConnectPeriods();
+    await syncHealthConnectPeriodDetails();
+  }
+
   void resetAllData() {
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();

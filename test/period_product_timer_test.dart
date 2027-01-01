@@ -111,6 +111,22 @@ void main() {
     expect(estimate.dueAt, start.add(const Duration(hours: 2)));
   });
 
+  test('same-time start check does not replace the advancing baseline', () {
+    final estimate = PeriodProductTimer.estimate(
+      logs: [
+        log([
+          event('change', start, PeriodProductAction.changed),
+          event('same-time', start, PeriodProductAction.checked, fullness: 70),
+          event('hour-one', start.add(const Duration(hours: 1)), PeriodProductAction.checked, fullness: 30),
+          event('hour-two', start.add(const Duration(hours: 2)), PeriodProductAction.checked, fullness: 50),
+        ]),
+      ],
+      now: start.add(const Duration(hours: 2)),
+    );
+
+    expect(estimate.source, PeriodProductTimerSource.measured);
+  });
+
   test('modeled prediction is capped to a conservative projection horizon', () {
     final estimate = PeriodProductTimer.estimate(
       logs: [

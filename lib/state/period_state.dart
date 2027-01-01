@@ -13,8 +13,10 @@ mixin PeriodState on FitCore {
   final List<PeriodDayLog> periodDayLogs = [];
   final List<PeriodProductProfile> periodProductProfiles = [];
   int _periodSeq = 0;
+  int _hcWriteOperation = 0;
 
   void loadPeriod(Map<String, dynamic>? json) {
+    _hcWriteOperation++;
     periodTrackingEnabled = json?['on'] as bool? ?? false;
     hcPeriodsRead = json?['hcRead'] as bool? ?? false;
     hcPeriodsWrite = json?['hcWrite'] as bool? ?? false;
@@ -293,16 +295,20 @@ mixin PeriodState on FitCore {
   }
 
   Future<bool> setHcPeriodsWrite(bool on) async {
+    final operation = ++_hcWriteOperation;
     if (hcPeriodsWrite == on) return true;
     if (on) {
       var keys = await HealthMetrics.grantedKeys();
+      if (operation != _hcWriteOperation) return false;
       const writeKeys = ['writeMenstruation', 'writeCervicalMucus'];
       if (!writeKeys.every(keys.contains)) {
         await HealthMetrics.requestKeys([
           for (final key in writeKeys)
             if (!keys.contains(key)) key,
         ]);
+        if (operation != _hcWriteOperation) return false;
         keys = await HealthMetrics.grantedKeys();
+        if (operation != _hcWriteOperation) return false;
       }
       if (!writeKeys.any(keys.contains)) {
         notifyListeners();
@@ -313,10 +319,14 @@ mixin PeriodState on FitCore {
     _persist();
     notifyListeners();
     if (on) {
+      if (operation != _hcWriteOperation || !hcPeriodsWrite) return false;
       for (final entry in periodEntries.toList()) {
+        if (operation != _hcWriteOperation || !hcPeriodsWrite) return false;
         await sharePeriodEntry(entry);
       }
-      for (final entry in periodDayLogs.where((log) => log.source == PeriodDayLogSource.local)) {
+      final localLogs = periodDayLogs.where((log) => log.source == PeriodDayLogSource.local).toList();
+      for (final entry in localLogs) {
+        if (operation != _hcWriteOperation || !hcPeriodsWrite) return false;
         await sharePeriodDayLog(entry);
       }
     }
@@ -450,13 +460,14 @@ mixin PeriodState on FitCore {
       return Future.value(false);
     }
     final start = _periodDate(entry.startDate);
-    final end = _periodDate(entry.endDate!).add(const Duration(days: 1));
+    final end = _addPeriodDays(entry.endDate!, 1);
     return HealthMetrics.writePeriod(id: 'jesselicious-period-${entry.id}', start: start, end: end);
   }
 
   Future<void> sharePeriodDayLog(PeriodDayLog entry) async {
     if (!hcPeriodsWrite || entry.source != PeriodDayLogSource.local) return;
     final keys = await HealthMetrics.grantedKeys();
+    if (!hcPeriodsWrite) return;
     final date = _periodDate(entry.date);
     final dayKey =
         '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -468,6 +479,7 @@ mixin PeriodState on FitCore {
         value: entry.flow!.name,
       );
     }
+    if (!hcPeriodsWrite) return;
     if (keys.contains('writeCervicalMucus') && entry.cervicalMucus != null) {
       await HealthMetrics.writePeriodDetail(
         id: 'jesselicious-period-mucus-$dayKey',

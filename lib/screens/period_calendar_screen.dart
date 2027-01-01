@@ -462,7 +462,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
               onChanged: fit.setPeriodForecastEnabled,
               content: estimatedPeriod == null
                   ? t.periodForecastNeedsHistory
-                  : '${t.periodNextExpected}: ${MaterialLocalizations.of(context).formatMediumDate(estimatedPeriod.start)}–${MaterialLocalizations.of(context).formatMediumDate(estimatedPeriod.end)} · ${t.periodDays(estimatedPeriod.end.difference(estimatedPeriod.start).inDays + 1)}',
+                  : '${t.periodNextExpected}: ${MaterialLocalizations.of(context).formatMediumDate(estimatedPeriod.start)}–${MaterialLocalizations.of(context).formatMediumDate(estimatedPeriod.end)} · ${t.periodDays(_calendarDaysBetween(estimatedPeriod.start, estimatedPeriod.end) + 1)}',
             ),
             const SizedBox(height: 8),
           ] else
@@ -575,7 +575,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
       events.sort((a, b) => a.at.compareTo(b.at));
     }
 
-    var cycleEnd = nextCycleStart?.subtract(const Duration(days: 1)) ?? _dateOnly(DateTime.now());
+    var cycleEnd = nextCycleStart == null ? _dateOnly(DateTime.now()) : _addCalendarDays(nextCycleStart, -1);
     if (nextCycleStart == null) {
       if (_selectedDate.isAfter(cycleEnd)) cycleEnd = _selectedDate;
       for (final date in [...logsByDate.keys, ...eventsByDate.keys]) {
@@ -589,16 +589,16 @@ class _PeriodScreenState extends State<PeriodScreen> {
 
     const visibleDaysLimit = 60;
     var visibleStart = cycleStart;
-    if (cycleEnd.difference(cycleStart).inDays >= visibleDaysLimit) {
-      visibleStart = _selectedDate.subtract(const Duration(days: 29));
+    if (_calendarDaysBetween(cycleStart, cycleEnd) >= visibleDaysLimit) {
+      visibleStart = _addCalendarDays(_selectedDate, -29);
       if (visibleStart.isBefore(cycleStart)) visibleStart = cycleStart;
-      final latestStart = cycleEnd.subtract(const Duration(days: visibleDaysLimit - 1));
+      final latestStart = _addCalendarDays(cycleEnd, -(visibleDaysLimit - 1));
       if (visibleStart.isAfter(latestStart)) visibleStart = latestStart;
     }
-    final visibleEndLimit = visibleStart.add(const Duration(days: visibleDaysLimit - 1));
+    final visibleEndLimit = _addCalendarDays(visibleStart, visibleDaysLimit - 1);
     final visibleEnd = cycleEnd.isBefore(visibleEndLimit) ? cycleEnd : visibleEndLimit;
     final visibleDates = [
-      for (var date = visibleStart; !date.isAfter(visibleEnd); date = date.add(const Duration(days: 1))) date,
+      for (var date = visibleStart; !date.isAfter(visibleEnd); date = _addCalendarDays(date, 1)) date,
     ];
     final timelineDates = <DateTime>{};
     void addTimelineDate(DateTime value) {
@@ -614,13 +614,13 @@ class _PeriodScreenState extends State<PeriodScreen> {
       addTimelineDate(date);
     }
     final actualPeriodEnd = _dateOnly(cycle.endDate ?? DateTime.now());
-    for (var date = visibleStart; !date.isAfter(visibleEnd); date = date.add(const Duration(days: 1))) {
+    for (var date = visibleStart; !date.isAfter(visibleEnd); date = _addCalendarDays(date, 1)) {
       if (fit.isPeriodDay(date) && !date.isBefore(cycleStart) && !date.isAfter(actualPeriodEnd)) {
         addTimelineDate(date);
       }
     }
     if (projectedCycle != null) {
-      for (var date = visibleStart; !date.isAfter(visibleEnd); date = date.add(const Duration(days: 1))) {
+      for (var date = visibleStart; !date.isAfter(visibleEnd); date = _addCalendarDays(date, 1)) {
         if (_inRange(date, projectedCycle)) addTimelineDate(date);
       }
     }
@@ -718,7 +718,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
     final loggedPeriod = fit.isPeriodDay(date);
     final projectedPeriod = _inRange(date, projected);
     final selected = _sameDay(date, _selectedDate);
-    final dayNumber = date.difference(cycleStart).inDays + 1;
+    final dayNumber = _calendarDaysBetween(cycleStart, date) + 1;
     return Padding(
       padding: const EdgeInsets.only(right: 6),
       child: InkWell(
@@ -776,7 +776,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
   }) {
     final loggedPeriod = fit.isPeriodDay(date);
     final projectedPeriod = _inRange(date, projected);
-    final dayNumber = date.difference(cycleStart).inDays + 1;
+    final dayNumber = _calendarDaysBetween(cycleStart, date) + 1;
     final dateText = '${MaterialLocalizations.of(context).formatMediumDate(date)} · $dayNumber';
     final eventsOnDate = [...events]..sort((a, b) => a.at.compareTo(b.at));
     final markerColor = loggedPeriod
@@ -944,7 +944,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
     final firstOfMonth = DateTime(_visibleMonth.year, _visibleMonth.month);
     final firstDayIndex = MaterialLocalizations.of(context).firstDayOfWeekIndex;
     final leadingDays = (firstOfMonth.weekday % 7 - firstDayIndex + 7) % 7;
-    final firstCell = firstOfMonth.subtract(Duration(days: leadingDays));
+    final firstCell = _addCalendarDays(firstOfMonth, -leadingDays);
     return SoftCard(
       radius: 20,
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
@@ -997,7 +997,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
               mainAxisExtent: 48,
             ),
             itemBuilder: (context, index) {
-              final date = firstCell.add(Duration(days: index));
+              final date = _addCalendarDays(firstCell, index);
               final inMonth = date.month == _visibleMonth.month;
               final actual = fit.isPeriodDay(date);
               final predicted = fit.periodForecastEnabled && _inRange(date, projected);
@@ -1685,7 +1685,7 @@ class _PeriodScreenState extends State<PeriodScreen> {
           Text(t.periodDays(entry.cycleLength!), style: AppTheme.f(12, color: gc.textSecondary)),
         if (entry.symptoms.isNotEmpty)
           Text(
-            '${t.periodSymptoms}: ${entry.symptoms.join(', ')}',
+            '${t.periodSymptoms}: ${entry.symptoms.map(_symptomLabel).join(', ')}',
             style: AppTheme.f(12, color: gc.textSecondary),
           ),
         if (entry.notes.isNotEmpty) Text(entry.notes, style: AppTheme.f(12, color: gc.textSecondary)),
@@ -1775,10 +1775,33 @@ class _PeriodScreenState extends State<PeriodScreen> {
 
   static DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
 
+  static DateTime _addCalendarDays(DateTime date, int days) =>
+      DateTime(date.year, date.month, date.day + days);
+
+  static int _calendarDaysBetween(DateTime start, DateTime end) => DateTime.utc(
+    end.year,
+    end.month,
+    end.day,
+  ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+
   static bool _sameDay(DateTime a, DateTime b) => _dateOnly(a) == _dateOnly(b);
 
   static String _dayKey(DateTime date) =>
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+}
+
+String _asciiDigits(String value) {
+  final normalized = StringBuffer();
+  for (final rune in value.runes) {
+    if (rune >= 0x0660 && rune <= 0x0669) {
+      normalized.writeCharCode(0x30 + rune - 0x0660);
+    } else if (rune >= 0x06F0 && rune <= 0x06F9) {
+      normalized.writeCharCode(0x30 + rune - 0x06F0);
+    } else {
+      normalized.writeCharCode(rune);
+    }
+  }
+  return normalized.toString();
 }
 
 Widget _dropdown<T extends Object>({
@@ -1840,7 +1863,7 @@ class _PeriodProductProfileDialogState extends State<_PeriodProductProfileDialog
     final existing = widget.existing;
     final usesCapacity = _product == PeriodProduct.cup || _product == PeriodProduct.disc;
     final usesAbsorbency = _product == PeriodProduct.pad || _product == PeriodProduct.tampon;
-    final capacity = int.tryParse(_capacityController.text.trim());
+    final capacity = int.tryParse(_asciiDigits(_capacityController.text.trim()));
     final canSave =
         _nameController.text.trim().isNotEmpty && (!usesCapacity || (capacity != null && capacity > 0));
     return AlertDialog(

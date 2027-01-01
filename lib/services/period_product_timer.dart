@@ -73,7 +73,8 @@ class PeriodProductTimer {
           _profileKey(event) != activeProfile ||
           fullness == null ||
           fullness < 0 ||
-          fullness > 100) {
+          fullness > 100 ||
+          activeReadings.isNotEmpty && !event.at.isAfter(activeReadings.last.at)) {
         return;
       }
       activeReadings.add(_ProductReading(event.at, fullness.toDouble()));

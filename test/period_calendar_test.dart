@@ -666,7 +666,7 @@ void main() {
     await tester.tap(addProfile);
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('period-product-profile-name')), 'Daily cup');
-    await tester.enterText(find.byKey(const ValueKey('period-product-profile-capacity')), '30');
+    await tester.enterText(find.byKey(const ValueKey('period-product-profile-capacity')), '٣٠');
     await tester.pumpAndSettle();
     final profileSave = find.descendant(
       of: find.byType(AlertDialog),

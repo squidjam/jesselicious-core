@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_colors.dart';
 import 'local_image.dart';
 
 class AppBackground extends StatelessWidget {

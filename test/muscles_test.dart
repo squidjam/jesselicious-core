@@ -107,7 +107,7 @@ void main() {
       final stretch = kStretchIds.first;
       final ex = fit.exerciseById(stretch)!;
       fit.sessions.add(
-        LoggedSession(DateTime.now(), 1200, [
+        LoggedSession(DateTime.now().copyWith(hour: 12), 1200, [
           LoggedExercise(stretch, ex.name, ex.primary, [LoggedSet(1, 0, sec: 60), LoggedSet(1, 0, sec: 60)]),
           LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
         ]),
@@ -177,8 +177,8 @@ void main() {
       final now = DateTime(2026, 9, 18, 18);
       final bench = idOf('Barbell Bench Press');
       LoggedSession day(DateTime at, double kg) => LoggedSession(at, 3600, [
-            LoggedExercise(bench, 'Bench', 'chest', [for (var i = 0; i < 4; i++) LoggedSet(10, kg)]),
-          ]);
+        LoggedExercise(bench, 'Bench', 'chest', [for (var i = 0; i < 4; i++) LoggedSet(10, kg)]),
+      ]);
       fit.sessions.add(day(now.subtract(const Duration(days: 20)), 80));
       fit.sessions.add(day(now.subtract(const Duration(hours: 1)), 10));
       final light = fit.muscleRecovery(now: now)['chest']!;
@@ -193,8 +193,8 @@ void main() {
       final now = DateTime(2026, 9, 18, 18);
       final bench = idOf('Barbell Bench Press');
       LoggedSession day(int reps, double rpe) => LoggedSession(now.subtract(const Duration(hours: 1)), 3600, [
-            LoggedExercise(bench, 'Bench', 'chest', [for (var i = 0; i < 4; i++) LoggedSet(reps, 60, rpe: rpe)]),
-          ]);
+        LoggedExercise(bench, 'Bench', 'chest', [for (var i = 0; i < 4; i++) LoggedSet(reps, 60, rpe: rpe)]),
+      ]);
       double chest() => fit.muscleRecovery(now: now)['chest']!;
       fit.sessions.add(day(5, 10));
       final heavy = chest();

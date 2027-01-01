@@ -6,75 +6,15 @@ import 'dart:math' as math;
 import 'package:archive/archive_io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sync/sync.dart';
 
+import '../features/sync/jesselicious_sync_adapter.dart';
 import '../services/backup_zip.dart';
 import '../services/local_store.dart';
 import '../services/watch_link.dart';
 import '../state/fit_state.dart';
 
-const Set<String> _watchOwn = {
-  'keepAwake',
-  'live',
-  'liveStart',
-  'liveElapsed',
-  'livePaused',
-  'alarmSound',
-  'alarmSoundName',
-};
-
-const Set<String> _phoneOnly = {
-  'notes',
-  'exNotes',
-  'shots',
-  'moments',
-  'bodyTl',
-  'nutrition',
-  'measures',
-  'steps',
-  'health',
-  'media',
-};
-
-String sessionKey(Object? session) => session is Map ? '${session['d'] ?? ''}' : '';
-
-Map<String, dynamic> mirrorPhone(Map<String, dynamic> watch, Map<String, dynamic> phone) {
-  final out = slimForWatch(phone);
-  for (final k in _watchOwn) {
-    if (watch.containsKey(k)) out[k] = watch[k];
-  }
-  final seen = <String>{};
-  final sessions = <Object?>[];
-  for (final s in [...(phone['sessions'] as List? ?? const []), ...(watch['sessions'] as List? ?? const [])]) {
-    final k = sessionKey(s);
-    if (k.isEmpty || seen.add(k)) sessions.add(s);
-  }
-  sessions.sort((a, b) => sessionKey(a).compareTo(sessionKey(b)));
-  out['sessions'] = sessions;
-  out['onboarded'] = true;
-  return out;
-}
-
-Map<String, dynamic> slimForWatch(Map<String, dynamic> phone) {
-  final out = <String, dynamic>{};
-  for (final e in phone.entries) {
-    if (_phoneOnly.contains(e.key) || mediaGroups.contains(e.key) || _watchOwn.contains(e.key)) continue;
-    out[e.key] = e.value;
-  }
-  final profile = out['profile'];
-  if (profile is Map) out['profile'] = {...profile}..remove('photo')..remove('banner');
-  return out;
-}
-
-Map<String, dynamic> watchExport(Map<String, dynamic> watch, Iterable<String> mine) {
-  final keep = mine.toSet();
-  return {
-    'sessions': [
-      for (final s in (watch['sessions'] as List? ?? const []))
-        if (keep.contains(sessionKey(s))) s,
-    ],
-  };
-}
+import 'wear_payload.dart';
+export 'wear_payload.dart';
 
 class WearSync extends ChangeNotifier {
   WearSync._();
@@ -124,8 +64,11 @@ class WearSync extends ChangeNotifier {
     return jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
   }
 
-  Future<Map<String, dynamic>> _outgoing() async =>
-      {'role': 'watch', 'device': device, 'sessions': watchExport(_local(), _mine)['sessions']};
+  Future<Map<String, dynamic>> _outgoing() async => {
+    'role': 'watch',
+    'device': device,
+    'sessions': watchExport(_local(), _mine)['sessions'],
+  };
 
   Future<Map<String, dynamic>?> _fromPhone(Map<String, dynamic> m) async {
     if (m['role'] != 'phone') return null;
@@ -187,15 +130,16 @@ class WearSync extends ChangeNotifier {
 
   void _save() {
     Store.instance.setNote(
-        _note,
-        jsonEncode({
-          'device': device,
-          'mine': _mine,
-          'pulled': _pulled,
-          if (pulledAt != null) 'pulledAt': pulledAt!.millisecondsSinceEpoch,
-          if (sentAt != null) 'sentAt': sentAt!.millisecondsSinceEpoch,
-          'sent': _sent,
-        }));
+      _note,
+      jsonEncode({
+        'device': device,
+        'mine': _mine,
+        'pulled': _pulled,
+        if (pulledAt != null) 'pulledAt': pulledAt!.millisecondsSinceEpoch,
+        if (sentAt != null) 'sentAt': sentAt!.millisecondsSinceEpoch,
+        'sent': _sent,
+      }),
+    );
     notifyListeners();
   }
 
@@ -235,8 +179,9 @@ class WearSync extends ChangeNotifier {
     return changed;
   }
 
-  static SyncFile? _parse(String name) =>
-      SyncFile.parse(name.toLowerCase().endsWith('.json') ? '${name.substring(0, name.length - 5)}.zip' : name);
+  static SyncFile? _parse(String name) => SyncFile.parse(
+    name.toLowerCase().endsWith('.json') ? '${name.substring(0, name.length - 5)}.zip' : name,
+  );
 
   Future<Map<String, dynamic>?> _read(File f) async {
     try {

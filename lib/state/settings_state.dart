@@ -2,7 +2,18 @@
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery'];
+const List<String> kHomeBlocks = [
+  'weekdays',
+  'steps',
+  'week',
+  'routines',
+  'activity',
+  'recommended',
+  'folders',
+  'nutrition',
+  'recovery',
+  'routes',
+];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -14,10 +25,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   set dark(bool on) => themePref = on ? 'dark' : 'light';
 
   ThemeMode get themeMode => switch (themePref) {
-        'system' => ThemeMode.system,
-        'light' => ThemeMode.light,
-        _ => ThemeMode.dark,
-      };
+    'system' => ThemeMode.system,
+    'light' => ThemeMode.light,
+    _ => ThemeMode.dark,
+  };
 
   String demoSize = 'large';
   String demoLoop = 'always';
@@ -41,11 +52,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showRecommended = true;
   bool showWeekStats = true;
   bool showRoutineRow = true;
+  bool routesOn = true;
   List<String> homeOrder = List.of(kHomeBlocks);
   List<String> customGear = [];
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
+  bool seasonalDecorations = true;
+  bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
   bool heatmapLabels = true;
@@ -53,6 +67,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool autoAdvance = true;
   bool autoHold = false;
   bool keepScreenOn = true;
+  bool wearHeart = true;
+  bool widgetGlass = false;
+  int widgetOpacity = 35;
+  bool librePodsHrm = false;
+  String strapId = '';
+  String strapName = '';
   bool blurOn = true;
   String textSize = 'normal';
   bool calmMotion = false;
@@ -62,13 +82,59 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool showMiniBody = true;
   bool askCheckIn = true;
   bool muscleTune = true;
+  bool typeNumbers = false;
 
   bool voiceCoach = false;
+  String? voiceLang;
   double voiceVolume = 1;
   bool nfcTag = false;
   int deloadEvery = 0;
   DateTime? deloadFrom;
   static const deloadChoices = [0, 4, 5, 6, 8];
+
+  void setWearHeart(bool on) {
+    if (wearHeart == on) return;
+    wearHeart = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleWidgetGlass() {
+    widgetGlass = !widgetGlass;
+    _persist();
+    _refreshWidgets();
+    notifyListeners();
+  }
+
+  void setWidgetOpacity(int value) {
+    final next = value.clamp(0, 100).toInt();
+    if (widgetOpacity == next) return;
+    widgetOpacity = next;
+    _persist();
+    _refreshWidgets();
+    notifyListeners();
+  }
+
+  void setLibrePodsHrm(bool on) {
+    if (librePodsHrm == on) return;
+    librePodsHrm = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setStrap(String id, String name) {
+    if (strapId == id && strapName == name) return;
+    strapId = id;
+    strapName = name;
+    _persist();
+    notifyListeners();
+  }
+
+  void setTypeNumbers(bool on) {
+    if (typeNumbers == on) return;
+    typeNumbers = on;
+    _persist();
+  }
 
   int get deloadWeekIndex {
     final from = deloadFrom;
@@ -79,7 +145,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     return (today.difference(start).inDays / 7).floor();
   }
 
-  bool get deloadWeek => deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;
+  bool get deloadWeek =>
+      deloadEvery > 0 && deloadWeekIndex >= 0 && deloadWeekIndex % deloadEvery == deloadEvery - 1;
 
   int get weeksToDeload {
     final i = deloadWeekIndex;
@@ -118,6 +185,22 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  String get voiceLocale => voiceLang == null
+      ? intlLocale
+      : voiceLang == 'zh_Hant'
+      ? 'zh-TW'
+      : voiceLang!.replaceAll('_', '-');
+
+  void setVoiceLang(String? code) {
+    final resolved = code == null || code.trim().isEmpty ? null : resolveLanguage(code.trim());
+    final next = resolved == language ? null : resolved;
+    if (voiceLang == next) return;
+    voiceLang = next;
+    voiceLanguage = next;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleMuscleTune() {
     muscleTune = !muscleTune;
     _persist();
@@ -135,6 +218,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     _persist();
     notifyListeners();
   }
+
   bool lowEndAsked = false;
   bool startCountdown = true;
   bool gamification = true;
@@ -153,8 +237,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   Locale get locale => localeOf(language);
 
-  void _adoptDeviceLanguage() =>
-      _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
+  void _adoptDeviceLanguage() => _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
 
   void _applyLanguage(String code) {
     setAppLanguage(code);
@@ -195,12 +278,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   ExerciseArtworkProvider artworkProviderFor(String exerciseId) =>
-      ExerciseArtworkProvider.parse(
-        artworkProviderOverrides[exerciseId] ?? artworkProvider.id,
-      );
+      ExerciseArtworkProvider.parse(artworkProviderOverrides[exerciseId] ?? artworkProvider.id);
 
-  bool hasArtworkProviderOverride(String exerciseId) =>
-      artworkProviderOverrides.containsKey(exerciseId);
+  bool hasArtworkProviderOverride(String exerciseId) => artworkProviderOverrides.containsKey(exerciseId);
 
   void setExerciseArtworkProvider(String exerciseId, String provider) {
     final next = ExerciseArtworkProvider.parse(provider);
@@ -265,6 +345,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     String? gender,
     String? bodyVariant,
     int? ageDelta,
+    DateTime? birthday,
     double? heightDelta,
     double? weightDelta,
     double? activity,
@@ -272,8 +353,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }) {
     if (name != null) profile.name = name.trim();
     if (gender != null) profile.gender = gender;
-    if (bodyVariant != null && const {'a', 'b', 'c', 'd'}.contains(bodyVariant)) profile.bodyVariant = bodyVariant;
+    if (bodyVariant != null && const {'a', 'b', 'c', 'd'}.contains(bodyVariant))
+      profile.bodyVariant = bodyVariant;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
+    if (birthday != null) profile.setBirthday(birthday);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
     if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);
     if (activity != null) profile.activity = activity;
@@ -364,7 +447,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool get hasOwnIdentity =>
       profile.handle.isNotEmpty || (profile.name.isNotEmpty && profile.name != kDefaultName);
 
-  String get displayName => profile.name.isEmpty ? kDefaultName : profile.name;
+  String get displayName => profile.name.isEmpty ? t.profileSelf : profile.name;
 
   String get profileHandle {
     final own = profile.handle;
@@ -465,6 +548,16 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   bool warmsUp(String exerciseId) => autoWarmup.contains(exerciseId);
 
+  void setWarmupRamp(List<(int, int)> ramp) {
+    final next = normalizeWarmupRamp(ramp);
+    if (listEquals(warmupRamp, next)) return;
+    warmupRamp = next;
+    _persist();
+    notifyListeners();
+  }
+
+  void resetWarmupRamp() => setWarmupRamp(kWarmupRamp);
+
   void toggleAutoWarmup(String exerciseId) {
     if (!autoWarmup.remove(exerciseId)) autoWarmup.add(exerciseId);
     _persist();
@@ -543,10 +636,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   static const textSizes = ['small', 'normal', 'large'];
 
   double get textFactor => switch (textSize) {
-        'small' => 0.9,
-        'large' => 1.12,
-        _ => 1.0,
-      };
+    'small' => 0.9,
+    'large' => 1.12,
+    _ => 1.0,
+  };
 
   void setTextSize(String size) {
     if (!textSizes.contains(size) || size == textSize) return;
@@ -557,6 +650,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void setCalmMotion(bool on) {
     calmMotion = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setSeasonalDecorations(bool on) {
+    if (seasonalDecorations == on) return;
+    seasonalDecorations = on;
     _persist();
     notifyListeners();
   }
@@ -631,8 +731,10 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   void setWeightStack(String id, List<double> kg) {
-    final clean = <double>{for (final v in kg) if (v.isFinite && v > 0 && v < 1000) (v * 1000).round() / 1000}.toList()
-      ..sort();
+    final clean = <double>{
+      for (final v in kg)
+        if (v.isFinite && v > 0 && v < 1000) (v * 1000).round() / 1000,
+    }.toList()..sort();
     if (clean.isEmpty) {
       weightStacks.remove(id);
     } else {
@@ -643,6 +745,21 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   }
 
   static const holdSteps = [0, 5, 10, 15];
+  static const repHolds = [0, 2, 3, 5, 10];
+
+  int repHoldFor(String exerciseId) => repHold[exerciseId] ?? 0;
+
+  void cycleRepHold(String exerciseId, int dir) {
+    final i = repHolds.indexOf(repHoldFor(exerciseId));
+    final next = repHolds[((i < 0 ? 0 : i) + dir).clamp(0, repHolds.length - 1)];
+    if (next == 0) {
+      repHold.remove(exerciseId);
+    } else {
+      repHold[exerciseId] = next;
+    }
+    _persist();
+    notifyListeners();
+  }
 
   int holdStepFor(String exerciseId) => holdStep[exerciseId] ?? 0;
 
@@ -760,6 +877,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void setRoutesOn(bool on) {
+    if (routesOn == on) return;
+    routesOn = on;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleHeatmapLabels() {
     heatmapLabels = !heatmapLabels;
     _persist();
@@ -775,6 +899,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   void toggleRestGlow() {
     restGlow = !restGlow;
     _persist();
+    notifyListeners();
+  }
+
+  void toggleStreakByGoal() {
+    streakByGoal = !streakByGoal;
+    _persist();
+    _refreshWidgets();
+    refreshAwards();
     notifyListeners();
   }
 
@@ -881,6 +1013,5 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
-  Future<void> openNotificationSettings() =>
-      AppSettings.openAppSettings(type: AppSettingsType.notification);
+  Future<void> openNotificationSettings() => AppSettings.openAppSettings(type: AppSettingsType.notification);
 }

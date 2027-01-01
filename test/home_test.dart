@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/local_store.dart';
@@ -35,12 +36,10 @@ void main() {
       return r;
     }
 
-    LoggedSession done(String routineId, int ago) => LoggedSession(
-          DateTime.now().subtract(Duration(days: ago)),
-          1800,
-          [LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)])],
-          routineId: routineId,
-        );
+    LoggedSession done(String routineId, int ago) =>
+        LoggedSession(DateTime.now().copyWith(hour: 12).subtract(Duration(days: ago)), 1800, [
+          LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)]),
+        ], routineId: routineId);
 
     group('#174 rutina de hoy hecha', () {
       test('tras hacerla no queda nada pendiente hoy', () {
@@ -51,6 +50,36 @@ void main() {
         fit.sessions.add(done(r, 0));
         expect(fit.pendingRoutinesOn(DateTime.now()), isEmpty);
         expect(fit.todayRoutine?.id, r);
+      });
+
+      testWidgets('#593 tapping a completed routine opens its logged session', (tester) async {
+        final r = routineWith('Pecho', ids.take(2).toList());
+        fit.weeklyPlan[DateTime.now().weekday] = r;
+        final other = LoggedSession(DateTime.now().copyWith(hour: 12, minute: 30), 600, [
+          LoggedExercise(ids[3], 'y', 'back', [LoggedSet(5, 40)]),
+        ]);
+        final mine = LoggedSession(DateTime.now().copyWith(hour: 12), 1800, [
+          LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60)]),
+        ], routineId: r);
+        fit.sessions.addAll([mine, other]);
+        fit.resetRoute('home');
+        await tester.pumpWidget(const JesseliciousApp());
+        await tester.pump();
+
+        await tester.tap(find.text(t.routineDoneToday));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(fit.route, 'workout');
+        expect(fit.viewedSession, same(mine), reason: 'the routine session, not the latest standalone one');
+
+        fit.popRoute();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(find.text(t.trainAgain));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(fit.session, isNotNull, reason: 'the existing action still starts another session');
+        expect(fit.route, isNot('workout'));
+        fit.saveAndExit();
+        await tester.pump(const Duration(seconds: 2));
       });
     });
 
@@ -71,18 +100,23 @@ void main() {
       test('las dos tarjetas se pueden quitar y se recuerdan', () async {
         expect(fit.showWeekStats, isTrue);
         expect(fit.showRoutineRow, isTrue);
+        expect(fit.routesOn, isTrue);
         fit.toggleWeekStats();
         fit.toggleRoutineRow();
+        fit.setRoutesOn(false);
         fit.persistNow();
         fit.loadFromStore();
         expect(fit.showWeekStats, isFalse);
         expect(fit.showRoutineRow, isFalse);
+        expect(fit.routesOn, isFalse);
       });
 
       test('las series de la tarjeta semanal son las de la semana', () {
-        fit.sessions.add(LoggedSession(DateTime.now(), 600, [
-          LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
-        ]));
+        fit.sessions.add(
+          LoggedSession(DateTime.now(), 600, [
+            LoggedExercise(ids[0], 'x', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
+          ]),
+        );
         expect(fit.weekSetCount, 2);
       });
     });
@@ -106,24 +140,30 @@ void main() {
       fit.togglePlanDay(today, b);
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
 
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: a));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: a),
+      );
       expect(fit.isDayDone(fit.todayIndex), isTrue);
       expect(fit.isDayPartial(fit.todayIndex), isTrue);
 
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: b));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: b),
+      );
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
     });
 
     test('un día con una sola rutina sigue igual que antes', () {
       final a = fit.createRoutine('A');
       fit.togglePlanDay(DateTime.now().weekday, a);
-      fit.sessions.add(LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
-        LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
-      ], routineId: a));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 600, [
+          LoggedExercise('x', 'X', 'chest', [LoggedSet(5, 60)]),
+        ], routineId: a),
+      );
       expect(fit.isDayPartial(fit.todayIndex), isFalse);
     });
   });
@@ -141,10 +181,14 @@ void main() {
     });
 
     testWidgets('el widget de hoy dice hecho o no sin poner el día', (tester) async {
-      Future<void> show(bool done) => tester.pumpWidget(Directionality(
-            textDirection: TextDirection.ltr,
-            child: Center(child: TodayWidgetView(gc: GymColors.dark, done: done, planned: true, streak: 0)),
-          ));
+      Future<void> show(bool done) => tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: TodayWidgetView(gc: GymColors.dark, done: done, planned: true, streak: 0),
+          ),
+        ),
+      );
       await show(false);
       expect(find.text('${DateTime.now().day}'), findsNothing);
       expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
@@ -153,23 +197,29 @@ void main() {
     });
 
     testWidgets('el widget de la semana cuenta los días hechos', (tester) async {
-      await tester.pumpWidget(Directionality(
-        textDirection: TextDirection.ltr,
-        child: Center(
-          child: WeekWidgetView(
-            gc: GymColors.dark,
-            done: const [true, false, true, false, false, false, false],
-            goal: 4,
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: WeekWidgetView(
+              gc: GymColors.dark,
+              done: const [true, false, true, false, false, false, false],
+              goal: 4,
+            ),
           ),
         ),
-      ));
+      );
       expect(find.text('2'), findsOneWidget);
       expect(find.text('/4'), findsOneWidget);
       expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
       final geo = WeekWidgetView.geometry(const Size(320, 150));
       final origin = tester.getTopLeft(find.byType(WeekWidgetView));
       final dots = find.byWidgetPredicate(
-          (w) => w is Container && w.decoration is BoxDecoration && (w.decoration as BoxDecoration).shape == BoxShape.circle);
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).shape == BoxShape.circle,
+      );
       expect(dots, findsNWidgets(7));
       for (var i = 0; i < 7; i++) {
         final c = tester.getCenter(dots.at(i)) - origin;
@@ -283,6 +333,96 @@ void main() {
         expect(fit.currentStreak, 2);
       });
     });
+
+    group('weekly goal streak', () {
+      DateTime on(int week, int day) {
+        final start = fit.weekStartDate;
+        return DateTime(start.year, start.month, start.day + week * 7 + day, 18);
+      }
+
+      void train(int week, List<int> days) {
+        for (final day in days) {
+          fit.sessions.add(logged(on(week, day), [LoggedSet(5, 60)]));
+        }
+      }
+
+      void goal(int n) => fit.updateProfile(weeklyGoalDelta: n - fit.profile.weeklyGoal);
+
+      setUp(() {
+        fit.updateProfile(weeklyGoalDelta: 3 - fit.profile.weeklyGoal);
+        fit.toggleStreakByGoal();
+      });
+
+      test('counts completed weeks, exempting the first and the current week', () {
+        train(-2, [6]);
+        train(-1, [0, 2, 4]);
+        fit.sessions.add(logged(DateTime.now(), [LoggedSet(5, 60)]));
+        expect(fit.currentStreak, 5);
+      });
+
+      test('a missed goal breaks the streak unless a day off reduces it', () {
+        train(-3, [0, 1, 2]);
+        train(-2, [0, 1]);
+        train(-1, [0, 1, 2]);
+        expect(fit.currentStreak, 3);
+        fit.setDayOff(on(-2, 4), 'sick');
+        expect(fit.currentStreak, 8);
+      });
+
+      test('check-ins count once per day and the chosen week start is respected', () {
+        fit.setWeekStart(DateTime.monday);
+        train(-2, [0]);
+        train(-1, [5, 6]);
+        fit.setCheckedIn(on(-1, 5), true);
+        fit.setCheckedIn(on(-1, 0), true);
+        expect(fit.currentStreak, 4);
+        fit.setWeekStart(DateTime.sunday);
+        expect(fit.currentStreak, lessThan(4));
+      });
+
+      test('training on unplanned days does not break a goal streak', () {
+        final r = routineOf(['Barbell Bench Press']);
+        for (final i in [4, 5, 6]) {
+          fit.assignRoutineToDay(fit.weekdayAt(i), r.id);
+        }
+        train(-1, [0, 1, 2]);
+        train(-2, [0, 1, 2]);
+        fit.toggleStreakByGoal();
+        expect(fit.currentStreak, 0);
+        fit.toggleStreakByGoal();
+        expect(fit.currentStreak, 6);
+      });
+
+      test('the current week does not break the streak and its progress counts', () {
+        train(-1, [0, 2, 4]);
+        train(-2, [1, 3, 5]);
+        expect(fit.currentStreak, 6);
+        fit.sessions.add(logged(DateTime.now().copyWith(hour: 12), [LoggedSet(5, 60)]));
+        expect(fit.currentStreak, 7);
+      });
+
+      test('a short first week does not break the streak', () {
+        train(-1, [0, 1, 2]);
+        train(-2, [6]);
+        expect(fit.currentStreak, 4);
+      });
+
+      test('a goal above seven requires a full week', () {
+        goal(10);
+        train(-1, [0, 1, 2, 3, 4, 5, 6]);
+        train(-2, [0, 1, 2, 3, 4, 5]);
+        train(-3, [0]);
+        expect(fit.currentStreak, 7);
+      });
+
+      test('rotation counts only the weekly goal', () {
+        fit.setRotation(true);
+        fit.toggleRotationRoutine(routineOf(['Barbell Bench Press']).id);
+        train(-1, [0, 1, 2]);
+        train(-2, [0, 1, 2]);
+        expect(fit.currentStreak, 6);
+      });
+    });
   });
 
   group('hábitos y ajustes de inicio', () {
@@ -297,8 +437,11 @@ void main() {
 
     group('hábitos (recordatorio inteligente)', () {
       void logAt(DateTime when, int minutes) {
-        fit.sessions.add(LoggedSession(when, minutes * 60,
-            [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
+        fit.sessions.add(
+          LoggedSession(when, minutes * 60, [
+            LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)]),
+          ]),
+        );
       }
 
       test('sin historial no hay hábito', () {
@@ -321,8 +464,11 @@ void main() {
       test('el foco de hoy sigue siendo uno de los tres días', () {
         final today = DateTime.now();
         for (var week = 1; week <= 3; week++) {
-          fit.sessions.add(LoggedSession(today.subtract(Duration(days: 7 * week)), 3600,
-              [LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)])]));
+          fit.sessions.add(
+            LoggedSession(today.copyWith(hour: 12).subtract(Duration(days: 7 * week)), 3600, [
+              LoggedExercise(bench(), 'Bench', 'chest', [LoggedSet(5, 60)]),
+            ]),
+          );
         }
         expect(fit.familyOnWeekday(today.weekday), 'push');
         expect(fit.suggestedFocus.muscles, contains('chest'));
@@ -360,18 +506,22 @@ void main() {
   group('tarjeta que se aleja', () {
     Future<ScrollController> pump(WidgetTester tester) async {
       final ctrl = ScrollController();
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            controller: ctrl,
-            child: Column(children: [
-              const SizedBox(height: 80),
-              const ScrollAway(child: SizedBox(key: Key('card'), height: 200)),
-              const SizedBox(height: 2000),
-            ]),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              controller: ctrl,
+              child: Column(
+                children: [
+                  const SizedBox(height: 80),
+                  const ScrollAway(child: SizedBox(key: Key('card'), height: 200)),
+                  const SizedBox(height: 2000),
+                ],
+              ),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pump();
       return ctrl;
     }
@@ -410,18 +560,22 @@ void main() {
 
     testWidgets('en cascada: cada tarjeta espera a llegar arriba para irse', (tester) async {
       final ctrl = ScrollController();
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            controller: ctrl,
-            child: const Column(children: [
-              ScrollAway(key: Key('a'), child: SizedBox(height: 200)),
-              ScrollAway(key: Key('b'), child: SizedBox(height: 200)),
-              SizedBox(height: 2000),
-            ]),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              controller: ctrl,
+              child: const Column(
+                children: [
+                  ScrollAway(key: Key('a'), child: SizedBox(height: 200)),
+                  ScrollAway(key: Key('b'), child: SizedBox(height: 200)),
+                  SizedBox(height: 2000),
+                ],
+              ),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pump();
       double of(String k) => tester.state<ScrollAwayState>(find.byKey(Key(k))).progress.value;
 
@@ -441,13 +595,15 @@ void main() {
     });
 
     testWidgets('sin animaciones del sistema no se mueve', (tester) async {
-      await tester.pumpWidget(const MediaQuery(
-        data: MediaQueryData(disableAnimations: true),
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: SingleChildScrollView(child: ScrollAway(child: SizedBox(height: 200))),
+      await tester.pumpWidget(
+        const MediaQuery(
+          data: MediaQueryData(disableAnimations: true),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SingleChildScrollView(child: ScrollAway(child: SizedBox(height: 200))),
+          ),
         ),
-      ));
+      );
       expect(find.byType(Transform), findsNothing);
     });
   });

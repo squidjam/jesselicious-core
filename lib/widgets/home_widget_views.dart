@@ -21,10 +21,31 @@ Color _heat(int level, GymColors gc) => level < 0
         : heatLevelColor(gc, level);
 
 BoxDecoration _card(GymColors gc, bool framed, double radius) => BoxDecoration(
-      color: gc.bgRaised,
+      color: fit.widgetGlass && gc.bgRaised.a > 0
+          ? gc.bgRaised.withValues(alpha: fit.widgetOpacity / 100)
+          : gc.bgRaised,
       borderRadius: framed ? BorderRadius.circular(radius) : null,
-      border: framed ? Border.all(color: gc.border, width: _kBorder) : null,
+      border: framed
+          ? Border.all(
+              color: fit.widgetGlass || gc.bgRaised.a == 0 ? Colors.transparent : gc.border,
+              width: _kBorder,
+            )
+          : null,
     );
+
+GymColors glassWidgetColors(GymColors gc) {
+  final dark = gc.text.computeLuminance() > 0.5;
+  final ink = dark ? Colors.white : const Color(0xFF14141A);
+  return gc.copyWith(
+    text: ink,
+    textSecondary: ink.withValues(alpha: 0.78),
+    textTertiary: ink.withValues(alpha: 0.6),
+    bgRaised2: ink.withValues(alpha: 0.14),
+    mutedFill: ink.withValues(alpha: 0.14),
+    heatEmpty: ink.withValues(alpha: 0.12),
+    border: ink.withValues(alpha: 0.22),
+  );
+}
 
 class HeatmapWidgetView extends StatelessWidget {
   const HeatmapWidgetView({
@@ -252,6 +273,7 @@ class TodayWidgetView extends StatelessWidget {
     required this.planned,
     required this.streak,
     this.rest = false,
+    this.label,
     this.size = const Size(120, 120),
     this.framed = true,
   });
@@ -260,6 +282,7 @@ class TodayWidgetView extends StatelessWidget {
   final bool done;
   final bool planned;
   final bool rest;
+  final String? label;
   final int streak;
   final Size size;
   final bool framed;
@@ -268,26 +291,50 @@ class TodayWidgetView extends StatelessWidget {
   Widget build(BuildContext context) {
     final side = size.shortestSide;
     final tone = planned ? gc.marigold : gc.textTertiary;
+    final routineLabel = label?.trim() ?? '';
     return Container(
       width: size.width,
       height: size.height,
       decoration: _card(gc, framed, side * 0.3),
       child: Center(
-        child: Container(
-          width: side * 0.62,
-          height: side * 0.62,
-          decoration: BoxDecoration(
-            color: done ? gc.teal : (rest ? gc.lavenderSoft : Colors.transparent),
-            shape: BoxShape.circle,
-            border: done || rest ? null : Border.all(color: planned ? gc.marigold : gc.border, width: side * 0.035),
-          ),
-          child: Center(
-            child: done
-                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bgRaised)
-                : rest
-                    ? Icon(Icons.local_cafe_rounded, size: side * 0.24, color: gc.lavender)
-                    : Icon(Icons.fitness_center_rounded, size: side * 0.22, color: tone),
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: side * 0.62,
+              height: side * 0.62,
+              decoration: BoxDecoration(
+                color: done ? gc.teal : (rest ? gc.lavenderSoft : Colors.transparent),
+                shape: BoxShape.circle,
+                border: done || rest ? null : Border.all(color: planned ? gc.marigold : gc.border, width: side * 0.035),
+              ),
+              child: Center(
+                child: done
+                    ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bgRaised)
+                    : rest
+                        ? Icon(Icons.local_cafe_rounded, size: side * 0.24, color: gc.lavender)
+                        : Icon(Icons.fitness_center_rounded, size: side * 0.22, color: tone),
+              ),
+            ),
+            if (!rest && routineLabel.isNotEmpty) ...[
+              SizedBox(height: side * 0.025),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: side * 0.04),
+                child: Text(
+                  routineLabel,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: _kBody,
+                    fontSize: side * 0.09,
+                    height: 1.1,
+                    color: gc.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );

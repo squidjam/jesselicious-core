@@ -14,6 +14,7 @@ import 'package:jesselicious/services/media_store.dart';
 import 'package:jesselicious/services/progress_reminder.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sync/sync.dart' as tracked_sync;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -57,9 +58,19 @@ void main() {
     expect(names, contains('media/videos/${slugify(exerciseName(bench))}.mp4'));
     expect(archive.findFile('media/images/${slugify(exerciseName(pushUp))}.png')!.readBytes(), png);
 
-    final data = jsonDecode(utf8.decode(archive.findFile(kBackupJsonEntry)!.readBytes()!))
-        as Map<String, dynamic>;
+    final data =
+        jsonDecode(utf8.decode(archive.findFile(kBackupJsonEntry)!.readBytes()!)) as Map<String, dynamic>;
     expect((data['media'] as Map)[pushUp.id], 'media/images/${slugify(exerciseName(pushUp))}.png');
+  });
+
+  test('only sync archives include the tracked change ledger', () async {
+    final ordinary = ZipDecoder().decodeBytes(await buildBackupZip());
+    final ledger = {'version': 1, 'device': 'device-a'};
+    final synced = ZipDecoder().decodeBytes(await buildBackupZip(ledger: ledger));
+
+    expect(ordinary.findFile(tracked_sync.syncLedgerEntry), isNull);
+    expect(synced.findFile(tracked_sync.syncLedgerEntry), isNotNull);
+    expect(jsonDecode(utf8.decode(synced.findFile(tracked_sync.syncLedgerEntry)!.readBytes()!)), ledger);
   });
 
   test('GymMane export uses its backup entry and preserves data and media', () async {
@@ -84,16 +95,14 @@ void main() {
     final raw = Uint8List.fromList(utf8.encode(fit.exportJson()));
     expect(looksLikeGymManeBackup(raw), isTrue);
     expect(looksLikeGymManeBackup(Uint8List.fromList(utf8.encode('{"profile":{}}'))), isFalse);
-    final oldArchive = Archive()
-      ..addFile(ArchiveFile.string('gymmane.json', '{"profile":{"name":"Alex"}}'));
+    final oldArchive = Archive()..addFile(ArchiveFile.string('gymmane.json', '{"profile":{"name":"Alex"}}'));
     expect(looksLikeGymManeBackup(ZipEncoder().encodeBytes(oldArchive)), isTrue);
     expect(looksLikeGymManeBackup(await buildBackupZip()), isFalse);
     expect(looksLikeGymManeBackup(Uint8List.fromList([0x50, 0x4b, 3, 4, 0])), isFalse);
   });
 
   test('two exercises with the same name do not overwrite each other', () async {
-    final id = fit.addCustomExercise(
-        name: exerciseName(pushUp), primary: 'chest', equipment: 'Bodyweight');
+    final id = fit.addCustomExercise(name: exerciseName(pushUp), primary: 'chest', equipment: 'Bodyweight');
     await fit.attachExerciseMedia(pushUp.id, await source('a.png', png));
     await fit.attachExerciseMedia(id, await source('b.png', png));
 
@@ -144,16 +153,16 @@ void main() {
 
   test('the zip carries the photos hanging off a note and brings them back', () async {
     fit.saveNote(
-        exerciseId: pushUp.id,
-        date: DateTime(2026, 9, 3),
-        kind: NoteKind.done,
-        text: 'Primera dominada limpia',
-        media: [(await MediaStore.importFor('note', await source('shot.png', png)))!]);
+      exerciseId: pushUp.id,
+      date: DateTime(2026, 9, 3),
+      kind: NoteKind.done,
+      text: 'Primera dominada limpia',
+      media: [(await MediaStore.importFor('note', await source('shot.png', png)))!],
+    );
 
     final zip = await buildBackupZip();
     final archive = ZipDecoder().decodeBytes(zip);
-    expect(archive.files.map((f) => f.name),
-        contains('media/notes/2026-09-03-primera-dominada-limpia.png'));
+    expect(archive.files.map((f) => f.name), contains('media/notes/2026-09-03-primera-dominada-limpia.png'));
 
     fit.resetAllData();
     expect(await restoreBackupZip(zip), true);
@@ -166,15 +175,18 @@ void main() {
 
   test('a 1.0 backup with the old per-exercise notes lands in the journal', () {
     expect(
-        fit.importJson(jsonEncode({
+      fit.importJson(
+        jsonEncode({
           'profile': {'name': 'Alex'},
           'exNotes': {
             pushUp.id: [
               {'d': '2026-07-16T17:12:08.558090', 't': 'Subir a 82.5 la próxima.'},
             ],
           },
-        })),
-        true);
+        }),
+      ),
+      true,
+    );
 
     final note = fit.notesFor(pushUp.id).single;
     expect(note.text, 'Subir a 82.5 la próxima.');
@@ -184,11 +196,12 @@ void main() {
 
   test('a note whose file is gone does not sink the backup', () async {
     fit.saveNote(
-        exerciseId: pushUp.id,
-        date: DateTime(2026, 9, 3),
-        kind: NoteKind.note,
-        text: 'sin foto',
-        media: const ['note-desaparecida.png']);
+      exerciseId: pushUp.id,
+      date: DateTime(2026, 9, 3),
+      kind: NoteKind.note,
+      text: 'sin foto',
+      media: const ['note-desaparecida.png'],
+    );
 
     final zip = await buildBackupZip();
     fit.resetAllData();
@@ -245,10 +258,8 @@ void main() {
 
   test('preflight reports contents and missing media without restoring', () {
     fit.sessions.add(LoggedSession(DateTime(2026, 12, 1), 3600, const []));
-    final data = fit.toJson()
-      ..['media'] = {'exercise': 'media/images/missing.jpg'};
-    final archive = Archive()
-      ..addFile(ArchiveFile.string(kBackupJsonEntry, jsonEncode(data)));
+    final data = fit.toJson()..['media'] = {'exercise': 'media/images/missing.jpg'};
+    final archive = Archive()..addFile(ArchiveFile.string(kBackupJsonEntry, jsonEncode(data)));
 
     final preflight = inspectBackupBytes(ZipEncoder().encodeBytes(archive));
 
@@ -260,8 +271,7 @@ void main() {
   });
 
   test('preflight rejects unsafe paths and duplicate normalized entries', () {
-    final unsafe = Archive()
-      ..addFile(ArchiveFile.string('../outside.json', jsonEncode({'profile': {}})));
+    final unsafe = Archive()..addFile(ArchiveFile.string('../outside.json', jsonEncode({'profile': {}})));
     expect(inspectBackupBytes(ZipEncoder().encodeBytes(unsafe)).safe, isFalse);
 
     final duplicate = Archive()
@@ -271,10 +281,16 @@ void main() {
   });
 
   test('preflight accepts legacy JSON and distinguishes missing counts', () {
-    final preflight = inspectBackupBytes(Uint8List.fromList(utf8.encode(jsonEncode({
-      'profile': {'name': 'Alex'},
-      'routines': [],
-    }))));
+    final preflight = inspectBackupBytes(
+      Uint8List.fromList(
+        utf8.encode(
+          jsonEncode({
+            'profile': {'name': 'Alex'},
+            'routines': [],
+          }),
+        ),
+      ),
+    );
 
     expect(preflight.safe, isTrue);
     expect(preflight.isZip, isFalse);
@@ -311,9 +327,10 @@ void main() {
       ..addFile(ArchiveFile.string(kLegacyBackupJsonEntry, jsonEncode(fit.toJson())))
       ..addFile(ArchiveFile.noCompress('media/videos/clip.mp4', content.length, content));
     final bytes = ZipEncoder().encodeBytes(archive);
-    final offset = List.generate(bytes.length - content.length + 1, (i) => i)
-        .firstWhere((i) => bytes[i] == content.first &&
-            bytes.sublist(i, i + content.length).toString() == content.toString());
+    final offset = List.generate(bytes.length - content.length + 1, (i) => i).firstWhere(
+      (i) =>
+          bytes[i] == content.first && bytes.sublist(i, i + content.length).toString() == content.toString(),
+    );
     expect(bytes.sublist(offset, offset + content.length), content);
     bytes[offset + 8] ^= 0xff;
     final file = File('${backupDir.path}/corrupt.zip');

@@ -32,53 +32,66 @@ class CircuitSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final label = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsetsDirectional.only(start: 4),
-        child: Row(children: [
-          Expanded(child: Text(t.circuits.toUpperCase(), style: label)),
-          if (fit.circuits.isNotEmpty)
-            RoundAction(
-              label: t.newCircuit,
-              size: 32,
-              onTap: () => showCircuitEditor(context),
-              child: Icon(PhosphorIconsBold.plus, size: 14, color: gc.text),
-            ),
-        ]),
-      ),
-      const SizedBox(height: 12),
-      if (fit.circuits.isEmpty)
-        Pressable(
-          scale: 0.98,
-          onTap: () => showCircuitEditor(context),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
-            child: Row(children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(13)),
-                child: Icon(PhosphorIconsRegular.timer, size: 19, color: gc.teal),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.newCircuit, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
-                  const SizedBox(height: 2),
-                  Text(t.circuitsHint, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
-                ]),
-              ),
-              Icon(PhosphorIconsBold.plus, size: 15, color: gc.textTertiary),
-            ]),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4),
+          child: Row(
+            children: [
+              Expanded(child: Text(t.circuits.toUpperCase(), style: label)),
+              if (fit.circuits.isNotEmpty)
+                RoundAction(
+                  label: t.newCircuit,
+                  size: 32,
+                  onTap: () => showCircuitEditor(context),
+                  child: Icon(PhosphorIconsBold.plus, size: 14, color: gc.text),
+                ),
+            ],
           ),
-        )
-      else
-        for (final c in fit.circuits) ...[
-          _CircuitCard(circuit: c),
-          const SizedBox(height: 10),
-        ],
-    ]);
+        ),
+        const SizedBox(height: 12),
+        if (fit.circuits.isEmpty)
+          Pressable(
+            scale: 0.98,
+            onTap: () => showCircuitEditor(context),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(13)),
+                    child: Icon(PhosphorIconsRegular.timer, size: 19, color: gc.teal),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.newCircuit,
+                          style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          t.circuitsHint,
+                          style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(PhosphorIconsBold.plus, size: 15, color: gc.textTertiary),
+                ],
+              ),
+            ),
+          )
+        else
+          for (final c in fit.circuits) ...[_CircuitCard(circuit: c), const SizedBox(height: 10)],
+      ],
+    );
   }
 }
 
@@ -101,54 +114,65 @@ class _CircuitCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
-        child: Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(c.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(t.circuitSummary(c.steps.length, c.rounds, clockLabel(c.totalSeconds)),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-              if (names.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(names.join(' · '),
-                    maxLines: 2,
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    c.name,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
-              ],
-            ]),
-          ),
-          const SizedBox(width: 10),
-          Semantics(
-            button: true,
-            label: t.circuitStart,
-            child: Pressable(
-              scale: 0.9,
-              onTap: c.steps.isEmpty ? null : () => startCircuit(context, c),
-              child: Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(color: gc.magenta, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsFill.play, size: 18, color: gc.onMagenta),
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    t.circuitSummary(c.steps.length, c.rounds, clockLabel(c.totalSeconds)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+                  ),
+                  if (names.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      names.join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35),
+                    ),
+                  ],
+                ],
               ),
             ),
-          ),
-        ]),
+            const SizedBox(width: 10),
+            Semantics(
+              button: true,
+              label: t.circuitStart,
+              child: Pressable(
+                scale: 0.9,
+                onTap: c.steps.isEmpty ? null : () => startCircuit(context, c),
+                child: Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(color: gc.magenta, shape: BoxShape.circle),
+                  child: Icon(PhosphorIconsFill.play, size: 18, color: gc.onMagenta),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 Future<void> showCircuitEditor(BuildContext context, {Circuit? circuit}) => showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _CircuitEditor(circuit: circuit),
-    );
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => _CircuitEditor(circuit: circuit),
+);
 
 class _CircuitEditor extends StatefulWidget {
   const _CircuitEditor({this.circuit});
@@ -184,7 +208,12 @@ class _CircuitEditorState extends State<_CircuitEditor> {
   void _save() {
     if (_c.steps.isEmpty) {
       HapticFeedback.heavyImpact();
-      showNotchToast(context, t.circuitNoSteps, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+      showNotchToast(
+        context,
+        t.circuitNoSteps,
+        icon: PhosphorIconsFill.warningCircle,
+        accent: context.gc.warn,
+      );
       return;
     }
     _c.name = _name.text;
@@ -194,11 +223,13 @@ class _CircuitEditorState extends State<_CircuitEditor> {
   }
 
   Future<void> _delete() async {
-    final ok = await askConfirm(context,
-        title: t.circuitDeleteTitle(_c.name.isEmpty ? t.circuitDefaultName : _c.name),
-        body: t.circuitDeleteBody,
-        confirmLabel: t.delete,
-        danger: true);
+    final ok = await askConfirm(
+      context,
+      title: t.circuitDeleteTitle(_c.name.isEmpty ? t.circuitDefaultName : _c.name),
+      body: t.circuitDeleteBody,
+      confirmLabel: t.delete,
+      danger: true,
+    );
     if (!ok || !mounted) return;
     fit.deleteCircuit(_c.id);
     Navigator.of(context).pop();
@@ -214,30 +245,44 @@ class _CircuitEditorState extends State<_CircuitEditor> {
     });
   }
 
-  Future<void> _seconds(String title, int value, int min, ValueChanged<int> set, {bool allowZero = false}) async {
-    final v = await askRuler(context,
-        title: title,
-        value: value.clamp(min, 600).toDouble(),
-        min: min.toDouble(),
-        max: 600,
-        step: 5,
-        majorEvery: 6,
-        format: (v) => _secs(v.round()),
-        tickLabel: (v) => _secs(v.round()),
-        clearLabel: allowZero ? t.noRestTimer : null);
+  Future<void> _seconds(
+    String title,
+    int value,
+    int min,
+    ValueChanged<int> set, {
+    bool allowZero = false,
+  }) async {
+    final v = await askRuler(
+      context,
+      title: title,
+      value: value.clamp(min, 600).toDouble(),
+      min: min.toDouble(),
+      max: 600,
+      step: 5,
+      majorEvery: 6,
+      format: (v) => _secs(v.round()),
+      tickLabel: (v) => _secs(v.round()),
+      clearLabel: allowZero ? t.noRestTimer : null,
+    );
     if (v == null || !mounted) return;
     setState(() => set(v.isNaN ? 0 : v.round()));
   }
 
   Widget _chip(GymColors gc, String label, String value, Color tone, VoidCallback onTap) => Pressable(
-        scale: 0.95,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(color: tone.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(100)),
-          child: Text('$label $value', style: AppTheme.f(12, weight: FontWeight.w700, color: tone)),
-        ),
-      );
+    scale: 0.95,
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: tone.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(100),
+      ),
+      child: Text(
+        '$label $value',
+        style: AppTheme.f(12, weight: FontWeight.w700, color: tone),
+      ),
+    ),
+  );
 
   Widget _stepRow(GymColors gc, int i) {
     final step = _c.steps[i];
@@ -248,81 +293,114 @@ class _CircuitEditorState extends State<_CircuitEditor> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-      child: Row(children: [
-        ReorderableDragStartListener(
-          index: i,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
-          ),
-        ),
-        const SizedBox(width: 4),
-        if (ex != null) SizedBox(width: 44, height: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 12, bordered: false)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(ex == null ? step.exerciseId : exerciseName(ex),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.25)),
-            const SizedBox(height: 7),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              _chip(gc, t.circuitWork, _secs(step.work), gc.teal,
-                  () => _seconds(t.circuitWork, step.work, 5, (v) => step.work = v)),
-              if (!last)
-                _chip(gc, t.circuitRest, step.rest == 0 ? '0 s' : _secs(step.rest), gc.lavender,
-                    () => _seconds(t.circuitRest, step.rest, 5, (v) => step.rest = v, allowZero: true)),
-            ]),
-          ]),
-        ),
-        Semantics(
-          button: true,
-          label: t.planDuplicate,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _c.steps.insert(i + 1, step.copy());
-                _keys.insert(i + 1, _nextKey++);
-              });
-            },
+      child: Row(
+        children: [
+          ReorderableDragStartListener(
+            index: i,
             child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.textSecondary),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
             ),
           ),
-        ),
-        Semantics(
-          button: true,
-          label: t.delete,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _c.steps.removeAt(i);
-                _keys.removeAt(i);
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
+          const SizedBox(width: 4),
+          if (ex != null)
+            SizedBox(
+              width: 44,
+              height: 44,
+              child: ExerciseMedia(ex: ex, height: 44, radius: 12, bordered: false),
+            ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ex == null ? step.exerciseId : exerciseName(ex),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.25),
+                ),
+                const SizedBox(height: 7),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    _chip(
+                      gc,
+                      t.circuitWork,
+                      _secs(step.work),
+                      gc.teal,
+                      () => _seconds(t.circuitWork, step.work, 5, (v) => step.work = v),
+                    ),
+                    if (!last)
+                      _chip(
+                        gc,
+                        t.circuitRest,
+                        step.rest == 0 ? '0 s' : _secs(step.rest),
+                        gc.lavender,
+                        () => _seconds(t.circuitRest, step.rest, 5, (v) => step.rest = v, allowZero: true),
+                      ),
+                  ],
+                ),
+              ],
             ),
           ),
-        ),
-      ]),
+          Semantics(
+            button: true,
+            label: t.planDuplicate,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  _c.steps.insert(i + 1, step.copy());
+                  _keys.insert(i + 1, _nextKey++);
+                });
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.textSecondary),
+              ),
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: t.delete,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  _c.steps.removeAt(i);
+                  _keys.removeAt(i);
+                });
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _setting(GymColors gc, String label, Widget control) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Expanded(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
-          control,
-        ]),
-      );
+    padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+          ),
+        ),
+        control,
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -332,125 +410,163 @@ class _CircuitEditorState extends State<_CircuitEditor> {
       child: Container(
         height: MediaQuery.sizeOf(context).height * 0.92,
         decoration: sheetDecoration(gc),
-        child: Column(children: [
-          const SizedBox(height: 10),
-          const SheetHandle(),
-          Expanded(
-            child: ReorderableListView.builder(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
-              buildDefaultDragHandles: false,
-              proxyDecorator: (child, _, _) => Material(color: Colors.transparent, child: child),
-              header: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                SheetTitle(_isNew ? t.newCircuit : t.editCircuit),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-                  child: TextField(
-                    controller: _name,
-                    maxLength: 60,
-                    textCapitalization: TextCapitalization.sentences,
-                    cursorColor: gc.teal,
-                    style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: t.circuitNameHint,
-                      hintStyle: AppTheme.f(16, weight: FontWeight.w600, color: gc.textTertiary),
-                      counterText: '',
-                    ),
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            const SheetHandle(),
+            Expanded(
+              child: ScrollFade(
+                child: ReorderableListView.builder(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                  buildDefaultDragHandles: false,
+                  proxyDecorator: (child, _, _) => Material(color: Colors.transparent, child: child),
+                  header: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SheetTitle(_isNew ? t.newCircuit : t.editCircuit),
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: gc.bgRaised2,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: TextField(
+                          controller: _name,
+                          maxLength: 60,
+                          textCapitalization: TextCapitalization.sentences,
+                          cursorColor: gc.teal,
+                          style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: t.circuitNameHint,
+                            hintStyle: AppTheme.f(16, weight: FontWeight.w600, color: gc.textTertiary),
+                            counterText: '',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      _setting(
+                        gc,
+                        t.circuitRounds,
+                        StepperControl(
+                          value: '${_c.rounds}',
+                          onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
+                          onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),
+                          minWidth: 34,
+                        ),
+                      ),
+                      if (_c.rounds > 1) ...[
+                        const SizedBox(height: 8),
+                        Pressable(
+                          scale: 0.98,
+                          onTap: () => _seconds(
+                            t.circuitRoundRest,
+                            _c.roundRest,
+                            5,
+                            (v) => _c.roundRest = v,
+                            allowZero: true,
+                          ),
+                          child: _setting(
+                            gc,
+                            t.circuitRoundRest,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                              child: Text(
+                                _c.roundRest == 0 ? t.noRestTimer : _secs(_c.roundRest),
+                                style: AppTheme.f(14, weight: FontWeight.w700, color: gc.teal),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 18),
+                      if (_c.steps.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 4, 8, 14),
+                          child: Text(
+                            t.circuitEmpty,
+                            textAlign: TextAlign.center,
+                            style: AppTheme.f(
+                              13,
+                              weight: FontWeight.w500,
+                              color: gc.textSecondary,
+                              height: 1.45,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 10),
-                _setting(
-                  gc,
-                  t.circuitRounds,
-                  StepperControl(
-                    value: '${_c.rounds}',
-                    onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
-                    onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),
-                    minWidth: 34,
+                  footer: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 2),
+                      GhostButton(label: t.circuitAdd, icon: PhosphorIconsBold.plus, onTap: _add),
+                      if (_c.steps.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Center(
+                          child: Text(
+                            t.circuitSummary(_c.steps.length, _c.rounds, clockLabel(_c.totalSeconds)),
+                            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
+                  itemCount: _c.steps.length,
+                  onReorder: (from, to) => setState(() {
+                    if (from < to) to--;
+                    final s = _c.steps.removeAt(from);
+                    final k = _keys.removeAt(from);
+                    _c.steps.insert(to, s);
+                    _keys.insert(to, k);
+                  }),
+                  itemBuilder: (_, i) => _stepRow(gc, i),
                 ),
-                if (_c.rounds > 1) ...[
-                  const SizedBox(height: 8),
-                  Pressable(
-                    scale: 0.98,
-                    onTap: () =>
-                        _seconds(t.circuitRoundRest, _c.roundRest, 5, (v) => _c.roundRest = v, allowZero: true),
-                    child: _setting(
-                      gc,
-                      t.circuitRoundRest,
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                        child: Text(_c.roundRest == 0 ? t.noRestTimer : _secs(_c.roundRest),
-                            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.lavender)),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(20, 4, 20, 12 + MediaQuery.paddingOf(context).bottom),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PrimaryButton(label: t.save, onTap: _save, height: 52),
+                  if (!_isNew)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _delete,
+                      child: SizedBox(
+                        height: 46,
+                        child: Center(
+                          child: Text(
+                            t.delete,
+                            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.danger),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
                 ],
-                const SizedBox(height: 18),
-                if (_c.steps.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 4, 8, 14),
-                    child: Text(t.circuitEmpty,
-                        textAlign: TextAlign.center,
-                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
-                  ),
-              ]),
-              footer: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const SizedBox(height: 2),
-                GhostButton(label: t.circuitAdd, icon: PhosphorIconsBold.plus, onTap: _add),
-                if (_c.steps.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Center(
-                    child: Text(t.circuitSummary(_c.steps.length, _c.rounds, clockLabel(_c.totalSeconds)),
-                        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
-                  ),
-                ],
-              ]),
-              itemCount: _c.steps.length,
-              onReorder: (from, to) => setState(() {
-                if (to > from) to--;
-                final s = _c.steps.removeAt(from);
-                final k = _keys.removeAt(from);
-                _c.steps.insert(to, s);
-                _keys.insert(to, k);
-              }),
-              itemBuilder: (_, i) => _stepRow(gc, i),
+              ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, 4, 20, 12 + MediaQuery.paddingOf(context).bottom),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              PrimaryButton(label: t.save, onTap: _save, height: 52),
-              if (!_isNew)
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _delete,
-                  child: SizedBox(
-                    height: 46,
-                    child: Center(
-                      child: Text(t.delete, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.danger)),
-                    ),
-                  ),
-                ),
-            ]),
-          ),
-        ]),
+          ],
+        ),
       ),
     );
   }
 }
 
-Future<String?> pickCircuitExercise(BuildContext context) => showAppSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _ExercisePick(),
-    );
+Future<String?> pickCircuitExercise(BuildContext context, {String? title}) => showAppSheet<String>(
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => _ExercisePick(title: title),
+);
 
 class _ExercisePick extends StatefulWidget {
-  const _ExercisePick();
+  const _ExercisePick({this.title});
+
+  final String? title;
 
   @override
   State<_ExercisePick> createState() => _ExercisePickState();
@@ -468,8 +584,14 @@ class _ExercisePickState extends State<_ExercisePick> {
   List<Exercise> get _results {
     final all = fit.allExercises;
     if (_q.text.trim().isNotEmpty) return all.where(exerciseSearch(_q.text)).take(60).toList();
-    final timed = [for (final e in all) if (fit.modeOf(e.id) == 'time') e];
-    final rest = [for (final e in all) if (fit.modeOf(e.id) != 'time') e];
+    final timed = [
+      for (final e in all)
+        if (fit.modeOf(e.id) == 'time') e,
+    ];
+    final rest = [
+      for (final e in all)
+        if (fit.modeOf(e.id) != 'time') e,
+    ];
     return [...timed, ...rest].take(60).toList();
   }
 
@@ -483,46 +605,59 @@ class _ExercisePickState extends State<_ExercisePick> {
         height: MediaQuery.sizeOf(context).height * 0.78,
         padding: sheetPad(context, bottom: 16),
         decoration: sheetDecoration(gc),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SheetHandle(),
-          const SizedBox(height: 16),
-          SheetTitle(t.circuitPickExercise),
-          const SizedBox(height: 14),
-          SearchField(
-            controller: _q,
-            hint: t.searchAllExercises,
-            color: gc.bgRaised2,
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: 12),
-          Expanded(
-            child: ListView.builder(
-              itemCount: results.length,
-              itemBuilder: (_, i) {
-                final ex = results[i];
-                return Pressable(
-                  scale: 0.98,
-                  onTap: () => Navigator.of(context).pop(ex.id),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Row(children: [
-                      SizedBox(width: 46, height: 46, child: ExerciseMedia(ex: ex, height: 46, radius: 13, bordered: false)),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(exerciseName(ex),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                      ),
-                      if (fit.modeOf(ex.id) == 'time')
-                        Icon(PhosphorIconsRegular.timer, size: 15, color: gc.textTertiary),
-                    ]),
-                  ),
-                );
-              },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            SheetTitle(widget.title ?? t.circuitPickExercise),
+            const SizedBox(height: 14),
+            SearchField(
+              controller: _q,
+              hint: t.searchAllExercises,
+              color: gc.bgRaised2,
+              onChanged: (_) => setState(() {}),
             ),
-          ),
-        ]),
+            const SizedBox(height: 12),
+            Expanded(
+              child: ScrollFade(
+                child: ListView.builder(
+                  itemCount: results.length,
+                  itemBuilder: (_, i) {
+                    final ex = results[i];
+                    return Pressable(
+                      scale: 0.98,
+                      onTap: () => Navigator.of(context).pop(ex.id),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 46,
+                              height: 46,
+                              child: ExerciseMedia(ex: ex, height: 46, radius: 13, bordered: false),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                exerciseName(ex),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                              ),
+                            ),
+                            if (fit.modeOf(ex.id) == 'time')
+                              Icon(PhosphorIconsRegular.timer, size: 15, color: gc.textTertiary),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -544,7 +679,9 @@ List<_Phase> _phasesOf(Circuit c) {
   for (var r = 1; r <= c.rounds; r++) {
     for (var i = 0; i < c.steps.length; i++) {
       out.add(_Phase(_Kind.work, i, r, c.steps[i].work));
-      if (i < c.steps.length - 1 && c.steps[i].rest > 0) out.add(_Phase(_Kind.rest, i + 1, r, c.steps[i].rest));
+      if (i < c.steps.length - 1 && c.steps[i].rest > 0) {
+        out.add(_Phase(_Kind.rest, i + 1, r, c.steps[i].rest));
+      }
     }
     if (r < c.rounds && c.roundRest > 0) out.add(_Phase(_Kind.roundRest, 0, r + 1, c.roundRest));
   }
@@ -555,21 +692,23 @@ Future<void> startCircuit(BuildContext context, Circuit c) async {
   if (c.steps.isEmpty) return;
   HapticFeedback.mediumImpact();
   ScreenAwake.keepOn(true);
-  await Navigator.of(context).push(PageRouteBuilder<void>(
-    transitionDuration: const Duration(milliseconds: 320),
-    reverseTransitionDuration: const Duration(milliseconds: 240),
-    pageBuilder: (_, _, _) => _CircuitPlayer(circuit: fit.copyCircuit(c)),
-    transitionsBuilder: (_, animation, _, child) {
-      final curve = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
-      return FadeTransition(
-        opacity: curve,
-        child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(curve),
-          child: child,
-        ),
-      );
-    },
-  ));
+  await Navigator.of(context).push(
+    PageRouteBuilder<void>(
+      transitionDuration: const Duration(milliseconds: 320),
+      reverseTransitionDuration: const Duration(milliseconds: 240),
+      pageBuilder: (_, _, _) => _CircuitPlayer(circuit: fit.copyCircuit(c)),
+      transitionsBuilder: (_, animation, _, child) {
+        final curve = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        return FadeTransition(
+          opacity: curve,
+          child: SlideTransition(
+            position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(curve),
+            child: child,
+          ),
+        );
+      },
+    ),
+  );
   if (!fit.keepScreenOn || !fit.isSessionActive) ScreenAwake.keepOn(false);
 }
 
@@ -597,7 +736,9 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
   DateTime _touched = DateTime.now();
 
   bool get _dim =>
-      !_paused && _phase.kind != _Kind.ready && DateTime.now().difference(_touched) > const Duration(seconds: 4);
+      !_paused &&
+      _phase.kind != _Kind.ready &&
+      DateTime.now().difference(_touched) > const Duration(seconds: 4);
 
   void _wake() {
     final was = _dim;
@@ -718,8 +859,13 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
     }
     final wasPaused = _paused;
     if (!wasPaused) _togglePause();
-    final ok = await askConfirm(context,
-        title: t.circuitStopTitle, body: t.circuitStopBody, confirmLabel: t.circuitStop, cancelLabel: t.circuitKeepGoing);
+    final ok = await askConfirm(
+      context,
+      title: t.circuitStopTitle,
+      body: t.circuitStopBody,
+      confirmLabel: t.circuitStop,
+      cancelLabel: t.circuitKeepGoing,
+    );
     if (!mounted) return;
     if (!ok) {
       if (!wasPaused) _togglePause();
@@ -786,231 +932,308 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
     final dim = _dim;
 
     Widget fading(Widget child) => AnimatedOpacity(
-          duration: Duration(milliseconds: dim ? 900 : 200),
-          curve: Curves.easeOut,
-          opacity: dim ? 0.3 : 1,
-          child: child,
-        );
+      duration: Duration(milliseconds: dim ? 900 : 200),
+      curve: Curves.easeOut,
+      opacity: dim ? 0.3 : 1,
+      child: child,
+    );
 
-    final top = fading(Column(children: [
-      Row(children: [
-        RoundAction(
-          label: t.circuitStop,
-          size: 42,
-          onTap: _stop,
-          child: Icon(PhosphorIconsBold.x, size: 16, color: gc.text),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(_c.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-        ),
-        const SizedBox(width: 12),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-          child: Text(t.circuitRoundOf(phase.round, _c.rounds),
-              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
-        ),
-      ]),
-      const SizedBox(height: 18),
-      _stepDots(gc, phase),
-    ]));
+    final top = fading(
+      Column(
+        children: [
+          Row(
+            children: [
+              RoundAction(
+                label: t.circuitStop,
+                size: 42,
+                onTap: _stop,
+                child: Icon(PhosphorIconsBold.x, size: 16, color: gc.text),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  _c.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+                child: Text(
+                  t.circuitRoundOf(phase.round, _c.rounds),
+                  style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _stepDots(gc, phase),
+        ],
+      ),
+    );
 
     Widget clock(double size) => SizedBox(
-          width: size,
-          height: size,
-          child: CustomPaint(
-            painter: _RingPainter(part: part.clamp(0.0, 1.0), color: tone, track: gc.bgRaised2, stroke: size * 0.05),
-            child: Center(
-              child: MediaQuery.withNoTextScaling(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: Text(label.toUpperCase(),
-                        key: ValueKey(label),
-                        style: AppTheme.f(math.max(11, size * 0.052),
-                            weight: FontWeight.w800, color: tone, letterSpacing: 2.2)),
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _RingPainter(
+          part: part.clamp(0.0, 1.0),
+          color: tone,
+          track: gc.bgRaised2,
+          stroke: size * 0.05,
+        ),
+        child: Center(
+          child: MediaQuery.withNoTextScaling(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  child: Text(
+                    label.toUpperCase(),
+                    key: ValueKey(label),
+                    style: AppTheme.f(
+                      math.max(11, size * 0.052),
+                      weight: FontWeight.w800,
+                      color: tone,
+                      letterSpacing: 2.2,
+                    ),
                   ),
-                  Transform.translate(
-                    offset: Offset(0, size * 0.012),
-                    child: RollingText(left >= 60 ? clockLabel(left) : '$left',
-                        countsDown: true,
-                        textAlign: TextAlign.center,
-                        style: AppTheme.d(size * (left >= 60 ? 0.24 : 0.34),
-                            weight: FontWeight.w800, color: gc.text, height: 1.42)),
+                ),
+                Transform.translate(
+                  offset: Offset(0, size * 0.012),
+                  child: RollingText(
+                    left >= 60 ? clockLabel(left) : '$left',
+                    countsDown: true,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.d(
+                      size * (left >= 60 ? 0.24 : 0.34),
+                      weight: FontWeight.w800,
+                      color: gc.text,
+                      height: 1.42,
+                    ),
                   ),
-                  SizedBox(height: size * 0.06),
-                ]),
+                ),
+                SizedBox(height: size * 0.06),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Widget card(double art) => AnimatedSwitcher(
+      duration: const Duration(milliseconds: 280),
+      switchInCurve: Curves.easeOutCubic,
+      child: Container(
+        key: ValueKey('${phase.kind}-${phase.step}'),
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ex != null)
+              SizedBox(
+                height: art,
+                width: double.infinity,
+                child: ExerciseMedia(ex: ex, height: art, radius: 20, live: working, bordered: false),
+              ),
+            const SizedBox(height: 14),
+            if (!working)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  t.circuitUpNext.toUpperCase(),
+                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: tone, letterSpacing: 1.4),
+                ),
+              ),
+            Text(
+              ex == null ? '' : exerciseName(ex),
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.2),
+            ),
+            if (working) ...[
+              const SizedBox(height: 5),
+              Text(
+                nextEx == null ? t.circuitFinishLine : t.circuitNext(exerciseName(nextEx)),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+
+    final controls = fading(
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          RoundAction(
+            label: t.circuitPrevious,
+            size: 56,
+            onTap: _previous,
+            child: Icon(PhosphorIconsFill.skipBack, size: 20, color: gc.text),
+          ),
+          const SizedBox(width: 26),
+          Semantics(
+            button: true,
+            label: _paused ? t.liveResume : t.livePause,
+            child: Pressable(
+              scale: 0.92,
+              onTap: _togglePause,
+              child: Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(color: gc.magenta, shape: BoxShape.circle),
+                child: Icon(
+                  _paused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
+                  size: 30,
+                  color: gc.onMagenta,
+                ),
               ),
             ),
           ),
-        );
+          const SizedBox(width: 26),
+          RoundAction(
+            label: t.skipShort,
+            size: 56,
+            onTap: _skip,
+            child: Icon(PhosphorIconsFill.skipForward, size: 20, color: gc.text),
+          ),
+        ],
+      ),
+    );
 
-    Widget card(double art) => AnimatedSwitcher(
-          duration: const Duration(milliseconds: 280),
-          switchInCurve: Curves.easeOutCubic,
-          child: Container(
-            key: ValueKey('${phase.kind}-${phase.step}'),
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              if (ex != null)
-                SizedBox(
-                  height: art,
-                  width: double.infinity,
-                  child: ExerciseMedia(ex: ex, height: art, radius: 20, live: working, bordered: false),
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth > box.maxHeight * 1.1) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+            child: Column(
+              children: [
+                top,
+                const SizedBox(height: 10),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, area) {
+                      final ring = math.min(area.maxHeight - 8, area.maxWidth * 0.4);
+                      final art = (area.maxHeight - 110).clamp(70.0, 220.0);
+                      return Row(
+                        children: [
+                          Expanded(child: Center(child: clock(ring))),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            child: Center(child: SingleChildScrollView(child: card(art))),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
-              const SizedBox(height: 14),
-              if (!working)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(t.circuitUpNext.toUpperCase(),
-                      style: AppTheme.f(10.5, weight: FontWeight.w700, color: tone, letterSpacing: 1.4)),
-                ),
-              Text(ex == null ? '' : exerciseName(ex),
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.2)),
-              if (working) ...[
-                const SizedBox(height: 5),
-                Text(nextEx == null ? t.circuitFinishLine : t.circuitNext(exerciseName(nextEx)),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
+                const SizedBox(height: 10),
+                controls,
               ],
-            ]),
-          ),
-        );
-
-    final controls = fading(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-      RoundAction(
-        label: t.circuitPrevious,
-        size: 56,
-        onTap: _previous,
-        child: Icon(PhosphorIconsFill.skipBack, size: 20, color: gc.text),
-      ),
-      const SizedBox(width: 26),
-      Semantics(
-        button: true,
-        label: _paused ? t.liveResume : t.livePause,
-        child: Pressable(
-          scale: 0.92,
-          onTap: _togglePause,
-          child: Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(color: gc.magenta, shape: BoxShape.circle),
-            child: Icon(_paused ? PhosphorIconsFill.play : PhosphorIconsFill.pause, size: 30, color: gc.onMagenta),
-          ),
-        ),
-      ),
-      const SizedBox(width: 26),
-      RoundAction(
-        label: t.skipShort,
-        size: 56,
-        onTap: _skip,
-        child: Icon(PhosphorIconsFill.skipForward, size: 20, color: gc.text),
-      ),
-    ]));
-
-    return LayoutBuilder(builder: (context, box) {
-      if (box.maxWidth > box.maxHeight * 1.1) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-          child: Column(children: [
-            top,
-            const SizedBox(height: 10),
-            Expanded(
-              child: LayoutBuilder(builder: (context, area) {
-                final ring = math.min(area.maxHeight - 8, area.maxWidth * 0.4);
-                final art = (area.maxHeight - 110).clamp(70.0, 220.0);
-                return Row(children: [
-                  Expanded(child: Center(child: clock(ring))),
-                  const SizedBox(width: 20),
-                  Expanded(child: Center(child: SingleChildScrollView(child: card(art)))),
-                ]);
-              }),
             ),
-            const SizedBox(height: 10),
-            controls,
-          ]),
-        );
-      }
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: Column(children: [
-          top,
-          Expanded(
-            child: LayoutBuilder(builder: (context, area) {
-              final h = area.maxHeight;
-              final ring = math.min(area.maxWidth * 0.66, h * 0.44).clamp(150.0, 300.0);
-              final art = (h - ring - 150).clamp(90.0, 230.0);
-              return Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                clock(ring),
-                card(art),
-              ]);
-            }),
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            children: [
+              top,
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, area) {
+                    final h = area.maxHeight;
+                    final ring = math.min(area.maxWidth * 0.66, h * 0.44).clamp(150.0, 300.0);
+                    final art = (h - ring - 150).clamp(90.0, 230.0);
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [clock(ring), card(art)],
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 12),
+              controls,
+            ],
           ),
-          const SizedBox(height: 12),
-          controls,
-        ]),
-      );
-    });
+        );
+      },
+    );
   }
 
   Widget _stepDots(GymColors gc, _Phase phase) {
     final n = _c.steps.length;
     final current = phase.kind == _Kind.work ? phase.step : -1;
-    final upTo = phase.kind == _Kind.work ? phase.step : (phase.kind == _Kind.ready || phase.kind == _Kind.roundRest ? 0 : phase.step);
-    return Row(children: [
-      for (var i = 0; i < n; i++) ...[
-        if (i > 0) const SizedBox(width: 5),
-        Expanded(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 260),
-            height: 5,
-            decoration: BoxDecoration(
-              color: i == current
-                  ? gc.teal
-                  : i < upTo
-                      ? gc.teal.withValues(alpha: 0.45)
-                      : gc.bgRaised2,
-              borderRadius: BorderRadius.circular(3),
+    final upTo = phase.kind == _Kind.work
+        ? phase.step
+        : (phase.kind == _Kind.ready || phase.kind == _Kind.roundRest ? 0 : phase.step);
+    return Row(
+      children: [
+        for (var i = 0; i < n; i++) ...[
+          if (i > 0) const SizedBox(width: 5),
+          Expanded(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 260),
+              height: 5,
+              decoration: BoxDecoration(
+                color: i == current
+                    ? gc.teal
+                    : i < upTo
+                    ? gc.teal.withValues(alpha: 0.45)
+                    : gc.bgRaised2,
+                borderRadius: BorderRadius.circular(3),
+              ),
             ),
           ),
-        ),
+        ],
       ],
-    ]);
+    );
   }
 
   Widget _doneView(GymColors gc) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
-        child: Column(children: [
-          const Spacer(),
-          Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(color: gc.lavender.withValues(alpha: 0.16), shape: BoxShape.circle),
-            child: Icon(PhosphorIconsBold.check, size: 40, color: gc.lavender),
-          ),
-          const SizedBox(height: 22),
-          Text(t.circuitDone, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
-          const SizedBox(height: 8),
-          Text(t.circuitDoneBody(clockLabel(_total.inSeconds)),
-              textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
-          const SizedBox(height: 6),
-          Text(_c.name, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
-          const Spacer(),
-          PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop(), height: 52),
-        ]),
-      );
+    padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+    child: Column(
+      children: [
+        const Spacer(),
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(color: gc.lavender.withValues(alpha: 0.16), shape: BoxShape.circle),
+          child: Icon(PhosphorIconsBold.check, size: 40, color: gc.lavender),
+        ),
+        const SizedBox(height: 22),
+        Text(
+          t.circuitDone,
+          style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          t.circuitDoneBody(clockLabel(_total.inSeconds)),
+          textAlign: TextAlign.center,
+          style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _c.name,
+          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary),
+        ),
+        const Spacer(),
+        PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop(), height: 52),
+      ],
+    ),
+  );
 }
 
 class _RingPainter extends CustomPainter {
@@ -1024,18 +1247,28 @@ class _RingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = (Offset.zero & size).deflate(stroke / 2);
-    canvas.drawArc(rect, 0, math.pi * 2, false,
-        Paint()
-          ..color = track
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = stroke);
+    canvas.drawArc(
+      rect,
+      0,
+      math.pi * 2,
+      false,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke,
+    );
     if (part < 0.01) return;
-    canvas.drawArc(rect, -math.pi / 2, math.pi * 2 * part, false,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = stroke);
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      math.pi * 2 * part,
+      false,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = stroke,
+    );
   }
 
   @override

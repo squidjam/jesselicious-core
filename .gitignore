@@ -54,6 +54,10 @@ app.*.map.json
 # Python tooling
 __pycache__/
 
+# Local codebase graph artifacts
+/.codebase-memory/artifact.json
+/.codebase-memory/graph.db.zst
+
 # Release signing
 *.jks
 *.apk

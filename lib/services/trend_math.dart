@@ -1,3 +1,5 @@
+import '../models/day_clock.dart';
+
 class TrendFit {
   const TrendFit(this.origin, this.intercept, this.slopePerDay);
 
@@ -32,9 +34,18 @@ bool trendIsFlat(TrendFit fit, List<({DateTime date, double value})> points) {
   return (fit.slopePerDay * span).abs() < mean * 0.02;
 }
 
-List<({DateTime date, double value})> pointsSince(List<({DateTime date, double value})> all, int days, DateTime now) {
+List<({DateTime date, double value})> pointsSince(
+  List<({DateTime date, double value})> all,
+  int days,
+  DateTime now, {
+  int? cutoffHour,
+}) {
   if (days <= 0) return all;
-  final today = DateTime(now.year, now.month, now.day);
+  final cutoff = cutoffHour ?? dayCutoffHour;
+  final today = logicalDayOf(now, cutoffHour: cutoff);
   final from = DateTime(today.year, today.month, today.day - (days - 1));
-  return [for (final p in all) if (!p.date.isBefore(from)) p];
+  return [
+    for (final p in all)
+      if (!logicalDayOf(p.date, cutoffHour: cutoff).isBefore(from)) p,
+  ];
 }

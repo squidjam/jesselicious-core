@@ -8,8 +8,13 @@ It runs on any watch with Wear OS 3 or newer: Galaxy Watch 4 and later, Pixel Wa
 OnePlus Watch and others. It isn't on the Play Store, so you install it from a computer. It takes about
 five minutes and you only do it once.
 
+The Galaxy Fit3 is not a Wear OS watch and cannot install the Wear app. Samsung Health and Health
+Connect may offer a separate route for sharing supported health data with the phone, subject to
+permissions and device support; this has not been verified for the Fit3. Jesselicious does not
+currently offer heart-rate readings through Health Connect.
+
 Found a bug, or something that doesn't work on your watch? Please
-[open an issue](https://github.com/InlitX/jesselicious-core/issues/new/choose) with your watch model. That's
+[open an issue](https://github.com/squidjam/jesselicious-core/issues/new/choose) with your watch model. That's
 how the watch app gets better.
 
 ## 1. Get the watch ready
@@ -25,16 +30,18 @@ how the watch app gets better.
 Download the installer and run it. It sets up adb if you don't have it, connects to the watch, picks
 the right version for it and installs it.
 
+From a checkout containing the current installer changes:
+
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/InlitX/jesselicious-core/main/wear/install.ps1 -OutFile install.ps1; .\install.ps1
+.\wear\install.ps1
 ```
 
 **Linux or macOS:**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/InlitX/jesselicious-core/main/wear/install.sh -o install.sh && sh install.sh
+sh wear/install.sh
 ```
 
 It asks for two things shown on the watch, in **Developer options › Wireless debugging**:
@@ -46,6 +53,9 @@ It asks for two things shown on the watch, in **Developer options › Wireless d
 If the watch asks to allow debugging, tap **Allow**. When it's done, turn Wireless debugging off.
 
 To update Jesselicious later, run the installer again. Your data stays.
+
+Automatic downloads require a published GitHub release. Without one, build an APK and pass its path
+to the installer instead, for example `.\wear\install.ps1 C:\path\to\Jesselicious.apk`.
 
 <details>
 <summary>Installing by hand</summary>
@@ -59,7 +69,7 @@ adb shell getprop ro.product.cpu.abilist
 adb install -r Jesselicious-<abi>.apk
 ```
 
-Take the APK from the [latest release](https://github.com/InlitX/jesselicious-core/releases/latest) that matches
+Take the APK from the [latest release](https://github.com/squidjam/jesselicious-core/releases/latest) that matches
 the first value the third command prints: `arm64-v8a` or `armeabi-v7a`.
 
 </details>
@@ -85,11 +95,11 @@ A computer can carry the data instead. On the phone, turn on Settings › Data &
 folder and copy that folder to the computer. Then, with the watch connected over adb as in step 2:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/InlitX/jesselicious-core/main/wear/sync.sh -o sync.sh && sh sync.sh <folder>
+curl -fsSL https://raw.githubusercontent.com/squidjam/jesselicious-core/main/wear/sync.sh -o sync.sh && sh sync.sh <folder>
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/InlitX/jesselicious-core/main/wear/sync.ps1 -OutFile sync.ps1; .\sync.ps1 <folder>
+irm https://raw.githubusercontent.com/squidjam/jesselicious-core/main/wear/sync.ps1 -OutFile sync.ps1; .\sync.ps1 <folder>
 ```
 
 It sends the newest backup to the watch and brings back the workouts done on it. On the watch, tap

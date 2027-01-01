@@ -1,11 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/state/fit_state.dart';
 
 void main() {
   test('every tool in the menu has a screen behind it', () {
-    expect(kToolMeta.map((t) => t.id).toSet(),
-        {'rm', 'bmi', 'cal', 'bf', 'ffmi', 'plate', 'warmup', 'rpe', 'dots', 'wilks', 'protein', 'water'});
+    expect(kToolMeta.map((t) => t.id).toSet(), {
+      'rm',
+      'bmi',
+      'cal',
+      'bf',
+      'ffmi',
+      'plate',
+      'warmup',
+      'rpe',
+      'dots',
+      'wilks',
+      'protein',
+      'water',
+    });
     for (final t in kToolMeta) {
       expect(t.name.trim(), isNotEmpty);
       expect(t.desc.trim(), isNotEmpty);
@@ -124,26 +137,34 @@ void main() {
     });
   });
 
-  group('Body fat (neutral estimate)', () {
-    test('uses height, weight and age without a gender selector', () {
-      fit.bfHeight = 175;
-      fit.bfWeight = 75;
-      fit.bfAge = 28;
-      final value = fit.bfVal;
-      for (final gender in ['male', 'female', 'both', 'none']) {
-        fit.setBfGender(gender);
-        expect(fit.bfVal, value);
-      }
+  group('Body fat (Navy circumference formula)', () {
+    test('uses the sex-specific circumference formula', () {
+      fit.bfHeight = 178;
+      fit.bfNeck = 38;
+      fit.bfWaist = 88;
+      fit.bfHip = 95;
+      fit.bfSex = 'male';
+      expect(fit.bfVal, 18.7);
+      fit.setBfSex('female');
+      expect(fit.bfVal, 27.5);
     });
 
-    test('absurd input is clamped instead of returning nonsense', () {
-      fit.bfHeight = 175;
-      fit.bfWeight = 30;
-      fit.bfAge = 10;
-      expect(fit.bfVal, greaterThanOrEqualTo(3));
-      fit.bfWeight = 300;
-      fit.bfAge = 90;
-      expect(fit.bfVal, lessThanOrEqualTo(50));
+    test('seeds the formula sex from profile gender', () {
+      fit.updateProfile(gender: 'female');
+      expect(fit.bfSex, 'female');
+      fit.updateProfile(gender: 'both');
+      expect(fit.bfSex, 'male');
+    });
+
+    test('clamps extreme girth inputs instead of returning nonsense', () {
+      fit.bfHeight = 100;
+      fit.bfWaist = 40;
+      fit.bfNeck = 60;
+      fit.bfSex = 'male';
+      expect(fit.bfVal, 3);
+      fit.bfWaist = 200;
+      fit.bfNeck = 20;
+      expect(fit.bfVal, 50);
     });
   });
 
@@ -174,12 +195,23 @@ void main() {
   });
 
   group('Warm-up', () {
-    test('ramps 40/60/80/90% of the target, rounded to 2.5', () {
+    test('uses the configured three-step ramp', () {
       fit.warmupTarget = 100;
       final sets = fit.warmupSets;
-      expect(sets.map((s) => s.pct), ['40%', '60%', '80%', '90%']);
-      expect(sets.map((s) => s.weight), [40.0, 60.0, 80.0, 90.0]);
-      expect(sets.map((s) => s.reps), [10, 5, 3, 1]);
+      expect(sets.map((s) => s.pct), ['40%', '60%', '80%']);
+      expect(sets.map((s) => s.weight), [40.0, 60.0, 80.0]);
+      expect(sets.map((s) => s.reps), [10, 5, 3]);
+    });
+
+    test('calculator steps follow the saved custom ramp', () {
+      fit.setWarmupRamp([(30, 12), (75, 4)]);
+      fit.warmupTarget = 100;
+
+      final sets = fit.warmupSets;
+
+      expect(sets.map((s) => s.pct), ['30%', '75%']);
+      expect(sets.map((s) => s.weight), [30.0, 75.0]);
+      expect(sets.map((s) => s.reps), [12, 4]);
     });
 
     test('weights land on loadable plate increments', () {
@@ -210,5 +242,43 @@ void main() {
     expect(fit.waterLiters, 2.8);
     fit.bumpWaterMinutes(60);
     expect(fit.waterLiters, 3.5);
+  });
+
+  group('Suggested activity', () {
+    setUp(() => fit.sessions.clear());
+
+    test('returns no suggestion without workout history', () {
+      expect(fit.suggestedActivity, isNull);
+    });
+
+    test('uses four-week workout frequency thresholds', () {
+      final now = DateTime.now();
+      void log(int count) {
+        fit.sessions
+          ..clear()
+          ..addAll([
+            for (var i = 0; i < count; i++) LoggedSession(now.subtract(Duration(days: i)), 1800, []),
+          ]);
+      }
+
+      fit.sessions.add(LoggedSession(now.subtract(const Duration(days: 60)), 1800, []));
+      expect(fit.suggestedActivity, 1.2);
+      log(6);
+      expect(fit.suggestedActivity, 1.375);
+      log(16);
+      expect(fit.suggestedActivity, 1.55);
+      log(24);
+      expect(fit.suggestedActivity, 1.725);
+    });
+
+    test('excludes sessions at the 28-day boundary', () {
+      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 28)), 1800, []));
+      for (var i = 0; i < 3; i++) {
+        fit.sessions.add(LoggedSession(DateTime.now().subtract(Duration(days: i)), 1800, []));
+      }
+      expect(fit.suggestedActivity, 1.2);
+      fit.sessions.add(LoggedSession(DateTime.now(), 1800, []));
+      expect(fit.suggestedActivity, 1.375);
+    });
   });
 }

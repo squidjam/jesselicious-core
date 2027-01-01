@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/services/flex_backup.dart';
 import 'package:jesselicious/services/workout_import.dart';
 import 'package:jesselicious/state/fit_state.dart';
 
@@ -96,6 +98,31 @@ const _openGymLb = '''
   ],
   "bodyweight": [{"d": "2024-01-21", "w": 180}]
 }
+''';
+
+const _flex = '''
+format,recordType,id,exerciseId,workoutId,name,kind,displayUnit,category,image,defaultRestDurationMs,notes,graphMetric,graphPeriod,graphLimit,graphTimeBasedXAxis,archived,timestamp,reps,loadKg,durationMs,distanceMetres,incline,bodyWeightKg,photo,planId,startedAt,endedAt
+flex_graphs_v2,exercise,1,,,Push-up,strength,kg,Chest,,,,volume,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,2,,,Barbell bench press,strength,kg,Chest,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,3,,,Pull-up,strength,kg,Back,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,exercise,4,,,Run,cardio,km,,,,,bestWeight,day,20,false,false,,,,,,,,,,,
+flex_graphs_v2,workout,10,,,,,,,,,,,,,,,,,,,,,,,4,2026-08-04T21:00:00.000,2026-08-04T22:00:00.000
+flex_graphs_v2,workout,11,,,,,,,,,,,,,,,,,,,,,,,,2026-08-06T18:00:00.000,
+flex_graphs_v2,exerciseSet,1,2,10,,,,,,,,,,,,,2026-08-04T21:05:00.000,8.0,60.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,2,1,10,,,,,,,Roja,,,,,,2026-08-04T21:02:00.000,10.0,47.6,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,3,3,10,,,,,,,,,,,,,2026-08-04T21:10:00.000,6.0,78.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,4,2,10,,,,,,,,,,,,,2026-08-04T21:12:00.000,0.0,0.0,0,,,68.0,,,,
+flex_graphs_v2,exerciseSet,5,4,11,,,,,,,,,,,,,2026-08-06T18:10:00.000,0.0,0.0,1500000,5000.0,,68.0,,,,
+flex_graphs_v2,bodyWeight,1,,,,,,,,,,,,,,,2026-08-04T08:00:00.000,,,,,,68.0,,,,
+''';
+
+const _flexify = '''
+id,name,reps,weight,created,unit,bodyWeight,duration,distance,cardio,hidden,incline
+1,Squat,5,225,2024-03-01T10:00:00.000,lb,0,0,0,0,0,
+2,Squat,5,225,2024-03-01T10:05:00.000,lb,0,0,0,0,0,
+3,Weight,1,80,2024-03-01T08:00:00.000,kg,0,0,0,0,0,
+4,Run,0,0,2024-03-02T07:00:00.000,km,0,30,5,1,0,
+5,Squat,5,100,2024-03-03T10:00:00.000,kg,0,0,0,0,1,
 ''';
 
 void main() {
@@ -204,7 +231,8 @@ void main() {
   });
 
   group('StrongLifts', () {
-    const csv = 'Date (yyyy/mm/dd),Workout,Workout Name,Exercise,Start Time (h:mm),End Time (h:mm),Notes,'
+    const csv =
+        'Date (yyyy/mm/dd),Workout,Workout Name,Exercise,Start Time (h:mm),End Time (h:mm),Notes,'
         'Set 1 (Reps),Set 1 (KG),Set 2 (Reps),Set 2 (KG),Set 3 (Reps),Set 3 (KG)\n'
         '2024/03/05,1,Workout A,Squat,6:30 PM,7:15 PM,felt strong,5,100,5,100,3,100\n'
         '2024/03/05,1,Workout A,Bench Press,6:30 PM,7:15 PM,,5,60,5,60,0,60\n'
@@ -233,7 +261,8 @@ void main() {
   });
 
   group('JEFIT', () {
-    const text = '### WORKOUT SESSIONS ###\n'
+    const text =
+        '### WORKOUT SESSIONS ###\n'
         '_id,starttime,total_time\n'
         '7,1709661600,3600\n'
         '\n'
@@ -294,8 +323,7 @@ void main() {
       expect(s.durationSec, 3600);
       expect(s.exercises.length, 3, reason: 'el ejercicio que no está en el catálogo se cae');
       expect(s.exercises.first.id, 'EIeI8Vf');
-      expect(s.exercises.first.sets.length, 2,
-          reason: 'fuera el calentamiento y la serie sin marcar');
+      expect(s.exercises.first.sets.length, 2, reason: 'fuera el calentamiento y la serie sin marcar');
       expect(s.exercises.first.sets.first.weightKg, 60);
       expect(s.exercises[1].id, 'NbVPDMW');
       expect(s.exercises.last.name, 'Sled Drag');
@@ -311,14 +339,21 @@ void main() {
 
     test('saca el backup del zip con fotos y vídeos de openGym', () {
       final data = utf8.encode(_openGym);
-      final zip = ZipEncoder().encode(Archive()
-        ..addFile(ArchiveFile('README.txt', 4, utf8.encode('hola')))
-        ..addFile(ArchiveFile('media/abc.jpg', 3, [1, 2, 3]))
-        ..addFile(ArchiveFile('opengym-backup.json', data.length, data)));
+      final zip = ZipEncoder().encode(
+        Archive()
+          ..addFile(ArchiveFile('README.txt', 4, utf8.encode('hola')))
+          ..addFile(ArchiveFile('media/abc.jpg', 3, [1, 2, 3]))
+          ..addFile(ArchiveFile('opengym-backup.json', data.length, data)),
+      );
       final raw = openGymBackupFromZip(zip)!;
       expect(detectFormat(raw), ImportFormat.openGym);
       expect(parseImport(raw).sessions.single.exercises.length, 3);
-      expect(openGymBackupFromZip(ZipEncoder().encode(Archive()..addFile(ArchiveFile('weight.csv', 3, [1, 2, 3])))), isNull);
+      expect(
+        openGymBackupFromZip(
+          ZipEncoder().encode(Archive()..addFile(ArchiveFile('weight.csv', 3, [1, 2, 3]))),
+        ),
+        isNull,
+      );
     });
 
     test('no confunde un backup de GymMane con uno de openGym', () {
@@ -328,6 +363,36 @@ void main() {
 
   group('fusión en el estado', () {
     setUp(() => fit.sessions.clear());
+
+    test('#542 OpenScale trae el peso y la grasa corporal', () {
+      const csv = 'DATE,TIME,BCM,BMI,BODY_FAT,BONE,LBM,MUSCLE,VISCERAL_FAT,WATER,WEIGHT\n'
+          '2026-12-01,08:47:32,,22.43,14.900001,2.71,52.6,42.8,,57.98,61.809998\n'
+          '2026-12-02,08:40:00,,22.40,,2.71,52.6,42.8,,57.98,61.7\n';
+      expect(detectFormat(csv), ImportFormat.weights);
+      final r = parseImport(csv);
+      expect(r.weights.length, 2);
+      expect(r.weights.first.kg, closeTo(61.81, 0.01));
+      expect(r.weights.first.fat, closeTo(14.9, 0.01));
+      expect(r.weights.last.fat, isNull);
+      fit.bodyweight.clear();
+      fit.measures.removeWhere((m) => m.key == 'bodyfat');
+      final imported = fit.importParsedWeights(r.weights);
+      expect(imported.weights, 2);
+      expect(imported.bodyFat, 1);
+      final fats = fit.measures.where((m) => m.key == 'bodyfat').toList();
+      expect(fats.single.value, 14.9);
+      final duplicate = fit.importParsedWeights(r.weights);
+      expect(duplicate.weights, 0);
+      expect(duplicate.bodyFat, 0);
+      expect(fit.measures.where((m) => m.key == 'bodyfat').length, 1);
+    });
+
+    test('does not recognize standalone weight-only CSV imports', () {
+      const csv = 'Date,Weight (lb)\n2026-07-20,154\n';
+      expect(detectFormat(csv), ImportFormat.unknown);
+      expect(parseImport(csv).weights, isEmpty);
+      expect(needsUnitChoice(csv), isFalse);
+    });
 
     test('empareja con el catálogo, salta duplicados y marca los no encontrados', () {
       final known = fit.allExercises.first;
@@ -355,7 +420,8 @@ void main() {
   });
 
   group('Fitbod', () {
-    const csv = 'Date,Exercise,Reps,Weight(kg),Duration(s),Distance(m),Incline,Resistance,isWarmup,Note,multiplier\n'
+    const csv =
+        'Date,Exercise,Reps,Weight(kg),Duration(s),Distance(m),Incline,Resistance,isWarmup,Note,multiplier\n'
         '2024-03-04 18:02:11 +0000,Barbell Bench Press,10,40.0,0.0,0.0,0.0,0.0,true,,1.0\n'
         '2024-03-04 18:02:11 +0000,Barbell Bench Press,8,60.0,0.0,0.0,0.0,0.0,false,,1.0\n'
         '2024-03-04 18:02:11 +0000,Barbell Bench Press,8,62.5,0.0,0.0,0.0,0.0,false,,1.0\n'
@@ -392,11 +458,169 @@ void main() {
     test('los deportes caen en el catálogo y lo desconocido se guarda igual', () {
       fit.sessions.clear();
       expect(fit.importParsedSessions(parseImport(hevySports).sessions), 2);
-      final ids = [for (final s in fit.sessions) for (final e in s.exercises) e.id];
+      final ids = [
+        for (final s in fit.sessions)
+          for (final e in s.exercises) e.id,
+      ];
       expect(ids, containsAll(['badminton', 'football']));
       expect(ids.where((id) => id.startsWith('imp:')), hasLength(1));
       final soccer = fit.sessions.expand((s) => s.exercises).firstWhere((e) => e.id == 'football');
       expect(soccer.sets.single.sec, 5400);
+    });
+  });
+
+  group('#483 pegar un entreno de Hevy', () {
+    const text = '''🍗 DAY "THU": LEG ROASTER & THE S-CORE
+Thursday, Nov 19, 2026 at 8:08 PM
+
+Warm Up
+Set 1: 4min 48s
+
+Goblet Squat
+Set 1: 6 kg x 20 @ 8 rpe
+Set 2: 6 kg x 20 @ 8.5 rpe
+
+Bulgarian Split Squat (Dumbbell)
+Set 1: 6 kg x 15 @ 8.5 rpe
+Set 2: 6 kg x 15 @ 9.5 rpe
+
+Sissy Squat (Weighted)
+Set 1: 0 kg x 25
+
+Bench Press (Barbell)
+Set 1: 135 lbs x 8
+
+Reverse Crunch
+Set 1: 20 reps @ 9 rpe
+Set 2: 20 reps @ 9.5 rpe
+
+Running
+Set 1: 1.5 km - 9min 30s
+
+@hevyapp
+https://hevy.com/workout/abc''';
+
+    test('lee nombre, fecha y todas las series', () {
+      final s = parseHevyText(text)!;
+      expect(s.name, '🍗 DAY "THU": LEG ROASTER & THE S-CORE');
+      expect(s.date, DateTime(2026, 11, 19, 20, 8));
+      expect(s.exercises.map((e) => e.name), [
+        'Warm Up',
+        'Goblet Squat',
+        'Bulgarian Split Squat (Dumbbell)',
+        'Sissy Squat (Weighted)',
+        'Bench Press (Barbell)',
+        'Reverse Crunch',
+        'Running',
+      ]);
+      expect(s.exercises[0].sets.single.sec, 288);
+      final goblet = s.exercises[1].sets;
+      expect([for (final x in goblet) (x.weightKg, x.reps, x.rpe)], [(6.0, 20, 8.0), (6.0, 20, 8.5)]);
+      expect(s.exercises[3].sets.single.reps, 25);
+      expect(s.exercises[4].sets.single.weightKg, closeTo(61.2, 0.1));
+      expect(s.exercises[5].sets.map((x) => x.reps), [20, 20]);
+      final run = s.exercises[6].sets.single;
+      expect(run.km, 1.5);
+      expect(run.sec, 570);
+    });
+
+    test('sin series no hay entreno y sin fecha usa la de respaldo', () {
+      expect(parseHevyText('Hola\nqué tal'), isNull);
+      final day = DateTime(2026, 11, 2, 18);
+      final s = parseHevyText('Push\n\nBench Press\nSet 1: 60 kg x 8', fallbackDate: day)!;
+      expect(s.date, day);
+      expect(s.name, 'Push');
+      expect(s.exercises.single.sets.single.weightKg, 60);
+    });
+  });
+
+  group('#507 Flex y Flexify', () {
+    test('a Flex SQLite backup ZIP imports strength, cardio, plans and weights', () {
+      final zip = File('test/data/flex_sync_sample.zip').readAsBytesSync();
+      final result = parseFlexZip(zip);
+
+      expect(result, isNotNull);
+      expect(result!.format, ImportFormat.flex);
+      expect(result.sessions, hasLength(2));
+      final workout = result.sessions.first;
+      expect(workout.name, 'Morning training');
+      expect(workout.date, DateTime(2026, 8, 4, 9));
+      expect(workout.durationSec, 2700);
+      expect(workout.exercises.map((e) => e.name), ['Bench press', 'Running']);
+      final strength = workout.exercises.first;
+      expect(strength.muscle, 'chest');
+      expect(strength.sets.map((s) => s.reps), [8, 6]);
+      expect(strength.sets.map((s) => s.weightKg), [60.5, 62.5]);
+      expect(strength.sets.first.bodyKg, 68);
+      expect(strength.sets.first.note, 'steady reps');
+      final cardio = workout.exercises.last.sets.single;
+      expect(cardio.sec, 1500);
+      expect(cardio.km, 5);
+      expect(result.sessions.last.date, DateTime(2026, 8, 5, 10));
+      expect(result.sessions.last.name, isNull);
+      expect(result.sessions.last.exercises.single.sets.single.reps, 4);
+      expect(result.weights.single.date, DateTime(2026, 8, 4, 8));
+      expect(result.weights.single.kg, closeTo(68.3, 0.001));
+    });
+
+    test('el CSV de Flex agrupa por entreno, con duración, notas y cardio', () {
+      expect(detectFormat(_flex), ImportFormat.flex);
+      expect(needsUnitChoice(_flex), false);
+      final r = parseImport(_flex);
+      expect(r.format, ImportFormat.flex);
+      expect(r.sessions.length, 2);
+      final first = r.sessions.first;
+      expect(first.date, DateTime(2026, 8, 4, 21));
+      expect(first.durationSec, 3600);
+      expect(first.exercises.map((e) => e.name), ['Push-up', 'Barbell bench press', 'Pull-up']);
+      expect(first.exercises.first.sets.single.note, 'Roja');
+      expect(first.exercises[1].sets.single.weightKg, 60, reason: 'la serie vacía no entra');
+      expect(first.exercises.first.muscle, 'chest');
+      final run = r.sessions.last.exercises.single.sets.single;
+      expect(run.km, 5);
+      expect(run.sec, 1500);
+      expect(r.sessions.last.durationSec, 0);
+      expect(r.weights.single.kg, 68);
+    });
+
+    test('el peso corporal que Flex mete en la carga no cuenta como lastre', () {
+      fit.sessions.clear();
+      final pushUp = fit.matchExerciseByName('Push-up')!;
+      final previousShare = fit.bodyShare[pushUp.id];
+      fit.bodyShare[pushUp.id] = 70;
+      addTearDown(() {
+        if (previousShare == null) {
+          fit.bodyShare.remove(pushUp.id);
+        } else {
+          fit.bodyShare[pushUp.id] = previousShare;
+        }
+        fit.sessions.clear();
+      });
+      fit.importParsedSessions(parseImport(_flex).sessions);
+      final exs = fit.sessions.firstWhere((s) => s.day == DateTime(2026, 8, 4, 21)).exercises;
+      expect(exs[0].sets.single.weight, 0, reason: 'flexiones: 47,6 kg era el 70 % del cuerpo');
+      expect(exs[1].sets.single.weight, 60, reason: 'el press banca no se toca');
+      expect(exs[2].sets.single.weight, closeTo(10, 0.01), reason: 'dominadas: 78 kg con 68 de cuerpo son 10 de lastre');
+      fit.sessions.clear();
+    });
+
+    test('el CSV antiguo de Flexify: lb a kg, pesajes, cardio y ocultas fuera', () {
+      expect(detectFormat(_flexify), ImportFormat.flex);
+      final r = parseImport(_flexify);
+      expect(r.sessions.length, 2);
+      final squat = r.sessions.first.exercises.single;
+      expect(squat.name, 'Squat');
+      expect(squat.sets.length, 2);
+      expect(squat.sets.first.weightKg, closeTo(102.06, 0.01));
+      final run = r.sessions.last.exercises.single.sets.single;
+      expect(run.km, 5);
+      expect(run.sec, 1800);
+      expect(r.weights.single.kg, 80);
+    });
+
+    test('un fichero que no es de Flex no se lee como Flex', () {
+      expect(parseFlex([1, 2, 3]), isNull);
+      expect(parseFlexZip([0x50, 0x4B, 1, 2]), isNull);
     });
   });
 }

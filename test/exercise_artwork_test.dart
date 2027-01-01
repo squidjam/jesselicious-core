@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/services/exercise_artwork.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
@@ -20,11 +21,12 @@ void main() {
       manifest = ExerciseArtworkManifest.parse(raw);
     });
 
-    test('inventories all 471 exercises and all four providers', () {
+    test('inventories all 515 exercises and all four providers', () {
       final exercises = json['exercises'] as Map<String, dynamic>;
-      expect(manifest.exerciseCount, 471);
-      expect(exercises, hasLength(471));
-      expect(json['summary']['original'], {'matched': 454, 'unmatched': 17});
+      expect(manifest.exerciseCount, 515);
+      expect(exercises, hasLength(515));
+      expect(exercises.keys.toSet(), kExercises.map((exercise) => exercise.id).toSet());
+      expect(json['summary']['original'], {'matched': 498, 'unmatched': 17});
       for (final exercise in exercises.values) {
         final providers = (exercise as Map)['providers'] as Map;
         expect(providers.keys.toSet(), equals({'original', 'still', 'webp', 'flow'}));

@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -39,6 +40,34 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
   bool _saved = false;
 
   bool get _canSave => _text.text.trim().isNotEmpty;
+
+  bool get _unsaved {
+    if (_saved) return false;
+    final note = _note;
+    if (note == null) return _canSave || _media.isNotEmpty || _links.isNotEmpty;
+    return _text.text.trim() != note.text.trim() ||
+        _kind != note.kind ||
+        _date != note.date ||
+        _exerciseId != note.exerciseId ||
+        _pinned != note.pinned ||
+        _folder != note.folder ||
+        !listEquals(_media, note.media) ||
+        !listEquals(_links, note.links);
+  }
+
+  Future<void> _leave() async {
+    if (_unsaved) {
+      final discard = await askConfirm(
+        context,
+        title: t.planDiscardTitle,
+        body: t.planDiscardBody,
+        confirmLabel: t.planDiscard,
+        danger: true,
+      );
+      if (!discard || !mounted) return;
+    }
+    fit.closeNoteEditor();
+  }
 
   @override
   void dispose() {
@@ -134,7 +163,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: ScreenHeader(
                 title: _note == null ? t.newNote : t.editNote,
-                onBack: fit.closeNoteEditor,
+                onBack: _leave,
                 actions: [
                   if (_note != null)
                     RoundAction(
@@ -146,122 +175,131 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                children: [
-                  _label(gc, t.noteKindLabel),
-                  NoteKindPicker(selected: _kind, onChanged: (k) => setState(() => _kind = k)),
-                  const SizedBox(height: 22),
-                  _label(gc, t.noteTextLabel),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: gc.bgRaised,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-                    child: TextField(
-                      controller: _text,
-                      autofocus: _note == null,
-                      minLines: 4,
-                      maxLines: 10,
-                      maxLength: _kNoteMaxLength,
-                      textCapitalization: TextCapitalization.sentences,
-                      onChanged: (_) => setState(() {}),
-                      cursorColor: gc.teal,
-                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text, height: 1.45),
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: t.notePlaceholder,
-                        hintStyle: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textTertiary),
-                        counterStyle: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary),
+              child: ScrollFade(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  children: [
+                    _label(gc, t.noteKindLabel),
+                    NoteKindPicker(selected: _kind, onChanged: (k) => setState(() => _kind = k)),
+                    const SizedBox(height: 22),
+                    _label(gc, t.noteTextLabel),
+                    Container(
+                      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                      child: TextField(
+                        controller: _text,
+                        autofocus: _note == null,
+                        minLines: 4,
+                        maxLines: 10,
+                        maxLength: _kNoteMaxLength,
+                        textCapitalization: TextCapitalization.sentences,
+                        onChanged: (_) => setState(() {}),
+                        cursorColor: gc.teal,
+                        style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text, height: 1.45),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: t.notePlaceholder,
+                          hintStyle: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textTertiary),
+                          counterStyle: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: ColoredBox(
-                      color: gc.bgRaised,
-                      child: Column(children: [
-                        _row(
-                          gc,
-                          icon: PhosphorIconsRegular.calendarBlank,
-                          label: t.noteDateLabel,
-                          value: t.shortDateYear(_date),
-                          shrink: true,
-                          onTap: _pickDate,
-                        ),
-                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-                        _row(
-                          gc,
-                          icon: PhosphorIconsRegular.barbell,
-                          label: t.noteExerciseLabel,
-                          value: exercise == null ? t.noteGeneral : exerciseName(exercise),
-                          muted: exercise == null,
-                          trailing: exercise == null
-                              ? null
-                              : Semantics(
-                                  button: true,
-                                  label: t.noteGeneral,
-                                  child: GestureDetector(
-                                    onTap: () => setState(() => _exerciseId = ''),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(6),
-                                      child: Icon(PhosphorIconsBold.x, size: 13, color: gc.textTertiary),
+                    const SizedBox(height: 14),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: ColoredBox(
+                        color: gc.bgRaised,
+                        child: Column(
+                          children: [
+                            _row(
+                              gc,
+                              icon: PhosphorIconsRegular.calendarBlank,
+                              label: t.noteDateLabel,
+                              value: t.shortDateYear(_date),
+                              shrink: true,
+                              onTap: _pickDate,
+                            ),
+                            Divider(
+                              height: 1,
+                              thickness: 1,
+                              indent: 16,
+                              endIndent: 16,
+                              color: gc.border.withValues(alpha: 0.6),
+                            ),
+                            _row(
+                              gc,
+                              icon: PhosphorIconsRegular.barbell,
+                              label: t.noteExerciseLabel,
+                              value: exercise == null ? t.noteGeneral : exerciseName(exercise),
+                              muted: exercise == null,
+                              trailing: exercise == null
+                                  ? null
+                                  : Semantics(
+                                      button: true,
+                                      label: t.noteGeneral,
+                                      child: GestureDetector(
+                                        onTap: () => setState(() => _exerciseId = ''),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(6),
+                                          child: Icon(PhosphorIconsBold.x, size: 13, color: gc.textTertiary),
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
-                          onTap: _pickExercise,
+                              onTap: _pickExercise,
+                            ),
+                            Divider(
+                              height: 1,
+                              thickness: 1,
+                              indent: 16,
+                              endIndent: 16,
+                              color: gc.border.withValues(alpha: 0.6),
+                            ),
+                            _row(
+                              gc,
+                              icon: PhosphorIconsRegular.folder,
+                              label: t.noteFolderLabel,
+                              value: folder?.name ?? t.noteFolderNone,
+                              muted: folder == null,
+                              onTap: _pickFolder,
+                            ),
+                            if (exercise != null) ...[
+                              Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+                              _row(
+                                gc,
+                                icon: PhosphorIconsRegular.pushPin,
+                                label: t.notePinWorkout,
+                                value: '',
+                                trailing: TinySwitch(on: _pinned),
+                                onTap: () => setState(() => _pinned = !_pinned),
+                              ),
+                            ],
+                          ],
                         ),
-                        Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-                        _row(
-                          gc,
-                          icon: PhosphorIconsRegular.folder,
-                          label: t.noteFolderLabel,
-                          value: folder?.name ?? t.noteFolderNone,
-                          muted: folder == null,
-                          onTap: _pickFolder,
-                        ),
-                        if (exercise != null) ...[
-                          Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-                          _row(
-                            gc,
-                            icon: PhosphorIconsRegular.pushPin,
-                            label: t.notePinWorkout,
-                            value: '',
-                            trailing: TinySwitch(on: _pinned),
-                            onTap: () => setState(() => _pinned = !_pinned),
-                          ),
-                        ],
-                      ]),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 22),
-                  _label(gc, t.noteMediaLabel),
-                  _mediaGrid(gc),
-                  const SizedBox(height: 22),
-                  _label(gc, t.noteLinksLabel),
-                  for (int i = 0; i < _links.length; i++) ...[
-                    NoteLinkTile(
-                      link: _links[i],
-                      onTap: () => _editLink(i),
-                      onRemove: () => setState(() => _links.removeAt(i)),
+                    const SizedBox(height: 22),
+                    _label(gc, t.noteMediaLabel),
+                    _mediaGrid(gc),
+                    const SizedBox(height: 22),
+                    _label(gc, t.noteLinksLabel),
+                    for (int i = 0; i < _links.length; i++) ...[
+                      NoteLinkTile(
+                        link: _links[i],
+                        onTap: () => _editLink(i),
+                        onRemove: () => setState(() => _links.removeAt(i)),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    GhostButton(label: t.noteLinkAdd, icon: PhosphorIconsRegular.link, onTap: _editLink),
+                    const SizedBox(height: 28),
+                    PrimaryButton(
+                      label: t.save,
+                      onTap: _save,
+                      bg: _canSave ? gc.magenta : gc.mutedFill,
+                      fg: _canSave ? gc.onMagenta : gc.textTertiary,
                     ),
-                    const SizedBox(height: 8),
                   ],
-                  GhostButton(
-                    label: t.noteLinkAdd,
-                    icon: PhosphorIconsRegular.link,
-                    onTap: _editLink,
-                  ),
-                  const SizedBox(height: 28),
-                  PrimaryButton(
-                    label: t.save,
-                    onTap: _save,
-                    bg: _canSave ? gc.magenta : gc.mutedFill,
-                    fg: _canSave ? gc.onMagenta : gc.textTertiary,
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -276,11 +314,12 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
   }
 
   Widget _label(GymColors gc, String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Text(text,
-            style: AppTheme.f(11,
-                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-      );
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(
+      text,
+      style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+    ),
+  );
 
   Widget _row(
     GymColors gc, {
@@ -291,49 +330,60 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
     Widget? trailing,
     bool muted = false,
     bool shrink = false,
-  }) =>
-      GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
-          height: 54,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                Icon(icon, size: 19, color: gc.textSecondary),
-                const SizedBox(width: 14),
-                Flexible(
-                  child: Text(sentenceCase(label),
+  }) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: SizedBox(
+      height: 54,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Icon(icon, size: 19, color: gc.textSecondary),
+            const SizedBox(width: 14),
+            Flexible(
+              child: Text(
+                sentenceCase(label),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: shrink
+                  ? FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(
+                        value,
+                        maxLines: 1,
+                        style: AppTheme.f(
+                          13,
+                          weight: FontWeight.w600,
+                          color: muted ? gc.textTertiary : gc.textSecondary,
+                        ),
+                      ),
+                    )
+                  : Text(
+                      value,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: shrink
-                      ? FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: Text(value,
-                              maxLines: 1,
-                              style: AppTheme.f(13,
-                                  weight: FontWeight.w600, color: muted ? gc.textTertiary : gc.textSecondary)),
-                        )
-                      : Text(value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.right,
-                          style: AppTheme.f(13,
-                              weight: FontWeight.w600, color: muted ? gc.textTertiary : gc.textSecondary)),
-                ),
-                const SizedBox(width: 6),
-                trailing ?? Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-              ],
+                      textAlign: TextAlign.right,
+                      style: AppTheme.f(
+                        13,
+                        weight: FontWeight.w600,
+                        color: muted ? gc.textTertiary : gc.textSecondary,
+                      ),
+                    ),
             ),
-          ),
+            const SizedBox(width: 6),
+            trailing ?? Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _mediaGrid(GymColors gc) {
     return Wrap(
@@ -359,16 +409,16 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
             child: Container(
               width: 74,
               height: 74,
-              decoration: BoxDecoration(
-                color: gc.bgRaised,
-                borderRadius: BorderRadius.circular(18),
-              ),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(PhosphorIconsRegular.images, size: 20, color: gc.textSecondary),
                   const SizedBox(height: 5),
-                  Text(t.noteAttach, style: AppTheme.f(10.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                  Text(
+                    t.noteAttach,
+                    style: AppTheme.f(10.5, weight: FontWeight.w500, color: gc.textTertiary),
+                  ),
                 ],
               ),
             ),
@@ -439,23 +489,20 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
             ),
             const SizedBox(height: 12),
             Flexible(
-              child: OptionGroup(
-                scroll: true,
-                [
+              child: OptionGroup(scroll: true, [
+                OptionItem(
+                  t.noteGeneral,
+                  icon: PhosphorIconsRegular.notebook,
+                  selected: widget.current.isEmpty,
+                  onTap: () => Navigator.of(context).pop(''),
+                ),
+                for (final ex in results)
                   OptionItem(
-                    t.noteGeneral,
-                    icon: PhosphorIconsRegular.notebook,
-                    selected: widget.current.isEmpty,
-                    onTap: () => Navigator.of(context).pop(''),
+                    exerciseName(ex),
+                    selected: widget.current == ex.id,
+                    onTap: () => Navigator.of(context).pop(ex.id),
                   ),
-                  for (final ex in results)
-                    OptionItem(
-                      exerciseName(ex),
-                      selected: widget.current == ex.id,
-                      onTap: () => Navigator.of(context).pop(ex.id),
-                    ),
-                ],
-              ),
+              ]),
             ),
           ],
         ),

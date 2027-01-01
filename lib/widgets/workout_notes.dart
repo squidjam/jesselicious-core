@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../models/note.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -108,6 +109,13 @@ Widget _noteLine(GymColors gc, String text, IconData icon) => Row(
 
 IconData _iconOf(GymNote n) => n.pinned ? PhosphorIconsFill.pushPin : PhosphorIconsFill.arrowBendDownRight;
 
+String workoutNoteTimingLabel(GymNote note, DateTime now) {
+  if (note.pinned) return t.workoutNoteEvery;
+  return dayOf(note.date) == dayOf(now)
+      ? t.workoutNoteNext
+      : t.workoutNoteFromLast(t.shortDate(note.date));
+}
+
 Widget _sheetBox(BuildContext context, List<Widget> children) {
   final gc = context.gc;
   return Padding(
@@ -163,11 +171,7 @@ Future<void> showWorkoutNotesSheet(BuildContext context, String exerciseId, {Str
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
-                              n.pinned
-                                  ? t.workoutNoteEvery
-                                  : DateUtils.isSameDay(n.date, DateTime.now())
-                                      ? t.workoutNoteNext
-                                      : t.workoutNoteFromLast(t.shortDate(n.date)),
+                              workoutNoteTimingLabel(n, DateTime.now()),
                               style: AppTheme.f(11, weight: FontWeight.w700, color: gc.teal, letterSpacing: 0.3)),
                         ),
                       ]),

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 1,
-  "inventoryCount": 471,
+  "catalogVersion": 2,
+  "inventoryCount": 515,
   "policy": {
     "defaultProvider": "original",
     "fallbackProvider": "original",
@@ -47,23 +47,23 @@
   },
   "summary": {
     "original": {
-      "matched": 454,
+      "matched": 498,
       "unmatched": 17
     },
     "still": {
       "matched": 230,
       "ambiguous": 1,
-      "unmatched": 240
+      "unmatched": 284
     },
     "webp": {
       "matched": 185,
       "ambiguous": 1,
-      "unmatched": 285
+      "unmatched": 329
     },
     "flow": {
       "matched": 167,
       "ambiguous": 2,
-      "unmatched": 302
+      "unmatched": 346
     }
   },
   "exercises": {
@@ -2929,7 +2929,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/bench-dip.txt",
           "source": "original"
         },
         "still": {
@@ -2986,7 +2986,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/plank.txt",
+          "asset": "assets/art/weighted-plank.txt",
           "source": "original"
         },
         "still": {
@@ -3322,7 +3322,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/pull-up.txt",
+          "asset": "assets/art/archer-pull-up.txt",
           "source": "original"
         },
         "still": {
@@ -9102,7 +9102,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/split-squat.txt",
+          "asset": "assets/art/bodyweight-split-squat.txt",
           "source": "original"
         },
         "still": {
@@ -9159,7 +9159,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/bodyweight-squat.txt",
+          "asset": "assets/art/squat-to-overhead-reach.txt",
           "source": "original"
         },
         "still": {
@@ -9924,7 +9924,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/shrimp-squat.txt",
+          "asset": "assets/art/advanced-shrimp-squat.txt",
           "source": "original"
         },
         "still": {
@@ -11330,7 +11330,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/bench-dip.txt",
+          "asset": "assets/art/weighted-bench-dip.txt",
           "source": "original"
         },
         "still": {
@@ -14450,7 +14450,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/single-leg-calf-raise.txt",
+          "asset": "assets/art/bodyweight-single-leg-calf-raise.txt",
           "source": "original"
         },
         "still": {
@@ -14803,7 +14803,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/scapula-dips.txt",
           "source": "original"
         },
         "still": {
@@ -15428,7 +15428,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/goblet-squat.txt",
+          "asset": "assets/art/kettlebell-goblet-squat.txt",
           "source": "original"
         },
         "still": {
@@ -15485,7 +15485,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/front-squat.txt",
+          "asset": "assets/art/kettlebell-front-squat.txt",
           "source": "original"
         },
         "still": {
@@ -15642,7 +15642,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/standing-dumbbell-press.txt",
+          "asset": "assets/art/kettlebell-one-arm-military-press.txt",
           "source": "original"
         },
         "still": {
@@ -15842,7 +15842,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/ring-dip.txt",
           "source": "original"
         },
         "still": {
@@ -15876,7 +15876,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/push-up.txt",
+          "asset": "assets/art/ring-push-up.txt",
           "source": "original"
         },
         "still": {
@@ -15901,7 +15901,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/cable-fly.txt",
+          "asset": "assets/art/ring-chest-fly.txt",
           "source": "original"
         },
         "still": {
@@ -15926,7 +15926,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dumbbell-overhead-tricep-extension.txt",
+          "asset": "assets/art/ring-tricep-extension.txt",
           "source": "original"
         },
         "still": {
@@ -16265,7 +16265,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/pull-up.txt",
+          "asset": "assets/art/ring-pull-up.txt",
           "source": "original"
         },
         "still": {
@@ -16290,7 +16290,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/chin-up.txt",
+          "asset": "assets/art/ring-chin-up.txt",
           "source": "original"
         },
         "still": {
@@ -16315,7 +16315,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/inverted-row.txt",
+          "asset": "assets/art/ring-row.txt",
           "source": "original"
         },
         "still": {
@@ -16340,7 +16340,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/face-pull.txt",
+          "asset": "assets/art/ring-face-pull.txt",
           "source": "original"
         },
         "still": {
@@ -16365,7 +16365,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/bicep-curl.txt",
+          "asset": "assets/art/ring-bicep-curl.txt",
           "source": "original"
         },
         "still": {
@@ -16740,7 +16740,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/nordic-hamstring-curl.txt",
+          "asset": "assets/art/ring-hamstring-curl.txt",
           "source": "original"
         },
         "still": {
@@ -16765,7 +16765,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/ab-wheel.txt",
+          "asset": "assets/art/ring-ab-rollout.txt",
           "source": "original"
         },
         "still": {
@@ -16790,7 +16790,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/l-sit-hold.txt",
+          "asset": "assets/art/ring-l-sit.txt",
           "source": "original"
         },
         "still": {
@@ -16815,7 +16815,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/ring-support-hold.txt",
           "source": "original"
         },
         "still": {
@@ -16849,7 +16849,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/pull-up.txt",
+          "asset": "assets/art/ring-muscle-up.txt",
           "source": "original"
         },
         "still": {
@@ -17084,7 +17084,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/running.txt",
+          "asset": "assets/art/outdoor-run.txt",
           "source": "original"
         },
         "still": {
@@ -17134,7 +17134,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/walking.txt",
+          "asset": "assets/art/outdoor-walk.txt",
           "source": "original"
         },
         "still": {
@@ -17159,7 +17159,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/treadmill-incline-walk.txt",
+          "asset": "assets/art/outdoor-hike.txt",
           "source": "original"
         },
         "still": {
@@ -17885,7 +17885,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/active-hang.txt",
+          "asset": "assets/art/arch-hang.txt",
           "source": "original"
         },
         "still": {
@@ -17910,7 +17910,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/parallel-bar-support-hold.txt",
           "source": "original"
         },
         "still": {
@@ -18333,7 +18333,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/bodyweight-squat.txt",
+          "asset": "assets/art/assisted-squat.txt",
           "source": "original"
         },
         "still": {
@@ -18417,7 +18417,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/shrimp-squat.txt",
+          "asset": "assets/art/advanced-shrimp-squat.txt",
           "source": "original"
         },
         "still": {
@@ -18442,7 +18442,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/shrimp-squat.txt",
+          "asset": "assets/art/weighted-shrimp-squat.txt",
           "source": "original"
         },
         "still": {
@@ -18733,7 +18733,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/dip.txt",
+          "asset": "assets/art/negative-dip.txt",
           "source": "original"
         },
         "still": {
@@ -18758,7 +18758,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/romanian-deadlift.txt",
+          "asset": "assets/art/bodyweight-romanian-deadlift.txt",
           "source": "original"
         },
         "still": {
@@ -18783,7 +18783,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/single-leg-romanian-deadlift.txt",
+          "asset": "assets/art/bodyweight-single-leg-deadlift.txt",
           "source": "original"
         },
         "still": {
@@ -18967,7 +18967,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/inverted-row.txt",
+          "asset": "assets/art/weighted-inverted-row.txt",
           "source": "original"
         },
         "still": {
@@ -19051,7 +19051,7 @@
         "original": {
           "status": "mapped",
           "format": "jesselicious-path-sequence",
-          "asset": "assets/art/push-up.txt",
+          "asset": "assets/art/pseudo-planche-push-up.txt",
           "source": "original"
         },
         "still": {
@@ -19465,6 +19465,1194 @@
         "flow": {
           "status": "unmatched",
           "reason": "No exact stable-name/alias/equipment match"
+        }
+      }
+    },
+    "kettlebell-halo": {
+      "name": "Kettlebell Halo",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-halo.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "neutral-grip-floor-press": {
+      "name": "Neutral Grip Floor Press",
+      "equipment": "Dumbbell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/neutral-grip-floor-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-clean-and-press": {
+      "name": "Kettlebell Clean and Press",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-clean-and-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-turkish-get-up": {
+      "name": "Kettlebell Turkish Get-Up",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-turkish-get-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-windmill": {
+      "name": "Kettlebell Windmill",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-windmill.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-snatch": {
+      "name": "Kettlebell Snatch",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-snatch.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-arnold-press": {
+      "name": "Kettlebell Arnold Press",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-arnold-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-lunge-pass-through": {
+      "name": "Kettlebell Lunge Pass Through",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-lunge-pass-through.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-one-arm-military-press": {
+      "name": "Kettlebell One Arm Military Press to The Side",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-one-arm-military-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-seated-military-press": {
+      "name": "Kettlebell Seated Two Arm Military Press",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-seated-military-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "kettlebell-two-arm-military-press": {
+      "name": "Kettlebell Two Arm Military Press",
+      "equipment": "Kettlebell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/kettlebell-two-arm-military-press.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "dumbbell-around-pullover": {
+      "name": "Dumbbell Around Pullover",
+      "equipment": "Dumbbell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/dumbbell-around-pullover.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "stork-stance-curl": {
+      "name": "Dumbbell Bicep Curl with Stork Stance",
+      "equipment": "Dumbbell",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/stork-stance-curl.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "planche-lean": {
+      "name": "Planche Lean",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/planche-lean.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "frog-stand": {
+      "name": "Frog Stand",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/frog-stand.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "tuck-planche": {
+      "name": "Tuck Planche",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/tuck-planche.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "adv-tuck-planche": {
+      "name": "Adv. Tuck Planche",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/adv-tuck-planche.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "straddle-planche": {
+      "name": "Straddle Planche",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/straddle-planche.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "full-planche": {
+      "name": "Full Planche",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/full-planche.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "tuck-front-lever": {
+      "name": "Tuck Front Lever",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/tuck-front-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "adv-tuck-front-lever": {
+      "name": "Adv. Tuck Front Lever",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/adv-tuck-front-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "one-leg-front-lever": {
+      "name": "One-Leg Front Lever",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/one-leg-front-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "straddle-front-lever": {
+      "name": "Straddle Front Lever",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/straddle-front-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "full-front-lever": {
+      "name": "Full Front Lever",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/full-front-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "skin-the-cat": {
+      "name": "Skin the Cat",
+      "equipment": "Rings",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/skin-the-cat.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "tuck-back-lever": {
+      "name": "Tuck Back Lever",
+      "equipment": "Rings",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/tuck-back-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "adv-tuck-back-lever": {
+      "name": "Adv. Tuck Back Lever",
+      "equipment": "Rings",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/adv-tuck-back-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "straddle-back-lever": {
+      "name": "Straddle Back Lever",
+      "equipment": "Rings",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/straddle-back-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "full-back-lever": {
+      "name": "Full Back Lever",
+      "equipment": "Rings",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/full-back-lever.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "wall-handstand-hold": {
+      "name": "Wall Handstand Hold",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/wall-handstand-hold.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "freestanding-handstand": {
+      "name": "Freestanding Handstand Hold",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/freestanding-handstand.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "high-pull-up": {
+      "name": "Explosive High Pull-up",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/high-pull-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "band-muscle-up": {
+      "name": "Band-Assisted Muscle-up",
+      "equipment": "Band",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/band-muscle-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "bar-muscle-up": {
+      "name": "Bar Muscle-up",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/bar-muscle-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "tuck-human-flag": {
+      "name": "Tuck Human Flag",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/tuck-human-flag.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "human-flag-hold": {
+      "name": "Human Flag Hold",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/human-flag-hold.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "negative-push-up": {
+      "name": "Negative Push-up",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/negative-push-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "bodyweight-tricep-extension": {
+      "name": "Bodyweight Tricep Extension",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/bodyweight-tricep-extension.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "one-arm-push-up": {
+      "name": "One-Arm Push-up",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/one-arm-push-up.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "banded-overhead-pull-apart": {
+      "name": "Banded Overhead Pull-Apart",
+      "equipment": "Band",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/banded-overhead-pull-apart.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "narrow-stance-squat": {
+      "name": "Narrow Stance Squat",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/narrow-stance-squat.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "deep-squat": {
+      "name": "Deep Squat",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/deep-squat.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "cossack-squat": {
+      "name": "Cossack Squat",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/bodyweight-cossack-squat.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        }
+      }
+    },
+    "eccentric-pistol-squat": {
+      "name": "Eccentric Pistol Squat",
+      "equipment": "Bodyweight",
+      "aliases": [],
+      "providers": {
+        "original": {
+          "status": "mapped",
+          "format": "jesselicious-path-sequence",
+          "asset": "assets/art/eccentric-pistol-squat.txt",
+          "source": "original",
+          "sourceRepository": "InlitX/GymMane",
+          "sourceRevision": "782a9960eac14ac7009f43ea1987556c5fada6d7"
+        },
+        "still": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "webp": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
+        },
+        "flow": {
+          "status": "unmatched",
+          "reason": "No external-provider artwork mapping was approved during this source catalog port."
         }
       }
     }

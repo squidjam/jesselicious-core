@@ -39,6 +39,23 @@ mixin MomentsState on FitCore {
 
   List<Moment> momentsOf(LoggedSession s) => [for (final m in moments) if (m.date.isAtSameMomentAs(s.date)) m];
 
+  String noteOf(String file) {
+    for (final moment in moments) {
+      if (moment.file == file) return moment.note;
+    }
+    return '';
+  }
+
+  void setMomentNote(String file, String note) {
+    final index = moments.indexWhere((moment) => moment.file == file);
+    if (index < 0) return;
+    final clean = note.trim();
+    if (moments[index].note == clean) return;
+    moments[index] = Moment(moments[index].date, file, note: clean);
+    _persist();
+    notifyListeners();
+  }
+
   void _moveMoments(DateTime from, DateTime to) {
     if (from.isAtSameMomentAs(to)) return;
     for (var i = 0; i < moments.length; i++) {

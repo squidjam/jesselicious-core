@@ -97,8 +97,12 @@ class SessionExercise {
 }
 
 class WorkoutSession {
-  WorkoutSession();
+  static int _nextSessionId = 0;
 
+  WorkoutSession({String? sessionId})
+      : sessionId = sessionId ?? '${DateTime.now().microsecondsSinceEpoch}-${_nextSessionId++}';
+
+  final String sessionId;
   List<SessionExercise> exercises = [];
   int currentIndex = 0;
   bool complete = false;
@@ -133,6 +137,7 @@ class WorkoutSession {
   }
 
   Map<String, dynamic> toJson() => {
+        'sid': sessionId,
         'ex': exercises.map((e) => e.toJson()).toList(),
         'i': currentIndex,
         'c': complete,
@@ -152,7 +157,8 @@ class WorkoutSession {
         if (lastDoneElapsed != null) 'le': lastDoneElapsed,
       };
 
-  factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
+  factory WorkoutSession.fromJson(Map<String, dynamic> j) =>
+      WorkoutSession(sessionId: j['sid'] as String?)
     ..exercises =
         (j['ex'] as List).map((e) => SessionExercise.fromJson((e as Map).cast<String, dynamic>())).toList()
     ..currentIndex = (j['i'] as num?)?.toInt() ?? 0

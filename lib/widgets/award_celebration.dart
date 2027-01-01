@@ -47,17 +47,25 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
     duration: const Duration(milliseconds: 5200),
   )..forward();
   late final List<_Bit> _bits = _seedBits(widget.id);
+  bool _card = false;
   bool _saving = false;
   String? _toast;
 
   @override
   void initState() {
     super.initState();
+    Medal.paused = true;
     HapticFeedback.mediumImpact();
+    _in.addStatusListener(_settled);
+  }
+
+  void _settled(AnimationStatus status) {
+    if (status == AnimationStatus.completed && mounted) setState(() => _card = true);
   }
 
   @override
   void dispose() {
+    Medal.paused = false;
     _in.dispose();
     _fall.dispose();
     super.dispose();
@@ -70,9 +78,13 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
 
   Future<void> _save() async {
     if (_saving) return;
-    setState(() => _saving = true);
+    setState(() {
+      _saving = true;
+      _card = true;
+    });
     var message = t.shareFailed;
     try {
+      await WidgetsBinding.instance.endOfFrame;
       final boundary = _cardKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
       if (boundary != null) {
         final image = await boundary.toImage(pixelRatio: 3);
@@ -117,120 +129,126 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Positioned(
-                left: -1400,
-                top: 0,
-                child: RepaintBoundary(
-                  key: _cardKey,
-                  child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+              if (_card)
+                Positioned(
+                  left: -1400,
+                  top: 0,
+                  child: RepaintBoundary(
+                    key: _cardKey,
+                    child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+                  ),
                 ),
-              ),
               Positioned.fill(
-                child: RepaintBoundary(
-                  child: CustomPaint(painter: _ConfettiPainter(_fall, _bits)),
-                ),
+                child: RepaintBoundary(child: CustomPaint(painter: _ConfettiPainter(_fall, _bits))),
               ),
               Positioned.fill(
                 child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(26, 12, 26, 22),
-                    child: Column(
-                      children: [
-                        const Spacer(),
-                        Transform.scale(
-                          scale: 0.74 + 0.26 * _stagger(0, 0.55),
-                          child: Opacity(
-                            opacity: _stagger(0, 0.3),
-                            child: SizedBox(
-                              width: medal,
-                              height: medal,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      gradient: RadialGradient(
-                                        colors: [
-                                          glow.withValues(alpha: 0.30 * _stagger(0.1, 0.7)),
-                                          glow.withValues(alpha: 0),
-                                        ],
-                                        stops: const [0.18, 0.74],
+                  child: _FitTall(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(26, 12, 26, 22),
+                      child: Column(
+                        children: [
+                          const Spacer(),
+                          Transform.scale(
+                            scale: 0.74 + 0.26 * _stagger(0, 0.55),
+                            child: Opacity(
+                              opacity: _stagger(0, 0.3),
+                              child: SizedBox(
+                                width: medal,
+                                height: medal,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        gradient: RadialGradient(
+                                          colors: [
+                                            glow.withValues(alpha: 0.30 * _stagger(0.1, 0.7)),
+                                            glow.withValues(alpha: 0),
+                                          ],
+                                          stops: const [0.18, 0.74],
+                                        ),
                                       ),
+                                      child: const SizedBox.expand(),
                                     ),
-                                    child: const SizedBox.expand(),
-                                  ),
-                                  MedalSpin(
-                                      id: widget.id, size: medal, spinIn: true, faceFront: true),
-                                ],
+                                    MedalSpin(id: widget.id, size: medal, spinIn: true, faceFront: true),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 28),
-                        _fade(
-                          0.3,
-                          0.65,
-                          Text(
-                            t.awardUnlocked.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: AppTheme.f(11.5,
+                          const SizedBox(height: 28),
+                          _fade(
+                            0.3,
+                            0.65,
+                            Text(
+                              t.awardUnlocked.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(
+                                11.5,
                                 weight: FontWeight.w700,
                                 color: gc.textSecondary,
-                                letterSpacing: 2.6),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        _fade(
-                          0.38,
-                          0.75,
-                          Text(
-                            awardName(widget.id),
-                            textAlign: TextAlign.center,
-                            style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        _fade(
-                          0.46,
-                          0.85,
-                          Text(
-                            awardLine(widget.id),
-                            textAlign: TextAlign.center,
-                            style: AppTheme.f(13.5,
-                                weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
-                          ),
-                        ),
-                        const Spacer(),
-                        _fade(0.54, 0.95, _Signature(gc: gc, avatar: 34)),
-                        const SizedBox(height: 26),
-                        if (_toast != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: Text(_toast!,
-                                style: AppTheme.f(12.5,
-                                    weight: FontWeight.w600, color: gc.textSecondary)),
-                          ),
-                        _fade(0.6, 1, PrimaryButton(label: t.awardNice, onTap: widget.onClose)),
-                        const SizedBox(height: 4),
-                        _fade(
-                          0.68,
-                          1,
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: _saving ? null : _save,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              child: Text(
-                                _saving ? '…' : t.awardSaveImage,
-                                textAlign: TextAlign.center,
-                                style: AppTheme.f(13.5,
-                                    weight: FontWeight.w700, color: gc.textSecondary),
+                                letterSpacing: 2.6,
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 12),
+                          _fade(
+                            0.38,
+                            0.75,
+                            Text(
+                              awardName(widget.id),
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          _fade(
+                            0.46,
+                            0.85,
+                            Text(
+                              awardLine(widget.id),
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(
+                                13.5,
+                                weight: FontWeight.w500,
+                                color: gc.textSecondary,
+                                height: 1.45,
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          _fade(0.54, 0.95, _Signature(gc: gc, avatar: 34)),
+                          const SizedBox(height: 26),
+                          if (_toast != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: Text(
+                                _toast!,
+                                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+                              ),
+                            ),
+                          _fade(0.6, 1, PrimaryButton(label: t.awardNice, onTap: widget.onClose)),
+                          const SizedBox(height: 4),
+                          _fade(
+                            0.68,
+                            1,
+                            GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: _saving ? null : _save,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                child: Text(
+                                  _saving ? '…' : t.awardSaveImage,
+                                  textAlign: TextAlign.center,
+                                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -269,31 +287,41 @@ class _SaveCard extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: _ConfettiPainter(const AlwaysStoppedAnimation(0.4), bits),
-              ),
+              child: CustomPaint(painter: _ConfettiPainter(const AlwaysStoppedAnimation(0.4), bits)),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 36, 28, 32),
               child: Column(
                 children: [
-                  Text('Jesselicious', style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+                  Text(
+                    'Jesselicious',
+                    style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text),
+                  ),
                   const Spacer(),
                   Medal(id: id, size: 208),
                   const SizedBox(height: 36),
-                  Text(t.awardUnlocked.toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: AppTheme.f(10.5,
-                          weight: FontWeight.w700, color: gc.textSecondary, letterSpacing: 2.4)),
+                  Text(
+                    t.awardUnlocked.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(
+                      10.5,
+                      weight: FontWeight.w700,
+                      color: gc.textSecondary,
+                      letterSpacing: 2.4,
+                    ),
+                  ),
                   const SizedBox(height: 10),
-                  Text(awardName(id),
-                      textAlign: TextAlign.center,
-                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text)),
+                  Text(
+                    awardName(id),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text),
+                  ),
                   const SizedBox(height: 8),
-                  Text(awardLine(id),
-                      textAlign: TextAlign.center,
-                      style: AppTheme.f(13,
-                          weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                  Text(
+                    awardLine(id),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                  ),
                   const Spacer(),
                   _Signature(gc: gc, at: at),
                 ],
@@ -328,18 +356,24 @@ class _Signature extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(fit.displayName,
-                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                Text('@${fit.profileHandle}',
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                Text(
+                  fit.displayName,
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                ),
+                Text(
+                  '@${fit.profileHandle}',
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary),
+                ),
               ],
             ),
           ],
         ),
         if (date != null) ...[
           const SizedBox(height: 16),
-          Text(t.shortDateYear(date),
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(
+            t.shortDateYear(date),
+            style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
         ],
       ],
     );
@@ -410,4 +444,23 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ConfettiPainter old) => false;
+}
+
+class _FitTall extends StatelessWidget {
+  const _FitTall({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxHeight >= 600) return child;
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(width: math.min(box.maxWidth, 440), height: 600, child: child),
+        );
+      },
+    );
+  }
 }

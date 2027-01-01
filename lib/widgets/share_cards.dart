@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../models/day_clock.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/progress_shot.dart';
@@ -53,7 +54,7 @@ class ShareCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Flexible(
-                child: Text(t.shortDateYear(DateTime.now()),
+                child: Text(t.shortDateYear(todayDate()),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,

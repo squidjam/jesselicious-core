@@ -3,13 +3,22 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
-import 'body_map.dart' show currentBody, paintBodyBase, paintBodyMuscles;
+import 'body_map.dart' show currentBody, heatLevelColor, heatRamp, paintBodyBase, paintBodyMuscles;
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
+
+int _heatLevel(double value) {
+  if (value <= 0) return 0;
+  if (value < 0.25) return 1;
+  if (value < 0.5) return 2;
+  if (value < 0.75) return 3;
+  return 4;
+}
 
 const _merged = {'abdomen': 'obliques', 'back': 'lowerback'};
 
@@ -42,7 +51,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
 
   Map<String, double> _month() {
     final now = DateTime.now();
-    final raw = fit.muscleSetsBetween(DateTime(now.year, now.month, now.day - 29), now.add(const Duration(minutes: 1)));
+    final raw = fit.muscleSetsBetween(shiftDays(todayDate(), -29), now.add(const Duration(minutes: 1)));
     return {
       for (final id in _axes)
         id: (raw[id] ?? 0) + (raw[_merged[id]] ?? 0),
@@ -91,11 +100,12 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
                           values: [for (final id in _axes) top <= 0 ? 0 : sets[id]! / top * grow],
                           radius: radius,
                           picked: picked == null ? -1 : _axes.indexOf(picked),
+                          tone: heatRamp(gc, fit.heatTone)[2],
                         ),
                       ),
                     ),
                     for (var i = 0; i < _axes.length; i++)
-                      _figure(gc, i, side, radius, icon, sets),
+                      _figure(gc, i, side, radius, icon, sets, top),
                   ],
                 ),
               );
@@ -124,7 +134,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
 
   static const _gap = 6.0;
 
-  Widget _figure(GymColors gc, int i, double side, double radius, double size, Map<String, double> sets) {
+  Widget _figure(GymColors gc, int i, double side, double radius, double size, Map<String, double> sets, double top) {
     final a = -math.pi / 2 + i * 2 * math.pi / _axes.length;
     final id = _axes[i];
     final on = _picked == id;
@@ -147,7 +157,13 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
             scale: on ? 1.14 : 1,
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutBack,
-            child: CustomPaint(painter: MuscleFigurePainter(gc: gc, muscle: id)),
+            child: CustomPaint(
+              painter: MuscleFigurePainter(
+                gc: gc,
+                muscle: id,
+                fill: heatLevelColor(gc, math.max(1, _heatLevel(top <= 0 ? 0 : sets[id]! / top))),
+              ),
+            ),
           ),
         ),
       ),
@@ -156,9 +172,10 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
 }
 
 class _RadarPainter extends CustomPainter {
-  _RadarPainter({required this.gc, required this.values, required this.radius, required this.picked});
+  _RadarPainter({required this.gc, required this.values, required this.radius, required this.picked, required this.tone});
 
   final GymColors gc;
+  final Color tone;
   final List<double> values;
   final double radius;
   final int picked;
@@ -186,17 +203,17 @@ class _RadarPainter extends CustomPainter {
 
     final pts = [for (var i = 0; i < n; i++) _at(c, i, radius * values[i].clamp(0.0, 1.0))];
     final shape = Path()..addPolygon(pts, true);
-    canvas.drawPath(shape, Paint()..color = gc.teal.withValues(alpha: 0.22));
+    canvas.drawPath(shape, Paint()..color = tone.withValues(alpha: 0.22));
     canvas.drawPath(
       shape,
       Paint()
-        ..color = gc.teal
+        ..color = tone
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
         ..strokeJoin = StrokeJoin.round,
     );
     for (var i = 0; i < n; i++) {
-      canvas.drawCircle(pts[i], i == picked ? 5 : 3, Paint()..color = i == picked ? gc.text : gc.teal);
+      canvas.drawCircle(pts[i], i == picked ? 5 : 3, Paint()..color = i == picked ? gc.text : tone);
     }
   }
 
@@ -213,9 +230,10 @@ class _RadarPainter extends CustomPainter {
 }
 
 class MuscleFigurePainter extends CustomPainter {
-  MuscleFigurePainter({required this.gc, required this.muscle}) : art = currentBody;
+  MuscleFigurePainter({required this.gc, required this.muscle, this.fill}) : art = currentBody;
 
   final GymColors gc;
+  final Color? fill;
   final String muscle;
   final BodyArt art;
 
@@ -265,9 +283,9 @@ class MuscleFigurePainter extends CustomPainter {
     canvas.translate(-crop.left, -crop.top);
     canvas.clipRect(_half(muscle));
     paintBodyBase(canvas, art, skin, skin);
-    paintBodyMuscles(canvas, art, (id) => lit.contains(id) ? gc.teal : rest);
+    paintBodyMuscles(canvas, art, (id) => lit.contains(id) ? fill ?? gc.teal : rest);
   }
 
   @override
-  bool shouldRepaint(MuscleFigurePainter old) => old.gc != gc || old.muscle != muscle || old.art != art;
+  bool shouldRepaint(MuscleFigurePainter old) => old.gc != gc || old.muscle != muscle || old.art != art || old.fill != fill;
 }

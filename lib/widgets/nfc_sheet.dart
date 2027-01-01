@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
 import '../screens/start_sheet.dart';
@@ -29,12 +30,12 @@ void showNfcSheet(BuildContext context) {
 
 DateTime? _lastTag;
 
-void openTodayFromTag(BuildContext context, {bool tag = true}) {
+void openTodayFromTag(BuildContext context, {bool tag = true, DateTime? now}) {
   if ((tag && !fit.nfcTag) || !fit.onboarded || _TodaySheetState.open != null) return;
-  final now = DateTime.now();
+  final instant = DateTime.now();
   final last = _lastTag;
-  if (last != null && now.difference(last) < const Duration(milliseconds: 1500)) return;
-  _lastTag = now;
+  if (last != null && instant.difference(last) < const Duration(milliseconds: 1500)) return;
+  _lastTag = instant;
   final s = fit.session;
   if (s != null && !s.complete) {
     if (fit.sessionParked) {
@@ -44,7 +45,7 @@ void openTodayFromTag(BuildContext context, {bool tag = true}) {
     return;
   }
   HapticFeedback.mediumImpact();
-  if (!fit.restingToday && _todayRoutines().isEmpty) {
+  if (!fit.restOn(now == null ? todayDate() : dayOf(now)) && _todayRoutines(now).isEmpty) {
     showStartSheet(context);
     return;
   }
@@ -52,12 +53,12 @@ void openTodayFromTag(BuildContext context, {bool tag = true}) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => const _TodaySheet(),
+    builder: (_) => _TodaySheet(now: now),
   );
 }
 
-List<Routine> _todayRoutines() => [
-      for (final r in fit.routinesOn(DateTime.now()))
+List<Routine> _todayRoutines([DateTime? now]) => [
+      for (final r in fit.routinesOn(now == null ? todayDate() : dayOf(now)))
         if (r.exerciseIds.isNotEmpty) r,
     ];
 
@@ -412,7 +413,7 @@ class _ScreenPreview extends StatelessWidget {
     final s = width / 140;
     final resting = fit.restingToday;
     final list = _todayRoutines();
-    final pending = fit.pendingRoutinesOn(DateTime.now()).where((r) => r.exerciseIds.isNotEmpty).toList();
+    final pending = fit.pendingRoutinesOn(todayDate()).where((r) => r.exerciseIds.isNotEmpty).toList();
     final routine = pending.isNotEmpty ? pending.first : (list.isEmpty ? null : list.last);
     final exercises = routine == null || resting ? const <Exercise>[] : fit.routineExercises(routine).take(3).toList();
     final bar = gc.text.withValues(alpha: 0.14);
@@ -619,7 +620,7 @@ class _NfcSheetState extends State<_NfcSheet> with WidgetsBindingObserver {
           const SheetHandle(),
           const SizedBox(height: 16),
           Flexible(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: AnimatedSize(
                 duration: const Duration(milliseconds: 420),
                 curve: Curves.easeInOutCubic,
@@ -895,7 +896,9 @@ class _Point extends StatelessWidget {
 }
 
 class _TodaySheet extends StatefulWidget {
-  const _TodaySheet();
+  const _TodaySheet({this.now});
+
+  final DateTime? now;
 
   @override
   State<_TodaySheet> createState() => _TodaySheetState();
@@ -924,9 +927,9 @@ class _TodaySheetState extends State<_TodaySheet> {
 
   Widget _body(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
-    final resting = fit.restingToday;
-    final routines = resting ? const <Routine>[] : _todayRoutines();
+    final now = widget.now == null ? todayDate() : dayOf(widget.now!);
+    final resting = fit.restOn(now);
+    final routines = resting ? const <Routine>[] : _todayRoutines(widget.now);
     final pendingIds = {for (final r in fit.pendingRoutinesOn(now)) r.id};
     Routine? routine;
     for (final r in routines) {

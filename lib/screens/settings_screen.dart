@@ -15,15 +15,16 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
-import '../models/profile.dart';
-import '../services/graphics_mode.dart';
 import '../services/period_history_export.dart';
+import '../services/graphics_mode.dart';
+import '../services/heart_monitor.dart';
 import '../services/health_metrics.dart';
 import '../services/exercise_artwork.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
+import '../services/gpx_file.dart';
 import '../services/fitnotes_backup.dart';
 import '../services/home_widget_bridge.dart';
 import '../services/notif_sound.dart';
@@ -49,6 +50,9 @@ import '../widgets/entrance.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
+import '../widgets/heart_monitor_scope.dart';
+import '../widgets/hevy_paste_sheet.dart';
+import '../widgets/librepods_scope.dart';
 import '../widgets/home_cards_panel.dart';
 import '../widgets/import_card.dart';
 import '../widgets/liquid_notch.dart';
@@ -63,6 +67,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
+import '../widgets/warmup_ramp_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
@@ -237,6 +242,16 @@ class SettingsScreen extends StatelessWidget {
               ],
               () => '${fit.weekStartDay}',
               (v) => fit.setWeekStart(int.parse(v)),
+            ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: fit.toggleStreakByGoal,
+              child: _prefRow(
+                gc,
+                PhosphorIconsRegular.flame,
+                t.streakByGoalSetting,
+                TinySwitch(on: fit.streakByGoal),
+              ),
             ),
             _choiceRow(
               context,
@@ -555,6 +570,20 @@ class SettingsScreen extends StatelessWidget {
             ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
+              onTap: () => showWarmupRampSheet(context),
+              child: _prefRow(
+                gc,
+                PhosphorIconsRegular.fire,
+                'Warm-up ramp',
+                Text(
+                  fit.warmupRamp.map((step) => '${step.$1}%').join(' · '),
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+                ),
+                hint: t.autoWarmupHint,
+              ),
+            ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: fit.toggleStartCountdown,
               child: _prefRow(
                 gc,
@@ -575,6 +604,69 @@ class SettingsScreen extends StatelessWidget {
                 hint: t.keepScreenOnHint,
               ),
             ),
+            if (HeartMonitorScope.maybeOf(context) case final monitor?)
+              if (monitor.available)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => unawaited(_strapTap(context, monitor)),
+                  child: _prefRow(
+                    gc,
+                    PhosphorIconsRegular.heartbeat,
+                    t.hrStrapSetting,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (monitor.canRetry)
+                          IconButton(
+                            tooltip: t.nfcRetry,
+                            onPressed: monitor.retry,
+                            icon: Icon(PhosphorIconsRegular.arrowClockwise, color: gc.textSecondary),
+                          ),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 120),
+                          child: Text(
+                            fit.strapId.isEmpty
+                                ? t.hrStrapConnect
+                                : (fit.strapName.isEmpty ? t.hrStrapSetting : fit.strapName),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                      ],
+                    ),
+                    hint: monitor.error == null ? t.hrStrapHint : _strapError(monitor.error!),
+                  ),
+                ),
+            if (LibrePodsScope.maybeOf(context) case final librePods?)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => unawaited(_toggleLibrePods(context)),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.headphones,
+                  t.librePodsHrmSetting,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (fit.librePodsHrm && librePods.error != null)
+                        IconButton(
+                          tooltip: t.nfcRetry,
+                          onPressed: librePods.retry,
+                          icon: Icon(PhosphorIconsRegular.arrowClockwise, color: gc.textSecondary),
+                        ),
+                      TinySwitch(on: fit.librePodsHrm),
+                    ],
+                  ),
+                  hint: librePods.installed == false
+                      ? t.librePodsHrmMissing
+                      : librePods.error == null
+                      ? t.librePodsHrmHint
+                      : _strapError(librePods.error!),
+                ),
+              ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: fit.toggleAskCheckIn,
@@ -917,13 +1009,6 @@ class SettingsScreen extends StatelessWidget {
                 hint: t.gymPassSettingHint,
               ),
             ),
-          ]),
-          const SizedBox(height: 22),
-          const HomeExtrasShowcase(),
-        ];
-      case 'beta':
-        return [
-          _card(gc, [
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setNutritionBeta(!fit.nutritionBeta),
@@ -936,6 +1021,63 @@ class SettingsScreen extends StatelessWidget {
                 badge: BetaTag(t.sectionBeta, small: true),
               ),
             ),
+            if (onMobile && fit.nutritionBeta) ...[
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: Text(
+                  t.hcSection.toUpperCase(),
+                  style: AppTheme.f(
+                    10.5,
+                    weight: FontWeight.w700,
+                    color: gc.textTertiary,
+                    letterSpacing: 1.4,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async => fit.setHcFood(!fit.hcFood),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.forkKnife,
+                  t.hcFoodWrite,
+                  TinySwitch(on: fit.hcFood),
+                  hint: t.hcFoodWriteHint,
+                ),
+              ),
+            ],
+            if (onMobile)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async => fit.setHcWorkouts(!fit.hcWorkouts),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.watch,
+                  t.healthLinkWorkouts,
+                  TinySwitch(on: fit.hcWorkouts),
+                  hint: t.healthLinkWorkoutsHint,
+                ),
+              ),
+            if (onMobile)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async => fit.setHcWrite(!fit.hcWrite),
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.barbell,
+                  t.healthLinkWrite,
+                  TinySwitch(on: fit.hcWrite),
+                  hint: t.healthLinkWriteHint,
+                ),
+              ),
+          ]),
+          const SizedBox(height: 22),
+          const HomeExtrasShowcase(),
+        ];
+      case 'beta':
+        return [
+          _card(gc, [
             if (!kIsWeb)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -1205,6 +1347,43 @@ class SettingsScreen extends StatelessWidget {
               if (!kIsWeb && Platform.isAndroid) t.widgetHintMuscles,
             ],
           ),
+          if (!kIsWeb && Platform.isAndroid) ...[
+            const SizedBox(height: 12),
+            _card(gc, [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: fit.toggleWidgetGlass,
+                child: _prefRow(
+                  gc,
+                  PhosphorIconsRegular.squaresFour,
+                  t.widgetGlassSetting,
+                  TinySwitch(on: fit.widgetGlass),
+                  hint: t.widgetGlassHint,
+                ),
+              ),
+              if (fit.widgetGlass)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 12, 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(t.widgetOpacity, style: AppTheme.f(13, color: gc.textSecondary)),
+                      ),
+                      SizedBox(
+                        width: 180,
+                        child: Slider(
+                          value: fit.widgetOpacity.toDouble(),
+                          min: 0,
+                          max: 100,
+                          divisions: 20,
+                          onChanged: (value) => fit.setWidgetOpacity(value.round()),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ]),
+          ],
           const SizedBox(height: 22),
           const WidgetShowcase(),
         ];
@@ -1317,6 +1496,7 @@ class SettingsScreen extends StatelessWidget {
         (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
+        (t.streakByGoalSetting, PhosphorIconsRegular.flame),
         (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
         (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
         (t.background, PhosphorIconsRegular.image),
@@ -1367,6 +1547,7 @@ class SettingsScreen extends StatelessWidget {
         (t.healthSetting, PhosphorIconsRegular.heartbeat),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
         (t.gymPass, PhosphorIconsRegular.qrCode),
+        (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
       ]),
       if (onMobile)
         _Category('widgets', PhosphorIconsRegular.squaresFour, _sectionTitle('widgets'), [
@@ -1377,7 +1558,6 @@ class SettingsScreen extends StatelessWidget {
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
       _Category('beta', PhosphorIconsRegular.flask, _sectionTitle('beta'), [
-        (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.recoveryTitle, PhosphorIconsRegular.thermometerSimple),
       ]),
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
@@ -1406,6 +1586,60 @@ class SettingsScreen extends StatelessWidget {
 
   static final ValueNotifier<String> _desk = ValueNotifier('general');
   static bool _deskOn = false;
+
+  String _strapError(HeartMonitorError error) => switch (error) {
+    HeartMonitorError.permissionDenied => t.wearSyncAllow,
+    HeartMonitorError.bluetoothOff => t.wearSyncBluetoothOff,
+    HeartMonitorError.unsupported ||
+    HeartMonitorError.unavailable ||
+    HeartMonitorError.invalidResponse ||
+    HeartMonitorError.platform => t.healthReadFailed,
+  };
+
+  Future<void> _toggleLibrePods(BuildContext context) async {
+    final on = !fit.librePodsHrm;
+    fit.setLibrePodsHrm(on);
+    if (!on) return;
+    final granted =
+        (await HealthMetrics.grantedKeys()).contains('workoutHr') ||
+        await HealthMetrics.requestKeys(['workoutHr']);
+    if (!context.mounted || granted) return;
+    _snack(context, t.healthReadFailed);
+  }
+
+  Future<void> _strapTap(BuildContext context, HeartMonitorController monitor) async {
+    if (fit.strapId.isEmpty) {
+      final result = await monitor.pair();
+      if (!context.mounted) return;
+      switch (result) {
+        case HeartMonitorSuccess<HeartMonitorDevice>(:final value):
+          fit.setStrap(value.id, value.name);
+        case HeartMonitorFailure<HeartMonitorDevice>(:final error):
+          _snack(context, _strapError(error));
+        case HeartMonitorCancelled<HeartMonitorDevice>():
+          break;
+      }
+      return;
+    }
+    final confirmed = await askConfirm(
+      context,
+      title: t.hrStrapForgetTitle,
+      body: t.hrStrapForgetBody,
+      confirmLabel: t.hrStrapForget,
+      danger: true,
+    );
+    if (!confirmed || !context.mounted) return;
+    final result = await monitor.forget(fit.strapId);
+    if (!context.mounted) return;
+    switch (result) {
+      case HeartMonitorSuccess<void>():
+        fit.setStrap('', '');
+      case HeartMonitorFailure<void>(:final error):
+        _snack(context, _strapError(error));
+      case HeartMonitorCancelled<void>():
+        _snack(context, t.healthReadFailed);
+    }
+  }
 
   static void _openCategory(String id) {
     if (_deskOn) {
@@ -2010,6 +2244,17 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.importFromApp),
               const SizedBox(height: 16),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(sheet);
+                  unawaited(_importHevyText(context));
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [const Text('Hevy'), const SizedBox(width: 8), Text(t.pasteAction)],
+                ),
+              ),
               Text(
                 t.importApps,
                 style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5),
@@ -2032,6 +2277,7 @@ class SettingsScreen extends StatelessWidget {
                         ('GymMane', '.json · .zip'),
                         ('openGym', '.json · .zip'),
                         ('Garmin', '.fit · .zip'),
+                        ('GPX', '.gpx'),
                         ('CSV', ''),
                       ].indexed) ...[
                         if (i > 0)
@@ -2088,6 +2334,12 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _importHevyText(BuildContext context) async {
+    final parsed = await showHevyPasteSheet(context);
+    if (parsed == null || !context.mounted) return;
+    _applyImport(context, parsed);
+  }
+
   Widget _appRow(GymColors gc, String name, String what) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -2117,13 +2369,16 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _importFromApp(BuildContext context) async {
     Uint8List? bytes;
     final fits = <Uint8List>[];
+    final gpx = <Uint8List>[];
     try {
       final result = await FilePicker.platform.pickFiles(withData: true, allowMultiple: true);
       if (result == null || result.files.isEmpty) return;
       for (final picked in result.files) {
         final read = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
         if (read == null) continue;
-        if (looksLikeFit(read)) {
+        if (picked.name.toLowerCase().endsWith('.gpx') || looksLikeGpx(read)) {
+          gpx.add(read);
+        } else if (looksLikeFit(read)) {
           fits.add(read);
         } else {
           bytes ??= read;
@@ -2133,7 +2388,7 @@ class SettingsScreen extends StatelessWidget {
       bytes = null;
     }
     if (!context.mounted) return;
-    if (bytes != null && fits.isEmpty && looksLikeGymManeBackup(bytes)) {
+    if (bytes != null && fits.isEmpty && gpx.isEmpty && looksLikeGymManeBackup(bytes)) {
       final ok = await askConfirm(context, title: t.importBackup, body: t.importHint, confirmLabel: t.import);
       if (!ok || !context.mounted) return;
       final success = looksLikeZip(bytes)
@@ -2142,11 +2397,31 @@ class SettingsScreen extends StatelessWidget {
       if (context.mounted) _snack(context, success ? t.backupImported : t.backupFailed);
       return;
     }
-    if (bytes != null && fits.isEmpty && bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
-      fits.addAll(fitFilesFromZip(bytes));
+    if (bytes != null &&
+        fits.isEmpty &&
+        gpx.isEmpty &&
+        bytes.length > 2 &&
+        bytes[0] == 0x50 &&
+        bytes[1] == 0x4B) {
+      try {
+        final activities = activityFilesFromZip(bytes);
+        gpx.addAll(activities.gpx);
+        fits.addAll(activities.fits.where(looksLikeFit));
+      } on FormatException {
+        _snack(context, t.importReadFailed);
+        return;
+      }
     }
-    if (fits.isNotEmpty) {
-      _applyImport(context, parseFitFiles(fits, unknownName: t.recapCardLift));
+    if (fits.isNotEmpty || gpx.isNotEmpty) {
+      try {
+        final sessions = [
+          if (fits.isNotEmpty) ...parseFitFiles(fits, unknownName: t.recapCardLift).sessions,
+          if (gpx.isNotEmpty) ...parseGpxFiles(gpx).sessions,
+        ];
+        _applyImport(context, ImportResult(ImportFormat.gpx, sessions));
+      } on FormatException {
+        _snack(context, t.importReadFailed);
+      }
       return;
     }
     if (bytes == null) {
@@ -2167,9 +2442,9 @@ class SettingsScreen extends StatelessWidget {
     String? raw;
     try {
       if (bytes.length > 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) {
-        raw = openGymBackupFromZip(bytes) ?? weightCsvFromZip(bytes);
+        raw = openGymBackupFromZip(bytes);
         if (raw == null) {
-          _snack(context, t.importZipNoWeights);
+          _snack(context, t.importUnknownFormat);
           return;
         }
       } else {
@@ -2200,16 +2475,18 @@ class SettingsScreen extends StatelessWidget {
 
   void _applyImport(BuildContext context, ImportResult parsed) {
     final sessions = fit.importParsedSessions(parsed.sessions);
-    final weights = fit.importParsedWeights(parsed.weights);
+    final imported = fit.importParsedWeights(parsed.weights);
     if (!context.mounted) return;
-    _snack(context, _importSummary(sessions, weights));
+    _snack(context, _importSummary(sessions, imported.weights, imported.bodyFat));
   }
 
-  String _importSummary(int sessions, int weights) {
-    if (sessions > 0 && weights > 0) return '${t.importDone(sessions)} · ${t.importWeights(weights)}';
-    if (sessions > 0) return t.importDone(sessions);
-    if (weights > 0) return t.importWeights(weights);
-    return t.importNothing;
+  String _importSummary(int sessions, int weights, int bodyFat) {
+    final parts = [
+      if (sessions > 0) t.importDone(sessions),
+      if (weights > 0) t.importWeights(weights),
+      if (bodyFat > 0) '${t.measureBodyfat} · ${t.measureCount(bodyFat)}',
+    ];
+    return parts.isEmpty ? t.importNothing : parts.join(' · ');
   }
 
   Future<bool?> _askImportUnit(BuildContext context) {
@@ -2989,7 +3266,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                   decoration: InputDecoration(
                     isCollapsed: true,
                     border: InputBorder.none,
-                    hintText: kDefaultName,
+                    hintText: t.profileSelf,
                     hintStyle: AppTheme.f(15.5, weight: FontWeight.w600, color: gc.textTertiary),
                   ),
                 ),
@@ -3060,6 +3337,22 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                 () => _up(() => fit.updateProfile(ageDelta: -1)),
                 () => _up(() => fit.updateProfile(ageDelta: 1)),
                 edit: editAge,
+              ),
+              _row(
+                gc,
+                t.birthDate,
+                TextButton(
+                  onPressed: () async {
+                    await editBirthday(context);
+                    if (mounted) setState(() {});
+                  },
+                  child: Text(
+                    p.birthday == null
+                        ? t.editEntry
+                        : MaterialLocalizations.of(context).formatMediumDate(p.birthday!),
+                  ),
+                ),
+                responsive: true,
               ),
               _stepRow(
                 gc,

@@ -1,7 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
+import 'package:jesselicious/widgets/set_kind.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -146,6 +151,25 @@ void main() {
       fit.addWarmupSets(0);
       expect(fit.session!.exercises.first.sets.first.weight, 25);
     });
+
+    test('a custom percentage ramp drives generated sets and survives restart', () {
+      fit.setWarmupRamp([(30, 12), (75, 4)]);
+      startChestSession();
+      fit.setSessionWeight(0, 0, 100);
+      fit.addWarmupSets(0);
+
+      final warmups = fit.session!.exercises.first.sets.where((set) => set.kind == SetKind.warmup).toList();
+      expect(warmups.map((set) => set.weight), [30, 75]);
+      expect(warmups.map((set) => set.reps), [12, 4]);
+      expect(fit.customRamp, isTrue);
+
+      fit.persistNow();
+      fit.warmupRamp = List.of(kWarmupRamp);
+      fit.loadFromStore();
+      expect(fit.warmupRamp, [(30, 12), (75, 4)]);
+      fit.resetWarmupRamp();
+      expect(fit.customRamp, isFalse);
+    });
   });
 
   group('plates per side', () {
@@ -239,5 +263,46 @@ void main() {
     final set = LoggedSet(8, 60, note: 'agarre cerrado');
     expect(LoggedSet.fromJson(set.toJson()).note, 'agarre cerrado');
     expect(LoggedSet.fromJson(LoggedSet(8, 60).toJson()).note, isEmpty);
+  });
+
+  testWidgets('set-kind options keep the local palette and dispatch the selected kind', (tester) async {
+    setAppLanguage('en');
+    final gc = GymColors.dark;
+    expect(setKindColor(gc, SetKind.restPause), gc.marigold);
+    expect(setKindColor(gc, SetKind.cluster), gc.lavender);
+    var selected = SetKind.normal;
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData(extensions: [gc]),
+      home: Scaffold(
+        body: SetKindOptions(current: selected, onPick: (kind) => selected = kind),
+      ),
+    ));
+    await tester.tap(find.text(t.setTypeRestPause));
+    expect(selected, SetKind.restPause);
+  });
+
+  testWidgets('set-kind picker scrolls all choices and returns the selection', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 420));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    SetKind? selected;
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData(extensions: [GymColors.dark]),
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: TextButton(
+            onPressed: () async => selected = await askSetKind(context, SetKind.normal),
+            child: const Text('Open set kind'),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('Open set kind'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SheetScroll), findsOneWidget);
+    final choice = find.text(t.setTypeCluster);
+    await tester.ensureVisible(choice);
+    await tester.tap(choice);
+    await tester.pumpAndSettle();
+    expect(selected, SetKind.cluster);
   });
 }

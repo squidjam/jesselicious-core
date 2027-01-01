@@ -3,15 +3,321 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/exercise.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/exercise_detail_screen.dart';
+import 'package:jesselicious/screens/exercises_screen.dart';
 import 'package:jesselicious/services/exercise_match.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/detailed_muscle_targets.dart';
 import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('routine exercise filter includes repeated slots and clears on reset', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    final bench = fit.matchExerciseByName('Bench Press')!.id;
+    final squat = fit.matchExerciseByName('Squat')!.id;
+    final id = fit.createRoutine('Example');
+    fit.toggleRoutineExercise(id, bench);
+    fit.addRoutineSlot(id, bench);
+    fit.toggleRoutineExercise(id, squat);
+    fit.toggleInRoutinesFilter();
+    expect(fit.exercisesMatching('').map((e) => e.id).toSet(), {bench, squat});
+    expect(fit.exercisesMatching('bench').map((e) => e.id), contains(bench));
+    fit.clearExFilters();
+    expect(fit.exInRoutinesOnly, isFalse);
+    fit.toggleInRoutinesFilter();
+    fit.resetAllData();
+    expect(fit.exInRoutinesOnly, isFalse);
+  });
+
+  test('detailed target filter limits the exercise library to matching assignments', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    fit.detailedMuscles.setTargets('EIeI8Vf', ['custom:grip']);
+    fit.setDetailedMuscleFilter('custom:grip');
+
+    expect(fit.exercisesFiltered.map((exercise) => exercise.id), ['EIeI8Vf']);
+
+    fit.clearDetailedMuscleFilter();
+    expect(fit.exercisesFiltered, isNotEmpty);
+    fit.resetAllData();
+  });
+
+  testWidgets('detailed targets can be pinned, reopened, and applied as an exercise filter', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    setAppLanguage('en');
+    await tester.binding.setSurfaceSize(const Size(400, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(
+          body: Builder(
+            builder: (value) {
+              context = value;
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+
+    showDetailedMuscleFilters(context);
+    await tester.pumpAndSettle();
+    final pin = find.byTooltip(t.detailPinTarget).first;
+    await tester.ensureVisible(pin);
+    await tester.tap(pin);
+    await tester.pumpAndSettle();
+    expect(fit.detailedMuscleFilters.isPinned('muscle:pectoralis-major'), isTrue);
+    expect(fit.toJson()['detailedMuscleFilters'], {
+      'pinned': ['muscle:pectoralis-major'],
+    });
+
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+    showDetailedMuscleFilters(context);
+    await tester.pumpAndSettle();
+    expect(find.text(t.detailPinnedTargets.toUpperCase()), findsOneWidget);
+    await tester.tap(find.text(t.detailTargetPectoralisMajor).first);
+    await tester.pumpAndSettle();
+    expect(fit.exDetailedMuscleFilter, 'muscle:pectoralis-major');
+    expect(fit.exercisesFiltered.map((exercise) => exercise.id), contains('EIeI8Vf'));
+
+    fit.clearExFilters();
+    fit.resetAllData();
+  });
+
+  testWidgets('exercise detailed targets can be edited without narrow-screen overflow', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const Scaffold(body: DetailedMuscleTargets(exerciseId: 'EIeI8Vf')),
+      ),
+    );
+
+    await tester.tap(find.text(t.detailTargets));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final target = find.widgetWithText(FilterChip, t.detailTargetPectoralisMinor);
+    await tester.ensureVisible(target);
+    await tester.tap(target);
+    await tester.pump();
+    final save = find.text(t.detailSaveTargets);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(fit.detailedMuscles.targetsFor('EIeI8Vf'), contains('muscle:pectoralis-minor'));
+    expect(tester.takeException(), isNull);
+    fit.resetAllData();
+  });
+
+  test('similar exercise suggestions prioritize custom exercises', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    final target = kExercises.firstWhere((exercise) => exercise.primary == 'chest');
+    final custom = fit.addCustomExercise(name: 'My chest press', primary: 'chest', equipment: 'Barbell');
+
+    expect(fit.similarExercises(target, 1).first.id, custom);
+
+    fit.toggleArchived(custom);
+    expect(fit.similarExercises(target, 20).map((exercise) => exercise.id), isNot(contains(custom)));
+  });
+
+  testWidgets('routine exercise filter is available from the filter sheet', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    setAppLanguage('en');
+    final id = fit.createRoutine('Example');
+    fit.toggleRoutineExercise(id, fit.matchExerciseByName('Bench Press')!.id);
+    await tester.binding.setSurfaceSize(const Size(400, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(
+          body: Builder(
+            builder: (value) {
+              context = value;
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+    showExerciseFilters(context);
+    await tester.pumpAndSettle();
+    final option = find.text(titleCase(t.yourRoutines));
+    await tester.ensureVisible(option);
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    expect(fit.exInRoutinesOnly, isTrue);
+    fit.clearExFilters();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('pinned exercise filters persist and toggle without duplicate active chips', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    setAppLanguage('en');
+    await tester.binding.setSurfaceSize(const Size(1000, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    addTearDown(() {
+      fit.clearExFilters();
+      fit.resetAllData();
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: ListenableBuilder(
+        listenable: fit,
+        builder: (_, _) => Scaffold(body: ExercisesScreen()),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(titleCase(t.filters)));
+    await tester.pumpAndSettle();
+    expect(find.text(t.exerciseFilterPinHint), findsOneWidget);
+
+    final kind = kExerciseKinds.first;
+    final label = titleCase(t.exerciseKind(kind));
+    final option = find.text(label).last;
+    await tester.ensureVisible(option);
+    await tester.longPress(option);
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isTrue);
+    expect(fit.exKindFilter, isNull);
+
+    Navigator.of(tester.element(option)).pop();
+    await tester.pumpAndSettle();
+    fit.persistNow();
+    fit.exPins.clear();
+    fit.loadFromStore();
+    fit.clearExFilters();
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isTrue);
+    expect(find.text(label), findsOneWidget);
+
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+    expect(fit.exKindFilter, kind);
+    expect(find.text(label), findsOneWidget);
+    expect(find.text('${titleCase(t.filters)} · 1'), findsNothing);
+    expect(find.text(titleCase(t.clearFilters)), findsOneWidget);
+
+    await tester.tap(find.text(titleCase(t.clearFilters)));
+    await tester.pumpAndSettle();
+    expect(fit.exKindFilter, isNull);
+    expect(fit.isFilterPinned('kind:$kind'), isTrue);
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+    expect(fit.exKindFilter, kind);
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+    expect(fit.exKindFilter, isNull);
+    await tester.longPress(find.text(label));
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isFalse);
+    expect(find.widgetWithText(Pill, label), findsNothing);
+    await tester.tap(find.text(t.undo));
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isTrue);
+  });
+
+  test('exercise filter pin messages resolve in every supported locale', () {
+    setAppLanguage('en');
+    final english = [t.exerciseFilterPinHint, t.exerciseFilterPin, t.exerciseFilterUnpin];
+    for (final language in appLanguages) {
+      setAppLanguage(language);
+      final messages = [t.exerciseFilterPinHint, t.exerciseFilterPin, t.exerciseFilterUnpin];
+      expect(messages.every((message) => message.isNotEmpty), isTrue, reason: language);
+      if (language != 'en') {
+        expect(messages, isNot(english), reason: language);
+      }
+    }
+    setAppLanguage('en');
+  });
+
+  testWidgets('filter pins expose localized accessibility actions', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.clearExFilters();
+    setAppLanguage('en');
+    await tester.binding.setSurfaceSize(const Size(1000, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    addTearDown(fit.resetAllData);
+    final semantics = tester.ensureSemantics();
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark,
+      home: ListenableBuilder(
+        listenable: fit,
+        builder: (_, _) => Scaffold(body: ExercisesScreen()),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(titleCase(t.filters)));
+    await tester.pumpAndSettle();
+
+    final kind = kExerciseKinds.first;
+    final label = titleCase(t.exerciseKind(kind));
+    final option = find.text(label).last;
+    final pinSemantics = tester.widget<Semantics>(find.ancestor(
+      of: option,
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
+      ),
+    ).first);
+    final pinAction = pinSemantics.properties.customSemanticsActions!.entries.single;
+    expect(pinAction.key.label, t.exerciseFilterPin);
+    pinAction.value();
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isTrue);
+    expect(fit.exKindFilter, isNull);
+
+    final unpinSemantics = tester.widget<Semantics>(find.ancestor(
+      of: find.text(label).last,
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Semantics && widget.properties.customSemanticsActions != null,
+      ),
+    ).first);
+    final unpinAction = unpinSemantics.properties.customSemanticsActions!.entries.single;
+    expect(unpinAction.key.label, t.exerciseFilterUnpin);
+    unpinAction.value();
+    await tester.pumpAndSettle();
+    expect(fit.isFilterPinned('kind:$kind'), isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    semantics.dispose();
+  });
 
   group('#179 filtro de trapecio', () {
     setUp(() async {
@@ -26,8 +332,7 @@ void main() {
         expect(kFilterMuscles, contains(m));
         fit.setMuscleFilter(m);
         expect(fit.exercisesFiltered, isNotEmpty, reason: m);
-        expect(
-            fit.exercisesFiltered.every((e) => e.primary == m || e.secondary.contains(m)), isTrue);
+        expect(fit.exercisesFiltered.every((e) => e.primary == m || e.secondary.contains(m)), isTrue);
         fit.setMuscleFilter(m);
       }
     });
@@ -255,7 +560,9 @@ void main() {
       final id = idOf('Barbell Bench Press');
       fit.setVideoMark(id, 1, 40000);
       expect(fit.videoMark(id, 1), 40000);
-      expect(fit.toJson()['marks'], {id: {'1': 40000}});
+      expect(fit.toJson()['marks'], {
+        id: {'1': 40000},
+      });
       fit.setVideoMark(id, 1, null);
       expect(fit.videoMarks, isEmpty);
       fit.setVideoMark(id, 0, 1000);
@@ -369,8 +676,11 @@ void main() {
       expect(list, isNotEmpty);
       final firstSecondary = list.indexWhere((e) => e.primary != 'back');
       final lastPrimary = list.lastIndexWhere((e) => e.primary == 'back');
-      expect(firstSecondary == -1 || firstSecondary > lastPrimary, true,
-          reason: 'los de espalda van antes que los que solo la tocan de apoyo');
+      expect(
+        firstSecondary == -1 || firstSecondary > lastPrimary,
+        true,
+        reason: 'los de espalda van antes que los que solo la tocan de apoyo',
+      );
       fit.clearExFilters();
     });
 
@@ -380,5 +690,31 @@ void main() {
       expect(fit.exercisesFiltered, isNotEmpty);
       fit.clearExFilters();
     });
+  });
+
+  testWidgets('exercise settings sheet uses the shared scroll fade', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    setAppLanguage('en');
+    final exercise = kExercises.first;
+    fit.openExercise(exercise.id);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(body: ExerciseDetailScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final settings = find.text(t.exerciseSettings).first;
+    await tester.ensureVisible(settings);
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+    final sheetScroll = find.byType(SheetScroll);
+    expect(sheetScroll, findsOneWidget);
+
+    Navigator.of(tester.element(sheetScroll)).pop();
+    await tester.pumpAndSettle();
   });
 }

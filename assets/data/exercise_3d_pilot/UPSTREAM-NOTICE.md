@@ -1,0 +1,1 @@
+The bundled exercise data is derived from the upstream repository at the pinned revision af19398b6309c9985e064c4cedbbab2cdc6414cc. The MIT license and copyright notice are in LICENSE. The four local rigs transform the source muscle-only male rig's bind positions and retarget the existing arm tracks; no upstream logo or product branding is included.

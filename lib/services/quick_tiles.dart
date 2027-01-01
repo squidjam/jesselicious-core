@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../state/fit_state.dart';
 
 class QuickTiles {
@@ -26,10 +27,10 @@ class QuickTiles {
     fit.addListener(push);
   }
 
-  static Map<String, String> state() {
-    final now = DateTime.now();
+  static Map<String, String> state({DateTime? now}) {
+    final day = now == null ? todayDate() : dayOf(now);
     final names = [
-      for (final r in fit.routinesOn(now))
+      for (final r in fit.routinesOn(day))
         if (r.exerciseIds.isNotEmpty) r.name,
     ];
     final pass = fit.quickPass;

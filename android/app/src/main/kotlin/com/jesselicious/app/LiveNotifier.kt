@@ -30,7 +30,12 @@ object LiveNotifier {
     private const val ACTION = "com.jesselicious.app.LIVE_ACTION"
     private const val FLASH_MS = 1600L
 
+    private var dartListening = false
     var dart: MethodChannel? = null
+        set(value) {
+            field = value
+            if (value == null) dartListening = false
+        }
 
     private val main = Handler(Looper.getMainLooper())
     private var app: Context? = null
@@ -49,7 +54,45 @@ object LiveNotifier {
             flashId = fid
         }
         last = a
+        LivePendingActions.save(ctx, "live_notifier", a)
         repost()
+    }
+
+    fun takePending(ctx: Context): Map<String, Any>? {
+        dartListening = true
+        return LivePendingActions.take(ctx, "live_notifier")
+    }
+
+    fun onAction(ctx: Context, id: String) {
+        app = ctx.applicationContext
+        val a = last ?: LivePendingActions.restore(ctx, "live_notifier") ?: return
+        last = a
+        if (id == "restEnd") {
+            if (dartListening) dart?.invokeMethod("action", id)
+            repost()
+            return
+        }
+        val channel = dart
+        if (channel != null && dartListening) {
+            channel.invokeMethod("action", id)
+            return
+        }
+        LivePendingActions.enqueue(ctx, "live_notifier", a, id, System.currentTimeMillis())
+        val next = HashMap<Any?, Any?>(a)
+        val now = System.currentTimeMillis()
+        val restEnd = (a["restEnd"] as? Number)?.toLong() ?: 0L
+        val resting = a["resting"] as? Boolean ?: false
+        when {
+            id == "skip" && resting && restEnd > now -> next["restEnd"] = now
+            id == "add" && resting && restEnd > now -> next["restEnd"] = minOf(restEnd + 15_000L, now + 600_000L)
+            else -> {
+                val list = (a[if (resting && restEnd <= now) "afterRest" else "actions"] as? List<*>) ?: emptyList<Any>()
+                val label = list.mapNotNull { it as? Map<*, *> }.firstOrNull { it["id"] == id }?.get("label") as? String
+                next["flash"] = label?.trim()
+                next["flashId"] = ((a["flashId"] as? Number)?.toInt() ?: 0) + 1
+            }
+        }
+        update(ctx, next)
     }
 
     private fun repost() {
@@ -277,6 +320,7 @@ object LiveNotifier {
     fun cancel(ctx: Context) {
         main.removeCallbacks(tick)
         last = null
+        LivePendingActions.clear(ctx, "live_notifier")
         ctx.getSystemService(NotificationManager::class.java)?.cancel(ID)
     }
 }
@@ -284,11 +328,7 @@ object LiveNotifier {
 class LiveActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getStringExtra("id") ?: return
-        val dart = LiveNotifier.dart
-        if (dart == null) {
-            LiveNotifier.cancel(context)
-            return
-        }
-        dart.invokeMethod("action", id)
+        if (intent.getBooleanExtra("recovery", false)) RecoveryLiveNotifier.onAction(context, id)
+        else LiveNotifier.onAction(context, id)
     }
 }

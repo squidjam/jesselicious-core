@@ -81,6 +81,10 @@ void main() {
     expect(_search('bulgarian split').map((e) => e.name), contains('Dumbbell Single Leg Split Squat'));
   });
 
+  test('fuzzy search also checks catalog aliases in any word order', () {
+    expect(_search('barbell clean').map((e) => e.name), contains('Barbell Deadlift'));
+  });
+
   test('the plain catalog name still wins on its own', () {
     expect(_search('Barbell Bench Press').map((e) => e.name), contains('Barbell Bench Press'));
     expect(_search('pec deck').single.name, 'Pec Deck');
@@ -105,6 +109,12 @@ void main() {
         'Dumbbell Standing Overhead Press');
     expect(matchExercise('Shoulder Press (Dumbbell)', kExercises)?.name,
         'Dumbbell Standing Overhead Press');
+  });
+
+  test('#577 searching spinning finds the stationary bike', () {
+    for (final query in ['spinning', 'Spinning indoor', 'spin bike', 'spin class']) {
+      expect(_search(query).map((e) => e.name), contains('Stationary Bike'), reason: query);
+    }
   });
 
   test('an empty search keeps the whole catalog', () {

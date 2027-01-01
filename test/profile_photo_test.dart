@@ -11,30 +11,26 @@ final _png = base64Decode(
 );
 
 Widget _host() => MaterialApp(
-      theme: AppTheme.dark,
-      home: Scaffold(body: Center(child: ProfileAvatar())),
-    );
+  theme: AppTheme.dark,
+  home: Scaffold(body: Center(child: ProfileAvatar())),
+);
 
 Widget _liveHost() => MaterialApp(
-      theme: AppTheme.dark,
-      home: AnimatedBuilder(
-        animation: fit,
-        builder: (_, _) => Scaffold(body: Center(child: ProfileAvatar())),
-      ),
-    );
+  theme: AppTheme.dark,
+  home: AnimatedBuilder(
+    animation: fit,
+    builder: (_, _) => Scaffold(body: Center(child: ProfileAvatar())),
+  ),
+);
 
 final photo = find.byWidgetPredicate(
   (w) => w is Image && w.image is MemoryImage,
   description: 'la foto de perfil',
 );
 
-final defaultPhoto = find.byWidgetPredicate(
-  (w) => w is Image && w.image == ProfileAvatar.defaultPhoto,
-  description: 'la foto por defecto',
-);
+final defaultPhoto = find.byType(DefaultProfileAvatar, skipOffstage: false);
 
 void main() {
-
   tearDown(() {
     fit.clearProfilePhoto();
     fit.persistNow();
@@ -67,7 +63,7 @@ void main() {
     expect(identical(fit.profilePhoto, fit.profilePhoto), true);
   });
 
-  testWidgets('avatar falls back to the default photo, not a hole', (tester) async {
+  testWidgets('avatar falls back to the female placeholder, not a hole', (tester) async {
     fit.clearProfilePhoto();
     fit.persistNow();
     await tester.pumpWidget(_host());
@@ -100,10 +96,12 @@ void main() {
   });
 
   testWidgets('la foto cambia al momento aunque quien la pinta no se reconstruya', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark,
-      home: const Scaffold(body: Center(child: ProfileAvatar())),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const Scaffold(body: Center(child: ProfileAvatar())),
+      ),
+    );
     expect(defaultPhoto, findsOneWidget);
     fit.setProfilePhoto(_png);
     fit.persistNow();

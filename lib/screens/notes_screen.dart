@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/note_folder.dart';
 import '../widgets/note_kit.dart';
+import '../widgets/journal_insights_sheet.dart';
 import '../widgets/ui_kit.dart';
 
 class NotesScreen extends StatelessWidget {
@@ -28,12 +29,16 @@ class NotesScreen extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: wide ? const EdgeInsets.fromLTRB(32, 30, 32, 0) : const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            padding: wide
+                ? const EdgeInsets.fromLTRB(32, 30, 32, 0)
+                : const EdgeInsets.fromLTRB(20, 12, 20, 0),
             child: ScreenHeader(
               title: folder != null
                   ? folder.name.toUpperCase()
                   : (scoped == null ? t.journal : exerciseName(scoped).toUpperCase()),
-              subtitle: all || wide ? t.noteCount(fit.notesInScope.length) : t.noteMonthCount(fit.notesInMonth),
+              subtitle: all || wide
+                  ? t.noteCount(fit.notesInScope.length)
+                  : t.noteMonthCount(fit.notesInMonth),
               onBack: fit.backFromNotes,
               actions: [
                 _action(
@@ -41,10 +46,8 @@ class NotesScreen extends StatelessWidget {
                   icon: PhosphorIconsBold.plus,
                   label: t.addNote,
                   filled: true,
-                  onTap: () => fit.openNoteEditor(
-                    exerciseId: fit.noteScope,
-                    date: all ? DateTime.now() : fit.noteDay,
-                  ),
+                  onTap: () =>
+                      fit.openNoteEditor(exerciseId: fit.noteScope, date: all ? DateTime.now() : fit.noteDay),
                 ),
                 const SizedBox(width: 8),
                 if (folder != null)
@@ -64,13 +67,38 @@ class NotesScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (folder == null && scoped == null)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: wide ? 32 : 20),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: const ValueKey('journal-insights-open'),
+                  onPressed: () {
+                    showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => FractionallySizedBox(
+                        heightFactor: 0.9,
+                        child: JournalInsightsSheet(date: all ? DateTime.now() : fit.noteDay),
+                      ),
+                    );
+                  },
+                  icon: const Icon(PhosphorIconsRegular.chartBar),
+                  label: Text(t.trendFullView),
+                ),
+              ),
+            ),
           const SizedBox(height: 16),
           Expanded(
-              child: wide
-                  ? _desktop(context, gc, scoped == null, folders: scoped == null && folder == null)
-                  : all
-                      ? _allNotes(context, gc, scoped == null, folders: scoped == null && folder == null)
-                      : _calendar(context, gc, scoped == null)),
+            child: wide
+                ? _desktop(context, gc, scoped == null, folders: scoped == null && folder == null)
+                : all
+                ? _allNotes(context, gc, scoped == null, folders: scoped == null && folder == null)
+                : _calendar(context, gc, scoped == null),
+          ),
         ],
       ),
     );
@@ -80,30 +108,35 @@ class NotesScreen extends StatelessWidget {
     final visible = fit.notesFiltered;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SizedBox(width: 380, child: _calendar(context, gc, showExercise)),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(children: [
-            if (folders) _folders(context, gc),
-            if (fit.notesInScope.isNotEmpty)
-              NoteFilterBar(
-                selected: fit.noteFilter,
-                counts: fit.noteKindCounts,
-                onPick: fit.setNoteFilter,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-              ),
-            Expanded(
-              child: visible.isEmpty
-                  ? _empty(gc)
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
-                      children: _groupedGrid(gc, visible, showExercise: showExercise),
-                    ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(width: 380, child: _calendar(context, gc, showExercise)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              children: [
+                if (folders) _folders(context, gc),
+                if (fit.notesInScope.isNotEmpty)
+                  NoteFilterBar(
+                    selected: fit.noteFilter,
+                    counts: fit.noteKindCounts,
+                    onPick: fit.setNoteFilter,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                  ),
+                Expanded(
+                  child: visible.isEmpty
+                      ? _empty(gc)
+                      : ListView(
+                          padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+                          children: _groupedGrid(gc, visible, showExercise: showExercise),
+                        ),
+                ),
+              ],
             ),
-          ]),
-        ),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 
@@ -117,35 +150,47 @@ class NotesScreen extends StatelessWidget {
     }
     for (final (d, list) in groups) {
       out.add(_dayHeading(gc, d, first: out.isEmpty));
-      out.add(CardFlow(minColumn: 320, maxColumns: 3, gap: 12, children: [
-        for (final n in list) NoteCard(note: n, showExercise: showExercise, showDate: false),
-      ]));
+      out.add(
+        CardFlow(
+          minColumn: 320,
+          maxColumns: 3,
+          gap: 12,
+          children: [for (final n in list) NoteCard(note: n, showExercise: showExercise, showDate: false)],
+        ),
+      );
     }
     return out;
   }
 
   Widget _dayHeading(GymColors gc, DateTime d, {required bool first}) => Padding(
-        padding: EdgeInsets.only(top: first ? 0 : 18, bottom: 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+    padding: EdgeInsets.only(top: first ? 0 : 18, bottom: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(noteDayLabel(d).toUpperCase(),
-                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4)),
-                const SizedBox(height: 3),
-                Text(t.fullDate(d), style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-              ],
+            Text(
+              noteDayLabel(d).toUpperCase(),
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4),
             ),
-            const SizedBox(width: 12),
-            Expanded(child: Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Container(height: 1, color: gc.border),
-            )),
+            const SizedBox(height: 3),
+            Text(
+              t.fullDate(d),
+              style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+            ),
           ],
         ),
-      );
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Container(height: 1, color: gc.border),
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget _action(
     GymColors gc, {
@@ -153,14 +198,13 @@ class NotesScreen extends StatelessWidget {
     required String label,
     required VoidCallback onTap,
     bool filled = false,
-  }) =>
-      RoundAction(
-        label: label,
-        onTap: onTap,
-        size: 38,
-        filled: filled,
-        child: Icon(icon, size: 16, color: filled ? gc.onMagenta : gc.text),
-      );
+  }) => RoundAction(
+    label: label,
+    onTap: onTap,
+    size: 38,
+    filled: filled,
+    child: Icon(icon, size: 16, color: filled ? gc.onMagenta : gc.text),
+  );
 
   Widget _calendar(BuildContext context, GymColors gc, bool showExercise) {
     final day = fit.noteDay;
@@ -191,15 +235,24 @@ class NotesScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(noteDayLabel(day).toUpperCase(),
-                      style: AppTheme.f(10.5,
-                          weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
+                  Text(
+                    noteDayLabel(day).toUpperCase(),
+                    style: AppTheme.f(
+                      10.5,
+                      weight: FontWeight.w700,
+                      color: gc.textTertiary,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
                   const SizedBox(height: 3),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(t.fullDate(day),
-                        maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+                    child: Text(
+                      t.fullDate(day),
+                      maxLines: 1,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary),
+                    ),
                   ),
                 ],
               ),
@@ -226,8 +279,10 @@ class NotesScreen extends StatelessWidget {
                 Icon(PhosphorIconsRegular.notebook, size: 20, color: gc.textTertiary),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Text(t.noteNoneOnDay,
-                      style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                  child: Text(
+                    t.noteNoneOnDay,
+                    style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                  ),
                 ),
               ],
             ),
@@ -252,17 +307,21 @@ class NotesScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: gc.border, width: 1.2),
             ),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.folderPlus, size: 17, color: gc.textSecondary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(t.noteFolderNew,
+            child: Row(
+              children: [
+                Icon(PhosphorIconsRegular.folderPlus, size: 17, color: gc.textSecondary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    t.noteFolderNew,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
-              ),
-              Icon(PhosphorIconsBold.plus, size: 13, color: gc.textTertiary),
-            ]),
+                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary),
+                  ),
+                ),
+                Icon(PhosphorIconsBold.plus, size: 13, color: gc.textTertiary),
+              ],
+            ),
           ),
         ),
       );
@@ -272,38 +331,35 @@ class NotesScreen extends StatelessWidget {
       if (n.folder.isNotEmpty) (byFolder[n.folder] ??= []).add(n);
     }
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: SectionLabel(t.noteFolders)),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: noteFolderHeight(context),
+          child: ListView.separated(
+            key: const PageStorageKey('h-notes_screen-285'),
+            scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SectionLabel(t.noteFolders),
+            itemCount: fit.noteFolders.length + 1,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) {
+              if (i == fit.noteFolders.length) {
+                return NewNoteFolderCard(onTap: () => showNoteFolderEditor(context));
+              }
+              final f = fit.noteFolders[i];
+              return NoteFolderCard(
+                folder: f,
+                notes: byFolder[f.id] ?? const [],
+                onTap: () => fit.openNoteFolder(f.id),
+                onMenu: () => showNoteFolderMenu(context, f),
+              );
+            },
           ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: noteFolderHeight(context),
-            child: ListView.separated(
-              key: const PageStorageKey('h-notes_screen-285'),
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: fit.noteFolders.length + 1,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, i) {
-                if (i == fit.noteFolders.length) {
-                  return NewNoteFolderCard(onTap: () => showNoteFolderEditor(context));
-                }
-                final f = fit.noteFolders[i];
-                return NoteFolderCard(
-                  folder: f,
-                  notes: byFolder[f.id] ?? const [],
-                  onTap: () => fit.openNoteFolder(f.id),
-                  onMenu: () => showNoteFolderMenu(context, f),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 18),
-        ],
-      );
+        ),
+        const SizedBox(height: 18),
+      ],
+    );
   }
 
   Widget _allNotes(BuildContext context, GymColors gc, bool showExercise, {bool folders = false}) {
@@ -338,29 +394,37 @@ class NotesScreen extends StatelessWidget {
       final d = DateTime(n.date.year, n.date.month, n.date.day);
       if (day == null || d != day) {
         day = d;
-        out.add(Padding(
-          padding: EdgeInsets.only(top: out.isEmpty ? 0 : 14, bottom: 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(noteDayLabel(d).toUpperCase(),
-                      style: AppTheme.f(12.5,
-                          weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4)),
-                  const SizedBox(height: 3),
-                  Text(t.fullDate(d), style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-                ],
-              ),
-              const SizedBox(width: 12),
-              Expanded(child: Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Container(height: 1, color: gc.border),
-              )),
-            ],
+        out.add(
+          Padding(
+            padding: EdgeInsets.only(top: out.isEmpty ? 0 : 14, bottom: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      noteDayLabel(d).toUpperCase(),
+                      style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      t.fullDate(d),
+                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Container(height: 1, color: gc.border),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ));
+        );
       }
       out.add(NoteCard(note: n, showExercise: showExercise, showDate: false));
     }
@@ -368,22 +432,26 @@ class NotesScreen extends StatelessWidget {
   }
 
   Widget _empty(GymColors gc) => Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 44),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(PhosphorIconsRegular.notebook, size: 38, color: gc.textTertiary),
-              const SizedBox(height: 16),
-              Text(t.noteEmptyTitle,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(17, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 8),
-              Text(t.noteEmptyBody,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 44),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(PhosphorIconsRegular.notebook, size: 38, color: gc.textTertiary),
+          const SizedBox(height: 16),
+          Text(
+            t.noteEmptyTitle,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(17, weight: FontWeight.w600, color: gc.text),
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          Text(
+            t.noteEmptyBody,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5),
+          ),
+        ],
+      ),
+    ),
+  );
 }

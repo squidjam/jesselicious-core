@@ -10,16 +10,16 @@ double _roundWeight(double n) {
   final quarter = (n * 4).round() / 4;
   return (n - quarter).abs() < 0.005 ? quarter : _round1(n);
 }
+
 double _round3(double n) => (n * 1000).round() / 1000;
 double _roundTo(double n, double step) => (n / step).round() * step;
-DateTime _dayKey(DateTime d) => DateTime(d.year, d.month, d.day);
+DateTime _dayKey(DateTime d) => day_clock.logicalDayOf(d);
+typedef DetailedMuscleSelection = ({List<String> targets, Map<String, String> labels, bool inherit});
 
 DateTime shiftDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 
 int daysBetween(DateTime from, DateTime to) =>
-    DateTime.utc(to.year, to.month, to.day)
-        .difference(DateTime.utc(from.year, from.month, from.day))
-        .inDays;
+    DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
 const int kHeatmapDays = 84;
 
@@ -34,11 +34,17 @@ int heatLevel(double v) {
 }
 
 abstract class FitCore extends ChangeNotifier {
+  static const liveStaleAfter = Duration(hours: 6);
+
   Map<String, dynamic> toJson();
 
   void healthSave(LoggedSession s) {}
 
+  bool? sessionSided(String id) => null;
+
   void healthForget(LoggedSession s) {}
+
+  void afterSave() {}
 
   Future<void> stepsAllowed() async {}
 
@@ -51,6 +57,9 @@ abstract class FitCore extends ChangeNotifier {
   final List<LoggedSession> sessions = [];
   final List<BodyweightEntry> bodyweight = [];
   final List<GymNote> notes = [];
+  final DetailedMuscleData detailedMuscles = DetailedMuscleData();
+  final DetailedMuscleFilters detailedMuscleFilters = DetailedMuscleFilters();
+  int _detailedLabelSeq = 0;
   final List<NoteFolder> noteFolders = [];
   final List<BodyMeasure> measures = [];
   final List<ProgressEntry> shots = [];
@@ -76,6 +85,8 @@ abstract class FitCore extends ChangeNotifier {
 
   final Map<String, double> progressStep = {};
   final Map<String, int> holdStep = {};
+  final Map<String, int> repHold = {};
+  List<(int, int)> warmupRamp = List.of(kWarmupRamp);
 
   final Map<String, ProgressRule> progressRules = {};
 
@@ -88,6 +99,7 @@ abstract class FitCore extends ChangeNotifier {
   final Set<String> eachSide = {};
 
   final Set<String> eachSideOff = {};
+  bool? pickSided;
   final Set<String> keepCounting = {};
   final Set<String> pairOn = pairedDumbbells;
   final Set<String> assistedOn = {};
@@ -200,6 +212,28 @@ abstract class FitCore extends ChangeNotifier {
 
   bool countsForMuscles(String id) => true;
 
+  Map<String, String> get detailedLabels => detailedMuscles.labels;
+
+  bool isDetailedLabelDeleted(String id) => detailedMuscles.isDeleted(id);
+
+  String newDetailedLabelId() => 'custom:c${DateTime.now().microsecondsSinceEpoch}-${_detailedLabelSeq++}';
+
+  List<String> detailedTargetsOf(String id) => detailedMuscles.targetsFor(id);
+
+  bool hasDetailedOverride(String id) => !detailedMuscles.inherits(id);
+
+  void setDetailedTargets(String id, DetailedMuscleSelection selection) {
+    final existingLabels = detailedMuscles.labels;
+    final labels = {
+      for (final entry in selection.labels.entries)
+        if (!existingLabels.containsKey(entry.key) && !detailedMuscles.isDeleted(entry.key))
+          entry.key: entry.value,
+    };
+    detailedMuscles.setTargets(id, selection.targets, inherit: selection.inherit, labels: labels);
+    _persist();
+    notifyListeners();
+  }
+
   T _remember<T>(Object key, T Function() build, [Object? extra]) {
     final stamp = (
       _dataRev,
@@ -218,12 +252,12 @@ abstract class FitCore extends ChangeNotifier {
   }
 
   Map<DateTime, List<LoggedSession>> get _sessionDays => _remember('sessionDays', () {
-        final out = <DateTime, List<LoggedSession>>{};
-        for (final s in sessions) {
-          (out[_dayKey(s.day)] ??= []).add(s);
-        }
-        return out;
-      });
+    final out = <DateTime, List<LoggedSession>>{};
+    for (final s in sessions) {
+      (out[_dayKey(s.day)] ??= []).add(s);
+    }
+    return out;
+  });
 
   List<LoggedSession> _sessionsOnDay(DateTime day) => _sessionDays[_dayKey(day)] ?? const [];
 
@@ -246,14 +280,19 @@ abstract class FitCore extends ChangeNotifier {
     } finally {
       _storing = null;
     }
+    afterSave();
   }
 
   Map<String, String>? _storing;
   final _sessionText = Expando<(List<Object?>, String)>();
   final _itemText = Expando<String>();
 
-  Object _stored<T extends Object>(String tag, List<T> items, Map<String, dynamic> Function(T) json,
-      {List<Object?> Function(T)? parts}) {
+  Object _stored<T extends Object>(
+    String tag,
+    List<T> items,
+    Map<String, dynamic> Function(T) json, {
+    List<Object?> Function(T)? parts,
+  }) {
     final raw = _storing;
     if (raw == null) return [for (final i in items) json(i)];
     final out = StringBuffer('[');
@@ -270,7 +309,10 @@ abstract class FitCore extends ChangeNotifier {
       _itemText[item] ??= Store.encode(json(item));
 
   String _textByParts<T extends Object>(
-      T item, Map<String, dynamic> Function(T) json, List<Object?> Function(T) parts) {
+    T item,
+    Map<String, dynamic> Function(T) json,
+    List<Object?> Function(T) parts,
+  ) {
     final now = parts(item);
     final hit = _sessionText[item];
     if (hit != null && listEquals(hit.$1, now)) return hit.$2;
@@ -367,13 +409,20 @@ abstract class FitCore extends ChangeNotifier {
 
   double weightStepFor(String id) => isLbFor(id) ? stepLb : stepKg;
 
-  double rulerStepFor(String id) => isLbFor(id) ? (stepLb == 2.5 ? 0.5 : 1) : (stepKg == 1.25 ? 0.25 : 0.5);
+  double rulerStepIn(bool lb) => lb ? (stepLb == 2.5 ? 0.5 : 1) : (stepKg == 1.25 ? 0.25 : 0.5);
+
+  double rulerStepFor(String id) => rulerStepIn(isLbFor(id));
+
+  double lbToKg(double lb) => lb / _lbPerKg;
+
+  double kgToLb(double kg) => kg * _lbPerKg;
 
   void setExerciseUnits(String id, String unit) {
     unit == units ? exerciseUnits.remove(id) : exerciseUnits[id] = unit;
     _persist();
     notifyListeners();
   }
+
   String get volumeUnit => isLb ? 'k lb' : 't';
 
   String volumeValue(double kg) {

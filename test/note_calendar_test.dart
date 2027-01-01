@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/day_clock.dart' as day_clock;
 import 'package:jesselicious/models/note.dart';
+import 'package:jesselicious/screens/note_edit_screen.dart';
 import 'package:jesselicious/screens/notes_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _host(Widget Function() screen) => MaterialApp(
-      theme: AppTheme.dark,
-      home: AnimatedBuilder(
-        animation: fit,
-        builder: (_, _) => Scaffold(body: screen()),
-      ),
-    );
+  theme: AppTheme.dark,
+  home: AnimatedBuilder(
+    animation: fit,
+    builder: (_, _) => Scaffold(body: screen()),
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -111,8 +114,49 @@ void main() {
     expect(find.text(t.noteYesterday.toUpperCase()), findsOneWidget);
   });
 
-  testWidgets('back from the list view lands on the calendar, not out of the journal',
-      (tester) async {
+  testWidgets('new all-notes draft uses the configured logical today', (tester) async {
+    setAppLanguage('en');
+    day_clock.dayCutoffHour = 6;
+    addTearDown(() => day_clock.dayCutoffHour = 0);
+    final expected = day_clock.logicalDayOf(DateTime.now());
+    fit.setNotesAllView(true);
+    await tester.pumpWidget(_host(NotesScreen.new));
+    await tester.pumpAndSettle();
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.tap(find.bySemanticsLabel(t.addNote));
+      expect(fit.route, 'note-edit');
+      expect(fit.noteDraftDate, expected);
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  testWidgets('dirty note editing asks before closing and keeps the editor on cancel', (tester) async {
+    setAppLanguage('en');
+    fit.openNoteEditor();
+    await tester.pumpWidget(_host(NoteEditScreen.new));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ScrollFade), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Uncommitted note');
+    final back = find.byType(RoundBtn).first;
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.text(t.planDiscardTitle), findsOneWidget);
+
+    await tester.tap(find.text(t.cancel));
+    await tester.pumpAndSettle();
+    expect(fit.route, 'note-edit');
+
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.planDiscard));
+    await tester.pumpAndSettle();
+    expect(fit.route, 'notes');
+  });
+
+  testWidgets('back from the list view lands on the calendar, not out of the journal', (tester) async {
     fit.goNotes(all: true);
     await tester.pumpWidget(_host(NotesScreen.new));
 

@@ -1,0 +1,14 @@
+name: jesselicious_journal_insights
+description: "Pure local analysis for journal and training context."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  jesselicious_contracts:
+    path: ../jesselicious_contracts
+
+dev_dependencies:
+  test: ^1.25.0

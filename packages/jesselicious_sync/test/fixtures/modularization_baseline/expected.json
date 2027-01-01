@@ -1,0 +1,17 @@
+{
+  "onboarded": true,
+  "units": "lb",
+  "live": {"set": "local"},
+  "alarmSound": "local-bell",
+  "sessions": [
+    {"d": "2026-03-02T18:00:00.000", "dur": 2000},
+    {"d": "2026-03-03T18:00:00.000", "dur": 900},
+    {"d": "2026-03-04T18:00:00.000", "dur": 1200}
+  ],
+  "notes": [
+    {"id": "note-1", "t": "incoming version"},
+    {"id": "note-incoming", "t": "incoming only"},
+    {"id": "note-local", "t": "local only"}
+  ],
+  "checkins": ["2026-03-04", "2026-03-02"]
+}

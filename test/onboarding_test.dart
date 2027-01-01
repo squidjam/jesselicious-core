@@ -27,8 +27,9 @@ void main() {
     await tester.pumpWidget(const JesseliciousApp());
     await tester.pumpAndSettle();
 
+    expect(find.text('Next'), findsOneWidget);
     expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsNothing);
-    await tester.tap(find.text(t.next));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.byIcon(PhosphorIconsBold.arrowLeft), findsOneWidget);
 
@@ -39,14 +40,53 @@ void main() {
     fit.persistNow();
   });
 
+  testWidgets('onboarding keeps the shared setup steps reachable through completion', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const JesseliciousApp());
+    await tester.pumpAndSettle();
+
+    Finder label(String expected) => find.byWidgetPredicate(
+      (widget) => widget is Text && widget.data?.trim().toLowerCase() == expected.trim().toLowerCase(),
+    );
+
+    for (var step = 0; step < 9; step++) {
+      final start = label(t.welcomeStart);
+      if (start.evaluate().isNotEmpty) break;
+      final next = label(t.next);
+      final action = next.evaluate().isNotEmpty ? next : label(t.onbPhotoLater);
+      final visibleText = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((text) => text.data)
+          .whereType<String>();
+      expect(action, findsOneWidget, reason: 'step $step should expose a way to continue: $visibleText');
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+    }
+
+    final start = label(t.welcomeStart);
+    expect(start, findsOneWidget);
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(fit.onboarded, isTrue);
+  });
+
   group('hueco del teclado que se queda puesto', () {
     Widget host(ValueNotifier<double> seen) => MaterialApp(
-          builder: (context, child) => KeyboardGuard(child: child!),
-          home: Builder(builder: (context) {
-            seen.value = MediaQuery.viewInsetsOf(context).bottom;
-            return const Material(child: Align(alignment: Alignment.topCenter, child: SizedBox(width: 200, child: TextField())));
-          }),
-        );
+      builder: (context, child) => KeyboardGuard(child: child!),
+      home: Builder(
+        builder: (context) {
+          seen.value = MediaQuery.viewInsetsOf(context).bottom;
+          return const Material(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: SizedBox(width: 200, child: TextField()),
+            ),
+          );
+        },
+      ),
+    );
 
     testWidgets('sin nada que escribir se ignora pasado un momento', (tester) async {
       final seen = ValueNotifier<double>(-1);
@@ -99,33 +139,41 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(seen.value, 0);
-      expect(find.text('Press banca'), findsOneWidget, reason: 'cambiar el hueco no puede rehacer la pantalla');
+      expect(
+        find.text('Press banca'),
+        findsOneWidget,
+        reason: 'cambiar el hueco no puede rehacer la pantalla',
+      );
     });
   });
 
   group('#372 las hojas se apartan del teclado', () {
-    testWidgets('un campo al fondo de una hoja queda por encima del teclado y no pierde lo escrito', (tester) async {
+    testWidgets('un campo al fondo de una hoja queda por encima del teclado y no pierde lo escrito', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(MaterialApp(
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: Center(
-              child: TextButton(
-                onPressed: () => showAppSheet<void>(
-                  context: context,
-                  builder: (_) => const Padding(
-                    padding: EdgeInsets.fromLTRB(20, 200, 20, 20),
-                    child: Material(child: TextField(key: Key('campo'))),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => showAppSheet<void>(
+                    context: context,
+                    builder: (_) => const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 200, 20, 20),
+                      child: Material(child: TextField(key: Key('campo'))),
+                    ),
                   ),
+                  child: const Text('abrir'),
                 ),
-                child: const Text('abrir'),
               ),
             ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('abrir'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('campo')), 'Lesiones');

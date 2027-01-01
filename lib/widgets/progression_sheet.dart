@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../models/live_session.dart';
 import '../models/progression.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -16,15 +17,91 @@ String progressKindName(ProgressKind k) => switch (k) {
       ProgressKind.double => t.progDouble,
       ProgressKind.volume => t.progVolume,
       ProgressKind.amrap => t.progAmrap,
+      ProgressKind.wave => '5/3/1',
     };
 
-String progressKindHint(ProgressKind k) => switch (k) {
+String? progressKindHint(ProgressKind k) => switch (k) {
       ProgressKind.manual => t.progManualHint,
       ProgressKind.linear => t.progLinearHint,
       ProgressKind.double => t.progDoubleHint,
       ProgressKind.volume => t.progVolumeHint,
       ProgressKind.amrap => t.progAmrapHint,
+      ProgressKind.wave => null,
     };
+
+String setSchemeName(SetScheme scheme) => switch (scheme) {
+      SetScheme.straight => t.progSchemeStraight,
+      SetScheme.topSet => t.progSchemeTop,
+      SetScheme.pyramid => t.progSchemePyramid,
+    };
+
+Widget _schemeBlock(GymColors gc, String id, ProgressRule rule, void Function(ProgressRule) set) {
+  final preview = fit.schemePreview(id);
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      FitText(t.progression, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.text)),
+      const SizedBox(height: 10),
+      SegToggle([
+        for (final scheme in SetScheme.values)
+          SegOption(setSchemeName(scheme), rule.scheme == scheme, () => set(rule.copyWith(scheme: scheme))),
+      ], hPad: 8),
+      if (preview != null) ...[
+        const SizedBox(height: 10),
+        _setChips(gc, preview),
+      ],
+    ]),
+  );
+}
+
+Widget _setChips(GymColors gc, List<SessionSet> sets) => Wrap(spacing: 6, runSpacing: 6, children: [
+      for (final (index, set) in sets.indexed)
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+          child: Text(ltr('${fit.weightLabel(set.weight)} × ${set.goal ?? set.reps}'),
+              style: AppTheme.f(12.5,
+                  weight: index == 0 ? FontWeight.w800 : FontWeight.w600,
+                  color: index == 0 ? gc.text : gc.textSecondary)),
+        ),
+    ]);
+
+Widget _waveBlock(GymColors gc, String id) {
+  final state = fit.waveState(id);
+  final preview = fit.wavePreview(id);
+  if (state == null || preview == null) return const SizedBox.shrink();
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        for (var week = 0; week < 4; week++) ...[
+          if (week > 0) const SizedBox(width: 4),
+          Expanded(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 240),
+              height: 4,
+              decoration: BoxDecoration(
+                color: week == state.week ? gc.text : (week < state.week ? gc.textTertiary : gc.bgRaised2),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+        ],
+      ]),
+      const SizedBox(height: 10),
+      FitText('${t.weekShort} ${state.week + 1}/4'.toUpperCase(),
+          style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
+      const SizedBox(height: 6),
+      _setChips(gc, preview),
+    ]),
+  );
+}
+
+double _bumpCap(double value, int direction) {
+  if (value <= 0) return 8.5;
+  final next = value + (fit.usesRir ? -direction : direction) * 0.5;
+  return next < kMinRpeCap ? 0 : math.min(next, kMaxRpeCap);
+}
 
 void showProgressionSheet(BuildContext context, String id) {
   showAppSheet<void>(
@@ -37,6 +114,7 @@ void showProgressionSheet(BuildContext context, String id) {
         final gc = sheet.gc;
         final rule = fit.progressRule(id);
         final on = fit.hasProgress(id);
+        final wave = rule.kind == ProgressKind.wave;
         void set(ProgressRule r) => fit.setProgressRule(id, r);
         Widget stepper(String value, VoidCallback dec, VoidCallback inc, {bool tight = false}) => StepperControl(
               value: value,
@@ -89,6 +167,17 @@ void showProgressionSheet(BuildContext context, String id) {
               ),
             ),
           ),
+          if (on && wave) ...[
+            line('TM', [
+              stepper(fit.waveState(id) == null ? '—' : fit.weightLabel(fit.waveState(id)!.tm),
+                  () => fit.bumpWaveTm(id, -1), () => fit.bumpWaveTm(id, 1)),
+            ]),
+            _waveBlock(gc, id),
+            line(t.progSets, [
+              stepper('${rule.extra}', () => set(rule.copyWith(extra: rule.extra - 1)),
+                  () => set(rule.copyWith(extra: rule.extra + 1)), tight: true),
+            ]),
+          ],
           if (on)
             line(t.progStep, [
               stepper(fit.weightLabel(fit.progressFor(id) ?? 0), () => fit.bumpProgressStep(id, -1),
@@ -101,6 +190,12 @@ void showProgressionSheet(BuildContext context, String id) {
               stepper('${rule.high}', () => set(rule.copyWith(high: rule.high - 1)),
                   () => set(rule.copyWith(high: rule.high + 1)), tight: true),
             ]),
+          if (rule.allowsScheme) _schemeBlock(gc, id, rule, set),
+          if (rule.allowsScheme && rule.scheme != SetScheme.straight)
+            line(t.progDeloadPct, [
+              stepper('${rule.dropPct} %', () => set(rule.copyWith(dropPct: rule.dropPct - 5)),
+                  () => set(rule.copyWith(dropPct: rule.dropPct + 5))),
+            ]),
           if (rule.kind == ProgressKind.volume)
             line(t.progSets, [
               stepper('${rule.sets}', () => set(rule.copyWith(sets: rule.sets - 1)),
@@ -108,7 +203,12 @@ void showProgressionSheet(BuildContext context, String id) {
               stepper('${rule.maxSets}', () => set(rule.copyWith(maxSets: rule.maxSets - 1)),
                   () => set(rule.copyWith(maxSets: rule.maxSets + 1)), tight: true),
             ]),
-          if (on) ...[
+          if (on && wave)
+            line(t.progDeloadPct, [
+              stepper('${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
+                  () => set(rule.copyWith(deloadPct: rule.deloadPct + 5))),
+            ]),
+          if (on && !wave) ...[
             line(t.progDeload, [
               stepper(t.progFails(rule.fails), () => set(rule.copyWith(fails: rule.fails - 1)),
                   () => set(rule.copyWith(fails: rule.fails + 1))),
@@ -117,13 +217,19 @@ void showProgressionSheet(BuildContext context, String id) {
               stepper('${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
                   () => set(rule.copyWith(deloadPct: rule.deloadPct + 5))),
             ]),
+            if (fit.logRpe || rule.maxRpe > 0)
+              line(t.rpeEffortLabel, [
+                stepper(rule.maxRpe > 0 ? fit.effortLabel(rule.maxRpe) : t.restOff,
+                    () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, -1))),
+                    () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, 1)))),
+              ]),
           ],
         ];
         return ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
           child: Container(
             decoration: sheetDecoration(gc),
-            child: SingleChildScrollView(
+            child: SheetScroll(
               padding: sheetPad(sheet),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -135,11 +241,12 @@ void showProgressionSheet(BuildContext context, String id) {
                   const SizedBox(height: 14),
                   OptionGroup([
                     for (final k in ProgressKind.values)
+                      if (k != ProgressKind.wave || wave || fit.waveable(id))
                       OptionItem(
                         progressKindName(k),
                         detail: k == rule.kind ? progressKindHint(k) : null,
                         selected: k == rule.kind,
-                        onTap: () => set(rule.copyWith(kind: k)),
+                        onTap: () => k == ProgressKind.wave && !wave ? fit.startWave(id) : set(rule.copyWith(kind: k)),
                       ),
                   ]),
                   AnimatedSize(

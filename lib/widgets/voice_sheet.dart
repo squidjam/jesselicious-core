@@ -9,13 +9,16 @@ import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
 
-String _voiceSample() =>
-    '${t.voiceRest(fit.voiceDuration(90))} ${t.voiceNext(t.catalogName('EIeI8Vf', 'Barbell Bench Press'), t.voiceLoad(8, fit.weightLabel(60)))}';
+String _voiceSample() => '${vt.voiceRest(fit.voiceDuration(90))} ${vt.voiceNext(
+      voiceCatalogName('EIeI8Vf', 'Barbell Bench Press'),
+      vt.voiceLoad(8, fit.weightLabel(60)),
+    )}';
 
 void showVoiceSheet(BuildContext context) {
   final gc = context.gc;
-  final status = VoiceCoach.check(intlLocale);
+  var status = VoiceCoach.check(fit.voiceLocale);
   final points = [
+    (PhosphorIconsRegular.play, t.voicePointStart),
     (PhosphorIconsRegular.timer, t.voicePointRest),
     (PhosphorIconsRegular.hourglassMedium, t.voicePointCount),
     (PhosphorIconsRegular.speakerHigh, t.voicePointPhone),
@@ -24,10 +27,11 @@ void showVoiceSheet(BuildContext context) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheet) => Container(
-      padding: sheetPad(sheet),
-      decoration: sheetDecoration(gc),
-      child: Column(
+    builder: (sheet) => StatefulBuilder(
+      builder: (sheet, refreshSheet) => Container(
+        padding: sheetPad(sheet),
+        decoration: sheetDecoration(gc),
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -36,6 +40,21 @@ void showVoiceSheet(BuildContext context) {
           Text(t.voiceSheetTitle, textAlign: TextAlign.center, style: AppTheme.f(19, color: gc.text)),
           const SizedBox(height: 22),
           const _VoiceEnabledControl(),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            key: ValueKey(fit.voiceLang),
+            initialValue: fit.voiceLang ?? '',
+            decoration: InputDecoration(labelText: t.languageLabel),
+            items: [
+              DropdownMenuItem(value: '', child: Text('${t.languageLabel}: ${languageNameOf(fit.language)}')),
+              for (final code in appLanguages)
+                DropdownMenuItem(value: code, child: Text(languageNameOf(code))),
+            ],
+            onChanged: (code) {
+              fit.setVoiceLang(code);
+              refreshSheet(() => status = VoiceCoach.check(fit.voiceLocale));
+            },
+          ),
           const SizedBox(height: 12),
           for (final (icon, text) in points)
             Padding(
@@ -88,6 +107,7 @@ void showVoiceSheet(BuildContext context) {
           const SizedBox(height: 16),
           PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
         ],
+        ),
       ),
     ),
   );
@@ -208,7 +228,7 @@ class _TryButtonState extends State<_TryButton> {
       return;
     }
     setState(() => _playing = true);
-    await VoiceCoach.sayAndWait(_voiceSample(), intlLocale);
+    await VoiceCoach.sayAndWait(_voiceSample(), fit.voiceLocale);
     if (mounted) setState(() => _playing = false);
   }
 

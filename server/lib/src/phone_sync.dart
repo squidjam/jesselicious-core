@@ -150,7 +150,7 @@ class PhoneSync {
     }
     ArchiveFile? json;
     for (final f in archive.files) {
-      if (f.isFile && f.name.split('/').last == 'jesselicious.json') json = f;
+      if (f.isFile && f.name.toLowerCase().endsWith('.json')) json = f;
     }
     if (json == null) return null;
     final Map<String, dynamic> incoming;

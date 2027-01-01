@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:archive/archive.dart';
 
 import '../catalog/opengym_ids.dart';
+import '../models/route_track.dart';
+import 'flex_backup.dart';
 
 const double _lbPerKg = 2.2046226218;
 
@@ -16,9 +18,12 @@ enum ImportFormat {
   stronglifts,
   jefit,
   fitnotes,
+  flex,
+  gymkeeper,
   gymmane,
   openGym,
   garmin,
+  gpx,
   generic,
   hevyWeights,
   strongWeights,
@@ -28,25 +33,25 @@ enum ImportFormat {
 
 extension ImportFormatX on ImportFormat {
   bool get isWeights =>
-      this == ImportFormat.hevyWeights ||
-      this == ImportFormat.strongWeights ||
-      this == ImportFormat.weights;
+      this == ImportFormat.hevyWeights || this == ImportFormat.strongWeights || this == ImportFormat.weights;
 }
 
 class ParsedSet {
-  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km});
+  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km, this.bodyKg});
   final int reps;
   final int? sec;
   final double? km;
+  final double? bodyKg;
   final String note;
   final double weightKg;
   final double? rpe;
 }
 
 class ParsedWeight {
-  ParsedWeight(this.date, this.kg);
+  ParsedWeight(this.date, this.kg, {this.fat});
   final DateTime date;
   final double kg;
+  final double? fat;
 }
 
 class ParsedExercise {
@@ -58,9 +63,22 @@ class ParsedExercise {
 }
 
 class ParsedSession {
-  ParsedSession(this.date, this.durationSec);
+  ParsedSession(
+    this.date,
+    this.durationSec, {
+    this.hrAvg,
+    this.hrMax,
+    this.route,
+    this.name,
+    this.atEnd = false,
+  });
   final DateTime date;
   final int durationSec;
+  final bool atEnd;
+  final int? hrAvg;
+  final int? hrMax;
+  final RouteTrack? route;
+  final String? name;
   final List<ParsedExercise> exercises = [];
 }
 
@@ -106,11 +124,30 @@ class _Fmt {
   final List<String>? warmupFlag;
   final List<String>? unit;
   List<String> get rpe => const ['rpe', 'completed rpe'];
-  List<String> get setSec => const ['duration_seconds', 'seconds', 'duration (s)', 'time (s)', 'set duration'];
+  List<String> get setSec => const [
+    'duration_seconds',
+    'seconds',
+    'duration (s)',
+    'time (s)',
+    'set duration',
+  ];
   List<String> get setClock => const ['time', 'set time'];
   List<String> get km => const ['distance_km', 'distance (km)', 'km'];
-  List<String> get miles => const ['distance_miles', 'distance_mi', 'distance (mi)', 'distance (miles)', 'miles'];
-  List<String> get meters => const ['distance_m', 'distance (m)', 'distance (meters)', 'distance (metres)', 'meters', 'metres'];
+  List<String> get miles => const [
+    'distance_miles',
+    'distance_mi',
+    'distance (mi)',
+    'distance (miles)',
+    'miles',
+  ];
+  List<String> get meters => const [
+    'distance_m',
+    'distance (m)',
+    'distance (meters)',
+    'distance (metres)',
+    'meters',
+    'metres',
+  ];
   List<String> get setOrder => const ['set order', 'set_order'];
   List<String> get note => const ['note', 'notes', 'set_notes'];
   List<String> get rir => const ['rir'];
@@ -200,15 +237,43 @@ const _formats = <ImportFormat, _Fmt>{
 };
 
 const _genericDateCols = [
-  'date', 'fecha', 'datum', 'data', 'day', 'dia', 'día', 'timestamp', 'start_time', 'time',
+  'date',
+  'fecha',
+  'datum',
+  'data',
+  'day',
+  'dia',
+  'día',
+  'timestamp',
+  'start_time',
+  'time',
 ];
 const _genericExerciseCols = [
-  'exercise', 'exercise name', 'exercise_name', 'ejercicio', 'exercicio', 'exercício',
-  'übung', 'ubung', 'uebung', 'esercizio', 'exercice', 'name', 'nombre',
+  'exercise',
+  'exercise name',
+  'exercise_name',
+  'ejercicio',
+  'exercicio',
+  'exercício',
+  'übung',
+  'ubung',
+  'uebung',
+  'esercizio',
+  'exercice',
+  'name',
+  'nombre',
 ];
 const _genericRepCols = [
-  'reps', 'rep', 'repetitions', 'repeticiones', 'repetições', 'repeticoes',
-  'wiederholungen', 'ripetizioni', 'répétitions', 'repetitions_count',
+  'reps',
+  'rep',
+  'repetitions',
+  'repeticiones',
+  'repetições',
+  'repeticoes',
+  'wiederholungen',
+  'ripetizioni',
+  'répétitions',
+  'repetitions_count',
 ];
 const _genericWeightCols = ['weight', 'peso', 'gewicht', 'poids', 'carga'];
 
@@ -216,12 +281,14 @@ const _anyWeight = ['weight (kg)', 'weight (lbs)', 'weight (lb)', 'weight', 'wei
 const _weightKgCols = ['weight_kg', 'weight (kg)', 'weight kg', 'peso (kg)'];
 const _weightLbCols = ['weight_lbs', 'weight_lb', 'weight (lbs)', 'weight (lb)', 'weight lbs'];
 const _dateCols = ['date', 'fecha', 'start_time', 'time'];
+const _fatCols = ['body_fat', 'fat_percent', 'body fat', 'body fat (%)', 'bodyfat', 'fat', 'grasa', 'grasa corporal'];
 
 ImportFormat detectFormat(String csv) {
   if (_backupOf(csv) != null) return ImportFormat.openGym;
   if (_isJefit(csv)) return ImportFormat.jefit;
   final cols = _header(csv);
   if (cols.isEmpty) return ImportFormat.unknown;
+  if (_isFlex(cols) || _isFlexify(cols)) return ImportFormat.flex;
   if (cols.contains('date (yyyy/mm/dd)') && cols.contains('exercise') && cols.any(_slRepsCol.hasMatch)) {
     return ImportFormat.stronglifts;
   }
@@ -251,11 +318,11 @@ ImportFormat detectFormat(String csv) {
   final dateCol = _pick(cols, _dateCols);
   final weightCol = _pick(cols, [..._weightKgCols, ..._weightLbCols, 'weight', 'peso']);
   if (!hasExercise && dateCol != null && weightCol != null) {
-    if (cols.contains('fat_percent') || cols.contains('weight_lbs') && cols.length > 3) {
+    if (cols.contains('fat_percent') || (cols.contains('weight_lbs') && cols.length > 3)) {
       return ImportFormat.hevyWeights;
     }
-    if (cols.length <= 3) return ImportFormat.strongWeights;
-    return ImportFormat.weights;
+    if (cols.length > 3) return ImportFormat.weights;
+    if (_delimiter(csv) == ';' && cols.length <= 3) return ImportFormat.strongWeights;
   }
   return ImportFormat.unknown;
 }
@@ -319,8 +386,13 @@ ImportResult _parseStrongLifts(String csv) {
     final from = _clock(_cell(row, start));
     final to = _clock(_cell(row, end));
     final session = sessions.putIfAbsent('${_cell(row, date)}#${_cell(row, number)}', () {
-      final when = DateTime(int.parse(day.group(1)!), int.parse(day.group(2)!), int.parse(day.group(3)!),
-          from?.$1 ?? 0, from?.$2 ?? 0);
+      final when = DateTime(
+        int.parse(day.group(1)!),
+        int.parse(day.group(2)!),
+        int.parse(day.group(3)!),
+        from?.$1 ?? 0,
+        from?.$2 ?? 0,
+      );
       var seconds = 0;
       if (from != null && to != null) {
         final minutes = (to.$1 * 60 + to.$2) - (from.$1 * 60 + from.$2);
@@ -334,7 +406,9 @@ ImportResult _parseStrongLifts(String csv) {
       final reps = double.tryParse(_cell(row, repsCol).replaceAll(',', '.'))?.round() ?? 0;
       if (reps <= 0) continue;
       final weight = double.tryParse(_cell(row, weightCol).replaceAll(',', '.')) ?? 0;
-      parsed.sets.add(ParsedSet(reps, lb ? weight / _lbPerKg : weight, note: parsed.sets.isEmpty ? note : ''));
+      parsed.sets.add(
+        ParsedSet(reps, lb ? weight / _lbPerKg : weight, note: parsed.sets.isEmpty ? note : ''),
+      );
     }
     if (parsed.sets.isNotEmpty) session.exercises.add(parsed);
   }
@@ -385,8 +459,10 @@ ImportResult _parseJefit(String text, bool isLb) {
       for (final row in info.skip(1)) {
         final seconds = int.tryParse(_cell(row, st));
         if (seconds == null || seconds <= 0) continue;
-        starts[_cell(row, id)] =
-            (DateTime.fromMillisecondsSinceEpoch(seconds * 1000), int.tryParse(_cell(row, total)) ?? 0);
+        starts[_cell(row, id)] = (
+          DateTime.fromMillisecondsSinceEpoch(seconds * 1000),
+          int.tryParse(_cell(row, total)) ?? 0,
+        );
       }
     }
   }
@@ -401,7 +477,9 @@ ImportResult _parseJefit(String text, bool isLb) {
     final start = starts[id];
     final sameDay = start != null && _dayId(start.$1) == _dayId(day);
     final session = sessions.putIfAbsent(
-        id.isEmpty ? _dayId(day) : id, () => ParsedSession(sameDay ? start.$1 : day, sameDay ? start.$2 : 0));
+      id.isEmpty ? _dayId(day) : id,
+      () => ParsedSession(sameDay ? start.$1 : day, sameDay ? start.$2 : 0),
+    );
     final parsed = ParsedExercise(name, null);
     for (final part in _cell(row, logsCol).split(',')) {
       final m = setPattern.firstMatch(part);
@@ -480,6 +558,7 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
   final lbCol = _pick(cols, _weightLbCols);
   final plainCol = kgCol == null && lbCol == null ? _pick(cols, ['weight', 'peso']) : null;
   if (kgCol == null && lbCol == null && plainCol == null) return const [];
+  final fatCol = _pick(cols, _fatCols);
 
   String cell(List<String> row, String? name) {
     final i = name == null ? null : index[name];
@@ -497,7 +576,8 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
       plainIsLb: isLb,
     );
     if (kg <= 0) continue;
-    out.add(ParsedWeight(date, kg));
+    final fat = _number(cell(row, fatCol));
+    out.add(ParsedWeight(date, kg, fat: fat != null && fat > 2 && fat < 70 ? fat : null));
   }
   return out;
 }
@@ -505,11 +585,12 @@ List<ParsedWeight> parseWeights(String csv, {bool isLb = false}) {
 ImportResult parseImport(String csv, {bool isLb = false}) {
   final format = detectFormat(csv);
   if (format == ImportFormat.openGym) return _parseOpenGym(_backupOf(csv)!);
-  if (format == ImportFormat.stronglifts) return _parseStrongLifts(csv);
-  if (format == ImportFormat.jefit) return _parseJefit(csv, isLb);
+  if (format == ImportFormat.flex) return _parseFlexCsv(csv);
   if (format.isWeights) {
     return ImportResult(format, const [], weights: parseWeights(csv, isLb: isLb));
   }
+  if (format == ImportFormat.stronglifts) return _parseStrongLifts(csv);
+  if (format == ImportFormat.jefit) return _parseJefit(csv, isLb);
   final fmt = _formats[format];
   if (fmt == null) return ImportResult(format, const []);
 
@@ -584,11 +665,15 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
       return parsed;
     });
     exercise.sets.add(
-        ParsedSet(math.max(0, reps), kg,
-            rpe: _effort(cell(row, fmt.rpe), cell(row, fmt.rir), cell(row, fmt.effort)),
-            note: _setNote(cell(row, fmt.note)),
-            sec: sec > 0 ? sec : null,
-            km: km > 0 ? double.parse(km.toStringAsFixed(3)) : null));
+      ParsedSet(
+        math.max(0, reps),
+        kg,
+        rpe: _effort(cell(row, fmt.rpe), cell(row, fmt.rir), cell(row, fmt.effort)),
+        note: _setNote(cell(row, fmt.note)),
+        sec: sec > 0 ? sec : null,
+        km: km > 0 ? double.parse(km.toStringAsFixed(3)) : null,
+      ),
+    );
   }
 
   return ImportResult(format, sessions.values.toList());
@@ -688,12 +773,7 @@ int _openGymDuration(Map<String, dynamic> workout) {
   return seconds > 24 * 3600 ? 0 : seconds;
 }
 
-double _weightKg({
-  required String kg,
-  required String lb,
-  required String plain,
-  required bool plainIsLb,
-}) {
+double _weightKg({required String kg, required String lb, required String plain, required bool plainIsLb}) {
   final inKg = _number(kg);
   if (inKg != null) return inKg;
   final inLb = _number(lb);
@@ -745,16 +825,27 @@ int _parseDuration(String s) {
 }
 
 const _months = {
-  'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
-  'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12,
+  'jan': 1,
+  'feb': 2,
+  'mar': 3,
+  'apr': 4,
+  'may': 5,
+  'jun': 6,
+  'jul': 7,
+  'aug': 8,
+  'sep': 9,
+  'oct': 10,
+  'nov': 11,
+  'dec': 12,
 };
 
 DateTime? _parseDate(String s) {
   if (s.isEmpty) return null;
   final iso = DateTime.tryParse(s.replaceFirst(' ', 'T'));
   if (iso != null) return iso;
-  final m = RegExp(r'^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2}))?')
-      .firstMatch(s.trim());
+  final m = RegExp(
+    r'^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2}))?',
+  ).firstMatch(s.trim());
   if (m == null) return null;
   final month = _months[m.group(2)!.toLowerCase()];
   if (month == null) return null;
@@ -861,4 +952,201 @@ List<List<String>> _rows(String text, String delim) {
   }
   if (field.isNotEmpty || row.isNotEmpty) endRow();
   return rows;
+}
+
+final _hevySet = RegExp(
+  r'^(?:set|serie|série|satz)?\s*(?:\d+|w\d*|d\d*|f\d*)\s*:\s*(.+)$',
+  caseSensitive: false,
+);
+final _hevyLoad = RegExp(r'(\d+(?:[.,]\d+)?)\s*(kgs?|lbs?)\s*[x×]\s*(\d+)', caseSensitive: false);
+final _hevyReps = RegExp(r'^(\d+)\s*(?:reps?)?\b', caseSensitive: false);
+final _hevyTime = RegExp(r'(?:(\d+)\s*h\b\s*)?(?:(\d+)\s*min\s*)?(?:(\d+)\s*s\b)?', caseSensitive: false);
+final _hevyKm = RegExp(r'(\d+(?:[.,]\d+)?)\s*(km|mi)\b', caseSensitive: false);
+final _hevyRpe = RegExp(r'@\s*(\d+(?:[.,]\d+)?)\s*rpe', caseSensitive: false);
+final _hevyDate = RegExp(
+  r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})(?:\D+(\d{1,2}):(\d{2})\s*([ap]\.?m\.?)?)?',
+  caseSensitive: false,
+);
+const _hevyMonths = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+DateTime? _hevyWhen(String line) {
+  final m = _hevyDate.firstMatch(line);
+  if (m == null) return null;
+  final month = _hevyMonths.indexOf(m.group(1)!.toLowerCase()) + 1;
+  var hour = int.tryParse(m.group(4) ?? '') ?? 12;
+  final minute = int.tryParse(m.group(5) ?? '') ?? 0;
+  final half = (m.group(6) ?? '').toLowerCase();
+  if (half.startsWith('p') && hour < 12) hour += 12;
+  if (half.startsWith('a') && hour == 12) hour = 0;
+  return DateTime(
+    int.parse(m.group(3)!),
+    month,
+    int.parse(m.group(2)!),
+    hour.clamp(0, 23),
+    minute.clamp(0, 59),
+  );
+}
+
+ParsedSet? _hevySetOf(String v) {
+  final rpe = _number(_hevyRpe.firstMatch(v)?.group(1) ?? '');
+  final load = _hevyLoad.firstMatch(v);
+  if (load != null) {
+    final w = _number(load.group(1)!) ?? 0;
+    final lb = load.group(2)!.toLowerCase().startsWith('lb');
+    return ParsedSet(int.parse(load.group(3)!), lb ? w / _lbPerKg : w, rpe: rpe);
+  }
+  final km = _hevyKm.firstMatch(v);
+  final time = _hevyTime.allMatches(v).where((m) => m.group(0)!.trim().isNotEmpty).firstOrNull;
+  var sec = 0;
+  if (time != null) {
+    sec =
+        (int.tryParse(time.group(1) ?? '') ?? 0) * 3600 +
+        (int.tryParse(time.group(2) ?? '') ?? 0) * 60 +
+        (int.tryParse(time.group(3) ?? '') ?? 0);
+  }
+  if (km != null) {
+    final d = _number(km.group(1)!) ?? 0;
+    final miles = km.group(2)!.toLowerCase() == 'mi';
+    return ParsedSet(0, 0, km: miles ? d * 1.609344 : d, sec: sec > 0 ? sec : null, rpe: rpe);
+  }
+  final reps = _hevyReps.firstMatch(v.trim());
+  if (reps != null && !RegExp(r'^\d+\s*(?:h|min|s)\b', caseSensitive: false).hasMatch(v.trim())) {
+    return ParsedSet(int.parse(reps.group(1)!), 0, rpe: rpe);
+  }
+  if (sec > 0) return ParsedSet(0, 0, sec: sec, rpe: rpe);
+  return null;
+}
+
+ParsedSession? parseHevyText(String text, {DateTime? fallbackDate}) {
+  String? title;
+  DateTime? when;
+  final exercises = <ParsedExercise>[];
+  ParsedExercise? current;
+  final pending = <String>[];
+  for (final raw in const LineSplitter().convert(text)) {
+    final line = raw.trim();
+    if (line.contains('hevy.com') || line.startsWith('@')) continue;
+    if (line.isEmpty) {
+      if (current == null && title == null && exercises.isEmpty && pending.isNotEmpty) title = pending.first;
+      pending.clear();
+      current = null;
+      continue;
+    }
+    final set = _hevySet.firstMatch(line);
+    final parsed = set == null ? null : _hevySetOf(set.group(1)!);
+    if (parsed != null) {
+      if (current == null) {
+        if (pending.isEmpty) continue;
+        var name = pending.first;
+        if (title == null && exercises.isEmpty && pending.length >= 2) {
+          title = pending.first;
+          name = pending[1];
+        }
+        current = ParsedExercise(name, null);
+        exercises.add(current);
+        pending.clear();
+      }
+      current.sets.add(parsed);
+      continue;
+    }
+    if (when == null) {
+      final date = _hevyWhen(line);
+      if (date != null) {
+        when = date;
+        continue;
+      }
+    }
+    if (current != null) {
+      current = null;
+      pending
+        ..clear()
+        ..add(line);
+    } else {
+      pending.add(line);
+    }
+  }
+  exercises.removeWhere((exercise) => exercise.sets.isEmpty);
+  if (exercises.isEmpty) return null;
+  final session = ParsedSession(when ?? fallbackDate ?? DateTime.now(), 0, name: title);
+  session.exercises.addAll(exercises);
+  return session;
+}
+
+bool _isFlex(List<String> cols) =>
+    cols.contains('format') && cols.contains('recordtype') && cols.contains('exerciseid') && cols.contains('loadkg');
+
+bool _isFlexify(List<String> cols) =>
+    cols.contains('name') && cols.contains('created') && cols.contains('unit') && cols.contains('reps') && cols.contains('weight');
+
+ImportResult _parseFlexCsv(String csv) {
+  final rows = _rows(csv, ',');
+  if (rows.length < 2) return ImportResult(ImportFormat.flex, const []);
+  final index = {for (var i = 0; i < rows.first.length; i++) _norm(rows.first[i]): i};
+  String get(List<String> row, String col) => _cell(row, index[col] ?? -1);
+  double n(List<String> row, String col) => _number(get(row, col)) ?? 0;
+  final exercises = <int, FlexExercise>{};
+  final workouts = <int, FlexWorkout>{};
+  final sets = <FlexSet>[];
+  final weights = <ParsedWeight>[];
+  if (!index.containsKey('recordtype')) {
+    final ids = <String, int>{};
+    for (final row in rows.skip(1)) {
+      final name = get(row, 'name');
+      final at = _parseDate(get(row, 'created'));
+      if (name.isEmpty || at == null || _norm(get(row, 'hidden')) == 'true' || get(row, 'hidden') == '1') continue;
+      final unit = _norm(get(row, 'unit'));
+      final raw = n(row, 'weight');
+      final kg = unit.startsWith('lb') ? raw / _lbPerKg : raw;
+      if (name == 'Weight') {
+        if (kg > 0) weights.add(ParsedWeight(at, kg));
+        continue;
+      }
+      final cardio = _norm(get(row, 'cardio')) == 'true' || get(row, 'cardio') == '1';
+      final id = ids.putIfAbsent(name, () => ids.length);
+      exercises[id] = (name: name, category: '', cardio: cardio);
+      final dist = n(row, 'distance');
+      final metres = switch (unit) { 'mi' => dist * 1609.344, 'm' => dist, 'km' => dist * 1000, _ => 0.0 };
+      sets.add((
+        exercise: id,
+        workout: null,
+        at: at,
+        reps: n(row, 'reps'),
+        kg: cardio ? 0 : kg,
+        body: 0,
+        ms: (n(row, 'duration') * 60000).round(),
+        metres: cardio ? metres : 0,
+        note: '',
+      ));
+    }
+    return flexResult(exercises, workouts, sets, weights);
+  }
+  for (final row in rows.skip(1)) {
+    final id = int.tryParse(get(row, 'id')) ?? -1;
+    switch (get(row, 'recordtype')) {
+      case 'exercise':
+        exercises[id] = (name: get(row, 'name'), category: get(row, 'category'), cardio: _norm(get(row, 'kind')) == 'cardio');
+      case 'workout':
+        final start = _parseDate(get(row, 'startedat'));
+        if (start != null) workouts[id] = (start: start, end: _parseDate(get(row, 'endedat')), plan: null);
+      case 'exerciseSet':
+        final at = _parseDate(get(row, 'timestamp'));
+        if (at == null) continue;
+        sets.add((
+          exercise: int.tryParse(get(row, 'exerciseid')) ?? -1,
+          workout: int.tryParse(get(row, 'workoutid')),
+          at: at,
+          reps: n(row, 'reps'),
+          kg: n(row, 'loadkg'),
+          body: n(row, 'bodyweightkg'),
+          ms: n(row, 'durationms').round(),
+          metres: n(row, 'distancemetres'),
+          note: get(row, 'notes'),
+        ));
+      case 'bodyWeight':
+        final at = _parseDate(get(row, 'timestamp'));
+        final kg = n(row, 'bodyweightkg');
+        if (at != null && kg > 0) weights.add(ParsedWeight(at, kg));
+    }
+  }
+  return flexResult(exercises, workouts, sets, weights);
 }

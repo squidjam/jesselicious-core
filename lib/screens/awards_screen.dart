@@ -26,9 +26,10 @@ class _AwardsScreenState extends State<AwardsScreen> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final won = AwardId.values.where(fit.hasAward).toList();
-    final left = AwardId.values.where((a) => !fit.hasAward(a)).toList();
-    final total = AwardId.values.length;
+    final shown = AwardId.values.where(fit.awardShown).toList();
+    final won = shown.where(fit.hasAward).toList();
+    final left = shown.where((id) => !fit.hasAward(id)).toList();
+    final total = shown.length;
 
     return RiseScope(
       id: 'awards',
@@ -46,8 +47,11 @@ class _AwardsScreenState extends State<AwardsScreen> {
                 HapticFeedback.selectionClick();
                 setState(() => _picking = !_picking);
               },
-              child: Icon(_picking ? PhosphorIconsBold.check : PhosphorIconsRegular.pushPin,
-                  size: 17, color: _picking ? gc.onMagenta : gc.text),
+              child: Icon(
+                _picking ? PhosphorIconsBold.check : PhosphorIconsRegular.pushPin,
+                size: 17,
+                color: _picking ? gc.onMagenta : gc.text,
+              ),
             ),
         ],
         slivers: [
@@ -73,65 +77,95 @@ class _AwardsScreenState extends State<AwardsScreen> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 18, 18),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.09), shape: BoxShape.circle),
-              child: Icon(PhosphorIconsRegular.medal, size: 22, color: gc.text),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Ltr(child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.09), shape: BoxShape.circle),
+                child: Icon(PhosphorIconsRegular.medal, size: 22, color: gc.text),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    RollIn('$won',
-                        style: AppTheme.f(32, weight: FontWeight.w900, color: gc.text, letterSpacing: -1, height: 1)),
-                    const SizedBox(width: 5),
-                    Text('/ $total', style: AppTheme.f(16, weight: FontWeight.w800, color: gc.textTertiary)),
+                    Ltr(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          RollIn(
+                            '$won',
+                            style: AppTheme.f(
+                              32,
+                              weight: FontWeight.w900,
+                              color: gc.text,
+                              letterSpacing: -1,
+                              height: 1,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            '/ $total',
+                            style: AppTheme.f(16, weight: FontWeight.w800, color: gc.textTertiary),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      t.awardsEarned.toUpperCase(),
+                      style: AppTheme.f(
+                        10,
+                        weight: FontWeight.w700,
+                        color: gc.textTertiary,
+                        letterSpacing: 1.4,
+                      ),
+                    ),
                   ],
-                )),
-                const SizedBox(height: 3),
-                Text(t.awardsEarned.toUpperCase(),
-                    style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              ]),
-            ),
-            Text('${total == 0 ? 0 : (won * 100 / total).round()} %',
-                style: AppTheme.f(15, weight: FontWeight.w800, color: gc.teal)),
-          ],
-        ),
-        const SizedBox(height: 16),
-        SizedBox(
-          height: 8,
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: total == 0 ? 0 : won / total),
-            duration: const Duration(milliseconds: 1200),
-            curve: Curves.easeOutCubic,
-            builder: (context, v, _) => LayoutBuilder(
-              builder: (context, box) => Stack(children: [
-                Container(
-                  width: box.maxWidth,
-                  decoration: BoxDecoration(
-                    color: gc.text.withValues(alpha: 0.07),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
                 ),
-                Container(
-                  width: box.maxWidth * v.clamp(0.02, 1.0),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [gc.teal, gc.marigold]),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
+              ),
+              Text(
+                '${total == 0 ? 0 : (won * 100 / total).round()} %',
+                style: AppTheme.f(15, weight: FontWeight.w800, color: gc.teal),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 8,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: total == 0 ? 0 : won / total),
+              duration: const Duration(milliseconds: 1200),
+              curve: Curves.easeOutCubic,
+              builder: (context, v, _) => LayoutBuilder(
+                builder: (context, box) => Stack(
+                  children: [
+                    Container(
+                      width: box.maxWidth,
+                      decoration: BoxDecoration(
+                        color: gc.text.withValues(alpha: 0.07),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    Container(
+                      width: box.maxWidth * v.clamp(0.02, 1.0),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [gc.teal, gc.marigold]),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
+              ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -185,32 +219,35 @@ class _AwardsScreenState extends State<AwardsScreen> {
           decoration: BoxDecoration(
             color: gc.bgRaised,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: pickable && shown ? gc.text.withValues(alpha: 0.6) : Colors.transparent, width: 1.5),
+            border: Border.all(
+              color: pickable && shown ? gc.text.withValues(alpha: 0.6) : Colors.transparent,
+              width: 1.5,
+            ),
           ),
           child: Stack(
             children: [
               Positioned.fill(
                 child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Medal(id: id, size: 74, locked: !won),
-                  const SizedBox(height: 10),
-                  Text(
-                    awardName(id),
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(14, color: won ? gc.text : gc.textSecondary),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    won && at != null
-                        ? t.shortDateYear(at)
-                        : '${medalShort(fit.awardValue(id))} / ${medalShort(fit.awardGoal(id))}',
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
-                  ),
-                ],
-              ),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Medal(id: id, size: 74, locked: !won),
+                    const SizedBox(height: 10),
+                    Text(
+                      awardName(id),
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(14, color: won ? gc.text : gc.textSecondary),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      won && at != null
+                          ? t.shortDateYear(at)
+                          : '${medalShort(fit.awardValue(id))} / ${medalShort(fit.awardGoal(id))}',
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
+                    ),
+                  ],
+                ),
               ),
               if (pickable)
                 Positioned(

@@ -1,0 +1,10 @@
+name: jesselicious_sync
+description: "Preserves Jesselicious folder-sync archive and merge compatibility."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.0
+
+dev_dependencies:
+  test: ^1.25.0

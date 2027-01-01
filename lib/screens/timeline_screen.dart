@@ -98,41 +98,56 @@ class _TimelineScreenState extends State<TimelineScreen> {
             child: _modeToggle(gc, body),
           ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-              children: body
-                  ? [
-                      if (windows.isEmpty)
-                        _bodyEmpty(gc)
-                      else ...[
-                        Text(t.timelineBodyHint,
-                            style: AppTheme.f(12.5,
-                                weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
-                        const SizedBox(height: 16),
-                        _intervalPicker(gc, body: true),
-                        const SizedBox(height: 18),
-                        _heatLegend(gc),
-                        const SizedBox(height: 22),
-                        for (int i = 0; i < windows.length; i++)
-                          _bodyRow(gc, windows[i],
+            child: ScrollFade(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+                children: body
+                    ? [
+                        if (windows.isEmpty)
+                          _bodyEmpty(gc)
+                        else ...[
+                          Text(
+                            t.timelineBodyHint,
+                            style: AppTheme.f(
+                              12.5,
+                              weight: FontWeight.w500,
+                              color: gc.textTertiary,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          _intervalPicker(gc, body: true),
+                          const SizedBox(height: 18),
+                          _heatLegend(gc),
+                          const SizedBox(height: 22),
+                          for (int i = 0; i < windows.length; i++)
+                            _bodyRow(
+                              gc,
+                              windows[i],
                               last: i == windows.length - 1,
                               gap: i == windows.length - 1
                                   ? 0
-                                  : daysBetween(windows[i + 1].to, windows[i].to)),
-                      ],
-                    ]
-                  : [
-                      if (entries.isEmpty) _empty(gc) else _heroBand(gc),
-                      const SizedBox(height: 20),
-                      _intervalPicker(gc, body: false),
-                      const SizedBox(height: 24),
-                      for (int i = 0; i < entries.length; i++)
-                        _entryRow(gc, entries[i], start,
+                                  : daysBetween(windows[i + 1].to, windows[i].to),
+                            ),
+                        ],
+                      ]
+                    : [
+                        if (entries.isEmpty) _empty(gc) else _heroBand(gc),
+                        const SizedBox(height: 20),
+                        _intervalPicker(gc, body: false),
+                        const SizedBox(height: 24),
+                        for (int i = 0; i < entries.length; i++)
+                          _entryRow(
+                            gc,
+                            entries[i],
+                            start,
                             last: i == entries.length - 1,
                             gap: i == entries.length - 1
                                 ? 0
-                                : daysBetween(entries[i + 1].date, entries[i].date)),
-                    ],
+                                : daysBetween(entries[i + 1].date, entries[i].date),
+                          ),
+                      ],
+              ),
             ),
           ),
           if (!body)

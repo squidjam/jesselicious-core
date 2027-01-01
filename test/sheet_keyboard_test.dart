@@ -11,10 +11,16 @@ Future<BuildContext> _host(WidgetTester tester) async {
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   late BuildContext ctx;
-  await tester.pumpWidget(MaterialApp(home: Builder(builder: (c) {
-    ctx = c;
-    return const SizedBox();
-  })));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Builder(
+        builder: (c) {
+          ctx = c;
+          return const SizedBox();
+        },
+      ),
+    ),
+  );
   return ctx;
 }
 
@@ -42,10 +48,12 @@ void main() {
       isScrollControlled: true,
       builder: (sheet) {
         inBuilder = MediaQuery.viewInsetsOf(sheet).bottom;
-        return Builder(builder: (c) {
-          below = MediaQuery.viewInsetsOf(c).bottom;
-          return const SizedBox(key: _body, height: 100);
-        });
+        return Builder(
+          builder: (c) {
+            below = MediaQuery.viewInsetsOf(c).bottom;
+            return const SizedBox(key: _body, height: 100);
+          },
+        );
       },
     );
     await tester.pumpAndSettle();
@@ -100,14 +108,13 @@ void main() {
     expect(_bottom(tester), _screen - _keyboard);
   });
 
-  testWidgets('a sheet that is not scroll-controlled keeps its height when the keyboard opens', (tester) async {
+  testWidgets('a sheet that is not scroll-controlled keeps its height when the keyboard opens', (
+    tester,
+  ) async {
     final ctx = await _host(tester);
     showAppSheet<void>(
       context: ctx,
-      builder: (_) => const SingleChildScrollView(
-        key: _body,
-        child: SizedBox(height: 2000),
-      ),
+      builder: (_) => const SingleChildScrollView(key: _body, child: SizedBox(height: 2000)),
     );
     await tester.pumpAndSettle();
     final height = tester.getSize(find.byKey(_body)).height;
@@ -115,5 +122,26 @@ void main() {
     await _openKeyboard(tester);
     expect(tester.getSize(find.byKey(_body)).height, height);
     expect(_bottom(tester), _screen - _keyboard);
+  });
+
+  testWidgets('a tall sheet never climbs under the status bar, with or without keyboard', (tester) async {
+    final ctx = await _host(tester);
+    tester.view.padding = const FakeViewPadding(top: 40 * 3);
+    for (final scroll in [true, false]) {
+      showAppSheet<void>(
+        context: ctx,
+        isScrollControlled: scroll,
+        builder: (_) => const SingleChildScrollView(child: SizedBox(key: _body, height: 2000)),
+      );
+      await tester.pumpAndSettle();
+      final scrollable = find.byType(SingleChildScrollView);
+      expect(tester.getTopLeft(scrollable).dy, greaterThanOrEqualTo(48));
+      await _openKeyboard(tester);
+      expect(tester.getTopLeft(scrollable).dy, greaterThanOrEqualTo(48));
+      expect(tester.getBottomLeft(scrollable).dy, _screen - _keyboard);
+      await _closeKeyboard(tester);
+      Navigator.of(ctx).pop();
+      await tester.pumpAndSettle();
+    }
   });
 }

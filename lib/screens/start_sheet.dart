@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart' as day_clock;
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -27,7 +28,7 @@ class StartSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final planned = fit.routinesOn(day ?? DateTime.now()).where((r) => r.exerciseIds.isNotEmpty).toList();
+    final planned = fit.routinesOn(day ?? day_clock.todayDate()).where((r) => r.exerciseIds.isNotEmpty).toList();
     final others = [
       for (final group in fit.routineGroups) ...fit.routinesInGroup(group),
       ...fit.routinesInGroup(''),
@@ -45,7 +46,7 @@ class StartSheet extends StatelessWidget {
           Text(day == null ? t.startTitle : t.logTitle,
               style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
           const SizedBox(height: 4),
-          Text(t.longDate(day ?? DateTime.now()),
+          Text(t.longDate(day ?? day_clock.todayDate()),
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
           if (day != null) ...[
             const SizedBox(height: 12),
@@ -53,7 +54,7 @@ class StartSheet extends StatelessWidget {
           ],
           const SizedBox(height: 18),
           Flexible(
-            child: SingleChildScrollView(
+            child: SheetScroll(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -69,7 +70,7 @@ class StartSheet extends StatelessWidget {
                     ],
                     const SizedBox(height: 6),
                   ],
-                  _label(gc, t.orStartFrom),
+                  if (planned.isNotEmpty || others.isNotEmpty) _label(gc, t.orStartFrom),
                   _option(context, gc, PhosphorIconsRegular.listPlus, t.pickExercisesOption,
                       () => fit.startPicking(on: day)),
                   const SizedBox(height: 8),
@@ -96,8 +97,8 @@ class StartSheet extends StatelessWidget {
       );
 
   Widget _plannedCard(BuildContext context, GymColors gc, Routine r) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return Pressable(
+      scale: 0.98,
       onTap: () => _startRoutine(context, r),
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -139,8 +140,8 @@ class StartSheet extends StatelessWidget {
   }
 
   Widget _routineRow(BuildContext context, GymColors gc, Routine r) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return Pressable(
+      scale: 0.98,
       onTap: () => _startRoutine(context, r),
       child: SoftCard(
         radius: 16,
@@ -171,8 +172,8 @@ class StartSheet extends StatelessWidget {
 
   Widget _option(
       BuildContext context, GymColors gc, IconData icon, String label, VoidCallback action) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return Pressable(
+      scale: 0.98,
       onTap: () => _go(context, action),
       child: SoftCard(
         radius: 16,

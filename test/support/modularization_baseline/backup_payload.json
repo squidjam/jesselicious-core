@@ -1,0 +1,65 @@
+{
+  "profile": {
+    "name": "Synthetic baseline trainee"
+  },
+  "units": "kg",
+  "notes": [
+    {
+      "id": "note-baseline-1",
+      "x": "",
+      "d": "2026-03-02T18:20:00.000",
+      "k": 0,
+      "t": "Synthetic training note",
+      "c": "2026-03-02T18:21:00.000"
+    }
+  ],
+  "sessions": [
+    {
+      "d": "2026-03-02T18:00:00.000",
+      "dur": 1800,
+      "ex": [
+        {
+          "id": "bench-baseline",
+          "n": "Bench Press",
+          "p": "chest",
+          "s": [
+            {
+              "r": 8,
+              "w": 62.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bodyweight": [
+    {
+      "d": "2026-03-02T07:00:00.000",
+      "kg": 104.1
+    }
+  ],
+  "mood": {
+    "on": true,
+    "log": [
+      {
+        "id": "mood-baseline-1",
+        "d": "2026-03-02",
+        "m": 4,
+        "e": 4,
+        "sl": 3
+      }
+    ]
+  },
+  "period": {
+    "on": true,
+    "log": [
+      {
+        "id": "period-baseline-1",
+        "s": "2026-02-28",
+        "e": "2026-03-03",
+        "c": 28,
+        "sy": ["cramps"]
+      }
+    ]
+  }
+}

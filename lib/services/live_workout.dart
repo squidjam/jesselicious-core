@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../models/live_session.dart';
 import '../state/fit_state.dart';
 import '../widgets/ui_kit.dart';
 import 'host.dart';
@@ -30,6 +31,12 @@ class LiveWorkout {
       _android.setMethodCallHandler((call) async {
         if (call.method == 'action') _act(call.arguments as String? ?? '');
       });
+      try {
+        final pending = await _android.invokeMapMethod<String, dynamic>('takePending');
+        if (pending != null) replayPending(pending);
+      } on PlatformException catch (error) {
+        debugPrint('LiveWorkout pending actions unavailable: $error');
+      }
     }
     if (_busy) {
       _dirty = true;
@@ -74,8 +81,8 @@ class LiveWorkout {
         final load = st.sec != null || st.km != null || st.repsR != null
             ? fit.loggedSetLabel(st.logged)
             : fit.isRepsOnly(ex.id)
-                ? '${st.reps} ${t.repsCol.toLowerCase()}'
-                : '${st.reps} × ${fit.weightLabel(st.weight)}';
+            ? '${st.reps} ${t.repsCol.toLowerCase()}'
+            : '${st.reps} × ${fit.weightLabel(st.weight)}';
         detail = '${t.liveSet(pending + 1, ex.sets.length)} · $load';
       }
     }
@@ -95,24 +102,34 @@ class LiveWorkout {
     final finished = [for (final e in s.exercises) e.sets.isNotEmpty && e.sets.every((st) => st.done)];
     final flashing = _flashAt != null && DateTime.now().difference(_flashAt!) < const Duration(seconds: 2);
     List<(String, String)> actionsFor(bool resting) => [
-          if (paused)
-            ('pause', '▶  ${t.liveResume}')
-          else ...[
-            if (resting) ...[
-              ('add', '+15 s'),
-              ('skip', '${t.liveSkipRest}  ›'),
-            ] else if (pendingIdx >= 0)
-              ('done', '✓  ${t.liveDoneSet}')
-            else if (nextEx != null)
-              ('next', '${t.liveNext}  ›'),
-            ('pause', '❚❚  ${t.livePause}'),
-          ],
-        ];
+      if (paused)
+        ('pause', '▶  ${t.liveResume}')
+      else ...[
+        if (resting) ...[
+          ('add', '+15 s'),
+          ('skip', '${t.liveSkipRest}  ›'),
+        ] else if (pendingIdx >= 0)
+          ('done', '✓  ${t.liveDoneSet}')
+        else if (nextEx != null)
+          ('next', '${t.liveNext}  ›'),
+        ('pause', '❚❚  ${t.livePause}'),
+      ],
+    ];
     final actions = actionsFor(resting);
 
     final key = [
-      name, detail, index, total, resting ? restEnd.millisecondsSinceEpoch : 0, paused, position,
-      actions.length, finished.join(), _flashes, paused ? fit.sessionElapsed : 0,
+      name,
+      detail,
+      s.loggedAt?.millisecondsSinceEpoch ?? 0,
+      index,
+      total,
+      resting ? restEnd.millisecondsSinceEpoch : 0,
+      paused,
+      position,
+      actions.length,
+      finished.join(),
+      _flashes,
+      paused ? fit.sessionElapsed : 0,
     ].join('|');
     if (key == _lastKey) return;
     _lastKey = key;
@@ -148,6 +165,7 @@ class LiveWorkout {
         'chip': paused ? '❚❚' : chip,
         'flash': flashing ? '+15 s' : null,
         'flashId': _flashes,
+        'session': s.sessionId,
         'channel': t.liveChannel,
         'channelWhy': t.liveChannelWhy,
         'actions': [
@@ -172,7 +190,9 @@ class LiveWorkout {
         final pending = ex?.sets.indexWhere((st) => !st.done) ?? -1;
         if (pending >= 0) fit.toggleSet(s.currentIndex, pending);
       case 'pause':
-        fit.toggleSessionPause();
+        if (!fit.sessionPaused) fit.toggleSessionPause();
+      case 'resume':
+        if (fit.sessionPaused) fit.toggleSessionPause();
       case 'add':
         _flashes++;
         _flashAt = DateTime.now();
@@ -184,6 +204,33 @@ class LiveWorkout {
       case 'restEnd':
         fit.restElapsed();
     }
+  }
+
+  @visibleForTesting
+  static void replayPending(Map<String, dynamic> pending) {
+    final s = fit.session;
+    final ids = (pending['ids'] as List?)?.whereType<String>().toList() ?? const <String>[];
+    final sessionId = s?.sessionId ?? '';
+    if (s == null || s.complete || sessionId.isEmpty || pending['session'] != sessionId || ids.isEmpty)
+      return;
+    final position = _where(s);
+    if (pending['index'] != position.index || pending['progress'] != position.position) return;
+    for (final id in ids) {
+      _act(id);
+    }
+  }
+
+  static ({int index, int position}) _where(WorkoutSession session) {
+    final total = session.exercises.length;
+    final index = session.currentIndex.clamp(0, total == 0 ? 0 : total - 1);
+    var position = 0;
+    for (var i = 0; i < index; i++) {
+      position += session.exercises[i].sets.length;
+    }
+    final sets = total == 0 ? const <SessionSet>[] : session.exercises[index].sets;
+    final pending = sets.indexWhere((set) => !set.done);
+    position += pending < 0 ? sets.length : pending;
+    return (index: index, position: position);
   }
 
   static Future<void> end() async {

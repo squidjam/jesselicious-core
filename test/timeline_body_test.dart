@@ -47,6 +47,13 @@ void main() {
     expect(fit.bodyWindows, isEmpty);
   });
 
+  testWidgets('timeline list uses the shared scroll fade', (tester) async {
+    await tester.pumpWidget(_host(TimelineScreen.new));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ScrollFade), findsOneWidget);
+  });
+
   test('windows walk back from today in interval-sized steps', () {
     fit.sessions.add(_session(2, 'chest', 4));
     fit.sessions.add(_session(40, 'quads', 6));

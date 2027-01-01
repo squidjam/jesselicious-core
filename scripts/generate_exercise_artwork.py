@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "lib/catalog/exercise_catalog.dart"
 MANIFEST = ROOT / "assets/data/exercise_artwork_manifest.json"
 REVIEW = ROOT / "docs/exercise-artwork-mapping-review.md"
+EXPECTED_EXERCISE_COUNT = 515
 
 SOURCES = {
     "still": {
@@ -137,8 +138,10 @@ def parse_catalog() -> list[dict[str, Any]]:
                 "art": art or "",
             }
         )
-    if len(exercises) != 471:
-        raise RuntimeError(f"Expected 471 Jesselicious exercises, found {len(exercises)}")
+    if len(exercises) != EXPECTED_EXERCISE_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_EXERCISE_COUNT} Jesselicious exercises, found {len(exercises)}"
+        )
     if len({exercise["id"] for exercise in exercises}) != len(exercises):
         raise RuntimeError("Jesselicious exercise IDs are not unique")
     return exercises
@@ -399,7 +402,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     return payload
 
 
-def write_review(payload: dict[str, Any], review: dict[str, dict[str, list[dict[str, Any]]]]) -> None:
+def render_review(payload: dict[str, Any], review: dict[str, dict[str, list[dict[str, Any]]]]) -> str:
     lines = [
         "# Exercise artwork mapping review",
         "",
@@ -421,7 +424,7 @@ def write_review(payload: dict[str, Any], review: dict[str, dict[str, list[dict[
         f"- Jesselicious exercises: **{payload['inventoryCount']}**",
         f"- Jesselicious original art: **{payload['summary']['original']['matched']} mapped**, "
         f"**{payload['summary']['original']['unmatched']} missing** "
-        "across 394 legacy illustration files",
+        f"across {sum(1 for _ in (ROOT / 'assets/art').glob('*.txt'))} original illustration files",
     ]
     for provider in ("still", "webp", "flow"):
         totals = payload["summary"][provider]
@@ -452,8 +455,13 @@ def write_review(payload: dict[str, Any], review: dict[str, dict[str, list[dict[
                     f" (equipment: {item['equipment']}){suffix}"
                 )
         lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_review(payload: dict[str, Any], review: dict[str, dict[str, list[dict[str, Any]]]]) -> None:
     REVIEW.parent.mkdir(parents=True, exist_ok=True)
-    REVIEW.write_text("\n".join(lines), encoding="utf-8")
+    with REVIEW.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(render_review(payload, review))
 
 
 def main() -> None:

@@ -25,29 +25,29 @@ class GymPass {
   bool get square => const {PassFormat.qr, PassFormat.dataMatrix, PassFormat.aztec}.contains(format);
 
   GymPass copyWith({String? name, String? code, PassFormat? format, int? hue, String? member}) => GymPass(
-        id: id,
-        name: name ?? this.name,
-        code: code ?? this.code,
-        format: format ?? this.format,
-        hue: hue ?? this.hue,
-        member: member ?? this.member,
-      );
+    id: id,
+    name: name ?? this.name,
+    code: code ?? this.code,
+    format: format ?? this.format,
+    hue: hue ?? this.hue,
+    member: member ?? this.member,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'n': name,
-        'c': code,
-        if (format != PassFormat.qr) 'f': format.name,
-        if (hue != 0) 'h': hue,
-        if (member.isNotEmpty) 'm': member,
-      };
+    'id': id,
+    'n': name,
+    'c': code,
+    if (format != PassFormat.qr) 'f': format.name,
+    if (hue != 0) 'h': hue,
+    if (member.isNotEmpty) 'm': member,
+  };
 
   factory GymPass.fromJson(Map<String, dynamic> j) => GymPass(
-        id: (j['id'] ?? '') as String,
-        name: (j['n'] ?? '') as String,
-        code: (j['c'] ?? '') as String,
-        format: passFormatFrom(j['f']),
-        hue: (j['h'] as num?)?.toInt() ?? 0,
-        member: (j['m'] ?? '') as String,
-      );
+    id: (j['id'] ?? '') as String,
+    name: (j['n'] ?? '') as String,
+    code: (j['c'] ?? '') as String,
+    format: passFormatFrom(j['f']),
+    hue: (j['h'] as num?)?.toInt() ?? 0,
+    member: (j['m'] ?? '') as String,
+  );
 }

@@ -13,18 +13,24 @@ import 'svg_icon.dart';
 const kSheetRadius = 28.0;
 
 BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
-      color: gc.bgRaised,
-      border: Border.all(color: gc.border.withValues(alpha: 0.6)),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
-    );
+  color: gc.bgRaised,
+  border: Border.all(color: gc.border.withValues(alpha: 0.6)),
+  borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
+);
 
 ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
-      side: BorderSide(color: gc.border.withValues(alpha: 0.6)),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
-    );
+  side: BorderSide(color: gc.border.withValues(alpha: 0.6)),
+  borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
+);
 
 class AppSheet extends StatelessWidget {
-  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true});
+  const AppSheet({
+    super.key,
+    required this.children,
+    this.maxHeight = 0.88,
+    this.bottom = 28,
+    this.scroll = true,
+  });
 
   final List<Widget> children;
   final double maxHeight;
@@ -45,7 +51,218 @@ class AppSheet extends StatelessWidget {
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SingleChildScrollView(child: column) : column,
+        child: scroll ? SheetScroll(child: column) : column,
+      ),
+    );
+  }
+}
+
+class SheetScroll extends StatefulWidget {
+  const SheetScroll({
+    super.key,
+    required this.child,
+    this.controller,
+    this.padding,
+    this.physics,
+    this.fade = 36,
+  });
+
+  final Widget child;
+  final ScrollController? controller;
+  final EdgeInsetsGeometry? padding;
+  final ScrollPhysics? physics;
+  final double fade;
+
+  @override
+  State<SheetScroll> createState() => _SheetScrollState();
+}
+
+class _SheetScrollState extends State<SheetScroll> {
+  ScrollController? _own;
+
+  ScrollController get _scroll => widget.controller ?? (_own ??= ScrollController());
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollFade(
+    controller: _scroll,
+    fade: widget.fade,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      padding: widget.padding,
+      physics: widget.physics,
+      child: widget.child,
+    ),
+  );
+}
+
+class ScrollFade extends StatefulWidget {
+  const ScrollFade({super.key, required this.child, this.controller, this.fade = 36});
+
+  final Widget child;
+  final ScrollController? controller;
+  final double fade;
+
+  @override
+  State<ScrollFade> createState() => _ScrollFadeState();
+}
+
+class _ScrollFadeState extends State<ScrollFade> {
+  double _top = 0;
+  double _bottom = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final controller = widget.controller;
+      if (mounted &&
+          controller != null &&
+          controller.hasClients &&
+          controller.positions.length == 1 &&
+          controller.position.hasContentDimensions) {
+        _measure(controller.position);
+      }
+    });
+  }
+
+  void _measure(ScrollMetrics metrics) {
+    if (metrics.axis != Axis.vertical) return;
+    final top = (metrics.pixels / widget.fade).clamp(0.0, 1.0);
+    final bottom = ((metrics.maxScrollExtent - metrics.pixels) / widget.fade).clamp(0.0, 1.0);
+    if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0))
+      return;
+    setState(() {
+      _top = top;
+      _bottom = bottom;
+    });
+  }
+
+  bool _onMetrics(ScrollMetricsNotification notification) {
+    if (notification.depth == 0) _measure(notification.metrics);
+    return false;
+  }
+
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.depth == 0) _measure(notification.metrics);
+    return false;
+  }
+
+  final _body = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final body = KeyedSubtree(
+      key: _body,
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: _onMetrics,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: RepaintBoundary(child: widget.child),
+        ),
+      ),
+    );
+    if (_top == 0 && _bottom == 0) return body;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        return LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1 - _bottom),
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(rect);
+      },
+      child: body,
+    );
+  }
+}
+
+class FadedStrip extends StatefulWidget {
+  const FadedStrip({super.key, required this.itemCount, required this.itemBuilder, this.gap = 12});
+
+  final int itemCount;
+  final IndexedWidgetBuilder itemBuilder;
+  final double gap;
+
+  @override
+  State<FadedStrip> createState() => _FadedStripState();
+}
+
+class _FadedStripState extends State<FadedStrip> {
+  static const _fade = 22.0;
+  final _scroll = ScrollController();
+  double _start = 0;
+  double _end = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_update);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _update() {
+    if (!mounted || !_scroll.hasClients) return;
+    final position = _scroll.position;
+    final start = (position.pixels / _fade).clamp(0.0, 1.0);
+    final end = ((position.maxScrollExtent - position.pixels) / _fade).clamp(0.0, 1.0);
+    if (start == _start && end == _end) return;
+    setState(() {
+      _start = start;
+      _end = end;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        final edge = (_fade / rect.width).clamp(0.0, 0.5);
+        final left = rtl ? _end : _start;
+        final right = rtl ? _start : _end;
+        return LinearGradient(
+          colors: [
+            Colors.white.withValues(alpha: 1 - left),
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1 - right),
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(rect);
+      },
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: (_) {
+          _update();
+          return false;
+        },
+        child: ListView.separated(
+          controller: _scroll,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsetsDirectional.only(end: 6),
+          itemCount: widget.itemCount,
+          separatorBuilder: (_, _) => SizedBox(width: widget.gap),
+          itemBuilder: widget.itemBuilder,
+        ),
       ),
     );
   }
@@ -61,29 +278,35 @@ class FloatingActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Stack(children: [
-      child,
-      Positioned(
-        left: 0,
-        right: 0,
-        bottom: 0,
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          IgnorePointer(
-            child: Container(
-              height: fade,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [gc.bgRaised.withValues(alpha: 0), gc.bgRaised.withValues(alpha: 0.92)],
+    return Stack(
+      children: [
+        child,
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              IgnorePointer(
+                child: Container(
+                  height: fade,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [gc.bgRaised.withValues(alpha: 0), gc.bgRaised.withValues(alpha: 0.92)],
+                    ),
+                  ),
                 ),
               ),
-            ),
+              ColoredBox(color: gc.bgRaised.withValues(alpha: 0.92), child: actions),
+            ],
           ),
-          ColoredBox(color: gc.bgRaised.withValues(alpha: 0.92), child: actions),
-        ]),
-      ),
-    ]);
+        ),
+      ],
+    );
   }
 }
 
@@ -95,11 +318,11 @@ class SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: kickerStyle(context.gc, color: color),
-      );
+    text.toUpperCase(),
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: kickerStyle(context.gc, color: color),
+  );
 }
 
 TextStyle kickerStyle(GymColors gc, {Color? color}) =>
@@ -123,6 +346,7 @@ class SoftCard extends StatelessWidget {
     this.borderColor,
     this.color,
     this.clip = false,
+    this.border = false,
   });
 
   final Widget child;
@@ -131,17 +355,35 @@ class SoftCard extends StatelessWidget {
   final Color? borderColor;
   final Color? color;
   final bool clip;
+  final bool border;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final edge = borderColor == null
+        ? (border ? Border.all(color: gc.border) : null)
+        : Border.all(color: borderColor!);
+    final shape = BorderRadius.circular(radius);
+    if (clip && edge != null) {
+      return DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(border: edge, borderRadius: shape),
+        child: ClipRRect(
+          borderRadius: shape,
+          child: ColoredBox(
+            color: color ?? gc.bgRaised,
+            child: Padding(padding: padding, child: child),
+          ),
+        ),
+      );
+    }
     return Container(
       padding: padding,
       clipBehavior: clip ? Clip.antiAlias : Clip.none,
       decoration: BoxDecoration(
         color: color ?? gc.bgRaised,
-        border: Border.all(color: borderColor ?? gc.border),
-        borderRadius: BorderRadius.circular(radius),
+        border: edge,
+        borderRadius: shape,
       ),
       child: child,
     );
@@ -173,57 +415,56 @@ class SearchField extends StatelessWidget {
     return Container(
       height: 48,
       padding: const EdgeInsets.only(left: 16, right: 6),
-      decoration: BoxDecoration(
-        color: color ?? gc.bgRaised,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Row(children: [
-        SvgPathIcon(Ic.search, size: 16, color: gc.textSecondary),
-        const SizedBox(width: 10),
-        Expanded(
-          child: TextField(
-            focusNode: focusNode,
-            controller: controller,
-            onChanged: onChanged,
-            style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
-            cursorColor: gc.teal,
-            decoration: InputDecoration(
-              isCollapsed: true,
-              border: InputBorder.none,
-              hintText: hint,
-              hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
+      decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+      child: Row(
+        children: [
+          SvgPathIcon(Ic.search, size: 16, color: gc.textSecondary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              focusNode: focusNode,
+              controller: controller,
+              onChanged: onChanged,
+              style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
+              cursorColor: gc.teal,
+              decoration: InputDecoration(
+                isCollapsed: true,
+                border: InputBorder.none,
+                hintText: hint,
+                hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
+              ),
             ),
           ),
-        ),
-        ValueListenableBuilder<TextEditingValue>(
-          valueListenable: controller,
-          builder: (context, value, _) => value.text.isEmpty
-              ? const SizedBox(width: 10)
-              : Semantics(
-                  button: true,
-                  label: MaterialLocalizations.of(context).deleteButtonTooltip,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      controller.clear();
-                      onChanged('');
-                    },
-                    child: SizedBox(
-                      width: 40,
-                      height: 48,
-                      child: Center(
-                        child: Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
-                          child: Center(child: SvgPathIcon(Ic.close, size: 10, color: gc.textSecondary)),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, _) => value.text.isEmpty
+                ? const SizedBox(width: 10)
+                : Semantics(
+                    button: true,
+                    label: MaterialLocalizations.of(context).deleteButtonTooltip,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        controller.clear();
+                        onChanged('');
+                      },
+                      child: SizedBox(
+                        width: 40,
+                        height: 48,
+                        child: Center(
+                          child: Container(
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                            child: Center(child: SvgPathIcon(Ic.close, size: 10, color: gc.textSecondary)),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-        ),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -236,8 +477,9 @@ class TinySwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
+      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 140),
       width: 44,
       height: 26,
       padding: const EdgeInsets.all(3),
@@ -250,17 +492,20 @@ class TinySwitch extends StatelessWidget {
       child: Container(
         width: 20,
         height: 20,
-        decoration: BoxDecoration(
-          color: on ? gc.onTeal : gc.textTertiary,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: on ? gc.onTeal : gc.textTertiary, shape: BoxShape.circle),
       ),
     );
   }
 }
 
 class Pressable extends StatefulWidget {
-  const Pressable({super.key, required this.child, required this.onTap, this.scale = 0.965, this.onLongPress});
+  const Pressable({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.scale = 0.965,
+    this.onLongPress,
+  });
 
   final Widget child;
   final VoidCallback? onTap;
@@ -300,11 +545,18 @@ class _PressableState extends State<Pressable> {
 }
 
 class GhostButton extends StatelessWidget {
-  const GhostButton({super.key, required this.label, required this.icon, required this.onTap});
+  const GhostButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onTap,
+    this.highlight = false,
+  });
 
   final String label;
   final IconData icon;
   final VoidCallback onTap;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -316,8 +568,9 @@ class GhostButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: context.gc.bgRaised2,
+          color: highlight ? gc.tealSoft : gc.bgRaised2,
           borderRadius: BorderRadius.circular(100),
+          border: highlight ? Border.all(color: gc.teal.withValues(alpha: 0.55), width: 1.2) : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -325,16 +578,52 @@ class GhostButton extends StatelessWidget {
             Icon(icon, size: 16, color: gc.teal),
             const SizedBox(width: 8),
             Flexible(
-              child: Text(titleCase(label),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+              child: Text(
+                titleCase(label),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.teal : gc.text),
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+class LinkButton extends StatelessWidget {
+  const LinkButton(this.label, {super.key, required this.onTap, this.color, this.size = 13});
+
+  final String label;
+  final VoidCallback onTap;
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: Pressable(
+      onTap: onTap,
+      scale: 0.94,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTheme.f(size, weight: FontWeight.w700, color: color ?? context.gc.teal, height: 1.25),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class SheetHandle extends StatelessWidget {
@@ -345,16 +634,13 @@ class SheetHandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Container(
-          width: 40,
-          height: 4,
-          margin: margin,
-          decoration: BoxDecoration(
-            color: color ?? context.gc.bgRaised2,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      );
+    child: Container(
+      width: 40,
+      height: 4,
+      margin: margin,
+      decoration: BoxDecoration(color: color ?? context.gc.bgRaised2, borderRadius: BorderRadius.circular(2)),
+    ),
+  );
 }
 
 class SheetTitle extends StatelessWidget {
@@ -369,12 +655,18 @@ class SheetTitle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(text, textAlign: TextAlign.center, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.2)),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.2),
+        ),
         if (subtitle != null) ...[
           const SizedBox(height: 5),
-          Text(subtitle!,
-              textAlign: TextAlign.center,
-              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+          Text(
+            subtitle!,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35),
+          ),
         ],
       ],
     );
@@ -404,29 +696,31 @@ class OptionItem {
 }
 
 class OptionGroup extends StatelessWidget {
-  const OptionGroup(this.items, {super.key, this.scroll = false});
+  const OptionGroup(this.items, {super.key, this.scroll = false, this.keyboard = false});
 
   final List<OptionItem> items;
   final bool scroll;
+  final bool keyboard;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border);
+    final list = ListView.separated(
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      itemCount: items.length,
+      separatorBuilder: (_, _) => divider,
+      itemBuilder: (_, i) => _OptionRow(items[i], keyboard: keyboard),
+    );
     final Widget body = scroll
-        ? ListView.separated(
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            itemCount: items.length,
-            separatorBuilder: (_, _) => divider,
-            itemBuilder: (_, i) => _OptionRow(items[i]),
-          )
+        ? (keyboard ? ScrollFade(child: list) : list)
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < items.length; i++) ...[
                 if (i > 0) divider,
-                _OptionRow(items[i]),
+                _OptionRow(items[i], keyboard: keyboard),
               ],
             ],
           );
@@ -438,60 +732,76 @@ class OptionGroup extends StatelessWidget {
 }
 
 class _OptionRow extends StatelessWidget {
-  const _OptionRow(this.o);
+  const _OptionRow(this.o, {required this.keyboard});
 
   final OptionItem o;
+  final bool keyboard;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final tone = o.danger ? gc.danger : (o.selected ? gc.teal : gc.text);
+    final row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 50),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
+        child: Row(
+          children: [
+            if (o.leading != null) ...[
+              o.leading!,
+              const SizedBox(width: 12),
+            ] else if (o.icon != null) ...[
+              Icon(o.icon, size: 19, color: o.danger ? gc.danger : (o.selected ? gc.teal : gc.textSecondary)),
+              const SizedBox(width: 14),
+            ],
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    o.label,
+                    style: AppTheme.f(
+                      14.5,
+                      weight: o.selected ? FontWeight.w800 : FontWeight.w600,
+                      color: tone,
+                    ),
+                  ),
+                  if (o.detail != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      o.detail!,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (o.selected) ...[
+              const SizedBox(width: 10),
+              Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.teal),
+            ],
+            if (o.trailing != null) ...[const SizedBox(width: 6), o.trailing!],
+          ],
+        ),
+      ),
+    );
     return Semantics(
       button: true,
       selected: o.selected,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: o.onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 50),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
-            child: Row(children: [
-              if (o.leading != null) ...[
-                o.leading!,
-                const SizedBox(width: 12),
-              ] else if (o.icon != null) ...[
-                Icon(o.icon, size: 19, color: o.danger ? gc.danger : (o.selected ? gc.teal : gc.textSecondary)),
-                const SizedBox(width: 14),
-              ],
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(o.label,
-                        style: AppTheme.f(14.5,
-                            weight: o.selected ? FontWeight.w800 : FontWeight.w600, color: tone)),
-                    if (o.detail != null) ...[
-                      const SizedBox(height: 2),
-                      Text(o.detail!,
-                          style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-                    ],
-                  ],
-                ),
+      child: keyboard
+          ? Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: o.onTap,
+                focusColor: gc.mutedFill,
+                hoverColor: gc.mutedFill,
+                highlightColor: gc.mutedFill,
+                splashColor: gc.border,
+                child: row,
               ),
-              if (o.selected) ...[
-                const SizedBox(width: 10),
-                Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.teal),
-              ],
-              if (o.trailing != null) ...[
-                const SizedBox(width: 6),
-                o.trailing!,
-              ],
-            ]),
-          ),
-        ),
-      ),
+            )
+          : GestureDetector(behavior: HitTestBehavior.opaque, onTap: o.onTap, child: row),
     );
   }
 }
@@ -541,9 +851,9 @@ class RoundBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RoundAction(
-        onTap: onTap,
-        child: SvgPathIcon(icon, size: 16, color: iconColor ?? context.gc.text),
-      );
+    onTap: onTap,
+    child: SvgPathIcon(icon, size: 16, color: iconColor ?? context.gc.text),
+  );
 }
 
 class ScreenHeader extends StatelessWidget {
@@ -580,16 +890,21 @@ class ScreenHeader extends StatelessWidget {
               if (badge == null)
                 ScreenTitle(title, size: titleSize, spacing: titleSpacing)
               else
-                Row(children: [
-                  Flexible(child: ScreenTitle(title, size: titleSize, spacing: titleSpacing)),
-                  const SizedBox(width: 8),
-                  badge!,
-                ]),
+                Row(
+                  children: [
+                    Flexible(
+                      child: ScreenTitle(title, size: titleSize, spacing: titleSpacing),
+                    ),
+                    const SizedBox(width: 8),
+                    badge!,
+                  ],
+                ),
               if (subtitle != null) ...[
                 const SizedBox(height: 2),
-                Text(subtitle!,
-                    style: AppTheme.f(12.5,
-                        weight: FontWeight.w500, color: gc.textSecondary)),
+                Text(
+                  subtitle!,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary),
+                ),
               ],
             ],
           ),
@@ -616,12 +931,23 @@ class BetaTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         border: Border.all(color: tone.withValues(alpha: 0.5), width: 0.8),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(PhosphorIconsFill.flask, size: small ? 9 : 10.5, color: tone),
-        const SizedBox(width: 3),
-        Text(label.toUpperCase(),
-            style: AppTheme.f(small ? 8.5 : 9.5, weight: FontWeight.w800, color: tone, letterSpacing: 1.1, height: 1.1)),
-      ]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(PhosphorIconsFill.flask, size: small ? 9 : 10.5, color: tone),
+          const SizedBox(width: 3),
+          Text(
+            label.toUpperCase(),
+            style: AppTheme.f(
+              small ? 8.5 : 9.5,
+              weight: FontWeight.w800,
+              color: tone,
+              letterSpacing: 1.1,
+              height: 1.1,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -631,7 +957,8 @@ String sentenceCase(String s) {
   return s[0] + s.substring(1).toLowerCase();
 }
 
-ReorderItemProxyDecorator liftedRow(double radius) => (child, _, animation) => AnimatedBuilder(
+ReorderItemProxyDecorator liftedRow(double radius) =>
+    (child, _, animation) => AnimatedBuilder(
       animation: animation,
       child: child,
       builder: (context, kid) {
@@ -667,15 +994,15 @@ class FitText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(text, maxLines: 1, style: style),
-      );
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(text, maxLines: 1, style: style),
+  );
 }
 
 String titleCase(String s) {
   if (s.isEmpty || s != s.toUpperCase()) return s;
-  if (s.length <= 4 && !s.contains(' ')) return s;
+  if (s.length <= 3 && !s.contains(' ')) return s;
   if (RegExp(r'[0-9]').hasMatch(s)) return s;
   return s[0] + s.substring(1).toLowerCase();
 }
@@ -686,8 +1013,10 @@ class ScreenTitle extends StatelessWidget {
   final double size;
   final double spacing;
   @override
-  Widget build(BuildContext context) =>
-      MarqueeText(titleCase(text), style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text));
+  Widget build(BuildContext context) => MarqueeText(
+    titleCase(text),
+    style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text),
+  );
 }
 
 class MarqueeText extends StatefulWidget {
@@ -749,50 +1078,52 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final tp = TextPainter(
-        text: TextSpan(text: widget.text, style: widget.style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout();
-      final fits = tp.width <= box.maxWidth;
-      _sync(fits ? 0 : tp.width + _gap, MediaQuery.disableAnimationsOf(context));
-      final plain = Text(widget.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: widget.style);
-      if (fits) return plain;
-      final rtl = Directionality.of(context) == TextDirection.rtl;
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _toggle,
-        child: SizedBox(
-          width: box.maxWidth,
-          height: tp.height,
-          child: ClipRect(
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (context, child) {
-                final total = _holdMs + _scrollMs;
-                final ms = _c.value * total;
-                final dx = ms <= _holdMs ? 0.0 : (ms - _holdMs) / _scrollMs * _run;
-                return Transform.translate(offset: Offset(rtl ? dx : -dx, 0), child: child);
-              },
-              child: OverflowBox(
-                alignment: rtl ? Alignment.centerRight : Alignment.centerLeft,
-                maxWidth: double.infinity,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(widget.text, maxLines: 1, softWrap: false, style: widget.style),
-                    const SizedBox(width: _gap),
-                    Text(widget.text, maxLines: 1, softWrap: false, style: widget.style),
-                  ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final tp = TextPainter(
+          text: TextSpan(text: widget.text, style: widget.style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final fits = tp.width <= box.maxWidth;
+        _sync(fits ? 0 : tp.width + _gap, MediaQuery.disableAnimationsOf(context));
+        final plain = Text(widget.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: widget.style);
+        if (fits) return plain;
+        final rtl = Directionality.of(context) == TextDirection.rtl;
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _toggle,
+          child: SizedBox(
+            width: box.maxWidth,
+            height: tp.height,
+            child: ClipRect(
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (context, child) {
+                  final total = _holdMs + _scrollMs;
+                  final ms = _c.value * total;
+                  final dx = ms <= _holdMs ? 0.0 : (ms - _holdMs) / _scrollMs * _run;
+                  return Transform.translate(offset: Offset(rtl ? dx : -dx, 0), child: child);
+                },
+                child: OverflowBox(
+                  alignment: rtl ? Alignment.centerRight : Alignment.centerLeft,
+                  maxWidth: double.infinity,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(widget.text, maxLines: 1, softWrap: false, style: widget.style),
+                      const SizedBox(width: _gap),
+                      Text(widget.text, maxLines: 1, softWrap: false, style: widget.style),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
 
@@ -803,8 +1134,10 @@ class Kicker extends StatelessWidget {
   final double size;
   final double spacing;
   @override
-  Widget build(BuildContext context) =>
-      Text(text, style: AppTheme.f(size, weight: FontWeight.w600, color: color, letterSpacing: spacing));
+  Widget build(BuildContext context) => Text(
+    text,
+    style: AppTheme.f(size, weight: FontWeight.w600, color: color, letterSpacing: spacing),
+  );
 }
 
 class StepperControl extends StatelessWidget {
@@ -837,22 +1170,33 @@ class StepperControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     Widget btn(String glyph, VoidCallback onTap) => GestureDetector(
-          onTap: onTap,
-          child: Container(
-            width: btnSize,
-            height: btnSize,
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
-            alignment: Alignment.center,
-            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
-          ),
-        );
+      onTap: onTap,
+      child: Container(
+        width: btnSize,
+        height: btnSize,
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+        alignment: Alignment.center,
+        child: Text(
+          glyph,
+          style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500),
+        ),
+      ),
+    );
     Widget label = Container(
       constraints: BoxConstraints(minWidth: minWidth),
       alignment: Alignment.center,
-      child: RollingText(value, style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text)),
+      child: RollingText(
+        value,
+        style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text),
+      ),
     );
     if (onEdit != null) {
-      label = GestureDetector(behavior: HitTestBehavior.opaque, onTap: onEdit, onLongPress: onLongPress, child: label);
+      label = GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onEdit,
+        onLongPress: onLongPress,
+        child: label,
+      );
     }
     return Ltr(
       child: Row(
@@ -894,11 +1238,19 @@ class ToolRow extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
-                  child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
+                child: Text(
+                  sentenceCase(label),
+                  style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
+                ),
+              ),
               const SizedBox(width: 12),
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: math.max(0.0, box.maxWidth - 84)),
-                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: control),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: control,
+                ),
               ),
             ],
           ),
@@ -920,12 +1272,14 @@ class ToolGroup extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: ColoredBox(
         color: gc.bgRaised,
-        child: Column(children: [
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-            rows[i]._line(context),
+        child: Column(
+          children: [
+            for (var i = 0; i < rows.length; i++) ...[
+              if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+              rows[i]._line(context),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -987,8 +1341,11 @@ class SegToggle extends StatelessWidget {
                           duration: motion,
                           curve: Curves.easeOutCubic,
                           textAlign: TextAlign.center,
-                          style: AppTheme.f(fontSize,
-                              weight: FontWeight.w600, color: o.selected ? gc.onTeal : gc.textSecondary),
+                          style: AppTheme.f(
+                            fontSize,
+                            weight: FontWeight.w600,
+                            color: o.selected ? gc.onTeal : gc.textSecondary,
+                          ),
                           child: Text(o.label, maxLines: 1, softWrap: false),
                         ),
                       ),
@@ -1013,14 +1370,11 @@ class DashedRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: SizedBox(
-          width: thickness,
-          child: CustomPaint(
-            size: Size.infinite,
-            painter: _DashPainter(color, dash, gap, thickness),
-          ),
-        ),
-      );
+    child: SizedBox(
+      width: thickness,
+      child: CustomPaint(size: Size.infinite, painter: _DashPainter(color, dash, gap, thickness)),
+    ),
+  );
 }
 
 class _DashPainter extends CustomPainter {
@@ -1035,11 +1389,7 @@ class _DashPainter extends CustomPainter {
       ..strokeWidth = thickness
       ..strokeCap = StrokeCap.round;
     for (double y = 0; y < size.height; y += dash + gap) {
-      canvas.drawLine(
-        Offset(size.width / 2, y),
-        Offset(size.width / 2, math.min(y + dash, size.height)),
-        p,
-      );
+      canvas.drawLine(Offset(size.width / 2, y), Offset(size.width / 2, math.min(y + dash, size.height)), p);
     }
   }
 
@@ -1057,6 +1407,8 @@ class Pill extends StatelessWidget {
     this.hPad = 14,
     this.vPad = 8,
     this.fontSize = 13,
+    this.icon,
+    this.onLongPress,
   });
   final String label;
   final Color bg;
@@ -1065,20 +1417,35 @@ class Pill extends StatelessWidget {
   final double hPad;
   final double vPad;
   final double fontSize;
+  final IconData? icon;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
+    final text = Text(
+      titleCase(label),
+      style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg),
+    );
     return Pressable(
       onTap: onTap,
+      onLongPress: onLongPress,
       scale: 0.94,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
+        padding: EdgeInsetsDirectional.fromSTEB(icon == null ? hPad : hPad - 3, vPad, hPad, vPad),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
-          child: Text(titleCase(label),
-              style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg)),
+          child: icon == null
+              ? text
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: fontSize - 1, color: fg.withValues(alpha: 0.75)),
+                    const SizedBox(width: 5),
+                    text,
+                  ],
+                ),
         ),
       ),
     );
@@ -1116,16 +1483,15 @@ class PrimaryButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icon != null) ...[
-              SvgPathIcon(icon!, size: 15, color: f),
-              const SizedBox(width: 9),
-            ],
+            if (icon != null) ...[SvgPathIcon(icon!, size: 15, color: f), const SizedBox(width: 9)],
             Flexible(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(titleCase(label),
-                    maxLines: 1,
-                    style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
+                child: Text(
+                  titleCase(label),
+                  maxLines: 1,
+                  style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2),
+                ),
               ),
             ),
           ],
@@ -1146,11 +1512,22 @@ class FavoriteStar extends StatelessWidget {
     return SizedBox(
       width: 18,
       height: 18,
-      child: Stack(children: [
-        if (on)
-          SvgPathIcon(const [IconPath('M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z', fill: true)], size: 18, color: gc.teal),
-        SvgPathIcon(Ic.star, size: 18, color: on ? gc.teal : gc.textSecondary),
-      ]),
+      child: Stack(
+        children: [
+          if (on)
+            SvgPathIcon(
+              const [
+                IconPath(
+                  'M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z',
+                  fill: true,
+                ),
+              ],
+              size: 18,
+              color: gc.teal,
+            ),
+          SvgPathIcon(Ic.star, size: 18, color: on ? gc.teal : gc.textSecondary),
+        ],
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ mixin LibraryState on FitCore {
   String exSearch = '';
   String? exMuscleFilter;
   String? exZoneFilter;
+  String? exDetailedMuscleFilter;
   String? exDifficultyFilter;
   String? exEquipmentFilter;
   String? exKindFilter;
@@ -12,12 +13,15 @@ mixin LibraryState on FitCore {
   List<Exercise>? _builtInExercises;
 
   List<Exercise> get allExercises => [
-        ...(_builtInExercises ??= [
-          for (final e in kExercises)
-            if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
-        ]),
-        ...customExercises,
-      ];
+    ...(_builtInExercises ??= [
+      for (final e in kExercises)
+        if (secondaryOverride[e.id] case final s?)
+          e.copyWith(secondary: _cleanSecondary(e.primary, s))
+        else
+          e,
+    ]),
+    ...customExercises,
+  ];
 
   bool hasSecondaryOverride(String id) => secondaryOverride.containsKey(id);
 
@@ -48,7 +52,8 @@ mixin LibraryState on FitCore {
     notifyListeners();
   }
 
-  static bool _sameMuscles(List<String> a, List<String> b) => a.length == b.length && a.toSet().containsAll(b);
+  static bool _sameMuscles(List<String> a, List<String> b) =>
+      a.length == b.length && a.toSet().containsAll(b);
 
   bool fitsHere(Exercise ex) => true;
 
@@ -115,6 +120,7 @@ mixin LibraryState on FitCore {
     exSearch = '';
     exMuscleFilter = null;
     exZoneFilter = null;
+    exDetailedMuscleFilter = null;
     exDifficultyFilter = null;
     exEquipmentFilter = null;
     exKindFilter = null;
@@ -123,15 +129,38 @@ mixin LibraryState on FitCore {
     notifyListeners();
   }
 
+  bool canBrowseMuscle(String id) => kFilterMuscles.contains(id);
+
+  void browseMuscle(String id) {
+    clearExFilters();
+    exMuscleFilter = id;
+    goExercises();
+  }
+
   void setMuscleFilter(String id) {
     exMuscleFilter = exMuscleFilter == id ? null : id;
     exZoneFilter = null;
+    exDetailedMuscleFilter = null;
     notifyListeners();
   }
 
   void setZoneFilter(String? zone) {
     exZoneFilter = zone;
     exMuscleFilter = null;
+    exDetailedMuscleFilter = null;
+    notifyListeners();
+  }
+
+  void setDetailedMuscleFilter(String? id) {
+    exDetailedMuscleFilter = exDetailedMuscleFilter == id ? null : id;
+    exMuscleFilter = null;
+    exZoneFilter = null;
+    notifyListeners();
+  }
+
+  void clearDetailedMuscleFilter() {
+    if (exDetailedMuscleFilter == null) return;
+    exDetailedMuscleFilter = null;
     notifyListeners();
   }
 
@@ -179,9 +208,7 @@ mixin LibraryState on FitCore {
       if (isArchived(ex.id) != exArchivedOnly) return false;
       if (exFavouritesOnly && favorites[ex.id] != true) return false;
       if (!matchesSearch(ex)) return false;
-      if (exMuscleFilter != null &&
-          ex.primary != exMuscleFilter &&
-          !ex.secondary.contains(exMuscleFilter)) {
+      if (exMuscleFilter != null && ex.primary != exMuscleFilter && !ex.secondary.contains(exMuscleFilter)) {
         return false;
       }
       final zone = kBodyZones[exZoneFilter];
@@ -189,6 +216,10 @@ mixin LibraryState on FitCore {
       if (exDifficultyFilter != null && ex.difficulty != exDifficultyFilter) return false;
       if (exEquipmentFilter != null && ex.equipment != exEquipmentFilter) return false;
       if (exKindFilter != null && kindOf(ex) != exKindFilter) return false;
+      if (exDetailedMuscleFilter != null &&
+          !detailedMuscles.targetsFor(ex.id).contains(exDetailedMuscleFilter)) {
+        return false;
+      }
       return true;
     }).toList();
     final zone = kBodyZones[exZoneFilter];
@@ -208,20 +239,21 @@ mixin LibraryState on FitCore {
     final seats = [
       for (var i = 0; i < list.length; i++)
         (ex: list[i], muscle: order[list[i].primary] ?? kMuscles.length, seat: i),
-    ]..sort((a, b) =>
-        a.muscle == b.muscle ? a.seat.compareTo(b.seat) : a.muscle.compareTo(b.muscle));
+    ]..sort((a, b) => a.muscle == b.muscle ? a.seat.compareTo(b.seat) : a.muscle.compareTo(b.muscle));
     return [for (final s in seats) s.ex];
   }
 
-  Exercise get activeExercise =>
-      exerciseById(activeExerciseId ?? '') ?? kExercises.first;
+  Exercise get activeExercise => exerciseById(activeExerciseId ?? '') ?? kExercises.first;
 
   List<String> activeExerciseSteps(Exercise ex) => exerciseSteps(ex);
 
-  List<Exercise> similarExercises(Exercise ex, int n) => allExercises
-      .where((e) => e.id != ex.id && e.primary == ex.primary)
-      .take(n)
-      .toList();
+  List<Exercise> similarExercises(Exercise ex, int n) {
+    final all = allExercises;
+    return [
+      ...all.skip(kExercises.length).toList().reversed,
+      ...all.take(kExercises.length),
+    ].where((e) => e.id != ex.id && e.primary == ex.primary && !isArchived(e.id)).take(n).toList();
+  }
 
   String addCustomExercise({
     required String name,
@@ -234,21 +266,25 @@ mixin LibraryState on FitCore {
     List<String> aliases = const [],
     String kind = '',
     String art = '',
+    DetailedMuscleSelection? detail,
   }) {
     final id = 'c${DateTime.now().microsecondsSinceEpoch}-${_customSeq++}';
-    customExercises.add(Exercise(
-      id: id,
-      name: name.trim(),
-      primary: primary,
-      secondary: _cleanSecondary(primary, secondary),
-      equipment: equipment,
-      difficulty: difficulty,
-      art: art,
-      steps: _cleanSteps(steps),
-      mode: kExerciseModeIds.contains(mode) ? mode : '',
-      aliases: _cleanAliases(name, aliases),
-      kind: kExerciseKinds.contains(kind) ? kind : '',
-    ));
+    customExercises.add(
+      Exercise(
+        id: id,
+        name: name.trim(),
+        primary: primary,
+        secondary: _cleanSecondary(primary, secondary),
+        equipment: equipment,
+        difficulty: difficulty,
+        art: art,
+        steps: _cleanSteps(steps),
+        mode: kExerciseModeIds.contains(mode) ? mode : '',
+        aliases: _cleanAliases(name, aliases),
+        kind: kExerciseKinds.contains(kind) ? kind : '',
+      ),
+    );
+    if (detail != null) _setCustomDetailedMuscles(id, detail);
     _persist();
     notifyListeners();
     return id;
@@ -265,6 +301,7 @@ mixin LibraryState on FitCore {
     List<String> secondary = const [],
     List<String>? aliases,
     String? kind,
+    DetailedMuscleSelection? detail,
   }) {
     final i = customExercises.indexWhere((e) => e.id == id);
     if (i < 0 || name.trim().isEmpty) return;
@@ -279,15 +316,26 @@ mixin LibraryState on FitCore {
       aliases: _cleanAliases(name, aliases ?? customExercises[i].aliases),
       kind: kind == null ? null : (kExerciseKinds.contains(kind) ? kind : ''),
     );
+    if (detail != null) _setCustomDetailedMuscles(id, detail);
     modeOverride.remove(id);
     _persist();
     notifyListeners();
   }
 
+  void _setCustomDetailedMuscles(String id, DetailedMuscleSelection detail) {
+    final existingLabels = detailedMuscles.labels;
+    final labels = {
+      for (final entry in detail.labels.entries)
+        if (!existingLabels.containsKey(entry.key) && !detailedMuscles.isDeleted(entry.key))
+          entry.key: entry.value,
+    };
+    detailedMuscles.setTargets(id, detail.targets, inherit: detail.inherit, labels: labels);
+  }
+
   static List<String> _cleanSecondary(String primary, List<String> raw) => [
-        for (final m in kMuscles)
-          if (m.id != primary && raw.contains(m.id)) m.id,
-      ];
+    for (final m in kMuscles)
+      if (m.id != primary && raw.contains(m.id)) m.id,
+  ];
 
   static List<String> _cleanAliases(String name, List<String> raw) {
     final seen = {name.trim().toLowerCase()};
@@ -300,9 +348,9 @@ mixin LibraryState on FitCore {
   static final _bullet = RegExp(r'^(\d+[.)]|[-•*])\s*');
 
   static List<String> _cleanSteps(List<String> raw) => [
-        for (final s in raw.map((s) => s.trim().replaceFirst(_bullet, '')))
-          if (s.isNotEmpty) s,
-      ];
+    for (final s in raw.map((s) => s.trim().replaceFirst(_bullet, '')))
+      if (s.isNotEmpty) s,
+  ];
 
   String modeOf(String id) {
     final forced = modeOverride[id];
@@ -320,9 +368,8 @@ mixin LibraryState on FitCore {
   bool runsClock(String id) => modeOf(id).isNotEmpty;
 
   void setExerciseMode(String id, String mode) {
-    final base = customExercises.where((e) => e.id == id).map((e) => e.mode).firstOrNull ??
-        kExerciseModes[id] ??
-        '';
+    final base =
+        customExercises.where((e) => e.id == id).map((e) => e.mode).firstOrNull ?? kExerciseModes[id] ?? '';
     final wanted = mode == 'weight' ? '' : mode;
     if (wanted == base) {
       modeOverride.remove(id);
@@ -348,9 +395,9 @@ mixin LibraryState on FitCore {
   }
 
   List<Exercise> mergeTargets(String fromId) => [
-        for (final e in allExercises)
-          if (e.id != fromId && modeOf(e.id) == modeOf(fromId)) e,
-      ];
+    for (final e in allExercises)
+      if (e.id != fromId && modeOf(e.id) == modeOf(fromId)) e,
+  ];
 
   void mergeExerciseInto(String fromId, String toId) {
     final to = exerciseById(toId);
@@ -361,7 +408,14 @@ mixin LibraryState on FitCore {
       final from = s.exercises[i];
       final j = s.exercises.indexWhere((e) => e.id == toId);
       if (j < 0) {
-        s.exercises[i] = LoggedExercise(to.id, to.name, to.primary, from.sets, incline: from.incline, kcal: from.kcal);
+        s.exercises[i] = LoggedExercise(
+          to.id,
+          to.name,
+          to.primary,
+          from.sets,
+          incline: from.incline,
+          kcal: from.kcal,
+        );
       } else {
         s.exercises[j].sets.addAll(from.sets);
         s.exercises.removeAt(i);
@@ -506,15 +560,34 @@ mixin LibraryState on FitCore {
   }
 
   static const _wholeBody = {
-    '9WTm7dq', 'lBDjFxJ', 'T2mxWqc', 'X6C6i5Y', 'Gk1r408', 'HMzLjXx', 'bZq4bwK', 'rNG1dip', 'rNG5pul',
-    'rNG6chi', 'rNGemus', 'neutral-grip-pull-up', 'negative-pull-up', 'commando-pull-up', 'l-sit-pull-up',
-    'towel-pull-up', 'negative-dip', ..._assistedByDefault,
+    '9WTm7dq',
+    'lBDjFxJ',
+    'T2mxWqc',
+    'X6C6i5Y',
+    'Gk1r408',
+    'HMzLjXx',
+    'bZq4bwK',
+    'rNG1dip',
+    'rNG5pul',
+    'rNG6chi',
+    'rNGemus',
+    'neutral-grip-pull-up',
+    'negative-pull-up',
+    'commando-pull-up',
+    'l-sit-pull-up',
+    'towel-pull-up',
+    'negative-dip',
+    ..._assistedByDefault,
   };
 
   bool canCarryBody(String id) {
     if (modeOf(id).isNotEmpty) return false;
     final eq = exerciseById(id)?.equipment;
-    return _wholeBody.contains(id) || isAssisted(id) || eq == 'Bodyweight' || eq == 'Weighted' || eq == 'Rings';
+    return _wholeBody.contains(id) ||
+        isAssisted(id) ||
+        eq == 'Bodyweight' ||
+        eq == 'Weighted' ||
+        eq == 'Rings';
   }
 
   bool carriesBody(String id) {
@@ -561,7 +634,11 @@ mixin LibraryState on FitCore {
   double bodyweightKgOn(DateTime day) {
     final key = bodyweight.isEmpty
         ? 0
-        : Object.hash(bodyweight.length, identityHashCode(bodyweight.first), identityHashCode(bodyweight.last));
+        : Object.hash(
+            bodyweight.length,
+            identityHashCode(bodyweight.first),
+            identityHashCode(bodyweight.last),
+          );
     if (_bodyCache == null || _bodyCacheOf != key) {
       _bodyCache = [...bodyweight]..sort((a, b) => a.date.compareTo(b.date));
       _bodyCacheOf = key;

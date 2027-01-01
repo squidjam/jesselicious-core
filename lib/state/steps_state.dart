@@ -14,13 +14,13 @@ mixin StepsState on FitCore {
 
   bool get stepsAvailable => stepsAccess != HealthAccess.unsupported;
 
-  int get stepsToday => stepsOnDay(DateTime.now());
+  int get stepsToday => stepsOnDay(day_clock.todayDate());
 
   int stepsOnDay(DateTime day) => stepsByDay[_sk(day)] ?? 0;
 
   List<DateTime> get stepsWeekDays {
-    final now = DateTime.now();
-    return [for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day - i)];
+    final today = day_clock.todayDate();
+    return [for (var i = 6; i >= 0; i--) shiftDays(today, -i)];
   }
 
   void loadSteps(Map<String, dynamic>? j) {
@@ -28,15 +28,14 @@ mixin StepsState on FitCore {
     stepsGoal = ((j?['goal'] as num?)?.toInt() ?? 8000).clamp(1000, 50000);
     stepsByDay
       ..clear()
-      ..addAll(((j?['days'] as Map?) ?? const {})
-          .map((k, v) => MapEntry(k as String, (v as num).toInt())));
+      ..addAll(((j?['days'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())));
   }
 
   Map<String, dynamic> stepsJson() => {
-        if (stepsOn) 'on': true,
-        if (stepsGoal != 8000) 'goal': stepsGoal,
-        if (stepsByDay.isNotEmpty) 'days': stepsByDay,
-      };
+    if (stepsOn) 'on': true,
+    if (stepsGoal != 8000) 'goal': stepsGoal,
+    if (stepsByDay.isNotEmpty) 'days': stepsByDay,
+  };
 
   Future<void> refreshSteps() => _stepsRunning ??= _syncSteps().whenComplete(() => _stepsRunning = null);
 

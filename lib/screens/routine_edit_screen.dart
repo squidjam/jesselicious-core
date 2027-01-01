@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
+import '../widgets/body_map.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
@@ -21,6 +22,7 @@ import '../widgets/set_kind.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
+import 'circuit_screen.dart' show pickCircuitExercise;
 import 'exercises_screen.dart';
 import 'ladder_sheet.dart';
 import 'plan_import_sheet.dart';
@@ -34,8 +36,7 @@ class RoutineEditScreen extends StatefulWidget {
 
 class _RoutineEditScreenState extends State<RoutineEditScreen> {
   late final String _id = fit.activeRoutineId ?? '';
-  late final TextEditingController _name =
-      TextEditingController(text: fit.activeRoutine?.name ?? '');
+  late final TextEditingController _name = TextEditingController(text: fit.activeRoutine?.name ?? '');
   final TextEditingController _search = TextEditingController();
   String _q = '';
   late final Set<String> _seen = {...?fit.activeRoutine?.exerciseIds};
@@ -55,26 +56,28 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   void _createExercise() => showCreateExerciseSheet(
-        context,
-        initialName: _q,
-        onCreated: (id) {
-          fit.toggleRoutineExercise(_id, id);
-          _clearSearch();
-        },
-      );
+    context,
+    initialName: _q,
+    onCreated: (id) {
+      fit.toggleRoutineExercise(_id, id);
+      _clearSearch();
+    },
+  );
 
   Widget _createLink(GymColors gc) => Center(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _createExercise,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Text(t.createNamed(_q.trim()),
-                textAlign: TextAlign.center,
-                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal)),
-          ),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _createExercise,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Text(
+          t.createNamed(_q.trim()),
+          textAlign: TextAlign.center,
+          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal),
         ),
-      );
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +120,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             ),
           ),
           if (start)
-            const Positioned(left: 0, right: 0, bottom: 0, child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35)),
+            const Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35),
+            ),
           Positioned(
             left: 20,
             right: 20,
@@ -131,34 +139,45 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 child: AnimatedOpacity(
                   opacity: start ? 1 : 0,
                   duration: const Duration(milliseconds: 220),
-                  child: Row(children: [
-                Expanded(
-                  flex: 2,
-                  child: Pressable(
-                    onTap: fit.closeRoutineEdit,
-                    child: Container(
-                      height: 56,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: gc.bgRaised2,
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: gc.textTertiary.withValues(alpha: 0.45), width: 1.2),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 14, offset: const Offset(0, 4))],
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Pressable(
+                          onTap: fit.closeRoutineEdit,
+                          child: Container(
+                            height: 56,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: gc.bgRaised2,
+                              borderRadius: BorderRadius.circular(100),
+                              border: Border.all(color: gc.textTertiary.withValues(alpha: 0.45), width: 1.2),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.28),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Text(
+                              titleCase(t.save),
+                              style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text),
+                            ),
+                          ),
+                        ),
                       ),
-                      child: Text(titleCase(t.save), style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
-                    ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        flex: 3,
+                        child: PrimaryButton(
+                          label: t.startWorkout,
+                          icon: Ic.play,
+                          onTap: () => fit.startRoutine(routine),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 3,
-                  child: PrimaryButton(
-                    label: t.startWorkout,
-                    icon: Ic.play,
-                    onTap: () => fit.startRoutine(routine),
-                  ),
-                ),
-              ]),
                 ),
               ),
             ),
@@ -207,62 +226,64 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(children: [
-          RoundBtn(icon: Ic.chevronLeft, onTap: fit.closeRoutineEdit),
-          const SizedBox(width: 12),
-          Expanded(
-            child: TextField(
-              controller: _name,
-              autofocus: fit.activeRoutine?.name.isEmpty ?? false,
-              style: AppTheme.f(22, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.5),
-              cursorColor: gc.teal,
-              textCapitalization: TextCapitalization.words,
-              onChanged: (v) => fit.renameRoutine(_id, v),
-              onTapOutside: (_) => FocusScope.of(context).unfocus(),
-              decoration: InputDecoration(
-                isCollapsed: true,
-                border: InputBorder.none,
-                hintText: t.routineName,
-                hintStyle: AppTheme.f(22, weight: FontWeight.w700, color: gc.textTertiary),
-              ),
-            ),
-          ),
-          if (routine.exerciseIds.isNotEmpty)
-            Semantics(
-              button: true,
-              label: t.shareRoutine,
-              child: Pressable(
-                scale: 0.85,
-                onTap: () => _shareIntro(routine),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Icon(PhosphorIconsRegular.shareNetwork, size: 19, color: gc.textTertiary),
+        Row(
+          children: [
+            RoundBtn(icon: Ic.chevronLeft, onTap: fit.closeRoutineEdit),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: _name,
+                autofocus: fit.activeRoutine?.name.isEmpty ?? false,
+                style: AppTheme.f(22, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.5),
+                cursorColor: gc.teal,
+                textCapitalization: TextCapitalization.words,
+                onChanged: (v) => fit.renameRoutine(_id, v),
+                onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                decoration: InputDecoration(
+                  isCollapsed: true,
+                  border: InputBorder.none,
+                  hintText: t.routineName,
+                  hintStyle: AppTheme.f(22, weight: FontWeight.w700, color: gc.textTertiary),
                 ),
               ),
             ),
-          const SizedBox(width: 4),
-          Semantics(
-            button: true,
-            label: t.duplicateRoutine,
-            child: Pressable(
-              scale: 0.85,
-              onTap: () => fit.openRoutine(fit.duplicateRoutine(_id)),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textTertiary),
+            if (routine.exerciseIds.isNotEmpty)
+              Semantics(
+                button: true,
+                label: t.shareRoutine,
+                child: Pressable(
+                  scale: 0.85,
+                  onTap: () => _shareIntro(routine),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Icon(PhosphorIconsRegular.shareNetwork, size: 19, color: gc.textTertiary),
+                  ),
+                ),
+              ),
+            const SizedBox(width: 4),
+            Semantics(
+              button: true,
+              label: t.duplicateRoutine,
+              child: Pressable(
+                scale: 0.85,
+                onTap: () => fit.openRoutine(fit.duplicateRoutine(_id)),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textTertiary),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          Pressable(
-            scale: 0.85,
-            onTap: _confirmDelete,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+            const SizedBox(width: 4),
+            Pressable(
+              scale: 0.85,
+              onTap: _confirmDelete,
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
         const SizedBox(height: 18),
         _colors(gc, routine),
         const SizedBox(height: 22),
@@ -278,36 +299,72 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           onTap: () => _pickGroup(routine),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(
-              color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(18),
-            ),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
             child: Row(
               children: [
                 Icon(PhosphorIconsRegular.folderSimple, size: 17, color: gc.textSecondary),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(t.routineGroup,
-                      style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
+                  child: Text(
+                    t.routineGroup,
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+                  ),
                 ),
-                Text(routine.group.isEmpty ? t.noGroup : routine.group,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                Text(
+                  routine.group.isEmpty ? t.noGroup : routine.group,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary),
+                ),
                 const SizedBox(width: 6),
                 Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
               ],
             ),
           ),
         ),
+        const SizedBox(height: 12),
+        _RoutineBodyMap(routine: routine),
         const SizedBox(height: 24),
-        _label(gc, t.exercisesWithCount(count)),
+        Row(
+          children: [
+            Expanded(child: _label(gc, t.exercisesWithCount(count))),
+            if (fit.canArrangeRoutine(routine))
+              Semantics(
+                button: true,
+                label: t.arrangeTitle,
+                child: Pressable(
+                  scale: 0.92,
+                  onTap: () => _arrange(routine),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 4, 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(PhosphorIconsRegular.magicWand, size: 15, color: gc.magenta),
+                        const SizedBox(width: 6),
+                        Text(
+                          t.arrangeAction,
+                          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.magenta),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
         const SizedBox(height: 12),
         if (routine.exerciseIds.isEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text(t.addFromList, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary)),
+            child: Text(
+              t.addFromList,
+              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary),
+            ),
           )
         else ...[
-          Text(t.setsPlannedHint, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
+          Text(
+            t.setsPlannedHint,
+            style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary),
+          ),
           const SizedBox(height: 8),
         ],
       ],
@@ -315,10 +372,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   Widget _label(GymColors gc, String text) => Padding(
-        padding: const EdgeInsetsDirectional.only(start: 4),
-        child: Text(text.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-      );
+    padding: const EdgeInsetsDirectional.only(start: 4),
+    child: Text(
+      text.toUpperCase(),
+      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+    ),
+  );
 
   Widget _chosenList(GymColors gc, Routine routine) {
     final chosen = fit.routineSlots(routine);
@@ -337,11 +396,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 20),
-        SearchField(
-          controller: _search,
-          hint: t.addExercises,
-          onChanged: (v) => setState(() => _q = v),
-        ),
+        SearchField(controller: _search, hint: t.addExercises, onChanged: (v) => setState(() => _q = v)),
         const SizedBox(height: 10),
         _filterChips(gc),
         const SizedBox(height: 12),
@@ -351,34 +406,40 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
 
   Widget _filterChips(GymColors gc) {
     Widget chip(String label, bool active, VoidCallback onTap) => Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: Pill(
-            label: label,
-            bg: active ? gc.teal : gc.bgRaised2,
-            fg: active ? gc.onTeal : gc.textSecondary,
-            onTap: onTap,
-            hPad: 12,
-            vPad: 6,
-            fontSize: 12,
-          ),
-        );
-    final picked = (fit.exMuscleFilter == null && fit.exZoneFilter == null ? 0 : 1) +
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: Pill(
+        label: label,
+        bg: active ? gc.teal : gc.bgRaised2,
+        fg: active ? gc.onTeal : gc.textSecondary,
+        onTap: onTap,
+        hPad: 12,
+        vPad: 6,
+        fontSize: 12,
+      ),
+    );
+    final picked =
+        (fit.exMuscleFilter == null && fit.exZoneFilter == null ? 0 : 1) +
         (fit.exEquipmentFilter == null ? 0 : 1) +
         (fit.exDifficultyFilter == null ? 0 : 1);
     return SingleChildScrollView(
       key: const PageStorageKey('h-routine_edit_screen-370'),
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,
-      child: Row(children: [
-        chip(picked > 0 ? '${t.filters} · $picked' : t.filters, picked > 0,
-            () => showExerciseFilters(context, onClear: _clearSearch)),
-        chip(t.favouritesOnly, fit.exFavouritesOnly, fit.toggleFavouritesFilter),
-        chip(t.noGearOnly, fit.exNoGearOnly, fit.toggleNoGearFilter),
-        if (fit.customExercises.isNotEmpty || fit.exMineOnly)
-          chip(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
-        for (final id in kFilterMuscles)
-          chip(muscleLabel(id), fit.exMuscleFilter == id, () => fit.setMuscleFilter(id)),
-      ]),
+      child: Row(
+        children: [
+          chip(
+            picked > 0 ? '${t.filters} · $picked' : t.filters,
+            picked > 0,
+            () => showExerciseFilters(context, onClear: _clearSearch),
+          ),
+          chip(t.favouritesOnly, fit.exFavouritesOnly, fit.toggleFavouritesFilter),
+          chip(t.noGearOnly, fit.exNoGearOnly, fit.toggleNoGearFilter),
+          if (fit.customExercises.isNotEmpty || fit.exMineOnly)
+            chip(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
+          for (final id in kFilterMuscles)
+            chip(muscleLabel(id), fit.exMuscleFilter == id, () => fit.setMuscleFilter(id)),
+        ],
+      ),
     );
   }
 
@@ -387,7 +448,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       padding: const EdgeInsets.symmetric(vertical: 28),
       child: Column(
         children: [
-          Text(t.noExercisesFound, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+          Text(
+            t.noExercisesFound,
+            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+          ),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -402,12 +466,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 },
               ),
               const SizedBox(width: 10),
-              Pill(
-                label: t.newExercise,
-                bg: gc.bgRaised2,
-                fg: gc.textSecondary,
-                onTap: _createExercise,
-              ),
+              Pill(label: t.newExercise, bg: gc.bgRaised2, fg: gc.textSecondary, onTap: _createExercise),
             ],
           ),
         ],
@@ -429,10 +488,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         curve: Curves.easeOutCubic,
         width: 38,
         height: 38,
-        decoration: BoxDecoration(
-          color: on ? gc.teal : gc.bgRaised2,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: on ? gc.teal : gc.bgRaised2, shape: BoxShape.circle),
         alignment: Alignment.center,
         child: AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 220),
@@ -444,18 +500,18 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   Widget _rail(GymColors gc, {required bool top, required bool bottom}) => Center(
-        child: Container(
-          width: 4,
-          margin: EdgeInsets.only(top: top ? 10 : 0, bottom: bottom ? 10 : 0),
-          decoration: BoxDecoration(
-            color: gc.marigold,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(top ? 4 : 0),
-              bottom: Radius.circular(bottom ? 4 : 0),
-            ),
-          ),
+    child: Container(
+      width: 4,
+      margin: EdgeInsets.only(top: top ? 10 : 0, bottom: bottom ? 10 : 0),
+      decoration: BoxDecoration(
+        color: gc.marigold,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(top ? 4 : 0),
+          bottom: Radius.circular(bottom ? 4 : 0),
         ),
-      );
+      ),
+    ),
+  );
 
   String _planLine(List<PlannedSet> plan) {
     final warm = plan.where((p) => p.kind == SetKind.warmup).length;
@@ -479,9 +535,51 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     final unit = plan.any((p) => p.weightKg != null)
         ? fit.units
         : plan.any((p) => p.km != null)
-            ? fit.distanceUnit
-            : '';
+        ? fit.distanceUnit
+        : '';
     return unit.isEmpty ? parts.join(' · ') : '${parts.join(' · ')} $unit';
+  }
+
+  void _arrange(Routine routine) {
+    void done(BuildContext sheet, String title, VoidCallback? undo) {
+      Navigator.of(sheet).pop();
+      HapticFeedback.lightImpact();
+      showNotchToast(
+        context,
+        undo == null ? t.arrangeNothing : title,
+        icon: PhosphorIconsFill.magicWand,
+        action: undo == null ? null : t.undo,
+        onTap: undo,
+      );
+    }
+
+    showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => AppSheet(
+        children: [
+          SheetTitle(t.arrangeTitle),
+          const SizedBox(height: 16),
+          OptionGroup([
+            OptionItem(
+              t.arrangeSpread,
+              icon: PhosphorIconsRegular.shuffle,
+              detail: t.arrangeSpreadHint,
+              onTap: () => done(sheet, t.arrangeSpreadDone, fit.spreadRoutineMuscles(routine.id)),
+            ),
+            OptionItem(
+              t.arrangePair,
+              icon: PhosphorIconsRegular.link,
+              detail: t.arrangePairHint,
+              onTap: () {
+                final made = fit.pairRoutineSupersets(routine.id);
+                done(sheet, t.arrangePairDone(made?.pairs ?? 0), made?.undo);
+              },
+            ),
+          ]),
+        ],
+      ),
+    );
   }
 
   void _remove(String slot, Exercise ex) {
@@ -516,29 +614,39 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               const SizedBox(height: 22),
               Center(child: _ShareArt(gc: gc)),
               const SizedBox(height: 18),
-              Text(t.shareIntroTitle,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
+              Text(
+                t.shareIntroTitle,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text),
+              ),
               const SizedBox(height: 8),
-              Text(t.shareIntroBody,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+              Text(
+                t.shareIntroBody,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+              ),
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                 decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-                child: Row(children: [
-                  Icon(PhosphorIconsFill.listChecks, size: 20, color: gc.teal),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(fit.routineTitle(routine),
+                child: Row(
+                  children: [
+                    Icon(PhosphorIconsFill.listChecks, size: 20, color: gc.teal),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        fit.routineTitle(routine),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
-                  ),
-                  Text(t.exerciseCount(routine.exerciseIds.length),
-                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
-                ]),
+                        style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                      ),
+                    ),
+                    Text(
+                      t.exerciseCount(routine.exerciseIds.length),
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
               PrimaryButton(
@@ -564,204 +672,262 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         : fromPrev && fit.jumpsToNext(routine, routine.exerciseIds[index - 1]);
     final plan = fit.plannedSets(routine, slot);
     final anyChain = [
-      for (var i = 0; i < routine.exerciseIds.length - 1; i++) fit.chainsToNext(routine, routine.exerciseIds[i]),
+      for (var i = 0; i < routine.exerciseIds.length - 1; i++)
+        fit.chainsToNext(routine, routine.exerciseIds[i]),
     ].any((x) => x);
     final fresh = _seen.add(slot);
     return _GrowIn(
       key: ValueKey(slot),
       play: fresh,
       child: Padding(
-      padding: EdgeInsets.only(bottom: linksNext ? 0 : 8),
-      child: Dismissible(
-        key: ValueKey('swipe-$slot'),
-        direction: DismissDirection.endToStart,
-        onDismissed: (_) => _remove(slot, ex),
-        background: Container(
-          margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
-          alignment: Alignment.centerRight,
-          padding: const EdgeInsetsDirectional.only(end: 22),
-          decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(18)),
-          child: Icon(PhosphorIconsFill.trash, size: 20, color: gc.warn),
-        ),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (anyChain)
-                SizedBox(
-                  width: 12,
-                  child: inChain ? _rail(gc, top: !fromPrev, bottom: !linksNext) : null,
-                ),
-              Expanded(child: _chosenCard(gc, routine, slot, ex, index, inChain, inJump, plan, linksNext)),
-            ],
+        padding: EdgeInsets.only(bottom: linksNext ? 0 : 8),
+        child: Dismissible(
+          key: ValueKey('swipe-$slot'),
+          direction: DismissDirection.endToStart,
+          onDismissed: (_) => _remove(slot, ex),
+          background: Container(
+            margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
+            alignment: Alignment.centerRight,
+            padding: const EdgeInsetsDirectional.only(end: 22),
+            decoration: BoxDecoration(
+              color: gc.warn.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Icon(PhosphorIconsFill.trash, size: 20, color: gc.warn),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (anyChain)
+                  SizedBox(
+                    width: 12,
+                    child: inChain ? _rail(gc, top: !fromPrev, bottom: !linksNext) : null,
+                  ),
+                Expanded(child: _chosenCard(gc, routine, slot, ex, index, inChain, inJump, plan, linksNext)),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
 
-  Widget _chosenCard(GymColors gc, Routine routine, String slot, Exercise ex, int index, bool inChain, bool inJump,
-      List<PlannedSet> plan, bool linksNext) {
+  Widget _chosenCard(
+    GymColors gc,
+    Routine routine,
+    String slot,
+    Exercise ex,
+    int index,
+    bool inChain,
+    bool inJump,
+    List<PlannedSet> plan,
+    bool linksNext,
+  ) {
     final repeat = fit.routineRepeat(routine, slot);
     final chained = routine.chained.contains(slot);
     final jumps = chained && routine.jumped.contains(slot);
     return Container(
       margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(children: [
-        ReorderableDragStartListener(
-          index: index,
-          child: Semantics(
-            label: t.reorderHandle(exerciseName(ex)),
-            child: SizedBox(
-              width: 34,
-              height: 44,
-              child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+      child: Row(
+        children: [
+          ReorderableDragStartListener(
+            index: index,
+            child: Semantics(
+              label: t.reorderHandle(exerciseName(ex)),
+              child: SizedBox(
+                width: 34,
+                height: 44,
+                child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
+              ),
             ),
           ),
-        ),
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => _openPlan(slot, ex),
-          onLongPress: () => showExercisePreview(context, ex),
-          child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                button: true,
-                label: t.planSets,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _openPlan(slot, ex),
-                  onLongPress: () => showExercisePreview(context, ex),
-                  child: Row(children: [
-                    Flexible(
-                      child: Text(exerciseName(ex),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _openPlan(slot, ex),
+            onLongPress: () => showExercisePreview(context, ex),
+            child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  button: true,
+                  label: t.planSets,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _openPlan(slot, ex),
+                    onLongPress: () => showExercisePreview(context, ex),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            exerciseName(ex),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Icon(
+                          PhosphorIconsRegular.slidersHorizontal,
+                          size: 13,
+                          color: plan.isEmpty ? gc.textTertiary : gc.teal,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 5),
-                    Icon(PhosphorIconsRegular.slidersHorizontal,
-                        size: 13, color: plan.isEmpty ? gc.textTertiary : gc.teal),
-                  ]),
+                  ),
                 ),
-              ),
-              if (inChain) ...[
+                if (inChain) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    (inJump ? t.jumpSet : t.superset).toUpperCase(),
+                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.marigold, letterSpacing: 1),
+                  ),
+                ],
+                if (repeat.of > 1) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    t.routineRepeatTag(repeat.n, repeat.of).toUpperCase(),
+                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.teal, letterSpacing: 1),
+                  ),
+                ],
+                if (fit.ladderIn(routine, ex.id) case final ladder?) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    '${t.ladderTitle} · ${ladder.indexOf(ex.id) + 1}/${ladder.length}'.toUpperCase(),
+                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.lavender, letterSpacing: 1),
+                  ),
+                ],
                 const SizedBox(height: 2),
-                Text((inJump ? t.jumpSet : t.superset).toUpperCase(),
-                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.marigold, letterSpacing: 1)),
-              ],
-              if (repeat.of > 1) ...[
-                const SizedBox(height: 2),
-                Text(t.routineRepeatTag(repeat.n, repeat.of).toUpperCase(),
-                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.teal, letterSpacing: 1)),
-              ],
-              if (fit.ladderIn(routine, ex.id) case final ladder?) ...[
-                const SizedBox(height: 2),
-                Text('${t.ladderTitle} · ${ladder.indexOf(ex.id) + 1}/${ladder.length}'.toUpperCase(),
-                    style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.lavender, letterSpacing: 1)),
-              ],
-              const SizedBox(height: 2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: StepperControl(
-                  value: t.setCount(fit.routineSets(routine, slot)),
-                  minWidth: 62,
-                  btnSize: 24,
-                  gap: 8,
-                  fontSize: 12,
-                  btnRadius: 7,
-                  onDec: () => fit.bumpRoutineSets(_id, slot, -1),
-                  onInc: () => fit.bumpRoutineSets(_id, slot, 1),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: StepperControl(
+                    value: t.setCount(fit.routineSets(routine, slot)),
+                    minWidth: 62,
+                    btnSize: 24,
+                    gap: 8,
+                    fontSize: 12,
+                    btnRadius: 7,
+                    onDec: () => fit.bumpRoutineSets(_id, slot, -1),
+                    onInc: () => fit.bumpRoutineSets(_id, slot, 1),
+                  ),
                 ),
-              ),
-              if (plan.isNotEmpty) ...[
-                const SizedBox(height: 3),
-                Text(_planLine(plan),
+                if (plan.isNotEmpty) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    _planLine(plan),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),
+                    style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-        if (index < routine.exerciseIds.length - 1)
-          Semantics(
-            button: true,
-            label: jumps ? t.supersetUnlink : chained ? t.jumpSetLink : t.supersetLink,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                if (jumps) {
+          if (index < routine.exerciseIds.length - 1)
+            Semantics(
+              button: true,
+              label: jumps
+                  ? t.supersetUnlink
+                  : chained
+                  ? t.jumpSetLink
+                  : t.supersetLink,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  if (jumps) {
+                    fit.toggleChain(_id, slot);
+                    return;
+                  }
+                  HapticFeedback.selectionClick();
+                  if (chained) {
+                    fit.toggleJump(_id, slot);
+                    showNotchToast(
+                      context,
+                      t.jumpSet,
+                      subtitle: t.jumpSetHint,
+                      icon: PhosphorIconsFill.arrowsClockwise,
+                      accent: gc.marigold,
+                    );
+                    return;
+                  }
                   fit.toggleChain(_id, slot);
-                  return;
-                }
-                HapticFeedback.selectionClick();
-                if (chained) {
-                  fit.toggleJump(_id, slot);
-                  showNotchToast(context, t.jumpSet,
-                      subtitle: t.jumpSetHint, icon: PhosphorIconsFill.arrowsClockwise, accent: gc.marigold);
-                  return;
-                }
-                fit.toggleChain(_id, slot);
-                showNotchToast(context, t.superset,
-                    subtitle: t.supersetHint, icon: PhosphorIconsFill.link, accent: gc.marigold);
-              },
-              child: SizedBox(
-                width: 38,
-                height: 44,
-                child: Center(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 240),
-                    transitionBuilder: (child, a) => ScaleTransition(
-                      scale: Tween(begin: 0.5, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)),
-                      child: FadeTransition(opacity: a, child: child),
-                    ),
-                    child: Icon(
-                      jumps
-                          ? PhosphorIconsFill.arrowsClockwise
-                          : chained
-                              ? PhosphorIconsFill.link
-                              : PhosphorIconsRegular.link,
-                      key: ValueKey(jumps ? 2 : chained ? 1 : 0),
-                      size: 17,
-                      color: jumps ? gc.marigold : chained ? gc.teal : gc.textTertiary,
+                  showNotchToast(
+                    context,
+                    t.superset,
+                    subtitle: t.supersetHint,
+                    icon: PhosphorIconsFill.link,
+                    accent: gc.marigold,
+                  );
+                },
+                child: SizedBox(
+                  width: 38,
+                  height: 44,
+                  child: Center(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 240),
+                      transitionBuilder: (child, a) => ScaleTransition(
+                        scale: Tween(
+                          begin: 0.5,
+                          end: 1.0,
+                        ).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)),
+                        child: FadeTransition(opacity: a, child: child),
+                      ),
+                      child: Icon(
+                        jumps
+                            ? PhosphorIconsFill.arrowsClockwise
+                            : chained
+                            ? PhosphorIconsFill.link
+                            : PhosphorIconsRegular.link,
+                        key: ValueKey(
+                          jumps
+                              ? 2
+                              : chained
+                              ? 1
+                              : 0,
+                        ),
+                        size: 17,
+                        color: jumps
+                            ? gc.marigold
+                            : chained
+                            ? gc.teal
+                            : gc.textTertiary,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        Semantics(
-          button: true,
-          label: t.removeFromRoutine,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _remove(slot, ex),
-            child: SizedBox(
-              width: 38,
-              height: 44,
-              child: Center(child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.textTertiary)),
+          Semantics(
+            button: true,
+            label: t.removeFromRoutine,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _remove(slot, ex),
+              child: SizedBox(
+                width: 38,
+                height: 44,
+                child: Center(child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.textTertiary)),
+              ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
-  void _preview(Exercise ex) => showExercisePreview(context, ex,
-      added: () => fit.routineHas(_id, ex.id), onAdd: () => fit.toggleRoutineExercise(_id, ex.id));
+  void _preview(Exercise ex) => showExercisePreview(
+    context,
+    ex,
+    added: () => fit.routineHas(_id, ex.id),
+    onAdd: () => fit.toggleRoutineExercise(_id, ex.id),
+  );
 
   Widget _pickRow(GymColors gc, Exercise ex) {
     final inRoutine = fit.routineHas(_id, ex.id);
@@ -783,52 +949,62 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           border: Border.all(color: inRoutine ? gc.teal.withValues(alpha: 0.75) : Colors.transparent),
           borderRadius: BorderRadius.circular(18),
         ),
-        child: Row(children: [
-          GestureDetector(
-            onTap: () => _preview(ex),
-            child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(exerciseName(ex), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                const SizedBox(height: 2),
-                Text('${muscleLabel(ex.primary)} · ${t.equipment(ex.equipment)}', style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
-              ],
+        child: Row(
+          children: [
+            GestureDetector(
+              onTap: () => _preview(ex),
+              child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
             ),
-          ),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              color: inRoutine ? gc.teal : Colors.transparent,
-              shape: BoxShape.circle,
-              border: Border.all(color: inRoutine ? gc.teal : gc.border, width: 2),
-            ),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 260),
-              transitionBuilder: (child, a) => ScaleTransition(
-                scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
-                child: child,
-              ),
-              child: KeyedSubtree(
-                key: ValueKey(times),
-                child: times > 1
-                    ? Center(
-                        child: Text('$times',
-                            style: AppTheme.f(13, weight: FontWeight.w900, color: gc.onMagenta, height: 1)),
-                      )
-                    : inRoutine
-                        ? SvgPathIcon(Ic.checkBold, size: 14, color: gc.onMagenta)
-                        : Icon(PhosphorIconsRegular.plus, size: 15, color: gc.textSecondary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    exerciseName(ex),
+                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${muscleLabel(ex.primary)} · ${t.equipment(ex.equipment)}',
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
+                  ),
+                ],
               ),
             ),
-          ),
-        ]),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: inRoutine ? gc.teal : Colors.transparent,
+                shape: BoxShape.circle,
+                border: Border.all(color: inRoutine ? gc.teal : gc.border, width: 2),
+              ),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                transitionBuilder: (child, a) => ScaleTransition(
+                  scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+                  child: child,
+                ),
+                child: KeyedSubtree(
+                  key: ValueKey(times),
+                  child: times > 1
+                      ? Center(
+                          child: Text(
+                            '$times',
+                            style: AppTheme.f(13, weight: FontWeight.w900, color: gc.onMagenta, height: 1),
+                          ),
+                        )
+                      : inRoutine
+                      ? SvgPathIcon(Ic.checkBold, size: 14, color: gc.onMagenta)
+                      : Icon(PhosphorIconsRegular.plus, size: 15, color: gc.textSecondary),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -864,30 +1040,35 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 children: [
                   const SheetHandle(),
                   const SizedBox(height: 18),
-                  Row(children: [
-                    Expanded(
-                      child: Text(exerciseName(ex), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
-                    ),
-                    const SizedBox(width: 12),
-                    RoundAction(
-                      label: t.favouritesOnly,
-                      onTap: () => fit.toggleFavorite(ex.id),
-                      child: FavoriteStar(on: fit.favorites[ex.id] ?? false),
-                    ),
-                  ]),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          exerciseName(ex),
+                          style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      RoundAction(
+                        label: t.favouritesOnly,
+                        onTap: () => fit.toggleFavorite(ex.id),
+                        child: FavoriteStar(on: fit.favorites[ex.id] ?? false),
+                      ),
+                    ],
+                  ),
                   if (repeat.of > 1) ...[
                     const SizedBox(height: 2),
-                    Text(t.routineRepeatTag(repeat.n, repeat.of).toUpperCase(),
-                        style: AppTheme.f(10, weight: FontWeight.w700, color: gc.teal, letterSpacing: 1)),
+                    Text(
+                      t.routineRepeatTag(repeat.n, repeat.of).toUpperCase(),
+                      style: AppTheme.f(10, weight: FontWeight.w700, color: gc.teal, letterSpacing: 1),
+                    ),
                   ],
                   const SizedBox(height: 4),
-                  Text(
-                      switch (mode) {
-                        'cardio' => t.planHintCardio,
-                        'time' => repsOnly ? t.planHintTime : t.planHintTimeWeight,
-                        _ => repsOnly ? t.planHintReps : t.planSetsHint,
-                      },
-                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                  Text(switch (mode) {
+                    'cardio' => t.planHintCardio,
+                    'time' => repsOnly ? t.planHintTime : t.planHintTimeWeight,
+                    _ => repsOnly ? t.planHintReps : t.planSetsHint,
+                  }, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
                   const SizedBox(height: 16),
                   GhostButton(
                     label: t.routineExerciseNote,
@@ -917,32 +1098,44 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   _planHeader(gc, mode, repsOnly),
                   const SizedBox(height: 8),
                   for (var i = 0; i < plan.length; i++)
-                    _planRow(sheet, gc, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, mode,
-                        repsOnly, edit, save),
-                  const SizedBox(height: 8),
-                  Row(children: [
-                    Expanded(
-                      child: GhostButton(
-                        label: t.addSet.replaceFirst(RegExp(r'^\+\s*'), ''),
-                        icon: PhosphorIconsRegular.plus,
-                        onTap: () => save([
-                          ...plan,
-                          plan.lastWhere((p) => p.kind != SetKind.warmup, orElse: () => const PlannedSet())
-                              .copyWith(kind: SetKind.normal),
-                        ]),
-                      ),
+                    _planRow(
+                      sheet,
+                      gc,
+                      plan,
+                      i,
+                      plan[i].kind == SetKind.warmup ? 0 : ++working,
+                      mode,
+                      repsOnly,
+                      edit,
+                      save,
                     ),
-                    if (mode.isEmpty) ...[
-                      const SizedBox(width: 8),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
                       Expanded(
                         child: GhostButton(
-                          label: t.addWarmup,
-                          icon: PhosphorIconsRegular.fire,
-                          onTap: () => save([const PlannedSet(reps: 10, kind: SetKind.warmup), ...plan]),
+                          label: t.addSet.replaceFirst(RegExp(r'^\+\s*'), ''),
+                          icon: PhosphorIconsRegular.plus,
+                          onTap: () => save([
+                            ...plan,
+                            plan
+                                .lastWhere((p) => p.kind != SetKind.warmup, orElse: () => const PlannedSet())
+                                .copyWith(kind: SetKind.normal),
+                          ]),
                         ),
                       ),
+                      if (mode.isEmpty) ...[
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: GhostButton(
+                            label: t.addWarmup,
+                            icon: PhosphorIconsRegular.fire,
+                            onTap: () => save([const PlannedSet(reps: 10, kind: SetKind.warmup), ...plan]),
+                          ),
+                        ),
+                      ],
                     ],
-                  ]),
+                  ),
                   if (fit.hasPlan(routine, slot))
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -950,19 +1143,18 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                       child: Container(
                         height: 44,
                         alignment: Alignment.center,
-                        child: Text(t.clearPlan,
-                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal)),
+                        child: Text(
+                          t.clearPlan,
+                          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.teal),
+                        ),
                       ),
                     ),
                   const SizedBox(height: 10),
                   _restRow(sheet, gc, routine, slot, ex),
-                  if (mode.isEmpty) ...[
-                    const SizedBox(height: 8),
-                    _progressRow(sheet, gc, ex),
-                  ],
+                  if (mode.isEmpty) ...[const SizedBox(height: 8), _progressRow(sheet, gc, ex)],
                   if (mode.isEmpty || mode == 'time') ...[
                     const SizedBox(height: 8),
-                    _sidesRow(gc, ex, mode),
+                    _sidesRow(gc, routine, slot, mode),
                   ],
                   const SizedBox(height: 8),
                   _altsRow(sheet, gc, routine, slot, ex),
@@ -983,31 +1175,41 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _sidesRow(GymColors gc, Exercise ex, String mode) {
+  Widget _sidesRow(GymColors gc, Routine routine, String slot, String mode) {
     final timed = mode == 'time';
-    final on = timed ? fit.isEachSide(ex.id) : fit.isSidedReps(ex.id);
+    final on = fit.sidesInRoutine(routine.id, slot);
     return Pressable(
       scale: 0.98,
-      onTap: () => timed ? fit.toggleEachSide(ex.id) : fit.toggleSidedReps(ex.id),
+      onTap: () => fit.toggleRoutineSides(routine.id, slot),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: on ? gc.text : gc.textSecondary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.eachSide, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(timed ? t.eachSideHint : t.eachSideRepsHint,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-            ]),
-          ),
-          const SizedBox(width: 10),
-          TinySwitch(on: on),
-        ]),
+        child: Row(
+          children: [
+            Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: on ? gc.text : gc.textSecondary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t.eachSide,
+                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    timed ? t.eachSideHint : t.eachSideRepsHint,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            TinySwitch(on: on),
+          ],
+        ),
       ),
     );
   }
@@ -1021,53 +1223,75 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          SvgPathIcon(Ic.trendUp, size: 19, color: on ? gc.text : gc.textSecondary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(t.progSchemeTitle, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-          ),
-          const SizedBox(width: 8),
-          Text(progressKindName(kind),
-              style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.teal : gc.textSecondary)),
-          const SizedBox(width: 6),
-          Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-        ]),
+        child: Row(
+          children: [
+            SvgPathIcon(Ic.trendUp, size: 19, color: on ? gc.text : gc.textSecondary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                t.progSchemeTitle,
+                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              progressKindName(kind),
+              style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.teal : gc.textSecondary),
+            ),
+            const SizedBox(width: 6),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+          ],
+        ),
       ),
     );
   }
 
   Widget _againRow(BuildContext sheet, GymColors gc, String slot, Exercise ex) => Pressable(
-        scale: 0.98,
-        onTap: () {
-          final made = fit.addRoutineSlot(_id, ex.id, like: slot);
-          if (made.isEmpty) return;
-          HapticFeedback.mediumImpact();
-          Navigator.of(sheet).pop();
-          showNotchToast(context, t.routineAddedAgain,
-              subtitle: t.routineAddedAgainHint, icon: PhosphorIconsBold.plus, accent: gc.teal);
-        },
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-          child: Row(children: [
-            Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textSecondary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(t.routineAddAgain, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                const SizedBox(height: 3),
-                Text(t.routineAddAgainHint,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-              ]),
-            ),
-            const SizedBox(width: 8),
-            Icon(PhosphorIconsBold.plus, size: 13, color: gc.textTertiary),
-          ]),
-        ),
+    scale: 0.98,
+    onTap: () {
+      final made = fit.addRoutineSlot(_id, ex.id, like: slot);
+      if (made.isEmpty) return;
+      HapticFeedback.mediumImpact();
+      Navigator.of(sheet).pop();
+      showNotchToast(
+        context,
+        t.routineAddedAgain,
+        subtitle: t.routineAddedAgainHint,
+        icon: PhosphorIconsBold.plus,
+        accent: gc.teal,
       );
+    },
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textSecondary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.routineAddAgain,
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  t.routineAddAgainHint,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(PhosphorIconsBold.plus, size: 13, color: gc.textTertiary),
+        ],
+      ),
+    ),
+  );
 
   Widget _altsRow(BuildContext sheet, GymColors gc, Routine routine, String slot, Exercise ex) {
     final alts = [for (final id in fit.routineAlts(routine.id, slot)) ?fit.exerciseById(id)];
@@ -1077,22 +1301,36 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: alts.isNotEmpty ? gc.text : gc.textSecondary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.altsTitle, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(alts.isEmpty ? t.altsHint : alts.map(exerciseName).join(' · '),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-            ]),
-          ),
-          const SizedBox(width: 8),
-          Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-        ]),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIconsRegular.arrowsLeftRight,
+              size: 19,
+              color: alts.isNotEmpty ? gc.text : gc.textSecondary,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t.altsTitle,
+                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    alts.isEmpty ? t.altsHint : alts.map(exerciseName).join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+          ],
+        ),
       ),
     );
   }
@@ -1113,25 +1351,36 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             for (final e in fit.swapOptions(ex.id, n: 18))
               if (!chosen.contains(e.id) && !routine.hasExercise(e.id)) e,
           ];
-          return AppSheet(children: [
-            SheetTitle(t.altsTitle, subtitle: t.altsPickHint(RoutinesState.maxAlts)),
-            const SizedBox(height: 16),
-            OptionGroup([
-              for (final e in pool)
+          return AppSheet(
+            children: [
+              SheetTitle(t.altsTitle, subtitle: t.altsPickHint(RoutinesState.maxAlts)),
+              const SizedBox(height: 16),
+              OptionGroup([
+                for (final e in pool)
+                  OptionItem(
+                    exerciseName(e),
+                    leading: SizedBox(width: 38, child: ExerciseMedia(ex: e, height: 38, radius: 10)),
+                    detail: t.equipment(e.equipment),
+                    selected: chosen.contains(e.id),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      fit.toggleRoutineAlt(routineId, slot, e.id);
+                    },
+                  ),
                 OptionItem(
-                  exerciseName(e),
-                  leading: SizedBox(width: 38, child: ExerciseMedia(ex: e, height: 38, radius: 10)),
-                  detail: t.equipment(e.equipment),
-                  selected: chosen.contains(e.id),
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    fit.toggleRoutineAlt(routineId, slot, e.id);
+                  t.searchAllExercises,
+                  icon: PhosphorIconsRegular.magnifyingGlass,
+                  onTap: () async {
+                    final id = await pickCircuitExercise(sheet, title: t.altsTitle);
+                    if (id == null || id == ex.id || chosen.contains(id)) return;
+                    fit.toggleRoutineAlt(routineId, slot, id);
                   },
                 ),
-            ]),
-            const SizedBox(height: 16),
-            PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
-          ]);
+              ]),
+              const SizedBox(height: 16),
+              PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
+            ],
+          );
         },
       ),
     );
@@ -1147,28 +1396,37 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Icon(PhosphorIconsRegular.stairs, size: 19, color: own != null ? gc.lavender : gc.textSecondary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.ladderTitle, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(
-                  nextEx == null
-                      ? t.ladderNone
-                      : [
-                          if (own != null) t.ladderStep(own.indexOf(ex.id) + 1, own.length),
-                          t.rotationRestUpNext(exerciseName(nextEx)),
-                        ].join(' · '),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-            ]),
-          ),
-          const SizedBox(width: 8),
-          Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-        ]),
+        child: Row(
+          children: [
+            Icon(PhosphorIconsRegular.stairs, size: 19, color: own != null ? gc.lavender : gc.textSecondary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t.ladderTitle,
+                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    nextEx == null
+                        ? t.ladderNone
+                        : [
+                            if (own != null) t.ladderStep(own.indexOf(ex.id) + 1, own.length),
+                            t.rotationRestUpNext(exerciseName(nextEx)),
+                          ].join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+          ],
+        ),
       ),
     );
   }
@@ -1180,37 +1438,48 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-      child: Row(children: [
-        Icon(PhosphorIconsRegular.timer, size: 19, color: own != null ? gc.text : gc.textSecondary),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(titleCase(t.restInRoutine), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 3),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: own != null ? () => fit.setRoutineRest(routine.id, slot, null) : null,
-                child: Text(own != null ? t.restInRoutineReset : t.restInRoutineHint,
-                    style: AppTheme.f(11.5,
-                        weight: FontWeight.w500, color: own != null ? gc.teal : gc.textSecondary, height: 1.3)),
-              ),
-            ],
+      child: Row(
+        children: [
+          Icon(PhosphorIconsRegular.timer, size: 19, color: own != null ? gc.text : gc.textSecondary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  titleCase(t.restInRoutine),
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                ),
+                const SizedBox(height: 3),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: own != null ? () => fit.setRoutineRest(routine.id, slot, null) : null,
+                  child: Text(
+                    own != null ? t.restInRoutineReset : t.restInRoutineHint,
+                    style: AppTheme.f(
+                      11.5,
+                      weight: FontWeight.w500,
+                      color: own != null ? gc.teal : gc.textSecondary,
+                      height: 1.3,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 10),
-        StepperControl(
-          value: label(seconds),
-          minWidth: 48,
-          btnSize: 30,
-          gap: 3,
-          fontSize: 14,
-          btnRadius: 10,
-          onDec: () => fit.setRoutineRest(routine.id, slot, seconds - 15),
-          onInc: () => fit.setRoutineRest(routine.id, slot, seconds + 15),
-          onEdit: () async {
-            final v = await askRuler(sheet,
+          const SizedBox(width: 10),
+          StepperControl(
+            value: label(seconds),
+            minWidth: 48,
+            btnSize: 30,
+            gap: 3,
+            fontSize: 14,
+            btnRadius: 10,
+            onDec: () => fit.setRoutineRest(routine.id, slot, seconds - 15),
+            onInc: () => fit.setRoutineRest(routine.id, slot, seconds + 15),
+            onEdit: () async {
+              final v = await askRuler(
+                sheet,
                 title: t.restInRoutine,
                 value: seconds.toDouble(),
                 min: 0,
@@ -1218,11 +1487,13 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 step: 5,
                 majorEvery: 6,
                 format: (v) => clockLabel(v.round()),
-                tickLabel: (v) => clockLabel(v.round()));
-            if (v != null) fit.setRoutineRest(routine.id, slot, v.round());
-          },
-        ),
-      ]),
+                tickLabel: (v) => clockLabel(v.round()),
+              );
+              if (v != null) fit.setRoutineRest(routine.id, slot, v.round());
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -1233,19 +1504,27 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       _ => [t.repsCol, if (!repsOnly) t.weightCol(fit.units.toUpperCase())],
     };
     final style = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
-    return Row(children: [
-      SizedBox(width: 40, child: Center(child: Text(t.setCol, style: style))),
-      const SizedBox(width: 8),
-      for (final l in labels) ...[
-        Expanded(
-          child: Center(
-            child: FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1, style: style)),
-          ),
+    return Row(
+      children: [
+        SizedBox(
+          width: 40,
+          child: Center(child: Text(t.setCol, style: style)),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: 8),
+        for (final l in labels) ...[
+          Expanded(
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(l, maxLines: 1, style: style),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
+        const SizedBox(width: 30),
       ],
-      const SizedBox(width: 30),
-    ]);
+    );
   }
 
   Widget _planRow(
@@ -1261,36 +1540,51 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   ) {
     final p = plan[i];
     final auto = t.autoValue;
-    Widget cell(String value, VoidCallback dec, VoidCallback inc, VoidCallback onEdit, {VoidCallback? onLongPress}) => Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: StepperControl(
-              value: value,
-              minWidth: 44,
-              btnSize: 26,
-              gap: 4,
-              fontSize: 13,
-              btnRadius: 8,
-              onDec: dec,
-              onInc: inc,
-              onEdit: onEdit,
-              onLongPress: onLongPress,
-            ),
-          ),
-        );
-    Future<void> ask(String title, double value, double max, double step, int major, String unit,
-        void Function(double) apply,
-        {String Function(double)? format}) async {
-      final v = await askRuler(sheet,
-          title: title,
+    Widget cell(
+      String value,
+      VoidCallback dec,
+      VoidCallback inc,
+      VoidCallback onEdit, {
+      VoidCallback? onLongPress,
+    }) => Expanded(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: StepperControl(
           value: value,
-          min: 0,
-          max: max,
-          step: step,
-          unit: unit,
-          majorEvery: major,
-          format: format,
-          tickLabel: format);
+          minWidth: 44,
+          btnSize: 26,
+          gap: 4,
+          fontSize: 13,
+          btnRadius: 8,
+          onDec: dec,
+          onInc: inc,
+          onEdit: onEdit,
+          onLongPress: onLongPress,
+        ),
+      ),
+    );
+    Future<void> ask(
+      String title,
+      double value,
+      double max,
+      double step,
+      int major,
+      String unit,
+      void Function(double) apply, {
+      String Function(double)? format,
+    }) async {
+      final v = await askRuler(
+        sheet,
+        title: title,
+        value: value,
+        min: 0,
+        max: max,
+        step: step,
+        unit: unit,
+        majorEvery: major,
+        format: format,
+        tickLabel: format,
+      );
       if (v != null) apply(v);
     }
 
@@ -1298,20 +1592,27 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       p.weightKg == null ? auto : fit.weightValue(p.weightKg!),
       () {
         final shown = p.weightKg == null ? 0.0 : fit.toDisplayWeight(p.weightKg!) - fit.weightStep;
-        edit(i, shown <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
+        edit(
+          i,
+          shown <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(shown)),
+        );
       },
       () {
-        final shown = p.weightKg == null ? fit.weightStep * 8 : fit.toDisplayWeight(p.weightKg!) + fit.weightStep;
+        final shown = p.weightKg == null
+            ? fit.weightStep * 8
+            : fit.toDisplayWeight(p.weightKg!) + fit.weightStep;
         edit(i, p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
       },
       () => ask(
-          t.weightTitle(fit.units.toUpperCase()),
-          p.weightKg == null ? (fit.isLb ? 45 : 20) : fit.toDisplayWeight(p.weightKg!),
-          fit.isLb ? 1540 : 700,
-          fit.rulerStep,
-          10,
-          fit.units,
-          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v)))),
+        t.weightTitle(fit.units.toUpperCase()),
+        p.weightKg == null ? (fit.isLb ? 45 : 20) : fit.toDisplayWeight(p.weightKg!),
+        fit.isLb ? 1540 : 700,
+        fit.rulerStep,
+        10,
+        fit.units,
+        (v) =>
+            edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v))),
+      ),
     );
     void shiftReps(int by) {
       final from = p.reps ?? 10;
@@ -1325,14 +1626,16 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       () => shiftReps(-1),
       () => shiftReps(1),
       () async {
-        final v = await askRuler(sheet,
-            title: t.repsTitle,
-            value: (p.reps ?? 10).toDouble(),
-            min: 0,
-            max: 100,
-            step: 1,
-            majorEvery: 5,
-            hint: t.repsRangeHint);
+        final v = await askRuler(
+          sheet,
+          title: t.repsTitle,
+          value: (p.reps ?? 10).toDouble(),
+          min: 0,
+          max: 100,
+          step: 1,
+          majorEvery: 5,
+          hint: t.repsRangeHint,
+        );
         if (v == null) return;
         final next = v.round().clamp(1, 999);
         final max = p.repsMax;
@@ -1340,15 +1643,17 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       },
       onLongPress: () async {
         final low = p.reps ?? 10;
-        final v = await askRuler(sheet,
-            title: t.repsMaxTitle,
-            value: (p.repsMax ?? low).toDouble(),
-            min: low.toDouble(),
-            max: 100,
-            step: 1,
-            unit: '',
-            majorEvery: 5,
-            clearLabel: p.repsMax == null ? null : t.repsRangeClear);
+        final v = await askRuler(
+          sheet,
+          title: t.repsMaxTitle,
+          value: (p.repsMax ?? low).toDouble(),
+          min: low.toDouble(),
+          max: 100,
+          step: 1,
+          unit: '',
+          majorEvery: 5,
+          clearLabel: p.repsMax == null ? null : t.repsRangeClear,
+        );
         if (v == null) return;
         if (v.isNaN) {
           edit(i, p.copyWith(clearRange: true));
@@ -1365,18 +1670,39 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       () => edit(i, p.copyWith(sec: ((p.sec ?? (cardio ? 1200 : 30)) - step).clamp(step, 24 * 3600))),
       () => edit(i, p.copyWith(sec: ((p.sec ?? (cardio ? 1200 : 30)) + step).clamp(step, 24 * 3600))),
       () => cardio
-          ? ask(t.timeMinutesTitle, ((p.sec ?? 1200) / 60).roundToDouble(), 300, 1, 5, 'min',
-              (v) => edit(i, p.copyWith(sec: (v * 60).round())))
-          : ask(t.timeSecondsTitle, (p.sec ?? 30).toDouble(), 3600, 5, 6, '',
+          ? ask(
+              t.timeMinutesTitle,
+              ((p.sec ?? 1200) / 60).roundToDouble(),
+              300,
+              1,
+              5,
+              'min',
+              (v) => edit(i, p.copyWith(sec: (v * 60).round())),
+            )
+          : ask(
+              t.timeSecondsTitle,
+              (p.sec ?? 30).toDouble(),
+              3600,
+              5,
+              6,
+              '',
               (v) => edit(i, p.copyWith(sec: v.round())),
-              format: (v) => clockLabel(v.round())),
+              format: (v) => clockLabel(v.round()),
+            ),
     );
     final distance = cell(
       p.km == null ? auto : fit.distanceValue(p.km!),
       () => edit(i, p.copyWith(km: fit.fromDisplayKm((fit.toDisplayKm(p.km ?? 0) - 0.5).clamp(0, 1000)))),
       () => edit(i, p.copyWith(km: fit.fromDisplayKm(fit.toDisplayKm(p.km ?? 0) + 0.5))),
-      () => ask(t.distanceTitle(fit.distanceUnit), fit.toDisplayKm(p.km ?? 5), 100, 0.1, 10, fit.distanceUnit,
-          (v) => edit(i, p.copyWith(km: fit.fromDisplayKm(v)))),
+      () => ask(
+        t.distanceTitle(fit.distanceUnit),
+        fit.toDisplayKm(p.km ?? 5),
+        100,
+        0.1,
+        10,
+        fit.distanceUnit,
+        (v) => edit(i, p.copyWith(km: fit.fromDisplayKm(v))),
+      ),
     );
     final cells = switch (mode) {
       'cardio' => [distance, time],
@@ -1386,44 +1712,52 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     final tag = setKindTag(p.kind);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Row(children: [
-        Semantics(
-          button: true,
-          label: '${t.setType} · ${setKindLabel(p.kind)}',
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () async {
-              final kind = await askSetKind(sheet, p.kind);
-              if (kind != null) edit(i, p.copyWith(kind: kind));
-            },
-            child: Container(
-              width: 40,
-              height: 34,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: gc.bgRaised2,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: p.kind == SetKind.normal ? Colors.transparent : setKindColor(gc, p.kind)),
+      child: Row(
+        children: [
+          Semantics(
+            button: true,
+            label: '${t.setType} · ${setKindLabel(p.kind)}',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () async {
+                final kind = await askSetKind(sheet, p.kind);
+                if (kind != null) edit(i, p.copyWith(kind: kind));
+              },
+              child: Container(
+                width: 40,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: gc.bgRaised2,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: p.kind == SetKind.normal ? Colors.transparent : setKindColor(gc, p.kind),
+                  ),
+                ),
+                child: Text(
+                  p.kind == SetKind.warmup ? tag : (tag.isEmpty ? '$number' : '$number$tag'),
+                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: setKindColor(gc, p.kind)),
+                ),
               ),
-              child: Text(p.kind == SetKind.warmup ? tag : (tag.isEmpty ? '$number' : '$number$tag'),
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: setKindColor(gc, p.kind))),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        for (final c in cells) ...[c, const SizedBox(width: 6)],
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: plan.length > 1 ? () => save([...plan]..removeAt(i)) : null,
-          child: SizedBox(
-            width: 30,
-            height: 34,
-            child: Icon(PhosphorIconsRegular.x,
-                size: 14, color: plan.length > 1 ? gc.textTertiary : Colors.transparent),
+          const SizedBox(width: 8),
+          for (final c in cells) ...[c, const SizedBox(width: 6)],
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: plan.length > 1 ? () => save([...plan]..removeAt(i)) : null,
+            child: SizedBox(
+              width: 30,
+              height: 34,
+              child: Icon(
+                PhosphorIconsRegular.x,
+                size: 14,
+                color: plan.length > 1 ? gc.textTertiary : Colors.transparent,
+              ),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -1433,38 +1767,38 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheet) => AppSheet(
-          children: [
-            SheetTitle(t.routineGroup, subtitle: t.routineGroupHint),
-            const SizedBox(height: 14),
-            OptionGroup([
+        children: [
+          SheetTitle(t.routineGroup, subtitle: t.routineGroupHint),
+          const SizedBox(height: 14),
+          OptionGroup([
+            OptionItem(
+              t.noGroup,
+              selected: routine.group.isEmpty,
+              onTap: () {
+                fit.setRoutineGroup(_id, '');
+                Navigator.pop(sheet);
+              },
+            ),
+            for (final group in fit.routineGroups)
               OptionItem(
-                t.noGroup,
-                selected: routine.group.isEmpty,
+                group,
+                selected: routine.group == group,
                 onTap: () {
-                  fit.setRoutineGroup(_id, '');
+                  fit.setRoutineGroup(_id, group);
                   Navigator.pop(sheet);
                 },
               ),
-              for (final group in fit.routineGroups)
-                OptionItem(
-                  group,
-                  selected: routine.group == group,
-                  onTap: () {
-                    fit.setRoutineGroup(_id, group);
-                    Navigator.pop(sheet);
-                  },
-                ),
-            ]),
-            const SizedBox(height: 12),
-            GhostButton(
-              label: t.newGroup,
-              icon: PhosphorIconsRegular.plus,
-              onTap: () {
-                Navigator.pop(sheet);
-                _newGroup();
-              },
-            ),
-          ],
+          ]),
+          const SizedBox(height: 12),
+          GhostButton(
+            label: t.newGroup,
+            icon: PhosphorIconsRegular.plus,
+            onTap: () {
+              Navigator.pop(sheet);
+              _newGroup();
+            },
+          ),
+        ],
       ),
     );
   }
@@ -1476,7 +1810,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       context: context,
       builder: (dctx) => appDialog(
         gc,
-        title: Text(t.newGroup, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+        title: Text(
+          t.newGroup,
+          style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text),
+        ),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -1489,8 +1826,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             filled: true,
             fillColor: gc.bgRaised2,
             contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
           ),
           onSubmitted: (v) => Navigator.of(dctx).pop(v),
         ),
@@ -1517,7 +1853,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t.deleteRoutine, style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text)),
+              Text(
+                t.deleteRoutine,
+                style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text),
+              ),
               const SizedBox(height: 18),
               PrimaryButton(
                 label: t.deleteCaps,
@@ -1534,8 +1873,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 child: Container(
                   height: 48,
                   alignment: Alignment.center,
-                  child: Text(t.cancelCaps,
-                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
+                  child: Text(
+                    t.cancelCaps,
+                    style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1),
+                  ),
                 ),
               ),
             ],
@@ -1546,17 +1887,82 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 }
 
+class _RoutineBodyMap extends StatefulWidget {
+  const _RoutineBodyMap({required this.routine});
+
+  final Routine routine;
+
+  @override
+  State<_RoutineBodyMap> createState() => _RoutineBodyMapState();
+}
+
+class _RoutineBodyMapState extends State<_RoutineBodyMap> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(
+      children: [
+        Pressable(
+          scale: 0.98,
+          onTap: () => setState(() => _open = !_open),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+            child: Row(
+              children: [
+                Icon(PhosphorIconsRegular.personArmsSpread, size: 17, color: gc.textSecondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    t.muscleMap,
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                AnimatedRotation(
+                  duration: const Duration(milliseconds: 250),
+                  turns: _open ? 0.25 : 0,
+                  child: Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+                ),
+              ],
+            ),
+          ),
+        ),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (child, animation) => SizeTransition(
+            sizeFactor: animation,
+            child: FadeTransition(opacity: animation, child: child),
+          ),
+          child: _open
+              ? Center(
+                  key: const ValueKey('routine-body-map'),
+                  child: MiniBody(sets: fit.routineMuscleSets(widget.routine), height: 280),
+                )
+              : const SizedBox.shrink(key: ValueKey('routine-body-map-empty')),
+        ),
+      ],
+    );
+  }
+}
+
 class _ShareArt extends StatelessWidget {
   const _ShareArt({required this.gc});
 
   final GymColors gc;
 
   Widget _bubble(IconData icon, Color bg, Color fg, double size) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: bg, shape: BoxShape.circle, border: Border.all(color: gc.bgRaised, width: 3)),
-        child: Icon(icon, size: size * 0.44, color: fg),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: bg,
+      shape: BoxShape.circle,
+      border: Border.all(color: gc.bgRaised, width: 3),
+    ),
+    child: Icon(icon, size: size * 0.44, color: fg),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -1566,8 +1972,16 @@ class _ShareArt extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Positioned(left: 0, top: 20, child: _bubble(PhosphorIconsFill.heart, gc.bgRaised2, gc.textSecondary, 50)),
-          Positioned(right: 0, top: 20, child: _bubble(PhosphorIconsFill.usersThree, gc.bgRaised2, gc.textSecondary, 50)),
+          Positioned(
+            left: 0,
+            top: 20,
+            child: _bubble(PhosphorIconsFill.heart, gc.bgRaised2, gc.textSecondary, 50),
+          ),
+          Positioned(
+            right: 0,
+            top: 20,
+            child: _bubble(PhosphorIconsFill.usersThree, gc.bgRaised2, gc.textSecondary, 50),
+          ),
           Container(
             width: 80,
             height: 80,
@@ -1610,14 +2024,14 @@ class _GrowInState extends State<_GrowIn> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => SizeTransition(
-        sizeFactor: _v,
-        axisAlignment: -1,
-        child: FadeTransition(
-          opacity: _v,
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, -0.15), end: Offset.zero).animate(_v),
-            child: widget.child,
-          ),
-        ),
-      );
+    sizeFactor: _v,
+    axisAlignment: -1,
+    child: FadeTransition(
+      opacity: _v,
+      child: SlideTransition(
+        position: Tween(begin: const Offset(0, -0.15), end: Offset.zero).animate(_v),
+        child: widget.child,
+      ),
+    ),
+  );
 }

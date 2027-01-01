@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 
+import '../models/day_clock.dart' as day_clock;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
@@ -22,6 +23,7 @@ class HomeWidgetBridge {
   static const todayKey = 'today_img';
   static const todayPlanKey = 'today_plan_img';
   static const todayRestKey = 'today_rest_img';
+  static const todayNextKey = 'today_next_img';
   static const weekKey = 'week_img';
   static const weekFreshKey = 'week_fresh_img';
   static const darkKey = 'widget_dark';
@@ -34,6 +36,9 @@ class HomeWidgetBridge {
   static Future<void>? _job;
   static String? _allPainted;
   static final Set<String> _forced = {};
+
+  @visibleForTesting
+  static DateTime widgetDay([DateTime? now]) => day_clock.dayOf(now ?? DateTime.now());
 
   static void update() {
     if (!_supported) return;
@@ -62,7 +67,8 @@ class HomeWidgetBridge {
 
   static Future<void> _paint() async {
     try {
-      final today = _stamp(DateTime.now());
+      final now = widgetDay();
+      final today = _stamp(now);
       final everyone = _allPainted != today;
       final installed = _ios || everyone
           ? null
@@ -79,8 +85,21 @@ class HomeWidgetBridge {
       }
       final pref = fit.themePref;
       final darkColors = pref == 'amoled' ? GymColors.amoled : GymColors.dark;
-      final day = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
-      final night = pref == 'light' ? GymColors.light : darkColors;
+      final glass = fit.widgetGlass && !_ios;
+      GymColors ink(GymColors c) => glass ? glassWidgetColors(c) : c;
+      GymColors look(GymColors c) => _ios ? ink(c) : ink(c).copyWith(bgRaised: const Color(0x00000000));
+      Color card(GymColors c) => glass ? c.bgRaised.withValues(alpha: fit.widgetOpacity / 100) : c.bgRaised;
+      final dayBase = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
+      final nightBase = pref == 'light' ? GymColors.light : darkColors;
+      final day = look(dayBase);
+      final night = identical(dayBase, nightBase) ? day : look(nightBase);
+      final nutritionDay = ink(dayBase);
+      final nutritionNight = identical(dayBase, nightBase) ? nutritionDay : ink(nightBase);
+      if (!_ios) {
+        await HomeWidget.saveWidgetData<String>('day_cutoff_v1', '${day_clock.dayCutoffHour}');
+        await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
+        await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
+      }
       final framed = !_ios;
       const heatmapSize = Size(320, 150);
       const statsSize = Size(155, 155);
@@ -91,7 +110,10 @@ class HomeWidgetBridge {
       final week = [for (var i = 0; i < 7; i++) fit.isDayDone(i) && !fit.isDayPartial(i)];
       final levels = fit.heatmapWeeksFor(26);
       final heat = fit.muscleHeatOver(bodyDays);
-      final plannedToday = fit.todayRoutine != null;
+      final todayPlan = fit.todayRoutine;
+      final plannedToday = todayPlan != null;
+      final tomorrow = DateTime(now.year, now.month, now.day + 1);
+      final nextPlan = fit.routineOn(tomorrow);
 
       final views = <(String, String, Size, Widget Function(GymColors))>[
         (
@@ -148,10 +170,26 @@ class HomeWidgetBridge {
                 planned: plannedToday,
                 rest: !plannedToday,
                 streak: fit.currentStreak,
+                label: todayPlan == null ? null : fit.routineTitle(todayPlan),
                 size: todaySize,
                 framed: framed,
               ),
         ),
+        if (nextPlan != null)
+          (
+            'TodayWidgetProvider',
+            todayNextKey,
+            todaySize,
+            (gc) => TodayWidgetView(
+                  gc: gc,
+                  done: false,
+                  planned: true,
+                  streak: 0,
+                  label: fit.routineTitle(nextPlan),
+                  size: todaySize,
+                  framed: framed,
+                ),
+          ),
         for (final (key, planned, rest) in [
           (todayPlanKey, true, false),
           (todayRestKey, false, true),
@@ -200,15 +238,17 @@ class HomeWidgetBridge {
         }
       }
       if (NutritionWidgets.providers.any(wants)) {
-        await NutritionWidgets.paint(render: _render, wants: wants, day: day, night: night, framed: framed);
+        await NutritionWidgets.paint(
+            render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
       }
-      final now = DateTime.now();
       if (everyone) _allPainted = today;
       await HomeWidget.saveWidgetData<String>('today_stamp', _stamp(now));
       final plan = [
-        for (var d = 1; d <= 7; d++) fit.routineOn(now.add(Duration(days: d - now.weekday))) != null ? '1' : '0',
+        for (var d = 1; d <= 7; d++)
+          fit.routineOn(DateTime(now.year, now.month, now.day + d - now.weekday)) != null ? '1' : '0',
       ];
       await HomeWidget.saveWidgetData<String>('today_week', plan.join());
+      await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? null : _stamp(tomorrow));
       await HomeWidget.saveWidgetData<String>('week_start', _stamp(fit.weekStartDate));
       await HomeWidget.saveWidgetData<String>('week_first', '${fit.weekStartDay}');
       await HomeWidget.saveWidgetData<String>('week_done', [for (final d in week) d ? '1' : '0'].join());

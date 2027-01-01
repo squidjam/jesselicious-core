@@ -2,6 +2,14 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/l10n/catalog_es.dart';
+import 'package:jesselicious/l10n/catalog_it.dart';
+import 'package:jesselicious/l10n/catalog_pt.dart';
+import 'package:jesselicious/l10n/catalog_ru.dart';
+import 'package:jesselicious/l10n/catalog_uk.dart';
+import 'package:jesselicious/l10n/catalog_vi.dart';
+import 'package:jesselicious/l10n/catalog_zh.dart';
+import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/exercise.dart';
 import 'package:path_drawing/path_drawing.dart';
 
@@ -16,7 +24,8 @@ void main() {
         continue;
       }
       final frames = file.readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
-      if (frames.length < 2 || frames.length > 3) broken.add('${e.name}: ${frames.length} frames, esperaba 2 o 3');
+      if (frames.length < 2 || frames.length > 3)
+        broken.add('${e.name}: ${frames.length} frames, esperaba 2 o 3');
       for (final d in frames) {
         try {
           parseSvgPathData(d);
@@ -30,8 +39,11 @@ void main() {
 
   test('almost every exercise ships an illustration', () {
     final sinArte = kExercises.where((e) => e.art.isEmpty).map((e) => e.name).toList();
-    expect(sinArte.length, lessThan(kExercises.length ~/ 20),
-        reason: 'demasiados ejercicios sin ilustración: $sinArte');
+    expect(
+      sinArte.length,
+      lessThan(kExercises.length ~/ 20),
+      reason: 'demasiados ejercicios sin ilustración: $sinArte',
+    );
   });
 
   test('no orphan art sitting unused in assets', () {
@@ -43,8 +55,23 @@ void main() {
         .where((n) => n.endsWith('.txt'))
         .map((n) => n.substring(0, n.length - 4))
         .toSet();
-    expect(onDisk.difference(referenced), isEmpty);
+    expect(onDisk.difference(referenced), {'dip'});
     expect(referenced.difference(onDisk), isEmpty);
+  });
+
+  test('legacy exercise art remains available after a saved-exercise round trip', () {
+    final legacy = Exercise.fromJson({
+      'id': 'legacy-dip',
+      'n': 'Dip',
+      'p': 'triceps',
+      'e': 'Bodyweight',
+      'd': 'Beginner',
+      'ar': 'dip',
+    });
+    final restored = Exercise.fromJson(legacy.toJson());
+
+    expect(restored.art, 'dip');
+    expect(File('assets/art/${restored.art}.txt').existsSync(), isTrue);
   });
 
   test('ids and names are unique', () {
@@ -77,6 +104,133 @@ void main() {
   test('every exercise explains how to do it', () {
     final bare = kExercises.where((e) => e.steps.length < 3).map((e) => e.name);
     expect(bare, isEmpty);
+  });
+
+  test('exercise catalog instructions stay associated with their movement', () {
+    addTearDown(() => setAppLanguage('en'));
+
+    void expectInstructions(String language, String exerciseId, List<String> expected, List<String> wrong) {
+      setAppLanguage(language);
+      final steps = t.catalogSteps(exerciseId, const []).join(' ').toLowerCase();
+      for (final phrase in expected) {
+        expect(steps, contains(phrase), reason: '$language/$exerciseId');
+      }
+      for (final phrase in wrong) {
+        expect(steps, isNot(contains(phrase)), reason: '$language/$exerciseId');
+      }
+    }
+
+    expectInstructions('es', 'bZq4bwK', ['cinturón de lastre', 'barras paralelas'], ['banco', 'silla']);
+    expectInstructions('it', 'bZq4bwK', ['zavorra', 'parallele'], ['panca', 'sedia']);
+    expectInstructions('pt', 'bZq4bwK', ['cinto de lastro', 'barras paralelas'], ['banco', 'cadeira']);
+    expectInstructions('vi', 'bZq4bwK', ['đai xà kép', 'hai thanh xà kép'], ['ghế']);
+    expectInstructions('es', '7xeukSt', ['barras paralelas', 'escápulas'], ['inclínate hacia delante']);
+    expectInstructions('it', '7xeukSt', ['parallele', 'scapole'], ['piegati in avanti']);
+    expectInstructions('pt', '7xeukSt', ['barras paralelas', 'escápulas'], ['incline o tronco à frente']);
+
+    setAppLanguage('zh');
+    expect(t.catalogName('7xeukSt', ''), '双杠肩胛屈伸');
+    expectInstructions('zh', 'bZq4bwK', ['负重腰带', '双杠', '大臂与地面平行'], ['平凳', '凳面']);
+    expectInstructions('zh', '7xeukSt', ['双肘完全伸直', '肩胛骨自然耸起靠近双耳'], ['俯身', '铅笔']);
+  });
+
+  test('localized exercise maps do not reference unknown catalog IDs', () {
+    final exerciseIds = kExercises.map((exercise) => exercise.id).toSet();
+    final localizedMapKeys = <Iterable<String>>[
+      kExerciseNameEs.keys,
+      kExerciseStepsEs.keys,
+      kExerciseNameIt.keys,
+      kExerciseStepsIt.keys,
+      kExerciseNamePt.keys,
+      kExerciseStepsPt.keys,
+      kExerciseNameRu.keys,
+      kExerciseStepsRu.keys,
+      kExerciseNameUk.keys,
+      kExerciseStepsUk.keys,
+      kExerciseStepsVi.keys,
+      kExerciseNameZh.keys,
+      kExerciseStepsZh.keys,
+    ];
+    for (final keys in localizedMapKeys) {
+      expect(keys.where((id) => !exerciseIds.contains(id)), isEmpty);
+    }
+  });
+
+  test('Russian and Ukrainian exercise catalogs resolve localized names and steps', () {
+    addTearDown(() => setAppLanguage('en'));
+
+    final exerciseIds = kExercises.map((exercise) => exercise.id).toSet();
+    expect(kExerciseNameRu.keys.toSet(), exerciseIds);
+    expect(kExerciseStepsRu.keys.toSet(), exerciseIds);
+    expect(kExerciseNameUk.keys.toSet(), exerciseIds);
+    expect(kExerciseStepsUk.keys.toSet(), exerciseIds);
+
+    final scripts = {'ru': RegExp(r'[А-Яа-яЁё]'), 'uk': RegExp(r'[А-Яа-яЁёІіЇїЄєҐґ]')};
+    for (final entry in scripts.entries) {
+      setAppLanguage(entry.key);
+      for (final exercise in kExercises) {
+        final name = t.catalogName(exercise.id, exercise.name);
+        expect(name, matches(entry.value), reason: '${entry.key}/${exercise.id} name');
+
+        final steps = t.catalogSteps(exercise.id, exercise.steps);
+        expect(steps, hasLength(exercise.steps.length), reason: '${entry.key}/${exercise.id} steps');
+        for (final step in steps) {
+          expect(step, matches(entry.value), reason: '${entry.key}/${exercise.id} step');
+        }
+      }
+
+      expect(t.catalogName('custom-exercise', 'Мой собственный жим'), 'Мой собственный жим');
+      expect(t.catalogSteps('custom-exercise', ['Моя подсказка']), ['Моя подсказка']);
+    }
+
+    void expectMovement(String language, String exerciseId, List<String> expected, List<String> wrong) {
+      setAppLanguage(language);
+      final exercise = kExercises.firstWhere((item) => item.id == exerciseId);
+      final localized = [
+        t.catalogName(exerciseId, exercise.name),
+        ...t.catalogSteps(exerciseId, exercise.steps),
+      ].join(' ').toLowerCase();
+      for (final phrase in expected) {
+        expect(localized, contains(phrase), reason: '$language/$exerciseId');
+      }
+      for (final phrase in wrong) {
+        expect(localized, isNot(contains(phrase)), reason: '$language/$exerciseId');
+      }
+    }
+
+    expectMovement('ru', 'bZq4bwK', ['брусь', 'отягощ'], ['скамь', 'стул']);
+    expectMovement('ru', '7xeukSt', ['брусь', 'лопат'], ['наклон', 'карандаш']);
+    expectMovement('uk', 'bZq4bwK', ['брус', 'навантаж'], ['лавк', 'стільц']);
+    expectMovement('uk', '7xeukSt', ['брус', 'лопат'], ['нахилися вперед', 'олівець']);
+
+    setAppLanguage('en');
+    final sample = kExercises.first;
+    expect(t.catalogName(sample.id, sample.name), sample.name);
+    expect(t.catalogSteps(sample.id, sample.steps), sample.steps);
+  });
+
+  test('voice exercise names follow the selected voice language', () {
+    addTearDown(() {
+      voiceLanguage = null;
+      setAppLanguage('en');
+    });
+    setAppLanguage('en');
+
+    const id = '7xeukSt';
+    const fallback = 'Scapular dip';
+    voiceLanguage = 'ru';
+    expect(voiceCode, 'ru');
+    expect(voiceCatalogName(id, fallback), kExerciseNameRu[id]);
+    expect(t.catalogName(id, fallback), fallback);
+
+    voiceLanguage = 'uk';
+    expect(voiceCode, 'uk');
+    expect(voiceCatalogName(id, fallback), kExerciseNameUk[id]);
+    expect(t.catalogName(id, fallback), fallback);
+
+    voiceLanguage = null;
+    expect(voiceCode, 'en');
+    expect(voiceCatalogName(id, fallback), fallback);
   });
 
   test('steps are real instructions, not filler', () {

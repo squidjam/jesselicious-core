@@ -48,7 +48,9 @@ void main() {
 
     final muscles = ['triceps', 'forearm'];
     final suggested = fit.allExercises.where((e) => fit.sessionPicks.contains(e.id)).toList();
-    final direct = fit.getFilteredExercises(muscles).where((e) => muscles.contains(e.primary) && fit.suggests(e.id));
+    final direct = fit
+        .getFilteredExercises(muscles)
+        .where((e) => muscles.contains(e.primary) && fit.suggests(e.id));
     if (direct.length >= suggested.length) {
       expect(suggested.every((e) => muscles.contains(e.primary)), true);
     }

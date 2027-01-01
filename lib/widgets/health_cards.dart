@@ -21,79 +21,79 @@ import 'steps_card.dart' show showStepsSheet;
 import 'ui_kit.dart';
 
 String healthName(HealthMetric m) => switch (m) {
-      HealthMetric.restingHr => t.healthRestingHr,
-      HealthMetric.heartRate => t.healthHeartRate,
-      HealthMetric.hrv => t.healthHrv,
-      HealthMetric.vo2Max => t.healthVo2Max,
-      HealthMetric.spo2 => t.healthSpo2,
-      HealthMetric.respiration => t.healthRespiration,
-      HealthMetric.bloodPressure => t.healthBloodPressure,
-      HealthMetric.temperature => t.healthTemperature,
-      HealthMetric.skinTemperatureDelta => t.healthSkinTemperatureDelta,
-      HealthMetric.sleep => t.healthSleep,
-      HealthMetric.deepSleep => t.healthDeepSleep,
-      HealthMetric.remSleep => t.healthRemSleep,
-      HealthMetric.distance => t.healthDistance,
-      HealthMetric.floors => t.healthFloors,
-      HealthMetric.elevation => t.healthElevation,
-      HealthMetric.activeKcal => t.healthActiveKcal,
-      HealthMetric.totalKcal => t.healthTotalKcal,
-    };
+  HealthMetric.restingHr => t.healthRestingHr,
+  HealthMetric.heartRate => t.healthHeartRate,
+  HealthMetric.hrv => t.healthHrv,
+  HealthMetric.vo2Max => t.healthVo2Max,
+  HealthMetric.spo2 => t.healthSpo2,
+  HealthMetric.respiration => t.healthRespiration,
+  HealthMetric.bloodPressure => t.healthBloodPressure,
+  HealthMetric.temperature => t.healthTemperature,
+  HealthMetric.skinTemperatureDelta => t.healthSkinTemperatureDelta,
+  HealthMetric.sleep => t.healthSleep,
+  HealthMetric.deepSleep => t.healthDeepSleep,
+  HealthMetric.remSleep => t.healthRemSleep,
+  HealthMetric.distance => t.healthDistance,
+  HealthMetric.floors => t.healthFloors,
+  HealthMetric.elevation => t.healthElevation,
+  HealthMetric.activeKcal => t.healthActiveKcal,
+  HealthMetric.totalKcal => t.healthTotalKcal,
+};
 
 String healthGroupName(HealthGroup g) => switch (g) {
-      HealthGroup.heart => t.healthGroupHeart,
-      HealthGroup.vitals => t.healthGroupVitals,
-      HealthGroup.sleep => t.healthSleep,
-      HealthGroup.activity => t.healthGroupActivity,
-    };
+  HealthGroup.heart => t.healthGroupHeart,
+  HealthGroup.vitals => t.healthGroupVitals,
+  HealthGroup.sleep => t.healthSleep,
+  HealthGroup.activity => t.healthGroupActivity,
+};
 
 IconData healthIcon(HealthMetric m) => switch (m) {
-      HealthMetric.restingHr => PhosphorIconsRegular.heart,
-      HealthMetric.heartRate => PhosphorIconsRegular.heartbeat,
-      HealthMetric.hrv => PhosphorIconsRegular.waveform,
-      HealthMetric.vo2Max => PhosphorIconsRegular.gauge,
-      HealthMetric.spo2 => PhosphorIconsRegular.drop,
-      HealthMetric.respiration => PhosphorIconsRegular.wind,
-      HealthMetric.bloodPressure => PhosphorIconsRegular.gauge,
-      HealthMetric.temperature => PhosphorIconsRegular.thermometer,
-      HealthMetric.skinTemperatureDelta => PhosphorIconsRegular.thermometerSimple,
-      HealthMetric.sleep => PhosphorIconsRegular.moonStars,
-      HealthMetric.deepSleep => PhosphorIconsRegular.moon,
-      HealthMetric.remSleep => PhosphorIconsRegular.sparkle,
-      HealthMetric.distance => PhosphorIconsRegular.path,
-      HealthMetric.floors => PhosphorIconsRegular.stairs,
-      HealthMetric.elevation => PhosphorIconsRegular.mountains,
-      HealthMetric.activeKcal => PhosphorIconsRegular.fire,
-      HealthMetric.totalKcal => PhosphorIconsRegular.flame,
-    };
+  HealthMetric.restingHr => PhosphorIconsRegular.heart,
+  HealthMetric.heartRate => PhosphorIconsRegular.heartbeat,
+  HealthMetric.hrv => PhosphorIconsRegular.waveform,
+  HealthMetric.vo2Max => PhosphorIconsRegular.gauge,
+  HealthMetric.spo2 => PhosphorIconsRegular.drop,
+  HealthMetric.respiration => PhosphorIconsRegular.wind,
+  HealthMetric.bloodPressure => PhosphorIconsRegular.gauge,
+  HealthMetric.temperature => PhosphorIconsRegular.thermometer,
+  HealthMetric.skinTemperatureDelta => PhosphorIconsRegular.thermometerSimple,
+  HealthMetric.sleep => PhosphorIconsRegular.moonStars,
+  HealthMetric.deepSleep => PhosphorIconsRegular.moon,
+  HealthMetric.remSleep => PhosphorIconsRegular.sparkle,
+  HealthMetric.distance => PhosphorIconsRegular.path,
+  HealthMetric.floors => PhosphorIconsRegular.stairs,
+  HealthMetric.elevation => PhosphorIconsRegular.mountains,
+  HealthMetric.activeKcal => PhosphorIconsRegular.fire,
+  HealthMetric.totalKcal => PhosphorIconsRegular.flame,
+};
 
 Color healthTone(GymColors gc, HealthGroup g) => switch (g) {
-      HealthGroup.heart => gc.teal,
-      HealthGroup.vitals => gc.info,
-      HealthGroup.sleep => gc.warn,
-      HealthGroup.activity => gc.lavender,
-    };
+  HealthGroup.heart => gc.teal,
+  HealthGroup.vitals => gc.info,
+  HealthGroup.sleep => gc.warn,
+  HealthGroup.activity => gc.lavender,
+};
 
 double healthShown(HealthMetric m, double v) => switch (m) {
-      HealthMetric.temperature => fit.isLb ? v * 9 / 5 + 32 : v,
-      HealthMetric.skinTemperatureDelta => fit.isLb ? v * 9 / 5 : v,
-      HealthMetric.distance => fit.toDisplayKm(v / 1000),
-      HealthMetric.elevation => fit.isLb ? v * 3.28084 : v,
-      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => v / 60,
-      _ => v,
-    };
+  HealthMetric.temperature => fit.isLb ? v * 9 / 5 + 32 : v,
+  HealthMetric.skinTemperatureDelta => fit.isLb ? v * 9 / 5 : v,
+  HealthMetric.distance => fit.toDisplayKm(v / 1000),
+  HealthMetric.elevation => fit.isLb ? v * 3.28084 : v,
+  HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => v / 60,
+  _ => v,
+};
 
 String healthNumber(HealthMetric m, double v) {
   final shown = healthShown(m, v);
   return switch (m) {
-    HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep =>
-      '${v.round() ~/ 60}:${(v.round() % 60).toString().padLeft(2, '0')}',
+    HealthMetric.sleep ||
+    HealthMetric.deepSleep ||
+    HealthMetric.remSleep => '${v.round() ~/ 60}:${(v.round() % 60).toString().padLeft(2, '0')}',
     HealthMetric.distance => fmt((shown * 100).round() / 100),
     HealthMetric.spo2 ||
     HealthMetric.respiration ||
     HealthMetric.temperature ||
-    HealthMetric.skinTemperatureDelta =>
-      fmt((shown * 10).round() / 10),
+    HealthMetric.skinTemperatureDelta => fmt((shown * 10).round() / 10),
     _ => '${shown.round()}',
   };
 }
@@ -103,30 +103,30 @@ String healthValue(HealthMetric m, List<double> v) => m == HealthMetric.bloodPre
     : healthNumber(m, v.first);
 
 String healthUnit(HealthMetric m) => switch (m) {
-      HealthMetric.restingHr || HealthMetric.heartRate => t.healthBpm,
-      HealthMetric.hrv => 'ms',
-      HealthMetric.vo2Max => 'mL/kg/min',
-      HealthMetric.spo2 => '%',
-      HealthMetric.respiration => t.healthBreaths,
-      HealthMetric.bloodPressure => 'mmHg',
-      HealthMetric.temperature => fit.isLb ? '°F' : '°C',
-      HealthMetric.skinTemperatureDelta => fit.isLb ? '°F' : '°C',
-      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => t.unitHours,
-      HealthMetric.distance => fit.distanceUnit,
-      HealthMetric.elevation => fit.isLb ? 'ft' : 'm',
-      HealthMetric.activeKcal || HealthMetric.totalKcal => 'kcal',
-      HealthMetric.floors => '',
-    };
+  HealthMetric.restingHr || HealthMetric.heartRate => t.healthBpm,
+  HealthMetric.hrv => 'ms',
+  HealthMetric.vo2Max => 'mL/kg/min',
+  HealthMetric.spo2 => '%',
+  HealthMetric.respiration => t.healthBreaths,
+  HealthMetric.bloodPressure => 'mmHg',
+  HealthMetric.temperature => fit.isLb ? '°F' : '°C',
+  HealthMetric.skinTemperatureDelta => fit.isLb ? '°F' : '°C',
+  HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => t.unitHours,
+  HealthMetric.distance => fit.distanceUnit,
+  HealthMetric.elevation => fit.isLb ? 'ft' : 'm',
+  HealthMetric.activeKcal || HealthMetric.totalKcal => 'kcal',
+  HealthMetric.floors => '',
+};
 
-String healthWhen(DateTime day) {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
+String healthWhen(DateTime day, {DateTime? now}) {
+  final current = now ?? DateTime.now();
+  final today = DateTime(current.year, current.month, current.day);
   final d = today.difference(DateTime(day.year, day.month, day.day)).inDays;
   return d == 0
       ? t.noteToday
       : d == 1
-          ? t.noteYesterday
-          : t.shortDate(day);
+      ? t.noteYesterday
+      : t.shortDate(day);
 }
 
 class HealthCard extends StatelessWidget {
@@ -145,20 +145,29 @@ class HealthCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [
-              Icon(PhosphorIconsFill.heartbeat, size: 15, color: gc.teal),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(t.healthTitle.toUpperCase(),
-                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              ),
-              RoundAction(
-                label: t.healthPinTitle,
-                size: 32,
-                onTap: () => showHealthPins(context),
-                child: Icon(PhosphorIconsBold.pencilSimple, size: 14, color: gc.textSecondary),
-              ),
-            ]),
+            Row(
+              children: [
+                Icon(PhosphorIconsFill.heartbeat, size: 15, color: gc.teal),
+                const SizedBox(width: 7),
+                Expanded(
+                  child: Text(
+                    t.healthTitle.toUpperCase(),
+                    style: AppTheme.f(
+                      10.5,
+                      weight: FontWeight.w700,
+                      color: gc.textTertiary,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                ),
+                RoundAction(
+                  label: t.healthPinTitle,
+                  size: 32,
+                  onTap: () => showHealthPins(context),
+                  child: Icon(PhosphorIconsBold.pencilSimple, size: 14, color: gc.textSecondary),
+                ),
+              ],
+            ),
             const SizedBox(height: 14),
             IntrinsicHeight(
               child: Row(
@@ -179,18 +188,24 @@ class HealthCard extends StatelessWidget {
             const SizedBox(height: 14),
             Container(height: 1, color: gc.border.withValues(alpha: 0.6)),
             const SizedBox(height: 12),
-            Row(children: [
-              Expanded(
-                child: Text(health(t.healthFrom),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    health(t.healthFrom),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-              ),
-              Text('${t.healthSeeAll} · ${fit.healthShown.length}',
-                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
-              const SizedBox(width: 4),
-              Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.text),
-            ]),
+                    style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+                  ),
+                ),
+                Text(
+                  '${t.healthSeeAll} · ${fit.healthShown.length}',
+                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+                ),
+                const SizedBox(width: 4),
+                Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.text),
+              ],
+            ),
           ],
         ),
       ),
@@ -209,7 +224,10 @@ class _HealthFigure extends StatelessWidget {
     final tone = healthTone(gc, metric.group);
     final latest = fit.healthLatest(metric);
     final unit = healthUnit(metric);
-    final series = [for (final v in fit.healthSeries(metric, 14)) if (v != null) healthShown(metric, v)];
+    final series = [
+      for (final v in fit.healthSeries(metric, 14))
+        if (v != null) healthShown(metric, v),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -218,24 +236,33 @@ class _HealthFigure extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Ltr(child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              RollIn(latest == null ? '—' : healthValue(metric, latest.values),
-                  style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
-              if (latest != null && unit.isNotEmpty) ...[
-                const SizedBox(width: 3),
-                Text(unit, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary)),
+          child: Ltr(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                RollIn(
+                  latest == null ? '—' : healthValue(metric, latest.values),
+                  style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text),
+                ),
+                if (latest != null && unit.isNotEmpty) ...[
+                  const SizedBox(width: 3),
+                  Text(
+                    unit,
+                    style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary),
+                  ),
+                ],
               ],
-            ],
-          )),
+            ),
+          ),
         ),
         const SizedBox(height: 2),
-        Text(healthName(metric),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.2)),
+        Text(
+          healthName(metric),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.2),
+        ),
         const Spacer(),
         const SizedBox(height: 10),
         series.length < 2 ? const SizedBox(height: 22) : Sparkline(values: series, height: 22, color: tone),
@@ -261,26 +288,61 @@ class HealthScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: riseAll([
-              Row(children: [
-                RoundAction(
-                  label: t.back,
-                  onTap: fit.popRoute,
-                  child: Icon(PhosphorIconsBold.caretLeft, size: 16, color: gc.text),
-                ),
-                const Spacer(),
-                RoundAction(
-                  label: t.healthPickTitle,
-                  onTap: () => showHealthPicker(context),
-                  child: Icon(PhosphorIconsBold.slidersHorizontal, size: 16, color: gc.text),
-                ),
-              ]),
+              Row(
+                children: [
+                  RoundAction(
+                    label: t.back,
+                    onTap: fit.popRoute,
+                    child: Icon(PhosphorIconsBold.caretLeft, size: 16, color: gc.text),
+                  ),
+                  const Spacer(),
+                  RoundAction(
+                    label: t.healthPickTitle,
+                    onTap: () => showHealthPicker(context),
+                    child: Icon(PhosphorIconsBold.slidersHorizontal, size: 16, color: gc.text),
+                  ),
+                ],
+              ),
               const SizedBox(height: 18),
-              Text(t.healthTitle,
-                  style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.9, height: 1.05)),
+              Text(
+                t.healthTitle,
+                style: AppTheme.f(
+                  32,
+                  weight: FontWeight.w800,
+                  color: gc.text,
+                  letterSpacing: -0.9,
+                  height: 1.05,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(t.healthDashboardHint, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+              Text(
+                t.healthDashboardHint,
+                style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
+              ),
               const SizedBox(height: 20),
               const _HealthHistoryCharts(),
+              if (fit.periodTrackingEnabled && fit.lastPeriod != null) ...[
+                const SizedBox(height: 20),
+                Pressable(
+                  onTap: () => fit.pushRoute('period'),
+                  child: SoftCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    child: Row(
+                      children: [
+                        Icon(PhosphorIconsRegular.drop, size: 19, color: gc.lavender),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            t.periodTracking,
+                            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                          ),
+                        ),
+                        Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               for (final g in HealthGroup.values)
                 if (shown.any((m) => m.group == g) || (g == HealthGroup.activity && fit.stepsOn))
                   Column(
@@ -288,12 +350,20 @@ class HealthScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 24, 0, 10),
-                        child: Text(healthGroupName(g).toUpperCase(),
-                            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                        child: Text(
+                          healthGroupName(g).toUpperCase(),
+                          style: AppTheme.f(
+                            10.5,
+                            weight: FontWeight.w700,
+                            color: gc.textTertiary,
+                            letterSpacing: 1.4,
+                          ),
+                        ),
                       ),
                       ..._rows([
                         if (g == HealthGroup.activity && fit.stepsOn) const _StepsTile(),
-                        for (final m in shown) if (m.group == g) HealthTile(m),
+                        for (final m in shown)
+                          if (m.group == g) HealthTile(m),
                       ]),
                     ],
                   ),
@@ -305,22 +375,19 @@ class HealthScreen extends StatelessWidget {
   }
 
   List<Widget> _rows(List<Widget> tiles) => [
-        for (var i = 0; i < tiles.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: tiles[i]),
-                if (i + 1 < tiles.length) ...[
-                  const SizedBox(width: 12),
-                  Expanded(child: tiles[i + 1]),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ];
+    for (var i = 0; i < tiles.length; i += 2) ...[
+      if (i > 0) const SizedBox(height: 12),
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: tiles[i]),
+            if (i + 1 < tiles.length) ...[const SizedBox(width: 12), Expanded(child: tiles[i + 1])],
+          ],
+        ),
+      ),
+    ],
+  ];
 }
 
 class _HealthHistoryCharts extends StatelessWidget {
@@ -332,11 +399,10 @@ class _HealthHistoryCharts extends StatelessWidget {
     final days = fit.healthLastDays(7);
     final weights = [...fit.bodyweight]..sort((a, b) => a.date.compareTo(b.date));
     final moods = [...fit.moodEntries]..sort((a, b) => a.date.compareTo(b.date));
-    final weightPoints = [
-      for (final e in weights) (date: e.date, value: fit.toDisplayWeight(e.kg)),
-    ];
+    final weightPoints = [for (final e in weights) (date: e.date, value: fit.toDisplayWeight(e.kg))];
     final stressPoints = [
-      for (final e in moods) if (e.stress != null) (date: e.date, value: e.stress!.toDouble()),
+      for (final e in moods)
+        if (e.stress != null) (date: e.date, value: e.stress!.toDouble()),
     ];
 
     List<double?> byDay(List<TrendPoint> points) => [
@@ -345,16 +411,21 @@ class _HealthHistoryCharts extends StatelessWidget {
     ];
 
     void openLocal(String name, String unit, List<TrendPoint> points, Color color, String source) {
-      openTrendScreen(context, title: name, subtitle: source, series: [
-        TrendSeries(
-          name: name,
-          unit: unit,
-          points: points,
-          format: (v) => fmt((v * 10).round() / 10),
-          judged: false,
-          color: color,
-        ),
-      ]);
+      openTrendScreen(
+        context,
+        title: name,
+        subtitle: source,
+        series: [
+          TrendSeries(
+            name: name,
+            unit: unit,
+            points: points,
+            format: (v) => fmt((v * 10).round() / 10),
+            judged: false,
+            color: color,
+          ),
+        ],
+      );
     }
 
     Widget healthChart(HealthMetric metric, Color color) {
@@ -375,60 +446,67 @@ class _HealthHistoryCharts extends StatelessWidget {
         when: latest == null
             ? null
             : fit.healthFailed.contains(metric)
-                ? '${healthWhen(latest.day)} · ${t.healthReadFailed}'
-                : healthWhen(latest.day),
+            ? '${healthWhen(latest.day)} · ${t.healthReadFailed}'
+            : healthWhen(latest.day),
         empty: !enabled || !granted
             ? t.healthAllow
             : fit.healthFailed.contains(metric)
-                ? t.healthReadFailed
-                : t.healthNoData,
+            ? t.healthReadFailed
+            : t.healthNoData,
         values: values,
         labels: [for (final day in days) t.weekdayInitial(day.weekday)],
         format: (v) => _trendNumber(metric, v),
         color: color,
-        onTap: !enabled || !granted
-            ? () => _allow(metric)
-            : () => showHealthDetail(context, metric),
+        onTap: !enabled || !granted ? () => _allow(metric) : () => showHealthDetail(context, metric),
       );
     }
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _HistoryChart(
-        title: titleCase(t.bodyweight),
-        source: t.healthWeightSource,
-        value: weights.isEmpty ? null : fit.weightLabel(weights.last.kg),
-        when: weights.isEmpty ? null : healthWhen(weights.last.date),
-        empty: t.healthNoData,
-        values: byDay(weightPoints),
-        labels: [for (final day in days) t.weekdayInitial(day.weekday)],
-        format: (v) => fmt((v * 10).round() / 10),
-        color: gc.teal,
-        onTap: weightPoints.length < 2
-            ? null
-            : () => openLocal(titleCase(t.bodyweight), fit.units, weightPoints, gc.teal, t.healthWeightSource),
-      ),
-      const SizedBox(height: 12),
-      healthChart(HealthMetric.sleep, gc.lavender),
-      if (fit.healthShown.contains(HealthMetric.heartRate)) ...[
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _HistoryChart(
+          title: titleCase(t.bodyweight),
+          source: t.healthWeightSource,
+          value: weights.isEmpty ? null : fit.weightLabel(weights.last.kg),
+          when: weights.isEmpty ? null : healthWhen(weights.last.date),
+          empty: t.healthNoData,
+          values: byDay(weightPoints),
+          labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+          format: (v) => fmt((v * 10).round() / 10),
+          color: gc.teal,
+          onTap: weightPoints.length < 2
+              ? null
+              : () => openLocal(
+                  titleCase(t.bodyweight),
+                  fit.units,
+                  weightPoints,
+                  gc.teal,
+                  t.healthWeightSource,
+                ),
+        ),
         const SizedBox(height: 12),
-        healthChart(HealthMetric.heartRate, gc.danger),
+        healthChart(HealthMetric.sleep, gc.lavender),
+        if (fit.healthShown.contains(HealthMetric.heartRate)) ...[
+          const SizedBox(height: 12),
+          healthChart(HealthMetric.heartRate, gc.danger),
+        ],
+        const SizedBox(height: 12),
+        _HistoryChart(
+          title: t.healthStress,
+          source: t.healthStressSource,
+          value: stressPoints.isEmpty ? null : '${stressPoints.last.value.round()} / 5',
+          when: stressPoints.isEmpty ? null : healthWhen(stressPoints.last.date),
+          empty: t.healthNoData,
+          values: byDay(stressPoints),
+          labels: [for (final day in days) t.weekdayInitial(day.weekday)],
+          format: (v) => '${v.round()}',
+          color: gc.marigold,
+          onTap: stressPoints.length < 2
+              ? null
+              : () => openLocal(t.healthStress, '/ 5', stressPoints, gc.marigold, t.healthStressSource),
+        ),
       ],
-      const SizedBox(height: 12),
-      _HistoryChart(
-        title: t.healthStress,
-        source: t.healthStressSource,
-        value: stressPoints.isEmpty ? null : '${stressPoints.last.value.round()} / 5',
-        when: stressPoints.isEmpty ? null : healthWhen(stressPoints.last.date),
-        empty: t.healthNoData,
-        values: byDay(stressPoints),
-        labels: [for (final day in days) t.weekdayInitial(day.weekday)],
-        format: (v) => '${v.round()}',
-        color: gc.marigold,
-        onTap: stressPoints.length < 2
-            ? null
-            : () => openLocal(t.healthStress, '/ 5', stressPoints, gc.marigold, t.healthStressSource),
-      ),
-    ]);
+    );
   }
 }
 
@@ -460,24 +538,57 @@ class _HistoryChart extends StatelessWidget {
     final card = Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-          const SizedBox(width: 8),
-          Expanded(child: Text(title, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text))),
-          if (onTap != null) Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
-        ]),
-        const SizedBox(height: 6),
-        Text(value ?? '—', style: AppTheme.d(25, weight: FontWeight.w800, color: gc.text)),
-        Text(when ?? empty, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
-        if (values.any((v) => v != null)) ...[
-          const SizedBox(height: 8),
-          Text(t.healthLast7, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
-          ValueLineChart(values: values, labels: labels, format: format, color: color, fromZero: false, height: 115),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text),
+                ),
+              ),
+              if (onTap != null) Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value ?? '—',
+            style: AppTheme.d(25, weight: FontWeight.w800, color: gc.text),
+          ),
+          Text(
+            when ?? empty,
+            style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
+          ),
+          if (values.any((v) => v != null)) ...[
+            const SizedBox(height: 8),
+            Text(
+              t.healthLast7,
+              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+            ),
+            ValueLineChart(
+              values: values,
+              labels: labels,
+              format: format,
+              color: color,
+              fromZero: false,
+              height: 115,
+            ),
+          ],
+          const SizedBox(height: 6),
+          Text(
+            source,
+            style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary),
+          ),
         ],
-        const SizedBox(height: 6),
-        Text(source, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
-      ]),
+      ),
     );
     return onTap == null ? card : Pressable(onTap: onTap!, child: card);
   }
@@ -504,52 +615,69 @@ void showHealthPins(BuildContext context) {
               children: [
                 const SheetHandle(),
                 const SizedBox(height: 20),
-                Text(t.healthPinTitle, textAlign: TextAlign.center, style: AppTheme.f(19, color: gc.text)),
+                Text(
+                  t.healthPinTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(19, color: gc.text),
+                ),
                 const SizedBox(height: 6),
-                Text(t.healthPinHint,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                Text(
+                  t.healthPinHint,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                ),
                 const SizedBox(height: 16),
                 Flexible(
                   child: FloatingActions(
                     actions: PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
-                    child: SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: 84),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-                      child: Column(children: [
-                        for (final (i, m) in fit.healthMetrics.indexed) ...[
-                          if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => fit.toggleHealthPin(m),
-                            child: SizedBox(
-                              height: 52,
-                              child: Row(children: [
-                                Icon(healthIcon(m), size: 17, color: healthTone(gc, m.group)),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(healthName(m),
-                                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
-                                ),
-                                AnimatedScale(
-                                  scale: top.contains(m) ? 1 : 0.7,
-                                  duration: const Duration(milliseconds: 240),
-                                  curve: Curves.easeOutBack,
-                                  child: Icon(
-                                    top.contains(m) ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circle,
-                                    size: 22,
-                                    color: top.contains(m) ? gc.teal : gc.textTertiary,
+                    child: SheetScroll(
+                      padding: const EdgeInsets.only(bottom: 84),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        decoration: BoxDecoration(
+                          color: gc.bgRaised2,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Column(
+                          children: [
+                            for (final (i, m) in fit.healthMetrics.indexed) ...[
+                              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => fit.toggleHealthPin(m),
+                                child: SizedBox(
+                                  height: 52,
+                                  child: Row(
+                                    children: [
+                                      Icon(healthIcon(m), size: 17, color: healthTone(gc, m.group)),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Text(
+                                          healthName(m),
+                                          style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
+                                        ),
+                                      ),
+                                      AnimatedScale(
+                                        scale: top.contains(m) ? 1 : 0.7,
+                                        duration: const Duration(milliseconds: 240),
+                                        curve: Curves.easeOutBack,
+                                        child: Icon(
+                                          top.contains(m)
+                                              ? PhosphorIconsFill.checkCircle
+                                              : PhosphorIconsRegular.circle,
+                                          size: 22,
+                                          color: top.contains(m) ? gc.teal : gc.textTertiary,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ]),
-                            ),
-                          ),
-                        ],
-                      ]),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
                   ),
                 ),
               ],
@@ -574,7 +702,8 @@ class HealthTile extends StatelessWidget {
     final latest = granted ? fit.healthLatest(metric) : null;
     final series = [
       if (granted)
-        for (final v in fit.healthSeries(metric, 14)) if (v != null) healthShown(metric, v),
+        for (final v in fit.healthSeries(metric, 14))
+          if (v != null) healthShown(metric, v),
     ];
     final unit = healthUnit(metric);
     return Pressable(
@@ -585,38 +714,54 @@ class HealthTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Icon(healthIcon(metric), size: 13, color: tone),
-              const SizedBox(width: 6),
-              Expanded(
-                child: FitText(healthName(metric).toUpperCase(),
-                    style: AppTheme.f(9.5, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.8)),
-              ),
-            ]),
+            Row(
+              children: [
+                Icon(healthIcon(metric), size: 13, color: tone),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: FitText(
+                    healthName(metric).toUpperCase(),
+                    style: AppTheme.f(
+                      9.5,
+                      weight: FontWeight.w600,
+                      color: gc.textTertiary,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 10),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: Ltr(child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  RollIn(latest == null ? '—' : healthValue(metric, latest.values),
-                      style: AppTheme.f(25, weight: FontWeight.w800, color: gc.text)),
-                  if (latest != null && unit.isNotEmpty) ...[
-                    const SizedBox(width: 4),
-                    Text(unit, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+              child: Ltr(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    RollIn(
+                      latest == null ? '—' : healthValue(metric, latest.values),
+                      style: AppTheme.f(25, weight: FontWeight.w800, color: gc.text),
+                    ),
+                    if (latest != null && unit.isNotEmpty) ...[
+                      const SizedBox(width: 4),
+                      Text(
+                        unit,
+                        style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
+                      ),
+                    ],
                   ],
-                ],
-              )),
+                ),
+              ),
             ),
             const SizedBox(height: 3),
             Text(
               !granted
                   ? t.healthAllow
                   : latest == null
-                      ? (fit.healthFailed.contains(metric) ? t.healthReadFailed : t.healthNoData)
-                      : healthWhen(latest.day),
+                  ? (fit.healthFailed.contains(metric) ? t.healthReadFailed : t.healthNoData)
+                  : healthWhen(latest.day),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(11.5, weight: FontWeight.w500, color: granted ? gc.textTertiary : tone),
@@ -653,26 +798,39 @@ class _StepsTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Icon(PhosphorIconsRegular.footprints, size: 13, color: tone),
-              const SizedBox(width: 6),
-              Expanded(
-                child: FitText(t.homeCardSteps.toUpperCase(),
-                    style: AppTheme.f(9.5, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.8)),
-              ),
-            ]),
+            Row(
+              children: [
+                Icon(PhosphorIconsRegular.footprints, size: 13, color: tone),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: FitText(
+                    t.homeCardSteps.toUpperCase(),
+                    style: AppTheme.f(
+                      9.5,
+                      weight: FontWeight.w600,
+                      color: gc.textTertiary,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 10),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: RollIn(MaterialLocalizations.of(context).formatDecimal(today),
-                  style: AppTheme.f(25, weight: FontWeight.w800, color: gc.text)),
+              child: RollIn(
+                MaterialLocalizations.of(context).formatDecimal(today),
+                style: AppTheme.f(25, weight: FontWeight.w800, color: gc.text),
+              ),
             ),
             const SizedBox(height: 3),
-            Text(t.stepsOfGoal(MaterialLocalizations.of(context).formatDecimal(fit.stepsGoal)),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+            Text(
+              t.stepsOfGoal(MaterialLocalizations.of(context).formatDecimal(fit.stepsGoal)),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+            ),
             const Spacer(),
             const SizedBox(height: 10),
             series.where((v) => v > 0).length < 2
@@ -708,11 +866,17 @@ void showHealthPicker(BuildContext context) {
             children: [
               const SheetHandle(),
               const SizedBox(height: 20),
-              Text(t.healthPickTitle, textAlign: TextAlign.center, style: AppTheme.f(19, color: gc.text)),
+              Text(
+                t.healthPickTitle,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(19, color: gc.text),
+              ),
               const SizedBox(height: 6),
-              Text(health(t.healthPickHint),
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+              Text(
+                health(t.healthPickHint),
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+              ),
               const SizedBox(height: 16),
               if (HealthMetrics.available.any((m) => !fit.healthShown.contains(m)))
                 Center(
@@ -724,75 +888,103 @@ void showHealthPicker(BuildContext context) {
                       height: 42,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(color: gc.text, borderRadius: BorderRadius.circular(100)),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(PhosphorIconsBold.checks, size: 16, color: gc.bg),
-                        const SizedBox(width: 8),
-                        Text(t.healthAllowAll, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.bg)),
-                      ]),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(PhosphorIconsBold.checks, size: 16, color: gc.bg),
+                          const SizedBox(width: 8),
+                          Text(
+                            t.healthAllowAll,
+                            style: AppTheme.f(14, weight: FontWeight.w800, color: gc.bg),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               const SizedBox(height: 6),
               Flexible(
                 child: FloatingActions(
-                  actions: Row(children: [
-                    Expanded(
-                      child: Pressable(
-                        onTap: HealthSteps.openSettings,
-                        child: Container(
-                          height: 52,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            color: gc.bgRaised2,
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Icon(PhosphorIconsRegular.shieldCheck, size: 17, color: gc.text),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(t.stepsManage,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                  actions: Row(
+                    children: [
+                      Expanded(
+                        child: Pressable(
+                          onTap: HealthSteps.openSettings,
+                          child: Container(
+                            height: 52,
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            decoration: BoxDecoration(
+                              color: gc.bgRaised2,
+                              borderRadius: BorderRadius.circular(100),
                             ),
-                          ]),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(PhosphorIconsRegular.shieldCheck, size: 17, color: gc.text),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    t.stepsManage,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    SizedBox(width: 112, child: PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop())),
-                  ]),
-                  child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(bottom: 84),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final g in HealthGroup.values) ...[
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
-                          child: Text(healthGroupName(g).toUpperCase(),
-                              style: AppTheme.f(10,
-                                  weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-                          child: Column(children: [
-                            if (g == HealthGroup.activity && fit.stepsAvailable) ...[
-                              _stepsPickRow(gc),
-                              Divider(height: 1, thickness: 1, color: gc.border),
-                            ],
-                            for (final (i, m) in HealthMetrics.available.where((m) => m.group == g).indexed) ...[
-                              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
-                              _pickRow(gc, m),
-                            ],
-                          ]),
-                        ),
-                      ],
-                      const _HealthLinks(),
+                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 112,
+                        child: PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
+                      ),
                     ],
                   ),
-                ),
+                  child: SheetScroll(
+                    padding: const EdgeInsets.only(bottom: 84),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final g in HealthGroup.values) ...[
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
+                            child: Text(
+                              healthGroupName(g).toUpperCase(),
+                              style: AppTheme.f(
+                                10,
+                                weight: FontWeight.w600,
+                                color: gc.textTertiary,
+                                letterSpacing: 0.9,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            decoration: BoxDecoration(
+                              color: gc.bgRaised2,
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Column(
+                              children: [
+                                if (g == HealthGroup.activity && fit.stepsAvailable) ...[
+                                  _stepsPickRow(gc),
+                                  Divider(height: 1, thickness: 1, color: gc.border),
+                                ],
+                                for (final (i, m)
+                                    in HealthMetrics.available.where((m) => m.group == g).indexed) ...[
+                                  if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+                                  _pickRow(gc, m),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                        const _HealthLinks(),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -804,20 +996,27 @@ void showHealthPicker(BuildContext context) {
 }
 
 Widget _stepsPickRow(GymColors gc) => GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () async {
-        if (!await fit.setStepsOn(!fit.stepsOn)) await HealthSteps.openSettings();
-      },
-      child: SizedBox(
-        height: 52,
-        child: Row(children: [
-          Icon(PhosphorIconsRegular.footprints, size: 17, color: healthTone(gc, HealthGroup.activity)),
-          const SizedBox(width: 12),
-          Expanded(child: Text(t.homeCardSteps, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
-          TinySwitch(on: fit.stepsOn),
-        ]),
-      ),
-    );
+  behavior: HitTestBehavior.opaque,
+  onTap: () async {
+    if (!await fit.setStepsOn(!fit.stepsOn)) await HealthSteps.openSettings();
+  },
+  child: SizedBox(
+    height: 52,
+    child: Row(
+      children: [
+        Icon(PhosphorIconsRegular.footprints, size: 17, color: healthTone(gc, HealthGroup.activity)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            t.homeCardSteps,
+            style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
+          ),
+        ),
+        TinySwitch(on: fit.stepsOn),
+      ],
+    ),
+  ),
+);
 
 Widget _pickRow(GymColors gc, HealthMetric m) {
   final on = fit.healthShown.contains(m);
@@ -828,26 +1027,32 @@ Widget _pickRow(GymColors gc, HealthMetric m) {
     },
     child: SizedBox(
       height: 52,
-      child: Row(children: [
-        Icon(healthIcon(m), size: 17, color: healthTone(gc, m.group)),
-        const SizedBox(width: 12),
-        Expanded(child: Text(healthName(m), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
-        TinySwitch(on: on),
-      ]),
+      child: Row(
+        children: [
+          Icon(healthIcon(m), size: 17, color: healthTone(gc, m.group)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              healthName(m),
+              style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
+            ),
+          ),
+          TinySwitch(on: on),
+        ],
+      ),
     ),
   );
 }
 
 String _trendNumber(HealthMetric m, double v) => switch (m) {
-      HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => healthNumber(m, v * 60),
-      HealthMetric.distance => fmt((v * 100).round() / 100),
-      HealthMetric.spo2 ||
-      HealthMetric.respiration ||
-      HealthMetric.temperature ||
-      HealthMetric.skinTemperatureDelta =>
-        fmt((v * 10).round() / 10),
-      _ => '${v.round()}',
-    };
+  HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep => healthNumber(m, v * 60),
+  HealthMetric.distance => fmt((v * 100).round() / 100),
+  HealthMetric.spo2 ||
+  HealthMetric.respiration ||
+  HealthMetric.temperature ||
+  HealthMetric.skinTemperatureDelta => fmt((v * 10).round() / 10),
+  _ => '${v.round()}',
+};
 
 void openHealthTrend(BuildContext context, HealthMetric metric) {
   final gc = context.gc;
@@ -888,9 +1093,13 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
   final unit = healthUnit(metric);
   final pressure = metric == HealthMetric.bloodPressure;
   final lows = pressure
-      ? [for (final d in fit.healthLastDays(HealthState.healthDays)) if ((fit.healthOnDay(metric, d)?.length ?? 0) > 1) fit.healthOnDay(metric, d)![1]]
+      ? [
+          for (final d in fit.healthLastDays(HealthState.healthDays))
+            if ((fit.healthOnDay(metric, d)?.length ?? 0) > 1) fit.healthOnDay(metric, d)![1],
+        ]
       : const <double>[];
-  String avg(List<double> xs) => xs.isEmpty ? '—' : healthNumber(metric, xs.reduce((a, b) => a + b) / xs.length);
+  String avg(List<double> xs) =>
+      xs.isEmpty ? '—' : healthNumber(metric, xs.reduce((a, b) => a + b) / xs.length);
   String one(List<double> xs, double Function(double, double) pick) =>
       xs.isEmpty ? '—' : healthNumber(metric, xs.reduce(pick));
   String pair(String a, String b) => pressure ? '$a/$b' : a;
@@ -912,52 +1121,86 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
         children: [
           const SheetHandle(),
           const SizedBox(height: 20),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(healthIcon(metric), size: 16, color: tone),
-            const SizedBox(width: 8),
-            Flexible(child: Text(healthName(metric), style: AppTheme.f(19, color: gc.text))),
-          ]),
-          const SizedBox(height: 14),
-          Ltr(child: Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(latest == null ? '—' : healthValue(metric, latest.values),
-                  style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text, height: 1.05)),
-              if (latest != null && unit.isNotEmpty) ...[
-                const SizedBox(width: 6),
-                Text(unit, style: AppTheme.f(15, weight: FontWeight.w600, color: gc.textSecondary)),
-              ],
+              Icon(healthIcon(metric), size: 16, color: tone),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(healthName(metric), style: AppTheme.f(19, color: gc.text)),
+              ),
             ],
-          )),
+          ),
+          const SizedBox(height: 14),
+          Ltr(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  latest == null ? '—' : healthValue(metric, latest.values),
+                  style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text, height: 1.05),
+                ),
+                if (latest != null && unit.isNotEmpty) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    unit,
+                    style: AppTheme.f(15, weight: FontWeight.w600, color: gc.textSecondary),
+                  ),
+                ],
+              ],
+            ),
+          ),
           const SizedBox(height: 4),
-          Text(latest == null ? (fit.healthFailed.contains(metric) ? t.healthReadFailed : t.healthNoData) : healthWhen(latest.day),
-              textAlign: TextAlign.center,
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
+          Text(
+            latest == null
+                ? (fit.healthFailed.contains(metric) ? t.healthReadFailed : t.healthNoData)
+                : healthWhen(latest.day),
+            textAlign: TextAlign.center,
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary),
+          ),
           const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-            child: Row(children: [
-              Expanded(
-                child: Text(t.healthLast7.toUpperCase(),
-                    style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
-              ),
-              if (month.length >= 2)
-                Pressable(
-                  scale: 0.95,
-                  onTap: () => openHealthTrend(context, metric),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(PhosphorIconsBold.arrowsOutSimple, size: 12, color: gc.text),
-                      const SizedBox(width: 5),
-                      Text(t.trendFullView, style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text)),
-                    ]),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    t.healthLast7.toUpperCase(),
+                    style: AppTheme.f(
+                      10,
+                      weight: FontWeight.w600,
+                      color: gc.textTertiary,
+                      letterSpacing: 0.9,
+                    ),
                   ),
                 ),
-            ]),
+                if (month.length >= 2)
+                  Pressable(
+                    scale: 0.95,
+                    onTap: () => openHealthTrend(context, metric),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: gc.bgRaised2,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(PhosphorIconsBold.arrowsOutSimple, size: 12, color: gc.text),
+                          const SizedBox(width: 5),
+                          Text(
+                            t.trendFullView,
+                            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
           SoftCard(
             radius: 22,
@@ -971,18 +1214,21 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
               tags: pressure
                   ? [
                       for (final d in week)
-                        if (fit.healthOnDay(metric, d) case final v? when v.length > 1) healthValue(metric, v) else null,
+                        if (fit.healthOnDay(metric, d) case final v? when v.length > 1)
+                          healthValue(metric, v)
+                        else
+                          null,
                     ]
                   : null,
               format: (v) => switch (metric) {
-                HealthMetric.sleep || HealthMetric.deepSleep || HealthMetric.remSleep =>
-                  healthNumber(metric, v * 60),
+                HealthMetric.sleep ||
+                HealthMetric.deepSleep ||
+                HealthMetric.remSleep => healthNumber(metric, v * 60),
                 HealthMetric.spo2 ||
                 HealthMetric.respiration ||
                 HealthMetric.temperature ||
                 HealthMetric.skinTemperatureDelta ||
-                HealthMetric.distance =>
-                  fmt((v * 10).round() / 10),
+                HealthMetric.distance => fmt((v * 10).round() / 10),
                 _ => '${v.round()}',
               },
               color: tone,
@@ -992,31 +1238,48 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
             ),
           ),
           const SizedBox(height: 12),
-          Row(children: [
-            for (final (i, (label, value)) in stats.indexed) ...[
-              if (i > 0) const SizedBox(width: 10),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    FitText(label.toUpperCase(),
-                        style: AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.8)),
-                    const SizedBox(height: 6),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(value, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+          Row(
+            children: [
+              for (final (i, (label, value)) in stats.indexed) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FitText(
+                          label.toUpperCase(),
+                          style: AppTheme.f(
+                            9,
+                            weight: FontWeight.w600,
+                            color: gc.textTertiary,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            value,
+                            style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text),
+                          ),
+                        ),
+                      ],
                     ),
-                  ]),
+                  ),
                 ),
-              ),
+              ],
             ],
-          ]),
+          ),
           const SizedBox(height: 10),
-          Text(health(pressure && fit.measures.any((m) => m.key == 'bp') ? t.healthFromYours : t.healthFrom),
-              textAlign: TextAlign.center,
-              style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+          Text(
+            health(pressure && fit.measures.any((m) => m.key == 'bp') ? t.healthFromYours : t.healthFrom),
+            textAlign: TextAlign.center,
+            style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
+          ),
           const SizedBox(height: 16),
           if (pressure) ...[
             GhostButton(
@@ -1052,51 +1315,87 @@ class _HealthLinksState extends State<_HealthLinks> {
     Widget row(IconData icon, String title, String hint, bool saved, Future<bool> Function(bool) set) {
       final on = _asking[title] ?? saved;
       return Pressable(
-          scale: 0.98,
-          onTap: () async {
-            if (_asking.containsKey(title)) return;
-            HapticFeedback.selectionClick();
-            setState(() => _asking[title] = !saved);
-            final ok = await set(!saved);
-            if (mounted) setState(() => _asking.remove(title));
-            if (!ok && context.mounted) {
-              showNotchToast(context, health(t.healthLinkDenied),
-                  icon: PhosphorIconsFill.warningCircle, accent: gc.warn, action: t.healthOpenSettings,
-                  onTap: () => HealthSteps.openSettings());
-            }
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(children: [
+        scale: 0.98,
+        onTap: () async {
+          if (_asking.containsKey(title)) return;
+          HapticFeedback.selectionClick();
+          setState(() => _asking[title] = !saved);
+          final ok = await set(!saved);
+          if (mounted) setState(() => _asking.remove(title));
+          if (!ok && context.mounted) {
+            showNotchToast(
+              context,
+              health(t.healthLinkDenied),
+              icon: PhosphorIconsFill.warningCircle,
+              accent: gc.warn,
+              action: t.healthOpenSettings,
+              onTap: () => HealthSteps.openSettings(),
+            );
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
               Icon(icon, size: 18, color: on ? gc.teal : gc.textSecondary),
               const SizedBox(width: 14),
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
-                  const SizedBox(height: 2),
-                  Text(hint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-                ]),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      hint,
+                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(width: 10),
               TinySwitch(on: on),
-            ]),
+            ],
           ),
-        );
+        ),
+      );
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
-        child: Text(t.healthLinksTitle.toUpperCase(),
-            style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
-      ),
-      Container(
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-        child: Column(children: [
-          row(PhosphorIconsRegular.scales, t.healthLinkWeight, t.healthLinkWeightHint, fit.hcWeights, fit.setHcWeights),
-          Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
-          row(PhosphorIconsRegular.barbell, t.healthLinkWrite, health(t.healthLinkWriteHint), fit.hcWrite, fit.setHcWrite),
-        ]),
-      ),
-    ]);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
+          child: Text(
+            t.healthLinksTitle.toUpperCase(),
+            style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9),
+          ),
+        ),
+        Container(
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          child: Column(
+            children: [
+              row(
+                PhosphorIconsRegular.scales,
+                t.healthLinkWeight,
+                t.healthLinkWeightHint,
+                fit.hcWeights,
+                fit.setHcWeights,
+              ),
+              Divider(height: 1, thickness: 1, color: gc.border, indent: 14, endIndent: 14),
+              row(
+                PhosphorIconsRegular.barbell,
+                t.healthLinkWrite,
+                health(t.healthLinkWriteHint),
+                fit.hcWrite,
+                fit.setHcWrite,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }

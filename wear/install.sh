@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO=InlitX/jesselicious-core
+REPO=squidjam/jesselicious-core
 TOOLS="${HOME}/.local/share/jesselicious/platform-tools"
 APK="${1:-}"
 

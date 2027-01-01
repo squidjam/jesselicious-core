@@ -5,7 +5,7 @@ import 'package:jesselicious/state/fit_state.dart';
 void main() {
   test('legacy profiles keep their previous artwork by gender', () {
     expect(Profile(gender: 'female').bodyVariant, 'a');
-    expect(Profile().bodyVariant, 'c');
+    expect(Profile().bodyVariant, 'a');
     expect(Profile(gender: 'male').bodyVariant, 'c');
     expect(Profile(gender: 'neither').bodyVariant, 'b');
     expect(Profile(gender: 'both').bodyVariant, 'b');
@@ -14,6 +14,7 @@ void main() {
     expect(Profile.fromJson({'gender': 'male'}).bodyVariant, 'c');
     expect(Profile.fromJson({'gender': 'other'}).bodyVariant, 'b');
     expect(Profile.fromJson({'sex': 'female'}).gender, 'female');
+    expect(Profile.fromJson({}).gender, 'female');
   });
 
   test('explicit variants round trip independently of gender', () {
@@ -23,7 +24,7 @@ void main() {
       final restored = Profile.fromJson(profile.toJson());
       expect(restored.bodyVariant, variant);
       expect(restored.gender, 'male');
-      expect(profile.toJson().containsKey('sex'), isFalse);
+      expect(profile.toJson()['sex'], 'male');
     }
   });
 

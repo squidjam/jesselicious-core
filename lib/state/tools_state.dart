@@ -1,5 +1,31 @@
 part of 'fit_state.dart';
 
+List<(int, int)> updateWarmupRampStep(List<(int, int)> ramp, int index, {int? pct, int? reps}) {
+  if (index < 0 || index >= ramp.length) return List.of(ramp);
+  final next = [...ramp];
+  final low = index > 0 ? next[index - 1].$1 + 5 : 20;
+  final high = index < next.length - 1 ? next[index + 1].$1 - 5 : 95;
+  next[index] = (
+    (pct ?? next[index].$1).clamp(low, high < low ? low : high).toInt(),
+    (reps ?? next[index].$2).clamp(1, 20).toInt(),
+  );
+  return next;
+}
+
+List<(int, int)> appendWarmupRampStep(List<(int, int)> ramp) {
+  if (ramp.length >= 6) return List.of(ramp);
+  final top = ramp.isEmpty ? 30 : ramp.last.$1;
+  final pct = top + 10 < 95 ? top + 10 : 95;
+  if (pct <= top) return List.of(ramp);
+  final reps = ramp.isEmpty ? 5 : (ramp.last.$2 - 2).clamp(1, 20).toInt();
+  return [...ramp, (pct, reps)];
+}
+
+List<(int, int)> removeWarmupRampStep(List<(int, int)> ramp, int index) {
+  if (ramp.length <= 1 || index < 0 || index >= ramp.length) return List.of(ramp);
+  return [...ramp]..removeAt(index);
+}
+
 mixin ToolsState on FitCore {
   String? activeToolId;
   double rmWeight = 100;
@@ -13,10 +39,8 @@ mixin ToolsState on FitCore {
   String calGender = 'male';
   double calActivity = 1.55;
   String calGoal = 'hold';
-  String bfGender = 'male';
+  String bfSex = 'male';
   double bfHeight = 175;
-  int bfAge = 28;
-  double bfWeight = 75;
   double bfNeck = 38;
   double bfWaist = 84;
   double bfHip = 95;
@@ -52,9 +76,8 @@ mixin ToolsState on FitCore {
     calActivity = profile.activity;
     bmiHeight = profile.heightCm;
     bmiWeight = profile.weightKg;
+    bfSex = profile.gender == 'female' ? 'female' : 'male';
     bfHeight = profile.heightCm;
-    bfAge = profile.age;
-    bfWeight = profile.weightKg;
     dotsBody = profile.weightKg;
     ffmiHeight = profile.heightCm;
     ffmiWeight = profile.weightKg;
@@ -68,7 +91,7 @@ mixin ToolsState on FitCore {
 
   void _seedBf() {
     final neck = lastGirth('neck');
-    final waist = lastGirth('waist');
+    final waist = lastGirth(bfSex == 'male' ? 'abdomen' : 'waist');
     final hips = lastGirth('hips');
     if (neck > 0) bfNeck = _clamp(neck, 20, 60);
     if (waist > 0) bfWaist = _clamp(waist, 40, 200);
@@ -119,12 +142,22 @@ mixin ToolsState on FitCore {
   double get _bmr => 10 * calWeight + 6.25 * calHeight - 5 * calAge - 78;
 
   double get calorieGoalFactor => switch (calGoal) {
-        'lose' => 0.85,
-        'gain' => 1.10,
-        _ => 1.0,
-      };
+    'lose' => 0.85,
+    'gain' => 1.10,
+    _ => 1.0,
+  };
 
   int get tdee => (_bmr * calActivity * calorieGoalFactor).round();
+
+  double? get suggestedActivity {
+    if (sessions.isEmpty) return null;
+    final since = DateTime.now().subtract(const Duration(days: 28));
+    final perWeek = sessions.where((session) => session.date.isAfter(since)).length / 4;
+    if (perWeek < 1) return 1.2;
+    if (perWeek < 3) return 1.375;
+    if (perWeek < 5.5) return 1.55;
+    return 1.725;
+  }
 
   void setCalGoal(String goal) {
     if (const {'lose', 'hold', 'gain'}.contains(goal)) calGoal = goal;
@@ -144,14 +177,20 @@ mixin ToolsState on FitCore {
     return 'Moderate';
   }
 
+  double _log10(double x) => math.log(x) / math.ln10;
+
   double get bfVal {
-    final bmi = bfWeight / math.pow(bfHeight / 100, 2);
-    return _round1((1.2 * bmi + 0.23 * bfAge - 10.8).clamp(3, 50).toDouble());
+    final girth = math.max(1.0, bfSex == 'male' ? bfWaist - bfNeck : bfWaist + bfHip - bfNeck);
+    final denominator = bfSex == 'male'
+        ? 1.0324 - 0.19077 * _log10(girth) + 0.15456 * _log10(bfHeight)
+        : 1.29579 - 0.35004 * _log10(girth) + 0.221 * _log10(bfHeight);
+    return _round1(math.max(3, math.min(50, 495 / denominator - 450)));
   }
 
   List<double> get barOptions => isLb ? const [45, 35, 15] : const [20, 15, 10];
 
-  List<double> get plateSizes => _plateSteps;
+  List<double> get plateSizes =>
+      isLb ? const [45, 35, 25, 10, 5, 2.5, 1.25] : const [25, 20, 15, 10, 5, 2.5, 2, 1.25, 1, 0.5];
 
   List<double> get _plateSteps =>
       isLb ? const [45, 35, 25, 10, 5, 2.5] : const [25, 20, 15, 10, 5, 2.5, 1.25];
@@ -175,9 +214,7 @@ mixin ToolsState on FitCore {
 
   List<({double weight, int count})> platesPerSide(double displayTarget, double displayBar) {
     final stock = plateStockDisplay;
-    final steps = stock == null
-        ? _plateSteps
-        : (stock.keys.toList()..sort((a, b) => b.compareTo(a)));
+    final steps = stock == null ? _plateSteps : (stock.keys.toList()..sort((a, b) => b.compareTo(a)));
     double perSide = math.max(0, (displayTarget - displayBar) / 2);
     final out = <({double weight, int count})>[];
     for (final p in steps) {
@@ -221,21 +258,34 @@ mixin ToolsState on FitCore {
     if (target <= bar) return null;
     final parts = platesPerSide(target, bar);
     if (parts.isEmpty) return null;
-    return parts
-        .map((p) => p.count == 1 ? fmt(p.weight) : '${fmt(p.weight)}×${p.count}')
-        .join(' · ');
+    return parts.map((p) => p.count == 1 ? fmt(p.weight) : '${fmt(p.weight)}×${p.count}').join(' · ');
   }
 
+  bool get customRamp =>
+      warmupRamp.length != kWarmupRamp.length ||
+      [for (var i = 0; i < warmupRamp.length; i++) warmupRamp[i] != kWarmupRamp[i]].any((x) => x);
+
+  void _setRamp(List<(int, int)> ramp) {
+    warmupRamp = [...ramp];
+    _persist();
+    notifyListeners();
+  }
+
+  void setRampStep(int i, {int? pct, int? reps}) =>
+      _setRamp(updateWarmupRampStep(warmupRamp, i, pct: pct, reps: reps));
+
+  void addRampStep() => _setRamp(appendWarmupRampStep(warmupRamp));
+
+  void removeRampStep(int i) => _setRamp(removeWarmupRampStep(warmupRamp, i));
+
+  void resetRamp() => _setRamp(kWarmupRamp);
+
   List<({String pct, int reps, double weight})> get warmupSets {
-    const spec = [(40, 10), (60, 5), (80, 3), (90, 1)];
+    final spec = warmupRamp;
     final step = isLb ? 5.0 : 2.5;
     final target = toDisplayWeight(warmupTarget);
     return spec
-        .map((s) => (
-              pct: '${s.$1}%',
-              reps: s.$2,
-              weight: _roundTo(target * s.$1 / 100, step),
-            ))
+        .map((s) => (pct: '${s.$1}%', reps: s.$2, weight: _roundTo(target * s.$1 / 100, step)))
         .toList();
   }
 
@@ -250,9 +300,15 @@ mixin ToolsState on FitCore {
     return (v * 100).round() / 100;
   }
 
-  void bumpRmWeight(double d) { rmWeight = _clamp(rmWeight + d, 0, null); notifyListeners(); }
+  void bumpRmWeight(double d) {
+    rmWeight = _clamp(rmWeight + d, 0, null);
+    notifyListeners();
+  }
 
-  void bumpRmPct(int d) { rmPct = (rmPct + d).clamp(30, 100); notifyListeners(); }
+  void bumpRmPct(int d) {
+    rmPct = (rmPct + d).clamp(30, 100);
+    notifyListeners();
+  }
 
   double get rmAtPct {
     final target = toDisplayWeight(rmResult * rmPct / 100);
@@ -260,39 +316,87 @@ mixin ToolsState on FitCore {
     return target <= bar ? _roundTo(target, isLb ? 5.0 : 2.5) : loadableTotal(target, bar);
   }
 
-  void bumpRmReps(int d) { rmReps = _clamp(rmReps + d.toDouble(), 1, 20).round(); notifyListeners(); }
+  void bumpRmReps(int d) {
+    rmReps = _clamp(rmReps + d.toDouble(), 1, 20).round();
+    notifyListeners();
+  }
 
-  void bumpBmiHeight(double d) { bmiHeight = _clamp(bmiHeight + d, 100, 250); notifyListeners(); }
+  void bumpBmiHeight(double d) {
+    bmiHeight = _clamp(bmiHeight + d, 100, 250);
+    notifyListeners();
+  }
 
-  void bumpBmiWeight(double d) { bmiWeight = _clamp(bmiWeight + d, 30, 250); notifyListeners(); }
+  void bumpBmiWeight(double d) {
+    bmiWeight = _clamp(bmiWeight + d, 30, 250);
+    notifyListeners();
+  }
 
-  void bumpCalAge(int d) { calAge = _clamp(calAge + d.toDouble(), 10, 90).round(); notifyListeners(); }
+  void bumpCalAge(int d) {
+    calAge = _clamp(calAge + d.toDouble(), 10, 90).round();
+    notifyListeners();
+  }
 
-  void bumpCalHeight(double d) { calHeight = _clamp(calHeight + d, 100, 250); notifyListeners(); }
+  void bumpCalHeight(double d) {
+    calHeight = _clamp(calHeight + d, 100, 250);
+    notifyListeners();
+  }
 
-  void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, 30, 250); notifyListeners(); }
+  void bumpCalWeight(double d) {
+    calWeight = _clamp(calWeight + d, 30, 250);
+    notifyListeners();
+  }
 
-  void setCalGender(String gender) { calGender = gender; notifyListeners(); }
+  void setCalGender(String gender) {
+    calGender = gender;
+    notifyListeners();
+  }
 
-  void setBfGender(String gender) { bfGender = gender; notifyListeners(); }
+  void setBfSex(String sex) {
+    if (!const {'male', 'female'}.contains(sex)) return;
+    bfSex = sex;
+    _seedBf();
+    notifyListeners();
+  }
 
-  void setDotsGender(String gender) { dotsGender = gender; notifyListeners(); }
+  void setDotsGender(String gender) {
+    dotsGender = gender;
+    notifyListeners();
+  }
 
-  void setFfmiGender(String gender) { ffmiGender = gender; notifyListeners(); }
+  void setFfmiGender(String gender) {
+    ffmiGender = gender;
+    notifyListeners();
+  }
 
-  void setCalActivity(double a) { calActivity = a; notifyListeners(); }
+  void setCalActivity(double a) {
+    calActivity = a;
+    notifyListeners();
+  }
 
-  void bumpBfHeight(double d) { bfHeight = _clamp(bfHeight + d, 100, 250); notifyListeners(); }
+  void bumpBfHeight(double d) {
+    bfHeight = _clamp(bfHeight + d, 100, 250);
+    notifyListeners();
+  }
 
-  void bumpBfAge(int d) { bfAge = _clamp(bfAge + d.toDouble(), 10, 90).round(); notifyListeners(); }
+  void bumpBfNeck(double d) {
+    bfNeck = _clamp(bfNeck + d, 20, 60);
+    notifyListeners();
+  }
 
-  void bumpBfWeight(double d) { bfWeight = _clamp(bfWeight + d, 30, 300); notifyListeners(); }
+  void bumpBfWaist(double d) {
+    bfWaist = _clamp(bfWaist + d, 40, 200);
+    notifyListeners();
+  }
 
-  void bumpBfNeck(double d) { bfNeck = _clamp(bfNeck + d, 20, 60); notifyListeners(); }
-  void bumpBfWaist(double d) { bfWaist = _clamp(bfWaist + d, 40, 200); notifyListeners(); }
-  void bumpBfHip(double d) { bfHip = _clamp(bfHip + d, 40, 200); notifyListeners(); }
+  void bumpBfHip(double d) {
+    bfHip = _clamp(bfHip + d, 40, 200);
+    notifyListeners();
+  }
 
-  void bumpPlateTarget(double d) { plateTarget = _clamp(plateTarget + d, 0, null); notifyListeners(); }
+  void bumpPlateTarget(double d) {
+    plateTarget = _clamp(plateTarget + d, 0, null);
+    notifyListeners();
+  }
 
   void setPlateBar(double b) {
     plateBar = fromDisplayWeight(b.clamp(0, isLb ? 220 : 100).toDouble());
@@ -314,11 +418,30 @@ mixin ToolsState on FitCore {
     return fromDisplayWeight(_roundTo(toDisplayWeight(kg), isLb ? 5.0 : 2.5));
   }
 
-  void bumpRpeWeight(double d) { rpeWeight = _clamp(rpeWeight + d, 0, null); notifyListeners(); }
-  void bumpRpeReps(int d) { rpeReps = (rpeReps + d).clamp(1, 12); notifyListeners(); }
-  void bumpRpe(double d) { rpeRpe = (rpeRpe + d).clamp(6, 10).toDouble(); notifyListeners(); }
-  void bumpRpeTargetReps(int d) { rpeTargetReps = (rpeTargetReps + d).clamp(1, 12); notifyListeners(); }
-  void bumpRpeTarget(double d) { rpeTargetRpe = (rpeTargetRpe + d).clamp(6, 10).toDouble(); notifyListeners(); }
+  void bumpRpeWeight(double d) {
+    rpeWeight = _clamp(rpeWeight + d, 0, null);
+    notifyListeners();
+  }
+
+  void bumpRpeReps(int d) {
+    rpeReps = (rpeReps + d).clamp(1, 12);
+    notifyListeners();
+  }
+
+  void bumpRpe(double d) {
+    rpeRpe = (rpeRpe + d).clamp(6, 10).toDouble();
+    notifyListeners();
+  }
+
+  void bumpRpeTargetReps(int d) {
+    rpeTargetReps = (rpeTargetReps + d).clamp(1, 12);
+    notifyListeners();
+  }
+
+  void bumpRpeTarget(double d) {
+    rpeTargetRpe = (rpeTargetRpe + d).clamp(6, 10).toDouble();
+    notifyListeners();
+  }
 
   double get dotsTotal => dotsSquat + dotsBench + dotsDeadlift;
 
@@ -331,6 +454,7 @@ mixin ToolsState on FitCore {
       final den = c[0] + c[1] * bw + c[2] * bw * bw + c[3] * math.pow(bw, 3) + c[4] * math.pow(bw, 4);
       return dotsTotal * 500 / den;
     }
+
     return _round1((calculate(true) + calculate(false)) / 2);
   }
 
@@ -346,6 +470,7 @@ mixin ToolsState on FitCore {
       for (var i = 0; i < c.length; i++) den += c[i] * math.pow(bw, i);
       return dotsTotal * 500 / den;
     }
+
     return _round1((calculate(true) + calculate(false)) / 2);
   }
 
@@ -359,10 +484,25 @@ mixin ToolsState on FitCore {
     return 4;
   }
 
-  void bumpDotsBody(double d) { dotsBody = _clamp(dotsBody + d, 30, 250); notifyListeners(); }
-  void bumpDotsSquat(double d) { dotsSquat = _clamp(dotsSquat + d, 0, null); notifyListeners(); }
-  void bumpDotsBench(double d) { dotsBench = _clamp(dotsBench + d, 0, null); notifyListeners(); }
-  void bumpDotsDeadlift(double d) { dotsDeadlift = _clamp(dotsDeadlift + d, 0, null); notifyListeners(); }
+  void bumpDotsBody(double d) {
+    dotsBody = _clamp(dotsBody + d, 30, 250);
+    notifyListeners();
+  }
+
+  void bumpDotsSquat(double d) {
+    dotsSquat = _clamp(dotsSquat + d, 0, null);
+    notifyListeners();
+  }
+
+  void bumpDotsBench(double d) {
+    dotsBench = _clamp(dotsBench + d, 0, null);
+    notifyListeners();
+  }
+
+  void bumpDotsDeadlift(double d) {
+    dotsDeadlift = _clamp(dotsDeadlift + d, 0, null);
+    notifyListeners();
+  }
 
   double get ffmiLean => ffmiWeight * (1 - ffmiBf / 100);
 
@@ -380,23 +520,53 @@ mixin ToolsState on FitCore {
     return 4;
   }
 
-  void bumpFfmiHeight(double d) { ffmiHeight = _clamp(ffmiHeight + d, 100, 250); notifyListeners(); }
-  void bumpFfmiWeight(double d) { ffmiWeight = _clamp(ffmiWeight + d, 30, 300); notifyListeners(); }
-  void bumpFfmiBf(double d) { ffmiBf = _clamp(ffmiBf + d, 3, 60); notifyListeners(); }
-  void bumpWarmupTarget(double d) { warmupTarget = _clamp(warmupTarget + d, 0, null); notifyListeners(); }
+  void bumpFfmiHeight(double d) {
+    ffmiHeight = _clamp(ffmiHeight + d, 100, 250);
+    notifyListeners();
+  }
+
+  void bumpFfmiWeight(double d) {
+    ffmiWeight = _clamp(ffmiWeight + d, 30, 300);
+    notifyListeners();
+  }
+
+  void bumpFfmiBf(double d) {
+    ffmiBf = _clamp(ffmiBf + d, 3, 60);
+    notifyListeners();
+  }
+
+  void bumpWarmupTarget(double d) {
+    warmupTarget = _clamp(warmupTarget + d, 0, null);
+    notifyListeners();
+  }
 
   (double, double) get _protPerKg => switch (protGoal) {
-        'lose' => (1.8, 2.2),
-        'gain' => (1.6, 2.2),
-        _ => (1.4, 1.8),
-      };
+    'lose' => (1.8, 2.2),
+    'gain' => (1.6, 2.2),
+    _ => (1.4, 1.8),
+  };
 
   int get protLow => (protWeight * _protPerKg.$1 / 5).round() * 5;
   int get protHigh => (protWeight * _protPerKg.$2 / 5).round() * 5;
   double get waterLiters => _round1((waterWeight * 35 + waterMinutes * 12) / 1000);
 
-  void setProtGoal(String g) { protGoal = g; notifyListeners(); }
-  void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, 30, 300); notifyListeners(); }
-  void bumpWaterWeight(double d) { waterWeight = _clamp(waterWeight + d, 30, 300); notifyListeners(); }
-  void bumpWaterMinutes(int d) { waterMinutes = (waterMinutes + d).clamp(0, 300); notifyListeners(); }
+  void setProtGoal(String g) {
+    protGoal = g;
+    notifyListeners();
+  }
+
+  void bumpProtWeight(double d) {
+    protWeight = _clamp(protWeight + d, 30, 300);
+    notifyListeners();
+  }
+
+  void bumpWaterWeight(double d) {
+    waterWeight = _clamp(waterWeight + d, 30, 300);
+    notifyListeners();
+  }
+
+  void bumpWaterMinutes(int d) {
+    waterMinutes = (waterMinutes + d).clamp(0, 300);
+    notifyListeners();
+  }
 }

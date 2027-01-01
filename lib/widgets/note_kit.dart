@@ -5,6 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:video_player/video_player.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../models/exercise.dart';
 import '../models/note.dart';
 import '../services/media_store.dart';
@@ -41,12 +42,13 @@ IconData noteKindIcon(NoteKind k) => switch (k) {
       NoteKind.pain => PhosphorIconsRegular.warning,
     };
 
-String noteDayLabel(DateTime d) {
-  final now = DateTime.now();
-  final diff = daysBetween(d, now);
+String noteDayLabel(DateTime d, {DateTime? now}) {
+  final today = now == null ? todayDate() : dayOf(now);
+  final day = dayOf(d);
+  final diff = daysBetween(day, today);
   if (diff == 0) return t.noteToday;
   if (diff == 1) return t.noteYesterday;
-  return now.year == d.year ? t.shortDate(d) : t.shortDateYear(d);
+  return today.year == day.year ? t.shortDate(day) : t.shortDateYear(day);
 }
 
 class NoteCalendar extends StatelessWidget {
@@ -70,7 +72,7 @@ class NoteCalendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final today = DateTime.now();
+    final today = todayDate();
     final first = DateTime(month.year, month.month);
     final days = DateTime(month.year, month.month + 1, 0).day;
     final lead = (first.weekday - fit.weekStartDay + 7) % 7;

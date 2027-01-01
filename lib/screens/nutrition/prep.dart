@@ -18,20 +18,30 @@ class _PrepShelf extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: gc.border),
           ),
-          child: Row(children: [
-            FoodPlate(
-              items: [
-                for (final slug in const ['rice', 'chicken-breast', 'broccoli']) ('asset:assets/food/$slug.webp', slug),
-              ],
-              size: 64,
-            ),
-            const SizedBox(width: 14),
-            Expanded(child: Text(t.prepEmpty, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4))),
-          ]),
+          child: Row(
+            children: [
+              FoodPlate(
+                items: [
+                  for (final slug in const ['rice', 'chicken-breast', 'broccoli'])
+                    ('asset:assets/food/$slug.webp', slug),
+                ],
+                size: 64,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(t.prepEmpty, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+              ),
+            ],
+          ),
         ),
       );
     }
-    if (list.length == 1) return SizedBox(height: 150, child: _BatchCard(batch: list.single, width: double.infinity));
+    if (list.length == 1) {
+      return SizedBox(
+        height: 150,
+        child: _BatchCard(batch: list.single, width: double.infinity),
+      );
+    }
     return SizedBox(
       height: 150,
       child: ListView.separated(
@@ -64,42 +74,57 @@ class _BatchCard extends StatelessWidget {
         width: width,
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            FoodPlate(items: _plateOf(b.items), size: 46),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(b.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                FoodPlate(items: _plateOf(b.items), size: 46),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    b.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, height: 1.15),
+                  ),
+                ),
+              ],
             ),
-          ]),
-          const Spacer(),
-          Text.rich(TextSpan(children: [
-            TextSpan(
-                text: _amount(b.leftGrams, false).split(' ').first,
-                style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1)),
-            TextSpan(
-                text: ' / ${_amount(b.totalGrams, false)}',
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
-          ])),
-          const SizedBox(height: 8),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: b.leftShare,
-              minHeight: 6,
-              backgroundColor: gc.bgRaised2,
-              color: gc.warn,
+            const Spacer(),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: _amount(b.leftGrams, false).split(' ').first,
+                    style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1),
+                  ),
+                  TextSpan(
+                    text: ' / ${_amount(b.totalGrams, false)}',
+                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 7),
-          Text('${_energy(b.per100.kcal)} · ${t.per100('g')}',
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: b.leftShare,
+                minHeight: 6,
+                backgroundColor: gc.bgRaised2,
+                color: gc.warn,
+              ),
+            ),
+            const SizedBox(height: 7),
+            Text(
+              '${_energy(b.per100.kcal)} · ${t.per100('g')}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
-        ]),
+              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -154,8 +179,13 @@ class _BatchEditorState extends State<_BatchEditor> {
 
   Future<void> _delete() async {
     final b = widget.batch!;
-    final ok = await askConfirm(context,
-        title: t.deleteFoodTitle(b.name), body: t.deleteSavedMealBody, confirmLabel: t.delete, danger: true);
+    final ok = await askConfirm(
+      context,
+      title: t.deleteFoodTitle(b.name),
+      body: t.deleteSavedMealBody,
+      confirmLabel: t.delete,
+      danger: true,
+    );
     if (!ok || !mounted) return;
     fit.deleteBatch(b.id);
     Navigator.of(context).pop();
@@ -177,29 +207,42 @@ class _BatchEditorState extends State<_BatchEditor> {
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-          child: Row(children: [
-            FoodSticker(photo: fit.photoForEntry(_items[i]), name: _items[i].name, size: 40, tilt: false, shadow: false),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(_items[i].name.isEmpty ? t.quickAdd : _items[i].name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-                Text(
-                  [
-                    _servingLine(_items[i], fit.foodById(_items[i].foodId)),
-                    _energy(_items[i].total.kcal),
-                  ].where((x) => x.isNotEmpty).join(' · '),
-                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+          child: Row(
+            children: [
+              FoodSticker(
+                photo: fit.photoForEntry(_items[i]),
+                name: _items[i].name,
+                size: 40,
+                tilt: false,
+                shadow: false,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _items[i].name.isEmpty ? t.quickAdd : _items[i].name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text),
+                    ),
+                    Text(
+                      [
+                        _servingLine(_items[i], fit.foodById(_items[i].foodId)),
+                        _energy(_items[i].total.kcal),
+                      ].where((x) => x.isNotEmpty).join(' · '),
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                    ),
+                  ],
                 ),
-              ]),
-            ),
-            IconButton(
-              onPressed: () => setState(() => _items.removeAt(i)),
-              icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
-            ),
-          ]),
+              ),
+              IconButton(
+                onPressed: () => setState(() => _items.removeAt(i)),
+                icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
+              ),
+            ],
+          ),
         ),
       GhostButton(label: t.prepAddIngredient, icon: PhosphorIconsBold.plus, onTap: _add),
       const SizedBox(height: 16),
@@ -209,10 +252,7 @@ class _BatchEditorState extends State<_BatchEditor> {
         _missingWeight ? t.prepNeedWeight : t.prepCookedHint(fmt(_raw.roundToDouble())),
         style: AppTheme.s(11.5, color: _missingWeight ? gc.danger : gc.textTertiary, height: 1.4),
       ),
-      if (_items.isNotEmpty) ...[
-        const SizedBox(height: 14),
-        _macroSummary(context, total),
-      ],
+      if (_items.isNotEmpty) ...[const SizedBox(height: 14), _macroSummary(context, total)],
       const SizedBox(height: 18),
       PrimaryButton(label: t.save, onTap: _save),
       if (widget.batch != null) ...[
@@ -220,7 +260,10 @@ class _BatchEditorState extends State<_BatchEditor> {
         Center(
           child: TextButton(
             onPressed: _delete,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
+            child: Text(
+              t.delete,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger),
+            ),
           ),
         ),
       ],
@@ -228,14 +271,15 @@ class _BatchEditorState extends State<_BatchEditor> {
   }
 }
 
-Future<void> showBatchLogSheet(BuildContext context, Batch batch, Meal meal) =>
-    _sheet<void>(context, (_) => _BatchLogSheet(batch: batch, meal: meal));
+Future<void> showBatchLogSheet(BuildContext context, Batch batch, Meal meal, {DateTime Function()? now}) =>
+    _sheet<void>(context, (_) => _BatchLogSheet(batch: batch, meal: meal, now: now));
 
 class _BatchLogSheet extends StatefulWidget {
-  const _BatchLogSheet({required this.batch, required this.meal});
+  const _BatchLogSheet({required this.batch, required this.meal, this.now});
 
   final Batch batch;
   final Meal meal;
+  final DateTime Function()? now;
 
   @override
   State<_BatchLogSheet> createState() => _BatchLogSheetState();
@@ -259,34 +303,46 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
   }
 
   double get _take => switch (_mode) {
-        0 => _portion,
-        1 => _b.leftGrams * _share,
-        _ => math.min(_grams, _b.leftGrams),
-      };
+    0 => _portion,
+    1 => _b.leftGrams * _share,
+    _ => math.min(_grams, _b.leftGrams),
+  };
 
   Widget _chip(GymColors gc, bool on, String label, String sub, VoidCallback onTap) => Pressable(
-        onTap: onTap,
-        scale: 0.94,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          margin: const EdgeInsets.symmetric(horizontal: 3),
-          padding: const EdgeInsets.symmetric(vertical: 11),
-          decoration: BoxDecoration(
-            color: on ? gc.tealSoft : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: on ? gc.teal.withValues(alpha: 0.6) : Colors.transparent),
+    onTap: onTap,
+    scale: 0.94,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 160),
+      margin: const EdgeInsets.symmetric(horizontal: 3),
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      decoration: BoxDecoration(
+        color: on ? gc.tealSoft : gc.bgRaised2,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: on ? gc.teal.withValues(alpha: 0.6) : Colors.transparent),
+      ),
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: AppTheme.f(13, weight: FontWeight.w800, color: on ? gc.teal : gc.text),
           ),
-          child: Column(children: [
-            Text(label, style: AppTheme.f(13, weight: FontWeight.w800, color: on ? gc.teal : gc.text)),
-            Text(sub, style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary)),
-          ]),
-        ),
-      );
+          Text(
+            sub,
+            style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary),
+          ),
+        ],
+      ),
+    ),
+  );
 
   Future<void> _weigh() async {
     final k = fit.isLb ? _ozOf(false) : 1.0;
-    final v = await askNumber(context,
-        title: '${t.prepWeighLeft} (${_amtUnit(false)})', initial: fmt((_b.leftGrams / k * 10).round() / 10), decimal: true);
+    final v = await askNumber(
+      context,
+      title: '${t.prepWeighLeft} (${_amtUnit(false)})',
+      initial: fmt((_b.leftGrams / k * 10).round() / 10),
+      decimal: true,
+    );
     if (v != null && v >= 0) fit.setBatchLeft(_b.id, v * k);
   }
 
@@ -302,11 +358,20 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
       const SizedBox(height: 12),
       ClipRRect(
         borderRadius: BorderRadius.circular(6),
-        child: LinearProgressIndicator(value: b.leftShare, minHeight: 8, backgroundColor: gc.bgRaised2, color: gc.warn),
+        child: LinearProgressIndicator(
+          value: b.leftShare,
+          minHeight: 8,
+          backgroundColor: gc.bgRaised2,
+          color: gc.warn,
+        ),
       ),
       const SizedBox(height: 18),
       if (b.finished)
-        Text(t.prepFinished, textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary))
+        Text(
+          t.prepFinished,
+          textAlign: TextAlign.center,
+          style: AppTheme.s(13, color: gc.textSecondary),
+        )
       else ...[
         _macroSummary(context, b.per100 * (_take / 100)),
         const SizedBox(height: 14),
@@ -314,29 +379,47 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
           child: SegToggle([
             SegOption(t.prepPortions, _mode == 0, () => setState(() => _mode = 0)),
             SegOption(t.prepOfWhatsLeft, _mode == 1, () => setState(() => _mode = 1)),
-            SegOption(_amtUnit(false), _mode == 2, () => setState(() {
-                  _grams = _take.roundToDouble();
-                  _mode = 2;
-                })),
+            SegOption(
+              _amtUnit(false),
+              _mode == 2,
+              () => setState(() {
+                _grams = _take.roundToDouble();
+                _mode = 2;
+              }),
+            ),
           ]),
         ),
         const SizedBox(height: 12),
         if (_mode == 0)
-          Row(children: [
-            for (final n in const [2, 3, 4, 5, 6])
-              Expanded(
-                child: _chip(gc, n == b.portions, '1/$n', _amount(b.totalGrams / n, false),
-                    () => fit.setBatchPortions(b.id, n)),
-              ),
-          ])
+          Row(
+            children: [
+              for (final n in const [2, 3, 4, 5, 6])
+                Expanded(
+                  child: _chip(
+                    gc,
+                    n == b.portions,
+                    '1/$n',
+                    _amount(b.totalGrams / n, false),
+                    () => fit.setBatchPortions(b.id, n),
+                  ),
+                ),
+            ],
+          )
         else if (_mode == 1)
-          Row(children: [
-            for (final s in shares)
-              Expanded(
-                child: _chip(gc, (s - _share).abs() < 0.001, s == 1 ? t.prepAll : '${(s * 100).round()} %',
-                    _amount(b.leftGrams * s, false), () => setState(() => _share = s)),
-              ),
-          ])
+          Row(
+            children: [
+              for (final s in shares)
+                Expanded(
+                  child: _chip(
+                    gc,
+                    (s - _share).abs() < 0.001,
+                    s == 1 ? t.prepAll : '${(s * 100).round()} %',
+                    _amount(b.leftGrams * s, false),
+                    () => setState(() => _share = s),
+                  ),
+                ),
+            ],
+          )
         else
           ToolRow(
             label: t.amountLabel,
@@ -347,16 +430,22 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
               onInc: () => setState(() => _grams = (_grams + _gramStep).clamp(5, b.leftGrams).toDouble()),
               onEdit: () async {
                 final k = fit.isLb ? _ozOf(false) : 1.0;
-                final v = await askNumber(context,
-                    title: t.amountIn(_amtUnit(false)), initial: fmt((_grams / k * 10).round() / 10), decimal: true);
-                if (v != null && v > 0 && mounted) setState(() => _grams = (v * k).clamp(1, b.leftGrams).toDouble());
+                final v = await askNumber(
+                  context,
+                  title: t.amountIn(_amtUnit(false)),
+                  initial: fmt((_grams / k * 10).round() / 10),
+                  decimal: true,
+                );
+                if (v != null && v > 0 && mounted) {
+                  setState(() => _grams = (v * k).clamp(1, b.leftGrams).toDouble());
+                }
               },
             ),
           ),
         const SizedBox(height: 12),
         _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
         const SizedBox(height: 10),
-        _DayStrip(value: _day, onPick: (d) => setState(() => _day = d)),
+        _DayStrip(value: _day, onPick: (d) => setState(() => _day = d), now: widget.now),
         const SizedBox(height: 18),
         PrimaryButton(
           label: t.prepLogAmount(_amount(_take, false)),
@@ -372,38 +461,45 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
         ),
       ],
       const SizedBox(height: 8),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        TextButton(
-          onPressed: _weigh,
-          child: Text(t.prepWeighLeft, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-        ),
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-            showBatchEditor(context, batch: b);
-          },
-          child: Text(t.prepEdit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-        ),
-      ]),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          TextButton(
+            onPressed: _weigh,
+            child: Text(
+              t.prepWeighLeft,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              showBatchEditor(context, batch: b);
+            },
+            child: Text(
+              t.prepEdit,
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary),
+            ),
+          ),
+        ],
+      ),
     ]);
   }
 }
 
 class _DayStrip extends StatelessWidget {
-  const _DayStrip({required this.value, required this.onPick});
+  const _DayStrip({required this.value, required this.onPick, this.now});
 
   final DateTime value;
   final ValueChanged<DateTime> onPick;
+  final DateTime Function()? now;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final days = [
-      if (value.isBefore(today)) value,
-      for (var i = 0; i < 7; i++) shiftDays(today, i),
-    ];
+    final now = this.now?.call();
+    final today = now == null ? todayDate() : dayOf(now);
+    final days = [if (value.isBefore(today)) value, for (var i = 0; i < 7; i++) shiftDays(today, i)];
     String label(DateTime d) {
       if (d == today) return t.nutritionToday;
       if (d == shiftDays(today, 1)) return t.tomorrow;
@@ -415,32 +511,41 @@ class _DayStrip extends StatelessWidget {
       key: const PageStorageKey('h-prep-415'),
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,
-      child: Row(children: [
-        for (final d in days)
-          Pressable(
-            onTap: () {
-              HapticFeedback.selectionClick();
-              onPick(d);
-            },
-            scale: 0.94,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
-                color: d == value ? gc.tealSoft : gc.bgRaised2,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: d == value ? gc.teal.withValues(alpha: 0.6) : Colors.transparent),
+      child: Row(
+        children: [
+          for (final d in days)
+            Pressable(
+              onTap: () {
+                HapticFeedback.selectionClick();
+                onPick(d);
+              },
+              scale: 0.94,
+              child: AnimatedContainer(
+                key: ValueKey('prep-day-${d.year}-${d.month}-${d.day}'),
+                duration: const Duration(milliseconds: 180),
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: d == value ? gc.tealSoft : gc.bgRaised2,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: d == value ? gc.teal.withValues(alpha: 0.6) : Colors.transparent),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      label(d),
+                      style: AppTheme.f(12, weight: FontWeight.w800, color: d == value ? gc.teal : gc.text),
+                    ),
+                    Text(
+                      '${d.day}',
+                      style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary),
+                    ),
+                  ],
+                ),
               ),
-              child: Column(children: [
-                Text(label(d),
-                    style: AppTheme.f(12, weight: FontWeight.w800, color: d == value ? gc.teal : gc.text)),
-                Text('${d.day}',
-                    style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary)),
-              ]),
             ),
-          ),
-      ]),
+        ],
+      ),
     );
   }
 }

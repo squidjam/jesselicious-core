@@ -1473,7 +1473,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выбери .zip (или старый .json), выгруженный из GymMane. Это заменит текущие данные вместе с медиа.';
 
   @override
-  String get importGymMane => 'Import from GymMane';
+  String get importGymMane => 'Импортировать из GymMane';
 
   @override
   String get import => 'Загрузить';
@@ -1533,6 +1533,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get yourProfile => 'ТВОЙ ПРОФИЛЬ';
+
+  @override
+  String get profileSelf => '??';
 
   @override
   String get autofills => 'Подставляется в калькуляторы';
@@ -2038,14 +2041,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get useDefaultArt => 'Вернуть стандартную картинку';
 
   @override
-  String get exerciseArtwork => 'Exercise artwork';
+  String get exerciseArtwork => 'Иллюстрации упражнений';
 
   @override
   String get exerciseArtworkHint =>
-      'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.';
+      'Все иллюстрации включены в приложение. Если соответствие отсутствует или не проверено, используется исходное изображение. Настройка уменьшения анимации зависит от параметров производительности.';
 
   @override
-  String get imageMissing => 'Image missing';
+  String get imageMissing => 'Изображение отсутствует';
 
   @override
   String daysShort(int n) {
@@ -3412,7 +3415,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planAboutMe => 'Обо мне:';
 
   @override
-  String planBody(String gender, int age, String height, String weight) {
+  String planBody(String gender, int age, String height, String weight, Object sex) {
     return '$gender, $age лет, рост $height, вес $weight.';
   }
 
@@ -4941,206 +4944,207 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nutritionBetaHint => 'Еда, вода и добавки';
 
   @override
-  String get foodOnlineLookupTitle => 'Online food lookup';
+  String get foodOnlineLookupTitle => 'Поиск продуктов в интернете';
 
   @override
   String get foodOnlineLookupHint =>
-      'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.';
+      'Если функция включена, Jesselicious отправляет штрихкоды и язык приложения в Open Food Facts. Обработка камеры и история сканирований остаются на этом устройстве.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Optional online food lookup';
+  String get onboardingFoodPrivacyTitle => 'Поиск продуктов в интернете необязателен';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'The barcode scanner works with local history and manual entry. Online product lookup is optional.';
+      'Сканер штрихкодов работает с локальной историей и ручным вводом. Поиск продуктов в интернете необязателен.';
 
   @override
-  String get foodProductImagesTitle => 'Product images';
+  String get foodProductImagesTitle => 'Изображения продуктов';
 
   @override
   String get foodProductImagesHint =>
-      'Download the product image from Open Food Facts and keep it in app-private cache.';
+      'Загружай изображения продуктов из Open Food Facts и храни их в приватном кэше приложения.';
 
   @override
-  String get foodLookupPrivacyTitle => 'Food lookup privacy';
+  String get foodLookupPrivacyTitle => 'Конфиденциальность при поиске продуктов';
 
   @override
-  String get foodLookupPrivacyHint => 'Review what barcode and product-image lookups disclose.';
+  String get foodLookupPrivacyHint =>
+      'Узнай, какие данные передаются при поиске по штрихкоду и изображению продукта.';
 
   @override
-  String get foodPrivacySheetTitle => 'Food lookup and privacy';
+  String get foodPrivacySheetTitle => 'Поиск продуктов и конфиденциальность';
 
   @override
   String get foodPrivacySheetSubtitle =>
-      'Choose each online feature separately. Jesselicious stays usable offline.';
+      'Включай каждую сетевую функцию отдельно. Jesselicious работает и без интернета.';
 
   @override
-  String get foodPrivacyBarcodeTitle => 'Barcode lookup';
+  String get foodPrivacyBarcodeTitle => 'Поиск по штрихкоду';
 
   @override
   String get foodPrivacyBarcodeBody =>
-      'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.';
+      'Если функция включена, штрихкод и язык приложения отправляются в Open Food Facts для поиска общедоступной информации о пищевой ценности продукта. Изображения с камеры, данные о здоровье, сведения профиля и остальная история не отправляются.';
 
   @override
   String get foodPrivacyBarcodeFooter =>
-      'Without this option, you can still use the camera and manual entry with locally stored history.';
+      'Даже без этой настройки можно пользоваться камерой и ручным вводом, а история останется на устройстве.';
 
   @override
-  String get foodPrivacyImageTitle => 'Product images';
+  String get foodPrivacyImageTitle => 'Изображения продуктов';
 
   @override
   String get foodPrivacyImageBody =>
-      'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.';
+      'Если отдельно включить эту функцию, Jesselicious перейдёт по адресу изображения от Open Food Facts и загрузит небольшое изображение лицевой стороны упаковки. Сервер изображений может видеть твой IP-адрес и запрос этого изображения.';
 
   @override
   String get foodPrivacyImageFooter =>
-      'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.';
+      'Изображения хранятся только в приватном кэше приложения. Они не добавляются в Фото, и разрешение на хранилище не запрашивается.';
 
   @override
-  String get foodPrivacyRetentionTitle => 'Retention and removal';
+  String get foodPrivacyRetentionTitle => 'Хранение и удаление';
 
   @override
   String get foodPrivacyRetentionBody =>
-      'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.';
+      'История поиска хранится локально. Очистка истории сканирований также удаляет кэшированные изображения продуктов. Отключение изображений прекращает будущие загрузки и очищает приватный кэш приложения.';
 
   @override
   String get foodPrivacyRetentionFooter =>
-      'The operating system may clear private cache files automatically to recover space.';
+      'Операционная система может автоматически удалять файлы приватного кэша, чтобы освободить место.';
 
   @override
   String get foodPrivacyRevenueNote =>
-      'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.';
+      'Рекламы и партнёрских ссылок нет. Можно оставить поиск в интернете включённым, а изображения продуктов отключить.';
 
   @override
-  String get scannerLookupTitle => 'Look this product up online?';
+  String get scannerLookupTitle => 'Найти этот продукт в интернете?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.';
+      'Jesselicious отправляет штрихкод и язык приложения в Open Food Facts. Изображения с камеры, данные активности и профиля остаются на этом устройстве.';
 
   @override
-  String get scannerLookupAllow => 'Allow lookup';
+  String get scannerLookupAllow => 'Разрешить поиск';
 
   @override
-  String get scannerLookupFailed => 'Product lookup failed. Try again or enter it manually.';
+  String get scannerLookupFailed => 'Не удалось найти продукт. Попробуй ещё раз или введи его вручную.';
 
   @override
   String get scannerLookupTimeout =>
-      'The product service took too long to respond. Check your connection and try again.';
+      'Служба поиска продуктов отвечает слишком долго. Проверь подключение и попробуй ещё раз.';
 
   @override
   String get scannerLookupNetwork =>
-      'No connection is available for product lookup. You can still use a locally cached product or enter one manually.';
+      'Нет подключения для поиска продуктов. Можно использовать продукт из локального кэша или ввести его вручную.';
 
   @override
-  String get scannerCameraPermissionTitle => 'Camera permission is off';
+  String get scannerCameraPermissionTitle => 'Доступ к камере отключён';
 
   @override
   String get scannerCameraPermissionBody =>
-      'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.';
+      'Разреши доступ к камере в настройках приложения, чтобы сканировать штрихкоды. Ручной ввод и локальная история останутся доступны.';
 
   @override
-  String get scannerCameraOpenSettings => 'Open app settings';
+  String get scannerCameraOpenSettings => 'Открыть настройки приложения';
 
   @override
-  String get scannerCameraUnavailableTitle => 'Camera unavailable';
+  String get scannerCameraUnavailableTitle => 'Камера недоступна';
 
   @override
   String get scannerCameraUnavailable =>
-      'The camera could not start. Close other camera apps and try again, or enter the product manually.';
+      'Не удалось запустить камеру. Закрой другие приложения, которые её используют, и попробуй ещё раз или введи продукт вручную.';
 
   @override
-  String get scannerHistoryTooltip => 'Scan history';
+  String get scannerHistoryTooltip => 'История сканирований';
 
   @override
-  String get scannerFlashTooltip => 'Toggle flash';
+  String get scannerFlashTooltip => 'Включить или выключить вспышку';
 
   @override
-  String get scannerAimBarcode => 'Aim the barcode inside the frame';
+  String get scannerAimBarcode => 'Помести штрихкод в рамку';
 
   @override
-  String get scannerEnterManually => 'Enter a product manually';
+  String get scannerEnterManually => 'Ввести продукт вручную';
 
   @override
-  String get scannerCameraLocal => 'Camera processing stays on this device. Online lookup is optional.';
+  String get scannerCameraLocal =>
+      'Обработка изображения с камеры выполняется на этом устройстве. Поиск в интернете необязателен.';
 
   @override
-  String get scannerEnergy => 'Energy';
+  String get scannerEnergy => 'Энергетическая ценность';
 
   @override
-  String get scannerProtein => 'Protein';
+  String get scannerProtein => 'Белки';
 
   @override
-  String get scannerCarbohydrates => 'Carbohydrates';
+  String get scannerCarbohydrates => 'Углеводы';
 
   @override
-  String get scannerFat => 'Fat';
+  String get scannerFat => 'Жиры';
 
   @override
-  String get scannerFiber => 'Fiber';
+  String get scannerFiber => 'Клетчатка';
 
   @override
-  String get scannerSugar => 'Sugar';
+  String get scannerSugar => 'Сахара';
 
   @override
-  String get scannerSodium => 'Sodium';
+  String get scannerSodium => 'Натрий';
 
   @override
-  String get scannerImageCached => 'Product image cached on this device.';
+  String get scannerImageCached => 'Изображение продукта сохранено в кэше этого устройства.';
 
   @override
   String scannerServing(String serving) {
-    return 'Serving: $serving';
+    return 'Порция: $serving';
   }
 
   @override
-  String get scannerNoValues => 'No nutrition values were listed. You can enter them in the food editor.';
+  String get scannerNoValues => 'Пищевая ценность не указана. Её можно добавить в редакторе продуктов.';
 
   @override
-  String get scannerSource =>
-      'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.';
+  String get scannerSource => 'Источник: Open Food Facts (ODbL). Значения на 100 г/мл; сверь их с упаковкой.';
 
   @override
-  String get scannerUseValues => 'Use these values';
+  String get scannerUseValues => 'Использовать эти значения';
 
   @override
-  String get scannerClearTitle => 'Clear scan history?';
+  String get scannerClearTitle => 'Очистить историю сканирований?';
 
   @override
-  String get scannerClearBody => 'This removes locally saved scanner products from this device.';
+  String get scannerClearBody => 'Сохранённые локально продукты сканера будут удалены с этого устройства.';
 
   @override
-  String get scannerClearConfirm => 'Clear history';
+  String get scannerClearConfirm => 'Очистить историю';
 
   @override
-  String get scannerHistoryTitle => 'Scan history';
+  String get scannerHistoryTitle => 'История сканирований';
 
   @override
-  String get scannerHistorySubtitle => 'Stored locally for offline reuse';
+  String get scannerHistorySubtitle => 'Хранится на устройстве для повторного использования без интернета';
 
   @override
-  String get scannerHistoryEmpty => 'No scanned products yet';
+  String get scannerHistoryEmpty => 'Пока нет отсканированных продуктов';
 
   @override
-  String get scannerManualInvalid => 'Enter a valid EAN/UPC barcode and product name.';
+  String get scannerManualInvalid => 'Введи корректный штрихкод EAN/UPC и название продукта.';
 
   @override
-  String get scannerManualTitle => 'Enter a product manually';
+  String get scannerManualTitle => 'Ввести продукт вручную';
 
   @override
-  String get scannerManualSubtitle => 'No camera or online listing needed';
+  String get scannerManualSubtitle => 'Камера и онлайн-каталог не нужны';
 
   @override
-  String get scannerBarcode => 'Barcode';
+  String get scannerBarcode => 'Штрихкод';
 
   @override
-  String get scannerProductName => 'Product name';
+  String get scannerProductName => 'Название продукта';
 
   @override
-  String get scannerServingLabel => 'Serving';
+  String get scannerServingLabel => 'Порция';
 
   @override
-  String get scannerServingExample => 'e.g. 30 g or 250 ml';
+  String get scannerServingExample => 'например, 30 г или 250 мл';
 
   @override
   String get nutritionAboutTitle => 'О питании';
@@ -5156,11 +5160,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Простой способ записывать еду, воду, белок и добавки рядом с тренировками. Jesselicious — прежде всего приложение для зала: питание здесь, чтобы всё было в одном месте, а не чтобы заменить приложение для диеты.';
 
   @override
-  String get nutritionAboutScanTitle => 'Scanning is your choice';
+  String get nutritionAboutScanTitle => 'Сканирование — на твой выбор';
 
   @override
   String get nutritionAboutScan =>
-      'You can use the camera locally without sharing it. Optional barcode lookup sends only the barcode and app language to Open Food Facts, and product-image downloads require a separate choice. Manual entry and local scan history remain available with both options off.';
+      'Можно использовать камеру локально, не передавая изображения. При необязательном поиске по штрихкоду в Open Food Facts отправляются только штрихкод и язык приложения; для загрузки изображений продуктов требуется отдельное согласие. Ручной ввод и локальная история сканирований доступны, даже если обе настройки выключены.';
 
   @override
   String get nutritionAboutLocalTitle => 'Всё на твоём телефоне';
@@ -6063,22 +6067,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthTitle => 'Здоровье';
 
   @override
-  String get healthDashboard => 'Health history';
+  String get healthDashboard => 'История показателей здоровья';
 
   @override
-  String get healthDashboardHint => 'Your health, at a glance';
+  String get healthDashboardHint => 'Твоё здоровье с первого взгляда';
 
   @override
-  String get healthWeightSource => 'Jesselicious history · manual, scale and imported readings';
+  String get healthWeightSource =>
+      'История Jesselicious · измерения вручную, данные весов и импортированные показатели';
 
   @override
-  String get healthStress => 'Stress';
+  String get healthStress => 'Стресс';
 
   @override
-  String get healthStressSource => 'Your mood check-ins · self-reported, 1–5';
+  String get healthStressSource => 'Твои записи о настроении · самооценка от 1 до 5';
 
   @override
-  String get healthWorkoutHeart => 'Whole workout average heart rate';
+  String get healthWorkoutHeart => 'Средний пульс за всю тренировку';
 
   @override
   String get healthSetting => 'Данные о здоровье';
@@ -6127,16 +6132,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthTemperature => 'Температура тела';
 
   @override
-  String get healthSkinTemperatureDelta => 'Skin temperature change';
+  String get healthSkinTemperatureDelta => 'Изменение температуры кожи';
 
   @override
   String get healthSleep => 'Сон';
 
   @override
-  String get healthDeepSleep => 'Deep sleep';
+  String get healthDeepSleep => 'Глубокий сон';
 
   @override
-  String get healthRemSleep => 'REM sleep';
+  String get healthRemSleep => 'Быстрый сон (REM)';
 
   @override
   String get healthDistance => 'Дистанция';
@@ -6151,49 +6156,49 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthActiveKcal => 'Активные калории';
 
   @override
-  String get healthTotalKcal => 'Total calories';
+  String get healthTotalKcal => 'Всего калорий';
 
   @override
-  String get heartRateWatchTitle => 'Watch heart rate';
+  String get heartRateWatchTitle => 'Пульс с часов';
 
   @override
-  String get heartRateWatchWaiting => 'Waiting for a recent watch reading';
+  String get heartRateWatchWaiting => 'Ожидание недавнего измерения с часов';
 
   @override
-  String get heartRateBelowZone => 'Below estimated training zones';
+  String get heartRateBelowZone => 'Ниже расчётных тренировочных зон';
 
   @override
-  String get heartRateZoneRecovery => 'Recovery';
+  String get heartRateZoneRecovery => 'Восстановление';
 
   @override
-  String get heartRateZoneEasy => 'Easy';
+  String get heartRateZoneEasy => 'Лёгкая';
 
   @override
-  String get heartRateZoneAerobic => 'Aerobic';
+  String get heartRateZoneAerobic => 'Аэробная';
 
   @override
-  String get heartRateZoneThreshold => 'Threshold';
+  String get heartRateZoneThreshold => 'Пороговая';
 
   @override
-  String get heartRateZoneMaximum => 'Maximum';
+  String get heartRateZoneMaximum => 'Максимальная';
 
   @override
   String heartRateZoneRange(int zone, String name, int low, int high) {
-    return 'Zone $zone · $name · $low–$high bpm';
+    return 'Зона $zone · $name · $low–$high уд/мин';
   }
 
   @override
   String heartRateAgeEstimate(int age, int max) {
-    return 'Age $age: estimated max $max bpm. These zones are a general guide.';
+    return 'Возраст $age: расчётный максимальный пульс — $max уд/мин. Эти зоны служат общим ориентиром.';
   }
 
   @override
   String get heartRateZoneDisclaimer =>
-      'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.';
+      'Это не персональная цель и не медицинская рекомендация. Если тебе плохо, остановись, отдохни и обратись за медицинской помощью.';
 
   @override
   String heartRateWorkoutSummary(int avg, int max) {
-    return '$avg bpm avg · $max bpm max';
+    return 'В среднем $avg уд/мин · максимум $max уд/мин';
   }
 
   @override
@@ -6206,7 +6211,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthAllow => 'Нажмите, чтобы разрешить';
 
   @override
-  String get healthHeartPermission => 'Allow heart rate access';
+  String get healthHeartPermission => 'Разрешить доступ к данным о пульсе';
 
   @override
   String get healthLast7 => 'Последние 7 дней';
@@ -8609,70 +8614,70 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'Заполнить продукт с помощью ИИ';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => 'По этикетке, снимку экрана или ссылке';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'Продукт с помощью ИИ';
 
   @override
   String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+      'Скопируй запрос и вставь его в чат-бот вместе с фото пищевой этикетки, снимком продукта или ссылкой на него. Затем вставь сюда ответ.';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck => 'Форма заполнится автоматически. Перед сохранением сверь значения с этикеткой.';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => 'Заполнить продукт';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => 'Данные продукта заполнены';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => 'Проверь значения перед сохранением';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => 'Добавить прошлый пост';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => 'Добавить пост';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => 'Изменить пост';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => 'Начало';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => 'Окончание';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => 'Когда ты закончил пост?';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return 'Длительность: $time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => 'Окончание не может быть в будущем';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => 'Окончание должно быть позже начала';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => 'Пост должен длиться не менее 10 минут';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => 'Этот период пересекается с другим постом';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => 'Пост сохранён';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => 'Изменить';
 
   @override
   String get keepCounting => 'Считать дальше';
@@ -8952,22 +8957,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get watchTip => 'Бета: ещё проверено не на всех часах. Если не работает, напиши на GitHub.';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => 'Железо и калий';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => 'Железо';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => 'Калий';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return 'Данные о железе и калии есть для $known из $total продуктов за сегодня';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      'Для небольшого числа продуктов в списке указано содержание железа и калия, поэтому сумма учитывает только продукты с такими данными. Добавь эти сведения к продуктам или заполни их с помощью ИИ.';
 
   @override
   String get qsRow => 'Плитки в быстрых настройках';
@@ -9192,17 +9197,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get breathDone => 'Готово';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'ИИ ответил текстом, но не предоставил данные';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      'Вставь полный запрос ещё раз. Некоторые помощники отказываются отвечать, если не видят изображение или блюдо описано неясно. Опиши его одним предложением.';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => 'Ответ оборвался';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint => 'Попроси продолжить ответ или перечислить меньше продуктов.';
 
   @override
   String get recoveryGoal => 'Цель';
@@ -9462,70 +9467,77 @@ class AppLocalizationsRu extends AppLocalizations {
       'Группа — это папка для сортировки программ. Упражнения остаются в программе.';
 
   @override
-  String get ramadanSuhoor => 'Suhoor';
+  String get ramadanSuhoor => 'Сухур';
 
   @override
-  String get ramadanIftar => 'Iftar';
+  String get ramadanIftar => 'Ифтар';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'Режим Рамадана';
 
   @override
   String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+      'Пости каждый день от сухура до ифтара и отмечай дни поста и дни, которые нужно восполнить. Завтрак и ужин станут сухуром и ифтаром.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'Используй время для своего города и корректируй его каждые несколько дней.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'Рамадан · день $n';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'До ифтара';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => 'Можно поесть';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'Ифтар в $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'Сухур до $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => 'Сегодня без поста';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => 'Засчитывается как день для восполнения';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дня поста',
+      many: '$n дней поста',
+      few: '$n дня поста',
+      one: '$n день поста',
+    );
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return 'Нужно восполнить: $n';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => 'Не поститься сегодня';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => 'Поститься сегодня';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => 'Начать новый Рамадан';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => 'Количество дней поста и дней для восполнения будет сброшено.';
 
   @override
   String get trendFullView => 'Полный вид';
@@ -9706,114 +9718,120 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'Серия приёма добавок';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'Все добавки';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => 'Текущая серия';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => 'Лучшая серия';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => 'В этом месяце';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дня',
+      many: '$n дней',
+      few: '$n дня',
+      one: '$n день',
+    );
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'Приняты все';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => 'Приняты частично';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => 'Не принято ничего';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'По каждой добавке, последние 30 дней';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => 'Принимается с';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => 'Всего приёмов';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => 'Последние 30 дней';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'Пока нечего принимать';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'Сканировать штрихкод';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'С помощью GymMane Scanner';
 
   @override
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of Jesselicious';
+  String get scannerKicker => 'Приложение сообщества · не часть Jesselicious';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'Отсканируй штрихкод, чтобы увидеть продукт и проверить его.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => 'Поиск продуктов выполняется онлайн, поэтому это отдельное приложение.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'Скачать GymMane Scanner';
 
   @override
-  String get backupPreflightTitle => 'Review backup before replacing data';
+  String get backupPreflightTitle => 'Проверь резервную копию перед заменой данных';
 
   @override
   String get backupPreflightSubtitle =>
-      'Nothing changes until you confirm. Review the contents and any warnings below.';
+      'Данные не изменятся, пока ты не подтвердишь действие. Проверь содержимое и предупреждения ниже.';
 
   @override
-  String get backupPreflightInvalidTitle => 'Backup cannot be imported';
+  String get backupPreflightInvalidTitle => 'Не удалось импортировать резервную копию';
 
   @override
-  String get backupPreflightInvalidSubtitle =>
-      'The archive was inspected without changing your current data.';
+  String get backupPreflightInvalidSubtitle => 'Архив проверен, текущие данные не изменены.';
 
   @override
-  String get backupPreflightSessions => 'Sessions';
+  String get backupPreflightSessions => 'Тренировки';
 
   @override
-  String get backupPreflightRoutines => 'Routines';
+  String get backupPreflightRoutines => 'Программы';
 
   @override
-  String get backupPreflightNotes => 'Notes';
+  String get backupPreflightNotes => 'Заметки';
 
   @override
-  String get backupPreflightMedia => 'Referenced media';
+  String get backupPreflightMedia => 'Связанные медиафайлы';
 
   @override
-  String get backupPreflightFiles => 'Files';
+  String get backupPreflightFiles => 'Файлы';
 
   @override
-  String get backupPreflightExpanded => 'Expanded size';
+  String get backupPreflightExpanded => 'Размер после распаковки';
 
   @override
-  String get backupPreflightUnknown => 'Unknown';
+  String get backupPreflightUnknown => 'Неизвестно';
 
   @override
-  String get backupPreflightReplace => 'Replace current data';
+  String get backupPreflightReplace => 'Заменить текущие данные';
 
   @override
-  String get aboutBasedOn => 'Based on GymMane by InlitX';
+  String get aboutBasedOn => 'На основе GymMane от InlitX';
 
   @override
-  String get homeSlowDown => 'Take it a little slower today';
+  String get homeSlowDown => 'Попробуй сегодня немного сбавить темп';
 
   @override
   String get moodWriteAboutIt => 'Write about it?';
@@ -9823,7 +9841,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Your mood is saved. Would you like to continue in your private journal?';
 
   @override
-  String get openJournal => 'Open journal';
+  String get openJournal => 'Открыть дневник';
 
   @override
   String get moodCheckIn => 'Mood check-in';
@@ -9863,145 +9881,151 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodAddEntry => 'Add a new entry';
 
   @override
-  String get draftRoutine => 'Draft routine';
+  String get draftRoutine => 'Черновик программы';
 
   @override
-  String get routineNameRequired => 'Enter a routine name.';
+  String get routineNameRequired => 'Введи название программы.';
 
   @override
-  String get routineUnavailableExercises => 'Remove or replace unavailable exercises.';
+  String get routineUnavailableExercises => 'Удали или замени недоступные упражнения.';
 
   @override
-  String get weeklyDebriefEmpty => 'Log a workout first, then review what changed.';
+  String get weeklyDebriefEmpty => 'Сначала запиши тренировку, а затем посмотри, что изменилось.';
 
   @override
-  String get weeklyDebriefSignals => 'Signals from your recorded week';
+  String get weeklyDebriefSignals => 'Сигналы по записям за эту неделю';
 
   @override
   String get weeklyDebriefNoSignals =>
-      'No unusual signals this week. Keep using your recorded plan as a stable baseline.';
+      'На этой неделе необычных сигналов нет. Продолжай использовать записанный план как стабильную основу.';
 
   @override
-  String get weeklyDebriefDraft => 'Review a routine draft';
+  String get weeklyDebriefDraft => 'Просмотреть черновик программы';
 
   @override
   String get weeklyDebriefDraftDisclaimer =>
-      'The draft is a suggestion only. Nothing changes until you review and save it.';
+      'Этот черновик — только предложение. Ничего не изменится, пока ты его не проверишь и не сохранишь.';
 
   @override
-  String get foodPackageWarning => 'Check them against the packaging before saving.';
+  String get foodPackageWarning => 'Перед сохранением сверь значения с упаковкой.';
 
   @override
-  String get coachingEvidenceTitle => 'Why this signal?';
+  String get coachingEvidenceTitle => 'Почему появился этот сигнал?';
 
   @override
-  String get coachingEvidenceSubtitle => 'Reviewed sources and important limitations';
+  String get coachingEvidenceSubtitle => 'Проверенные источники и важные ограничения';
 
   @override
-  String get coachingEvidenceUnavailable => 'No current reviewed reference is available for this signal.';
+  String get coachingEvidenceUnavailable => 'Для этого сигнала пока нет проверенного справочного источника.';
 
   @override
   String coachingEvidenceStrength(String strength) {
-    return 'Evidence strength: $strength';
+    return 'Надёжность доказательств: $strength';
   }
 
   @override
-  String get coachingEvidenceConsensus => 'Consensus';
+  String get coachingEvidenceConsensus => 'Консенсус';
 
   @override
-  String get coachingEvidenceModerate => 'Moderate';
+  String get coachingEvidenceModerate => 'Умеренная';
 
   @override
-  String get coachingEvidenceLimited => 'Limited';
+  String get coachingEvidenceLimited => 'Ограниченная';
 
   @override
-  String get coachingEvidenceLimitations => 'LIMITATIONS';
+  String get coachingEvidenceLimitations => 'ОГРАНИЧЕНИЯ';
 
   @override
   String coachingEvidenceReviewed(String date) {
-    return 'Reviewed $date';
+    return 'Проверено $date';
   }
 
   @override
-  String get coachingEvidenceOpen => 'Open original source';
+  String get coachingEvidenceOpen => 'Открыть первоисточник';
 
   @override
-  String get groceryListTitle => 'Grocery list';
+  String get groceryListTitle => 'Список покупок';
 
   @override
   String groceryListSubtitle(int plans, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       plans,
       locale: localeName,
-      other: '$plans scheduled plans',
-      one: '1 scheduled plan',
+      other: 'Запланировано $plans плана',
+      many: 'Запланировано $plans планов',
+      few: 'Запланировано $plans плана',
+      one: 'Запланирован $plans план',
     );
     String _temp1 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
-      other: '$left items left',
-      one: '1 item left',
+      other: 'Осталось $left продукта',
+      many: 'Осталось $left продуктов',
+      few: 'Осталось $left продукта',
+      one: 'Остался $left продукт',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get groceryListEmpty => 'Assign a meal plan to at least one day to build a grocery list.';
+  String get groceryListEmpty => 'Назначь план питания хотя бы на один день, чтобы составить список покупок.';
 
   @override
   String groceryRawCooked(String raw, String cooked) {
-    return '$raw raw · $cooked cooked';
+    return '$raw в сыром виде · $cooked в готовом виде';
   }
 
   @override
   String groceryPortions(num portions) {
-    return '$portions portions';
+    return 'Порций: $portions';
   }
 
   @override
-  String get groceryClearChecked => 'Reset checked items';
+  String get groceryClearChecked => 'Сбросить отмеченные пункты';
 
   @override
-  String get groceryOther => 'Other';
+  String get groceryOther => 'Другое';
 
   @override
   String readinessExerciseGap(int count, int days) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count exercises include one not logged for $days days',
-      one: '$count exercise has not been logged for $days days',
+      other: 'Одно из $count упражнений не записывалось $days дн.',
+      many: 'Одно из $count упражнений не записывалось $days дн.',
+      few: 'Одно из $count упражнений не записывалось $days дн.',
+      one: '$count упражнение не записывалось $days дн.',
     );
     return '$_temp0';
   }
 
   @override
   String readinessLowSleep(String value) {
-    return 'Recent sleep check-ins average $value.';
+    return 'Средняя оценка в недавних записях о сне: $value.';
   }
 
   @override
   String readinessHealthSleep(String duration) {
-    return 'Health Connect shows $duration of recent sleep, which may affect today\'s training.';
+    return 'По данным Health Connect, в последнее время ты спал(а) $duration; это может повлиять на сегодняшнюю тренировку.';
   }
 
   @override
   String readinessLowEnergy(String value) {
-    return 'Recent energy check-ins average $value.';
+    return 'Средняя оценка в недавних записях об уровне энергии: $value.';
   }
 
   @override
-  String get readinessBeforeStartTitle => 'Review before starting';
+  String get readinessBeforeStartTitle => 'Проверь перед началом';
 
   @override
   String get readinessBeforeStartHint =>
-      'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.';
+      'Осторожное начало не меняет программу, но сокращает рабочие подходы вдвое (с округлением вверх) и уменьшает внешний вес на 10%. Ничего не изменится, пока ты сам(а) этого не выберешь; сама программа останется прежней.';
 
   @override
-  String get readinessStartPlanned => 'Start as planned';
+  String get readinessStartPlanned => 'Начать по плану';
 
   @override
-  String get readinessStartConservative => 'Start conservatively';
+  String get readinessStartConservative => 'Начать осторожно';
 
   @override
   String get periodOngoing => 'Ongoing';
@@ -10630,4 +10654,1025 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get periodDeleteLocalBody =>
       'Delete all locally recorded period history and product profiles from Jesselicious? This cannot be undone. Imported Health Connect records and Health Connect permissions are managed separately.';
+
+  @override
+  String get seasonalDecorationsSetting => 'Сезонные украшения';
+
+  @override
+  String get backupContinuousSync => 'Поддерживать синхронизацию устройств';
+
+  @override
+  String get backupContinuousSyncHint =>
+      'Сохраняет изменения и проверяет папку каждые несколько минут, пока приложение открыто.';
+
+  @override
+  String activityGuidance(String level, String factor) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'sedentary': 'Сидячая работа и мало тренировок или их отсутствие',
+      'light': 'Тренировки 1–2 дня в неделю',
+      'moderate': 'Тренировки 3–5 дней в неделю',
+      'other': 'Тренировки 6–7 дней в неделю или физическая работа',
+    });
+    return '$_temp0 · ×$factor';
+  }
+
+  @override
+  String activityWorkoutSuggestion(String level) {
+    return 'Выбрать $level по данным ваших тренировок';
+  }
+
+  @override
+  String get exerciseFilterPinHint => 'Нажмите и удерживайте фильтр, чтобы закрепить или открепить его.';
+
+  @override
+  String get exerciseFilterPin => 'Закрепить фильтр';
+
+  @override
+  String get exerciseFilterUnpin => 'Открепить фильтр';
+
+  @override
+  String get librePodsHrmSetting => 'Пульс AirPods через LibrePods';
+
+  @override
+  String get librePodsHrmHint => 'Нужны LibrePods и доступ к пульсу в Health Connect.';
+
+  @override
+  String get librePodsHrmMissing => 'Установите LibrePods, чтобы измерять пульс через AirPods.';
+
+  @override
+  String get hrStrapSetting => 'Пульсометр';
+
+  @override
+  String get hrStrapHint => 'Нагрудный датчик или часы, передающие пульс по Bluetooth';
+
+  @override
+  String get hrStrapConnect => 'Подключить';
+
+  @override
+  String get hrStrapForgetTitle => 'Забыть этот пульсометр?';
+
+  @override
+  String get hrStrapForgetBody => 'Jesselicious перестанет считывать данные пульсометра во время тренировок.';
+
+  @override
+  String get hrStrapForget => 'Забыть';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get birthDate => 'Дата рождения';
+
+  @override
+  String get holdToFinish => 'Удерживайте, чтобы завершить';
+
+  @override
+  String get tplCalisPush => 'Переходите от негативных повторений к строгим отжиманиям на одной руке.';
+
+  @override
+  String get tplCalisPull => 'Постепенно развивайте хват и тяговую силу, чтобы освоить подтягивания.';
+
+  @override
+  String get tplCalisSquat => 'Развивайте подвижность, равновесие и силу для приседаний на одной ноге.';
+
+  @override
+  String get awardWorkouts500Name => 'Five hundred';
+
+  @override
+  String get awardWorkouts500Line => 'Five hundred workouts logged.';
+
+  @override
+  String get awardWinterName => 'Зимний воин';
+
+  @override
+  String get awardWinterLine => 'Тренируйтесь пять раз в течение зимнего сезона.';
+
+  @override
+  String get stickerAnimated => 'Анимированное видео';
+
+  @override
+  String get stickerMakingVideo => 'Создаём видео…';
+
+  @override
+  String get stickerVideoSaved => 'Видео сохранено в галерее';
+
+  @override
+  String get stickerStory => 'История Instagram';
+
+  @override
+  String get useRuler => 'Использовать шкалу';
+
+  @override
+  String get streakByGoalSetting => 'Серия по недельной цели';
+
+  @override
+  String get saveChangesPickBody => 'Выберите, какие изменения сохранить в программе.';
+
+  @override
+  String get arrangeTitle => 'Упорядочить программу';
+
+  @override
+  String get arrangeAction => 'Упорядочить';
+
+  @override
+  String get arrangeSpread => 'Разнести группы мышц';
+
+  @override
+  String get arrangeSpreadHint => 'Разместите упражнения на одни и те же мышцы подальше друг от друга.';
+
+  @override
+  String get arrangeSpreadDone => 'Упражнения переставлены по группам мышц';
+
+  @override
+  String get arrangePair => 'Объединить в суперсеты';
+
+  @override
+  String get arrangePairHint => 'Объедините соседние упражнения, задействующие разные мышцы.';
+
+  @override
+  String arrangePairDone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Создано $n суперсета',
+      many: 'Создано $n суперсетов',
+      few: 'Создано $n суперсета',
+      one: 'Создан $n суперсет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get arrangeNothing => 'Нечего улучшать';
+
+  @override
+  String get saveToMyFoods => 'Сохранить в «Мои продукты»';
+
+  @override
+  String get progSchemeStraight => 'Прямые подходы';
+
+  @override
+  String get progSchemeTop => 'Топ-сет';
+
+  @override
+  String get progSchemePyramid => 'Пирамида';
+
+  @override
+  String get progEffortHold => 'Предел усилия достигнут; оставьте этот вес.';
+
+  @override
+  String nextTough(String cap) {
+    return 'Выше предела усилия $cap: повторите этот вес.';
+  }
+
+  @override
+  String nextWave(int n) {
+    return 'Неделя $n по программе 5/3/1: завершите как можно большим числом хороших повторений.';
+  }
+
+  @override
+  String get nextWaveLight =>
+      'Лёгкая неделя: выполняйте лёгкие подходы с уменьшенным тренировочным максимумом.';
+
+  @override
+  String get momentAddNote => 'Добавить заметку';
+
+  @override
+  String get momentNoteTitle => 'Заметка к фото';
+
+  @override
+  String get momentNoteHint => 'Памп, освещение, время дня…';
+
+  @override
+  String get repHold => 'Пауза после каждого повторения';
+
+  @override
+  String get repHoldHint => 'Добавь короткую паузу после каждого повторения с весом';
+
+  @override
+  String get repHoldOn => 'После каждого повторения следует короткая пауза';
+
+  @override
+  String repOfN(int n, int total) {
+    return 'Повторение $n из $total';
+  }
+
+  @override
+  String startRepHold(int seconds, int reps) {
+    return 'Задержись на $seconds с в каждом из $reps повторений';
+  }
+
+  @override
+  String get helpStreakQ => 'Почему прервалась моя серия?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'При недельном плане запланированный день без тренировки прерывает серию. Нажмите и удерживайте день на главном экране, чтобы отметить его как день отдыха, или включите Настройки › $section › $row, чтобы учитывалась только недельная цель.';
+  }
+
+  @override
+  String get notifRecoveryGoal => 'Цель восстановления достигнута';
+
+  @override
+  String notifRecoveryPhaseNow(String ended, String next) {
+    return '$ended завершено · начинается $next';
+  }
+
+  @override
+  String get hcSection => 'Health Connect';
+
+  @override
+  String get hcFoodWrite => 'Делиться данными о еде с Health Connect';
+
+  @override
+  String get hcFoodWriteHint => 'Экспортируйте калории, макронутриенты и питательные вещества из блюд.';
+
+  @override
+  String get healthLinkWorkouts => 'Импортировать тренировки из Health Connect';
+
+  @override
+  String get healthLinkWorkoutsHint => 'Добавляйте в историю тренировки, записанные в других приложениях.';
+
+  @override
+  String get bpAvgPulse => 'Средний пульс';
+
+  @override
+  String get bpCrisis => 'Гипертонический криз';
+
+  @override
+  String get bpDeleteTitle => 'Удалить это измерение артериального давления?';
+
+  @override
+  String get bpElevated => 'Повышенное';
+
+  @override
+  String get bpEmpty => 'Добавьте измерение артериального давления, чтобы увидеть показатели и историю.';
+
+  @override
+  String get bpGuide =>
+      'Категории соответствуют рекомендациям AHA; этот трекер не заменяет консультацию врача.';
+
+  @override
+  String get bpInNormal => 'В пределах нормы';
+
+  @override
+  String get bpNormal => 'Норма';
+
+  @override
+  String bpReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n измерений',
+      one: '1 измерение',
+      zero: 'Измерений пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpShare(int normal, int total) {
+    return '$normal из $total измерений находятся в пределах нормы.';
+  }
+
+  @override
+  String get bpStage1 => 'Высокое артериальное давление · стадия 1';
+
+  @override
+  String get bpStage2 => 'Высокое артериальное давление · стадия 2';
+
+  @override
+  String get suppOrderTitle => 'Упорядочить добавки';
+
+  @override
+  String get suppOrderHint => 'Перетащите их в порядке приёма.';
+
+  @override
+  String get suppOrderByTime => 'Сортировать по времени';
+
+  @override
+  String suppHistoryTitle(String date) {
+    return 'Принимали каждый день с $date?';
+  }
+
+  @override
+  String suppHistoryBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отметьте дни приёма ($count) как выполненные, чтобы статистика начиналась с вашей истории.',
+      one: 'Отметьте 1 день приёма как выполненный, чтобы статистика начиналась с вашей истории.',
+    );
+    return '$_temp0 Позже отметку за любой день можно снять.';
+  }
+
+  @override
+  String get suppHistoryYes => 'Отметить как принятые';
+
+  @override
+  String get suppHistoryNo => 'Начать без данных';
+
+  @override
+  String suppHistoryDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отмечено дней: $count',
+      one: 'Отмечен 1 день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInstagramStory => 'Поделиться в истории Instagram';
+
+  @override
+  String get voicePointStart =>
+      'При запуске сообщает о первом подходе. Если не отдыхать, сразу сообщает о следующем.';
+
+  @override
+  String get wearHeartLive => 'Пульс во время тренировок';
+
+  @override
+  String get weightDeleteTitle => 'Удалить это взвешивание?';
+
+  @override
+  String get widgetGlassHint =>
+      'Позволяет видеть обои за виджетами. На Samsung с One UI 7 и новее фон отображается размытым.';
+
+  @override
+  String get widgetGlassSetting => 'Прозрачный фон';
+
+  @override
+  String get widgetOpacity => 'Непрозрачность';
+
+  @override
+  String get widgetNutritionOffHome =>
+      'Включите раздел «Питание» в настройках › Главный экран, чтобы использовать этот виджет.';
+
+  @override
+  String get detailTargetPectoralisMajor => 'Большая грудная мышца';
+
+  @override
+  String get detailTargetPectoralisMajorClavicular => 'Ключичная часть большой грудной мышцы';
+
+  @override
+  String get detailTargetPectoralisMajorSternocostal => 'Грудино-рёберная часть большой грудной мышцы';
+
+  @override
+  String get detailTargetPectoralisMajorAbdominal => 'Брюшная часть большой грудной мышцы';
+
+  @override
+  String get detailTargetPectoralisMinor => 'Малая грудная мышца';
+
+  @override
+  String get detailTargetDeltoidAnterior => 'Передняя часть дельтовидной мышцы';
+
+  @override
+  String get detailTargetDeltoidLateral => 'Средняя часть дельтовидной мышцы';
+
+  @override
+  String get detailTargetDeltoidPosterior => 'Задняя часть дельтовидной мышцы';
+
+  @override
+  String get detailTargetTrapeziusUpper => 'Верхняя часть трапециевидной мышцы';
+
+  @override
+  String get detailTargetTrapeziusMiddle => 'Средняя часть трапециевидной мышцы';
+
+  @override
+  String get detailTargetTrapeziusLower => 'Нижняя часть трапециевидной мышцы';
+
+  @override
+  String get detailTargetSerratusAnterior => 'Передняя зубчатая мышца';
+
+  @override
+  String get detailTargetRhomboids => 'Ромбовидные мышцы';
+
+  @override
+  String get detailTargetRhomboidMajor => 'Большая ромбовидная мышца';
+
+  @override
+  String get detailTargetRhomboidMinor => 'Малая ромбовидная мышца';
+
+  @override
+  String get detailTargetLevatorScapulae => 'Мышца, поднимающая лопатку';
+
+  @override
+  String get detailTargetLatissimusDorsi => 'Широчайшая мышца спины';
+
+  @override
+  String get detailTargetTeresMajor => 'Большая круглая мышца';
+
+  @override
+  String get detailTargetSupraspinatus => 'Надостная мышца';
+
+  @override
+  String get detailTargetInfraspinatus => 'Подостная мышца';
+
+  @override
+  String get detailTargetTeresMinor => 'Малая круглая мышца';
+
+  @override
+  String get detailTargetSubscapularis => 'Подлопаточная мышца';
+
+  @override
+  String get detailTargetBicepsBrachii => 'Двуглавая мышца плеча';
+
+  @override
+  String get detailTargetBicepsBrachiiLong => 'Длинная головка двуглавой мышцы плеча';
+
+  @override
+  String get detailTargetBicepsBrachiiShort => 'Короткая головка двуглавой мышцы плеча';
+
+  @override
+  String get detailTargetBrachialis => 'Плечевая мышца';
+
+  @override
+  String get detailTargetBrachioradialis => 'Плечелучевая мышца';
+
+  @override
+  String get detailTargetTricepsBrachii => 'Трёхглавая мышца плеча';
+
+  @override
+  String get detailTargetTricepsBrachiiLong => 'Длинная головка трёхглавой мышцы плеча';
+
+  @override
+  String get detailTargetTricepsBrachiiLateral => 'Латеральная головка трёхглавой мышцы плеча';
+
+  @override
+  String get detailTargetTricepsBrachiiMedial => 'Медиальная головка трёхглавой мышцы плеча';
+
+  @override
+  String get detailTargetAnconeus => 'Локтевая мышца';
+
+  @override
+  String get detailTargetForearmPronators => 'Пронаторы предплечья';
+
+  @override
+  String get detailTargetPronatorTeres => 'Круглый пронатор';
+
+  @override
+  String get detailTargetPronatorQuadratus => 'Квадратный пронатор';
+
+  @override
+  String get detailTargetForearmSupinators => 'Супинаторы предплечья';
+
+  @override
+  String get detailTargetSupinator => 'Supinator';
+
+  @override
+  String get detailTargetWristFlexors => 'Wrist flexors';
+
+  @override
+  String get detailTargetFlexorCarpiRadialis => 'Flexor carpi radialis';
+
+  @override
+  String get detailTargetFlexorCarpiUlnaris => 'Flexor carpi ulnaris';
+
+  @override
+  String get detailTargetPalmarisLongus => 'Palmaris longus';
+
+  @override
+  String get detailTargetWristExtensors => 'Wrist extensors';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisLongus => 'Extensor carpi radialis longus';
+
+  @override
+  String get detailTargetExtensorCarpiRadialisBrevis => 'Extensor carpi radialis brevis';
+
+  @override
+  String get detailTargetExtensorCarpiUlnaris => 'Extensor carpi ulnaris';
+
+  @override
+  String get detailTargetExtrinsicFingerFlexors => 'Extrinsic finger flexors';
+
+  @override
+  String get detailTargetFlexorDigitorumSuperficialis => 'Flexor digitorum superficialis';
+
+  @override
+  String get detailTargetFlexorDigitorumProfundus => 'Flexor digitorum profundus';
+
+  @override
+  String get detailTargetFlexorPollicisLongus => 'Flexor pollicis longus';
+
+  @override
+  String get detailTargetExtrinsicFingerExtensors => 'Extrinsic finger extensors';
+
+  @override
+  String get detailTargetExtensorDigitorum => 'Extensor digitorum';
+
+  @override
+  String get detailTargetExtensorIndicis => 'Extensor indicis';
+
+  @override
+  String get detailTargetExtensorDigitiMinimi => 'Extensor digiti minimi';
+
+  @override
+  String get detailTargetExtensorPollicisLongus => 'Extensor pollicis longus';
+
+  @override
+  String get detailTargetExtensorPollicisBrevis => 'Extensor pollicis brevis';
+
+  @override
+  String get detailTargetThenarMuscles => 'Thenar muscles';
+
+  @override
+  String get detailTargetHypothenarMuscles => 'Hypothenar muscles';
+
+  @override
+  String get detailTargetHandInterossei => 'Hand interossei';
+
+  @override
+  String get detailTargetHandLumbricals => 'Hand lumbricals';
+
+  @override
+  String get detailTargetAdductorPollicis => 'Adductor pollicis';
+
+  @override
+  String get detailTargetRectusAbdominis => 'Rectus abdominis';
+
+  @override
+  String get detailTargetAbdominalObliques => 'Abdominal obliques';
+
+  @override
+  String get detailTargetExternalOblique => 'External oblique';
+
+  @override
+  String get detailTargetInternalOblique => 'Internal oblique';
+
+  @override
+  String get detailTargetTransversusAbdominis => 'Transversus abdominis';
+
+  @override
+  String get detailTargetErectorSpinae => 'Erector spinae';
+
+  @override
+  String get detailTargetIliocostalis => 'Iliocostalis (erector spinae column)';
+
+  @override
+  String get detailTargetLongissimus => 'Longissimus (erector spinae column)';
+
+  @override
+  String get detailTargetSpinalis => 'Spinalis (erector spinae column)';
+
+  @override
+  String get detailTargetLumbarMultifidus => 'Lumbar multifidus';
+
+  @override
+  String get detailTargetSemispinalisThoracis => 'Semispinalis thoracis';
+
+  @override
+  String get detailTargetQuadratusLumborum => 'Quadratus lumborum';
+
+  @override
+  String get detailTargetQuadriceps => 'Quadriceps';
+
+  @override
+  String get detailTargetVasti => 'Vasti';
+
+  @override
+  String get detailTargetRectusFemoris => 'Rectus femoris';
+
+  @override
+  String get detailTargetVastusLateralis => 'Vastus lateralis';
+
+  @override
+  String get detailTargetVastusMedialis => 'Vastus medialis';
+
+  @override
+  String get detailTargetVastusIntermedius => 'Vastus intermedius';
+
+  @override
+  String get detailTargetHipExtendingHamstrings => 'Hip-extending hamstrings';
+
+  @override
+  String get detailTargetKneeFlexingHamstrings => 'Knee-flexing hamstrings';
+
+  @override
+  String get detailTargetBicepsFemorisLong => 'Biceps femoris (long head)';
+
+  @override
+  String get detailTargetBicepsFemorisShort => 'Biceps femoris (short head)';
+
+  @override
+  String get detailTargetSemitendinosus => 'Semitendinosus';
+
+  @override
+  String get detailTargetSemimembranosus => 'Semimembranosus';
+
+  @override
+  String get detailTargetGluteusMaximus => 'Gluteus maximus';
+
+  @override
+  String get detailTargetGluteusMedius => 'Gluteus medius';
+
+  @override
+  String get detailTargetGluteusMinimus => 'Gluteus minimus';
+
+  @override
+  String get detailTargetGlutealAbductors => 'Gluteal abductors';
+
+  @override
+  String get detailTargetTricepsSurae => 'Triceps surae';
+
+  @override
+  String get detailTargetGastrocnemiusMedial => 'Gastrocnemius (medial head)';
+
+  @override
+  String get detailTargetGastrocnemiusLateral => 'Gastrocnemius (lateral head)';
+
+  @override
+  String get detailTargetSoleus => 'Soleus';
+
+  @override
+  String get detailRegionChest => 'Chest';
+
+  @override
+  String get detailRegionShoulders => 'Shoulders and upper back';
+
+  @override
+  String get detailRegionArms => 'Arms and hands';
+
+  @override
+  String get detailRegionTrunk => 'Trunk and spine';
+
+  @override
+  String get detailRegionLegs => 'Glutes and legs';
+
+  @override
+  String get detailTargets => 'Muscles in detail';
+
+  @override
+  String get detailSets => 'Muscles in detail';
+
+  @override
+  String get detailEmptySelection => 'None yet';
+
+  @override
+  String get detailSearchTargets => 'Search muscles';
+
+  @override
+  String get detailClear => 'Clear all';
+
+  @override
+  String get detailReset => 'Restore default';
+
+  @override
+  String get detailCreate => 'Your own label';
+
+  @override
+  String get detailLabelName => 'New label';
+
+  @override
+  String get detailDuplicateLabel => 'That name is already in use';
+
+  @override
+  String get detailUnavailable => 'Removed label';
+
+  @override
+  String get detailExplain => 'A set counts for every muscle it works.';
+
+  @override
+  String get detailAnatomy => 'Muscles';
+
+  @override
+  String get detailGroups => 'Groups';
+
+  @override
+  String get detailCustom => 'Your labels';
+
+  @override
+  String get detailNoSets => 'No sets in this period yet';
+
+  @override
+  String get detailNoAssigned => 'Edit your exercises to sort these sets';
+
+  @override
+  String get detailShowZero => 'Show untrained ones';
+
+  @override
+  String get detailZero => 'No sets';
+
+  @override
+  String get detailTargetNeckFlexors => 'Neck flexors';
+
+  @override
+  String get detailTargetNeckExtensors => 'Neck extensors';
+
+  @override
+  String get detailTargetNeckLateralFlexors => 'Neck lateral flexors';
+
+  @override
+  String get detailTargetSternocleidomastoid => 'Sternocleidomastoid';
+
+  @override
+  String get detailTargetScaleneAnterior => 'Anterior scalene';
+
+  @override
+  String get detailTargetScaleneMiddle => 'Middle scalene';
+
+  @override
+  String get detailTargetScalenePosterior => 'Posterior scalene';
+
+  @override
+  String get detailTargetLongusColli => 'Longus colli';
+
+  @override
+  String get detailTargetLongusCapitis => 'Longus capitis';
+
+  @override
+  String get detailTargetSpleniusCapitis => 'Splenius capitis';
+
+  @override
+  String get detailTargetSpleniusCervicis => 'Splenius cervicis';
+
+  @override
+  String get detailTargetSemispinalisCapitis => 'Semispinalis capitis';
+
+  @override
+  String get detailTargetSemispinalisCervicis => 'Semispinalis cervicis';
+
+  @override
+  String get detailTargetCervicalMultifidus => 'Cervical multifidus';
+
+  @override
+  String get detailTargetHipAdductors => 'Hip adductors';
+
+  @override
+  String get detailTargetAdductorMagnus => 'Adductor magnus';
+
+  @override
+  String get detailTargetAdductorMagnusAdductor => 'Adductor magnus (adductor part)';
+
+  @override
+  String get detailTargetAdductorMagnusIschiocondylar => 'Adductor magnus (ischiocondylar part)';
+
+  @override
+  String get detailTargetAdductorLongus => 'Adductor longus';
+
+  @override
+  String get detailTargetAdductorBrevis => 'Adductor brevis';
+
+  @override
+  String get detailTargetGracilis => 'Gracilis';
+
+  @override
+  String get detailTargetPectineus => 'Pectineus';
+
+  @override
+  String get detailTargetHipFlexors => 'Hip flexors';
+
+  @override
+  String get detailTargetIliopsoas => 'Iliopsoas';
+
+  @override
+  String get detailTargetIliacus => 'Iliacus';
+
+  @override
+  String get detailTargetPsoasMajor => 'Psoas major';
+
+  @override
+  String get detailTargetSartorius => 'Sartorius';
+
+  @override
+  String get detailTargetTensorFasciaeLatae => 'Tensor fasciae latae';
+
+  @override
+  String get detailTargetDeepHipRotators => 'Deep hip rotators';
+
+  @override
+  String get detailTargetPiriformis => 'Piriformis';
+
+  @override
+  String get detailTargetObturatorInternus => 'Obturator internus';
+
+  @override
+  String get detailTargetObturatorExternus => 'Obturator externus';
+
+  @override
+  String get detailTargetGemellusSuperior => 'Superior gemellus';
+
+  @override
+  String get detailTargetGemellusInferior => 'Inferior gemellus';
+
+  @override
+  String get detailTargetQuadratusFemoris => 'Quadratus femoris';
+
+  @override
+  String get detailTargetAnkleDorsiflexors => 'Ankle dorsiflexors';
+
+  @override
+  String get detailTargetLateralFibularis => 'Lateral fibularis muscles';
+
+  @override
+  String get detailTargetTibialisAnterior => 'Tibialis anterior';
+
+  @override
+  String get detailTargetTibialisPosterior => 'Tibialis posterior';
+
+  @override
+  String get detailTargetFibularisLongus => 'Fibularis longus';
+
+  @override
+  String get detailTargetFibularisBrevis => 'Fibularis brevis';
+
+  @override
+  String get detailTargetFibularisTertius => 'Fibularis tertius';
+
+  @override
+  String get detailTargetExtrinsicToeFlexors => 'Extrinsic toe flexors';
+
+  @override
+  String get detailTargetExtrinsicToeExtensors => 'Extrinsic toe extensors';
+
+  @override
+  String get detailTargetFlexorHallucisLongus => 'Flexor hallucis longus';
+
+  @override
+  String get detailTargetFlexorDigitorumLongus => 'Flexor digitorum longus';
+
+  @override
+  String get detailTargetExtensorHallucisLongus => 'Extensor hallucis longus';
+
+  @override
+  String get detailTargetExtensorDigitorumLongus => 'Extensor digitorum longus';
+
+  @override
+  String get detailTargetIntrinsicFootMuscles => 'Intrinsic foot muscles';
+
+  @override
+  String get detailTargetAbductorHallucis => 'Abductor hallucis';
+
+  @override
+  String get detailTargetFlexorHallucisBrevis => 'Flexor hallucis brevis';
+
+  @override
+  String get detailTargetAdductorHallucis => 'Adductor hallucis';
+
+  @override
+  String get detailTargetAbductorDigitiMinimiFoot => 'Abductor digiti minimi (foot)';
+
+  @override
+  String get detailTargetFlexorDigitiMinimiBrevisFoot => 'Flexor digiti minimi brevis (foot)';
+
+  @override
+  String get detailTargetFlexorDigitorumBrevis => 'Flexor digitorum brevis';
+
+  @override
+  String get detailTargetQuadratusPlantae => 'Quadratus plantae';
+
+  @override
+  String get detailTargetFootLumbricals => 'Foot lumbricals';
+
+  @override
+  String get detailTargetPlantarInterossei => 'Plantar interossei';
+
+  @override
+  String get detailTargetDorsalFootInterossei => 'Dorsal foot interossei';
+
+  @override
+  String get detailTargetExtensorDigitorumBrevis => 'Extensor digitorum brevis';
+
+  @override
+  String get detailTargetExtensorHallucisBrevis => 'Extensor hallucis brevis';
+
+  @override
+  String get detailRegionNeck => 'Neck';
+
+  @override
+  String get detailRegionHip => 'Hip';
+
+  @override
+  String get detailRegionFoot => 'Lower leg and foot';
+
+  @override
+  String get detailNoMatches => 'Nothing found';
+
+  @override
+  String get detailSelected => 'Selected';
+
+  @override
+  String get detailTargetGastrocnemius => 'Gastrocnemius';
+
+  @override
+  String get detailManageLabel => 'Rename or delete';
+
+  @override
+  String get detailDeleteLabel => 'Delete label?';
+
+  @override
+  String detailDeleteLabelBody(String name) {
+    return '$name is removed from every exercise that uses it. Your workouts stay as they are.';
+  }
+
+  @override
+  String detailCustomName(String name) {
+    return '$name (yours)';
+  }
+
+  @override
+  String detailDuplicateName(String name, String index) {
+    return '$name ($index)';
+  }
+
+  @override
+  String get detailLabelHint => 'Grip, mobility…';
+
+  @override
+  String detailCreateNamed(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String detailUnclassifiedSets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets have no detail yet.',
+      one: '1 set has no detail yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailRenameLabel => 'Rename label';
+
+  @override
+  String get detailDeleteAction => 'Delete';
+
+  @override
+  String get detailPinTarget => 'Pin target';
+
+  @override
+  String get detailUnpinTarget => 'Unpin target';
+
+  @override
+  String get detailSaveTargets => 'Save targets';
+
+  @override
+  String get detailLast30Days => 'Last 30 days';
+
+  @override
+  String get detailPinnedTargets => 'Pinned targets';
+
+  @override
+  String get detailClearTargetFilter => 'Clear detailed target filter';
+
+  @override
+  String get routesTitle => 'Маршруты';
+
+  @override
+  String get routesImport => 'Импортировать маршрут';
+
+  @override
+  String get routesSaved => 'Сохранённые маршруты';
+
+  @override
+  String get routesFromWorkouts => 'Маршруты в тренировках';
+
+  @override
+  String get routeLibraryEmpty => 'Импортируйте файл GPX, FIT или ZIP, чтобы создать библиотеку маршрутов.';
+
+  @override
+  String get routesImportFailed => 'Не удалось импортировать выбранный файл.';
+
+  @override
+  String get routesNoRouteFound => 'В выбранном файле не найден маршрут.';
+
+  @override
+  String routesImported(int count) {
+    return 'Импортировано маршрутов: $count';
+  }
+
+  @override
+  String get routesAttachWorkout => 'Прикрепить к тренировке';
+
+  @override
+  String get routesChooseWorkout => 'Выберите тренировку с дистанцией';
+
+  @override
+  String get routesNoDistanceWorkouts =>
+      'Добавьте дистанцию в записанную тренировку, прежде чем прикреплять маршрут.';
+
+  @override
+  String get routesAttached => 'Маршрут прикреплён к тренировке';
+
+  @override
+  String get routesRename => 'Переименовать маршрут';
+
+  @override
+  String get routesDeleteTitle => 'Удалить сохранённый маршрут?';
+
+  @override
+  String get routesDeleteBody =>
+      'Сохранённый маршрут будет удалён. Тренировки, которые уже используют его, сохранят собственные данные маршрута.';
+
+  @override
+  String get routesReplaceTitle => 'Заменить маршрут тренировки?';
+
+  @override
+  String get routesReplaceBody =>
+      'В этой тренировке уже есть маршрут. Заменить его этим сохранённым маршрутом?';
 }

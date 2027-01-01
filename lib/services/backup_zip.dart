@@ -4,8 +4,9 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart' show compute, debugPrint;
-import 'package:sync/sync.dart';
+import 'package:sync/sync.dart' as tracked_sync;
 
+import '../features/sync/jesselicious_sync_adapter.dart';
 import '../models/exercise.dart';
 import '../models/nutrition.dart';
 import '../models/note.dart';
@@ -248,7 +249,10 @@ int _missingMedia(Map<String, dynamic> data, Set<String> files) {
 bool looksLikeZip(Uint8List b) =>
     b.length >= 4 && b[0] == 0x50 && b[1] == 0x4B && (b[2] == 0x03 || b[2] == 0x05 || b[2] == 0x07);
 
-Future<Uint8List> buildBackupZip({bool gymManeCompatible = false}) async {
+Map<String, dynamic> localSyncState() =>
+    jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
+
+Future<Uint8List> buildBackupZip({bool gymManeCompatible = false, Map<String, dynamic>? ledger}) async {
   final data = fit.toJson();
   final archive = Archive();
   final used = <String>{};
@@ -352,6 +356,9 @@ Future<Uint8List> buildBackupZip({bool gymManeCompatible = false}) async {
       const JsonEncoder.withIndent('  ').convert(Store.finite(data)),
     ),
   );
+  if (ledger != null) {
+    archive.addFile(ArchiveFile.string(tracked_sync.syncLedgerEntry, jsonEncode(ledger)));
+  }
   return ZipEncoder().encodeBytes(archive);
 }
 
@@ -364,8 +371,7 @@ bool looksLikeGymManeBackup(Uint8List bytes) {
     if (jsonBytes == null) return false;
     final data = jsonDecode(utf8.decode(jsonBytes));
     return data is Map<String, dynamic> &&
-        (isZip ||
-            (data['profile'] is Map && (data['routines'] is List || data['sessions'] is List)));
+        (isZip || (data['profile'] is Map && (data['routines'] is List || data['sessions'] is List)));
   } on FormatException {
     return false;
   }
@@ -548,11 +554,16 @@ Future<bool> _restoreBackupArchive(Archive archive, {Directory? temp}) async {
   }
 }
 
-Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) async {
+Future<bool?> mergeBackupZip(
+  Uint8List zipBytes, {
+  required bool incomingNewer,
+  tracked_sync.SyncLedger? ledger,
+}) async {
   final preflight = inspectBackupBytes(zipBytes);
   if (!preflight.isZip || !preflight.safe) return null;
   final Archive archive;
   final Map<String, dynamic> incoming;
+  tracked_sync.SyncLedger? theirs;
   try {
     archive = ZipDecoder().decodeBytes(zipBytes);
     final jsonFile = _findJson(archive);
@@ -560,11 +571,16 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     final decoded = jsonDecode(utf8.decode(jsonFile.readBytes() ?? const []));
     if (decoded is! Map<String, dynamic>) return null;
     incoming = decoded;
+    final syncFile = archive.findFile(tracked_sync.syncLedgerEntry);
+    if (ledger != null && syncFile != null) {
+      theirs = tracked_sync.SyncLedger.fromJson(jsonDecode(utf8.decode(syncFile.readBytes() ?? const [])));
+    }
   } catch (_) {
     return null;
   }
   fit.persistNow();
-  final local = jsonDecode(jsonEncode(Store.finite(fit.toJson()))) as Map<String, dynamic>;
+  final local = localSyncState();
+  ledger?.observe(local, DateTime.now().millisecondsSinceEpoch);
   final have = MediaStore.names();
   final added = <String>[];
 
@@ -592,8 +608,21 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     });
   }
 
-  final merged = mergeStates(local, incoming, incomingNewer: incomingNewer);
-  if (sameState(local, merged) && added.isEmpty) return false;
+  final trackedMerge = ledger == null
+      ? null
+      : tracked_sync.mergeTracked(
+          local,
+          incoming,
+          incomingNewer: incomingNewer,
+          mine: ledger,
+          theirs: theirs,
+        );
+  final merged = trackedMerge?.state ?? mergeStates(local, incoming, incomingNewer: incomingNewer);
+  final unchanged = trackedMerge == null ? sameState(local, merged) : tracked_sync.sameState(local, merged);
+  if (unchanged && added.isEmpty) {
+    if (trackedMerge != null) ledger!.adopt(trackedMerge, tracked_sync.syncRecords(local));
+    return false;
+  }
 
   final used = stringsIn(merged);
   final renames = <String, String>{};
@@ -607,7 +636,10 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer}) 
     added.add(base);
   }
   final out = renameStrings(merged, renames) as Map<String, dynamic>;
-  if (fit.tryApplyBackup(out)) return true;
+  if (fit.tryApplyBackup(out)) {
+    if (trackedMerge != null) ledger!.adopt(trackedMerge, tracked_sync.syncRecords(out));
+    return true;
+  }
   for (final name in added) {
     await MediaStore.delete(name);
   }

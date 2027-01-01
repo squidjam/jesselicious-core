@@ -5,14 +5,17 @@ import 'dart:ui' as ui;
 import 'package:archive/archive.dart';
 
 import 'package:barcode/barcode.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/gym_pass.dart';
+import 'package:jesselicious/screens/gym_pass_screen.dart';
 import 'package:jesselicious/services/backup_zip.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/media_store.dart';
 import 'package:jesselicious/services/pass_scan.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:jesselicious/widgets/gym_pass_card.dart';
 import 'package:jesselicious/widgets/photo_crop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,5 +155,30 @@ void main() {
     expect(fit.quickPass!.id, pool);
     fit.removeGymPass(pool);
     expect(fit.quickPass!.id, gym);
+  });
+
+  testWidgets('Gym Pass editor uses the shared scroll fade', (tester) async {
+    fit.addGymPass(name: 'Gym', code: 'PASS-1');
+    final pass = fit.gymPasses.single;
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: Builder(
+          builder: (value) {
+            context = value;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+
+    final editor = editGymPass(context, pass: pass);
+    await tester.pumpAndSettle();
+    expect(find.byType(SheetScroll), findsOneWidget);
+
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+    await editor;
   });
 }

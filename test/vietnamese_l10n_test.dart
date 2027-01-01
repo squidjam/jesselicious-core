@@ -20,6 +20,28 @@ void main() {
     expect(vi.set, 'Đặt');
   });
 
+  test('Vietnamese keeps Jesselicious privacy and gender-profile copy', () {
+    expect(vi.nutritionAboutScanTitle, 'Quét hay không là lựa chọn của bạn');
+    expect(vi.nutritionAboutScan, contains('Open Food Facts'));
+    expect(vi.nutritionAboutScan, contains('cần có lựa chọn riêng'));
+    expect(
+      vi.planBody('Nữ', 30, '170 cm', '70 kg', 'Nữ'),
+      'Nữ, 30 tuổi, cao 170 cm, 70 kg.',
+    );
+    expect(
+      vi.tplCalisPull,
+      'Từng bước rèn lực nắm và sức kéo để chinh phục hít xà.',
+    );
+    expect(
+      vi.tplCalisPush,
+      'Tiến dần từ hạ người chậm đến hít đất một tay chuẩn kỹ thuật.',
+    );
+    expect(
+      vi.tplCalisSquat,
+      'Phát triển độ linh hoạt, thăng bằng và sức mạnh cho squat một chân.',
+    );
+  });
+
   test('the support note asks for coffee before a star', () {
     final body = vi.supportThanksBody;
     expect(vi.supportThanksTitle, contains('🤍'));
@@ -40,9 +62,7 @@ void main() {
     final viMap = jsonDecode(File('lib/l10n/app_vi.arb').readAsStringSync()) as Map<String, dynamic>;
     final enKeys = en.keys.where((k) => !k.startsWith('@')).toSet();
     final viKeys = viMap.keys.where((k) => !k.startsWith('@')).toSet();
-    Set<String> listed(String path) => File(path).readAsLinesSync().where((k) => k.isNotEmpty).toSet();
-    final waiting = listed('test/nutrition_beta_keys.txt').union(listed('test/pending_translation_keys.txt'));
-    expect(enKeys.difference(viKeys).difference(waiting), isEmpty);
+    expect(enKeys.difference(viKeys), isEmpty);
   });
 
   test('every factory exercise has Vietnamese steps and keeps English name', () {

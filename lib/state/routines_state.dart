@@ -8,17 +8,13 @@ mixin RoutinesState on FitCore, LibraryState {
   final List<SavedPlan> savedPlans = [];
   String currentPlanId = '';
 
-  SavedPlan _snapshot(String id, String name) => SavedPlan(
-        id,
-        name,
-        Map.of(weeklyPlan),
-        {for (final e in planExtras.entries) e.key: List.of(e.value)},
-        multi: multiPlan,
-      );
+  SavedPlan _snapshot(String id, String name) => SavedPlan(id, name, Map.of(weeklyPlan), {
+    for (final e in planExtras.entries) e.key: List.of(e.value),
+  }, multi: multiPlan);
 
   List<SavedPlan> get savedPlansLive => [
-        for (final p in savedPlans) p.id == currentPlanId ? _snapshot(p.id, p.name) : p,
-      ];
+    for (final p in savedPlans) p.id == currentPlanId ? _snapshot(p.id, p.name) : p,
+  ];
 
   void _storeCurrentPlan() {
     final i = savedPlans.indexWhere((p) => p.id == currentPlanId);
@@ -109,9 +105,9 @@ mixin RoutinesState on FitCore, LibraryState {
   List<Exercise> routineExercises(Routine r) => [for (final s in routineSlots(r)) s.ex];
 
   List<({String slot, Exercise ex})> routineSlots(Routine r) => [
-        for (final slot in r.exerciseIds)
-          if (exerciseById(slotExercise(slot)) case final ex?) (slot: slot, ex: ex),
-      ];
+    for (final slot in r.exerciseIds)
+      if (exerciseById(slotExercise(slot)) case final ex?) (slot: slot, ex: ex),
+  ];
 
   Routine? get todayRoutine => routineOn(DateTime.now());
 
@@ -127,12 +123,22 @@ mixin RoutinesState on FitCore, LibraryState {
     final last = lastDoneOf(routineId);
     if (last == null) return null;
     final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+    return DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).difference(DateTime(last.year, last.month, last.day)).inDays;
   }
 
-  List<Routine> get activeRoutines => [for (final r in routines) if (!r.archived) r];
+  List<Routine> get activeRoutines => [
+    for (final r in routines)
+      if (!r.archived) r,
+  ];
 
-  List<Routine> get archivedRoutines => [for (final r in routines) if (r.archived) r];
+  List<Routine> get archivedRoutines => [
+    for (final r in routines)
+      if (r.archived) r,
+  ];
 
   bool showArchivedRoutines = false;
 
@@ -142,7 +148,10 @@ mixin RoutinesState on FitCore, LibraryState {
 
   void _syncGroupNames() {
     final order = routineGroups;
-    final rest = [for (final g in groupNames) if (!order.contains(g)) g];
+    final rest = [
+      for (final g in groupNames)
+        if (!order.contains(g)) g,
+    ];
     groupNames
       ..clear()
       ..addAll(order)
@@ -161,15 +170,23 @@ mixin RoutinesState on FitCore, LibraryState {
     final to = from + by;
     if (from < 0 || to < 0 || to >= order.length) return;
     order.insert(to, order.removeAt(from));
-    final hidden = [for (final g in groupNames) if (!order.contains(g)) g];
+    final hidden = [
+      for (final g in groupNames)
+        if (!order.contains(g)) g,
+    ];
     groupNames
       ..clear()
       ..addAll(order)
       ..addAll(hidden);
     final rank = {for (var i = 0; i < order.length; i++) order[i]: i};
-    final grouped = [for (final r in routines) if (rank.containsKey(r.group)) r]
-      ..sort((a, b) => rank[a.group]!.compareTo(rank[b.group]!));
-    final rest = [for (final r in routines) if (!rank.containsKey(r.group)) r];
+    final grouped = [
+      for (final r in routines)
+        if (rank.containsKey(r.group)) r,
+    ]..sort((a, b) => rank[a.group]!.compareTo(rank[b.group]!));
+    final rest = [
+      for (final r in routines)
+        if (!rank.containsKey(r.group)) r,
+    ];
     routines
       ..clear()
       ..addAll(grouped)
@@ -187,8 +204,12 @@ mixin RoutinesState on FitCore, LibraryState {
     final r = _routine(id);
     if (r == null || r.archived == on) return null;
     final week = {...weeklyPlan};
-    final extras = {for (final e in planExtras.entries) e.key: [...e.value]};
-    final moves = {for (final e in planMoves.entries) e.key: [...e.value]};
+    final extras = {
+      for (final e in planExtras.entries) e.key: [...e.value],
+    };
+    final moves = {
+      for (final e in planMoves.entries) e.key: [...e.value],
+    };
     final rotation = [...rotationIds];
     final next = rotationNextId;
     r.archived = on;
@@ -223,38 +244,61 @@ mixin RoutinesState on FitCore, LibraryState {
     final last = {for (final r in active) r.id: lastDoneOf(r.id)};
     final order = {for (final (i, r) in active.indexed) r.id: i};
     return [...active]..sort((a, b) {
-        final la = last[a.id], lb = last[b.id];
-        if (la != null && lb != null && la != lb) return lb.compareTo(la);
-        if ((la == null) != (lb == null)) return la == null ? 1 : -1;
-        return order[a.id]!.compareTo(order[b.id]!);
-      });
+      final la = last[a.id], lb = last[b.id];
+      if (la != null && lb != null && la != lb) return lb.compareTo(la);
+      if ((la == null) != (lb == null)) return la == null ? 1 : -1;
+      return order[a.id]!.compareTo(order[b.id]!);
+    });
   }
 
-  List<String> planIdsOn(int weekday) => [
-        ?weeklyPlan[weekday],
-        if (multiPlan) ...?planExtras[weekday],
-      ];
+  List<String> planIdsOn(int weekday) => [?weeklyPlan[weekday], if (multiPlan) ...?planExtras[weekday]];
 
   static String _moveKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  List<String> planIdsFor(DateTime day) => planMoves[_moveKey(day)] ?? planIdsOn(day.weekday);
+  List<String> planIdsFor(DateTime day) {
+    final key = _dayKey(day);
+    return planMoves[_moveKey(key)] ?? planIdsOn(key.weekday);
+  }
 
-  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(day));
+  bool movedOn(DateTime day) => planMoves.containsKey(_moveKey(_dayKey(day)));
 
   Routine? routineById(String id) => _routine(id);
+
+  bool sidesInRoutine(String routineId, String slot) {
+    final id = slotExercise(slot);
+    return routineById(routineId)?.sides[slot] ?? (isTimed(id) ? isEachSide(id) : isSidedReps(id));
+  }
 
   @override
   bool get rotating => rotation && rotationRoutines.isNotEmpty;
 
-  List<Routine> get rotationRoutines => [for (final id in rotationIds) ?_routine(id)];
+  List<Routine> get rotationRoutines {
+    final result = <Routine>[];
+    for (final step in rotationIds) {
+      final routine = rotationStepRoutine(step);
+      if (routine != null && !result.contains(routine)) result.add(routine);
+    }
+    return result;
+  }
 
   static bool isRestStep(String id) => id.startsWith('rest-');
 
+  Routine? rotationStepRoutine(String step) {
+    if (isRestStep(step)) return null;
+    final exact = _routine(step);
+    if (exact != null) return exact;
+    final suffix = step.lastIndexOf('#');
+    if (suffix < 0 || (int.tryParse(step.substring(suffix + 1)) ?? 0) < 2) return null;
+    return _routine(step.substring(0, suffix));
+  }
+
+  bool inRotation(String routineId) => rotationIds.any((step) => rotationStepRoutine(step)?.id == routineId);
+
   List<String> get rotationSteps => [
-        for (final id in rotationIds)
-          if (isRestStep(id) || _routine(id) != null) id,
-      ];
+    for (final id in rotationIds)
+      if (isRestStep(id) || rotationStepRoutine(id) != null) id,
+  ];
 
   ({int index, DateTime? rest}) get _rotationCursor {
     final steps = rotationSteps;
@@ -274,7 +318,7 @@ mixin RoutinesState on FitCore, LibraryState {
   Routine? get rotationNext {
     if (rotationRoutines.isEmpty) return null;
     final c = _rotationCursor;
-    return c.rest == null ? _routine(rotationSteps[c.index]) : null;
+    return c.rest == null ? rotationStepRoutine(rotationSteps[c.index]) : null;
   }
 
   Routine? get rotationUpcoming {
@@ -284,7 +328,7 @@ mixin RoutinesState on FitCore, LibraryState {
     while (isRestStep(steps[i])) {
       i = (i + 1) % steps.length;
     }
-    return _routine(steps[i]);
+    return rotationStepRoutine(steps[i]);
   }
 
   int get rotationStep => rotationRoutines.isEmpty ? 0 : _rotationCursor.index;
@@ -319,20 +363,20 @@ mixin RoutinesState on FitCore, LibraryState {
     final today = _dayKey(DateTime.now());
     final done = [
       for (final s in _sessionsOnDay(key))
-        if (s.routineId != null && rotationIds.contains(s.routineId)) ?_routine(s.routineId!),
+        if (s.routineId != null && inRotation(s.routineId!)) ?_routine(s.routineId!),
     ];
     if (key.isBefore(today) || done.isNotEmpty) return done;
     final steps = rotationSteps;
     final c = _rotationCursor;
     var rest = c.rest;
-    if (rest == null) return [?_routine(steps[c.index])];
+    if (rest == null) return [?rotationStepRoutine(steps[c.index])];
     var i = c.index;
     while (isRestStep(steps[i])) {
       if (!key.isAfter(rest!)) return const [];
       i = (i + 1) % steps.length;
       rest = shiftDays(rest, 1);
     }
-    return [?_routine(steps[i])];
+    return [?rotationStepRoutine(steps[i])];
   }
 
   @override
@@ -390,11 +434,37 @@ mixin RoutinesState on FitCore, LibraryState {
   void toggleRotationRoutine(String id) {
     if (_routine(id) == null) return;
     _settleRotation();
-    if (rotationIds.remove(id)) {
-      if (rotationNextId == id) rotationNextId = '';
+    if (inRotation(id)) {
+      if (rotationStepRoutine(rotationNextId)?.id == id) rotationNextId = '';
+      rotationIds.removeWhere((step) => rotationStepRoutine(step)?.id == id);
     } else {
       rotationIds.add(id);
     }
+    _fixRotationNext();
+    _planChanged();
+  }
+
+  void repeatRotationStep(String step) {
+    if (!rotationIds.contains(step)) return;
+    final routine = rotationStepRoutine(step);
+    if (routine == null) return;
+    _settleRotation();
+    var n = 2;
+    while (rotationIds.contains('${routine.id}#$n') || _routine('${routine.id}#$n') != null) {
+      n++;
+    }
+    rotationIds.add('${routine.id}#$n');
+    _planChanged();
+  }
+
+  void removeRotationStep(String step) {
+    _settleRotation();
+    final steps = rotationSteps;
+    final index = steps.indexOf(step);
+    if (index < 0 || isRestStep(step)) return;
+    if (rotationNextId == step) _pointRotation(steps[(index + 1) % steps.length]);
+    rotationIds.remove(step);
+    if (rotationNextId == step) rotationNextId = '';
     _fixRotationNext();
     _planChanged();
   }
@@ -430,13 +500,16 @@ mixin RoutinesState on FitCore, LibraryState {
   void _advanceRotation(String? routineId, DateTime on) {
     if (!rotation || routineId == null) return;
     final steps = rotationSteps;
-    final i = steps.indexOf(routineId);
+    final current = steps.indexOf(rotationNextId);
+    final i = current >= 0 && rotationStepRoutine(steps[current])?.id == routineId
+        ? current
+        : steps.indexWhere((step) => rotationStepRoutine(step)?.id == routineId);
     if (i < 0) return;
     _pointRotation(steps[(i + 1) % steps.length], shiftDays(on, 1));
   }
 
   void _fixRotationNext() {
-    rotationIds.removeWhere((id) => !isRestStep(id) && _routine(id) == null);
+    rotationIds.removeWhere((id) => !isRestStep(id) && rotationStepRoutine(id) == null);
     if (rotationIds.contains(rotationNextId)) return;
     _pointRotation(rotationIds.isEmpty ? '' : rotationIds.first);
   }
@@ -609,16 +682,46 @@ mixin RoutinesState on FitCore, LibraryState {
     made.sets.addAll(source.sets);
     made.chained.addAll(source.chained);
     made.jumped.addAll(source.jumped);
-    made.ladders.addAll([for (final l in source.ladders) [...l]]);
-    made.plan.addAll({for (final e in source.plan.entries) e.key: [...e.value]});
+    made.ladders.addAll([
+      for (final l in source.ladders) [...l],
+    ]);
+    made.plan.addAll({
+      for (final e in source.plan.entries) e.key: [...e.value],
+    });
     made.rest.addAll(source.rest);
-    made.alts.addAll({for (final e in source.alts.entries) e.key: [...e.value]});
+    made.alts.addAll({
+      for (final e in source.alts.entries) e.key: [...e.value],
+    });
     made.exerciseNotes.addAll(source.exerciseNotes);
+    made.sides.addAll(source.sides);
     made.group = source.group;
     made.color = source.color;
     _persist();
     notifyListeners();
     return copy;
+  }
+
+  String routineFromLogged(LoggedSession logged, String name) {
+    final entries = [
+      for (final e in logged.exercises)
+        if (exerciseById(e.id) != null) e,
+    ];
+    if (entries.isEmpty) return '';
+    final id = createRoutine(name.trim().isEmpty ? t.newRoutineName : name.trim());
+    final routine = _routine(id)!;
+    for (final entry in entries) {
+      final slot = routine.freeSlot(entry.id);
+      routine.exerciseIds.add(slot);
+      if (entry.sets.isNotEmpty) {
+        routine.plan[slot] = [
+          for (final set in entry.sets)
+            PlannedSet(reps: set.reps, weightKg: set.weight, kind: set.kind, sec: set.sec, km: set.km),
+        ];
+      }
+    }
+    _persist();
+    notifyListeners();
+    return id;
   }
 
   void reorderRoutines(String group, int from, int to) {
@@ -680,11 +783,15 @@ mixin RoutinesState on FitCore, LibraryState {
   }
 
   void _unplanRoutine(String id) {
-    final i = rotationIds.indexOf(id);
-    if (i >= 0) {
-      if (rotationNextId == id) _pointRotation(rotationIds[(i + 1) % rotationIds.length]);
-      rotationIds.removeAt(i);
+    bool matches(String step) => rotationStepRoutine(step)?.id == id;
+    if (matches(rotationNextId)) {
+      final index = rotationIds.indexOf(rotationNextId);
+      final after = [
+        for (var k = 1; k <= rotationIds.length; k++) rotationIds[(index + k) % rotationIds.length],
+      ];
+      _pointRotation(after.firstWhere((step) => !matches(step), orElse: () => ''));
     }
+    rotationIds.removeWhere(matches);
     _fixRotationNext();
     weeklyPlan.removeWhere((_, v) => v == id);
     for (final extras in planExtras.values) {
@@ -726,6 +833,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (r.plan[like] case final p?) r.plan[slot] = List.unmodifiable(p);
       if (r.rest[like] case final v?) r.rest[slot] = v;
       if (r.alts[like] case final a?) r.alts[slot] = [...a];
+      if (r.sides[like] case final v?) r.sides[slot] = v;
     }
     _persist();
     notifyListeners();
@@ -794,10 +902,15 @@ mixin RoutinesState on FitCore, LibraryState {
     if (r.chained.remove(from)) r.chained.add(slot);
     if (r.jumped.remove(from)) r.jumped.add(slot);
     final alts = r.alts.remove(from);
+    final sides = r.sides.remove(from);
     if (alts != null) {
-      final kept = [for (final a in alts) if (a != to) a];
+      final kept = [
+        for (final a in alts)
+          if (a != to) a,
+      ];
       if (kept.isNotEmpty) r.alts[slot] = kept;
     }
+    if (sides != null) r.sides[slot] = sides;
     _persist();
     notifyListeners();
     return slot;
@@ -836,6 +949,7 @@ mixin RoutinesState on FitCore, LibraryState {
     final jumped = r.jumped.contains(exId);
     final alts = r.alts[exId];
     final note = r.exerciseNotes[exId];
+    final sides = r.sides[exId];
     r.dropSlot(exId);
     _persist();
     notifyListeners();
@@ -850,6 +964,7 @@ mixin RoutinesState on FitCore, LibraryState {
       if (jumped) back.jumped.add(exId);
       if (alts != null) back.alts[exId] = alts;
       if (note != null) back.exerciseNotes[exId] = note;
+      if (sides != null) back.sides[exId] = sides;
       _persist();
       notifyListeners();
     };
@@ -947,6 +1062,124 @@ mixin RoutinesState on FitCore, LibraryState {
     notifyListeners();
   }
 
+  List<List<String>> _routineBlocks(Routine routine) {
+    final blocks = <List<String>>[];
+    var linked = false;
+    for (final slot in routine.exerciseIds) {
+      if (linked) {
+        blocks.last.add(slot);
+      } else {
+        blocks.add([slot]);
+      }
+      linked = routine.chained.contains(slot);
+    }
+    return blocks;
+  }
+
+  bool _arrangeable(List<String> block) => block.every((slot) {
+    final exercise = exerciseById(slotExercise(slot));
+    return exercise != null && countsForMuscles(exercise.id);
+  });
+
+  ({Set<String> main, Set<String> side}) _blockMuscles(List<String> block) {
+    final main = <String>{};
+    final side = <String>{};
+    for (final slot in block) {
+      final exercise = exerciseById(slotExercise(slot));
+      if (exercise == null) continue;
+      main.add(exercise.primary);
+      side.addAll(exercise.secondary);
+    }
+    return (main: main, side: side.difference(main));
+  }
+
+  int _muscleClash(List<String> a, List<String> b) {
+    final x = _blockMuscles(a);
+    final y = _blockMuscles(b);
+    return 2 * x.main.intersection(y.main).length +
+        x.main.intersection(y.side).length +
+        y.main.intersection(x.side).length;
+  }
+
+  VoidCallback _arrangeUndo(Routine routine) {
+    final ids = [...routine.exerciseIds];
+    final chained = {...routine.chained};
+    final jumped = {...routine.jumped};
+    return () {
+      routine.exerciseIds
+        ..clear()
+        ..addAll(ids);
+      routine.chained
+        ..clear()
+        ..addAll(chained);
+      routine.jumped
+        ..clear()
+        ..addAll(jumped);
+      persistNow();
+      notifyListeners();
+    };
+  }
+
+  bool canArrangeRoutine(Routine routine) => _routineBlocks(routine).where(_arrangeable).length >= 3;
+
+  VoidCallback? spreadRoutineMuscles(String routineId) {
+    final routine = _routine(routineId);
+    if (routine == null) return null;
+    final blocks = _routineBlocks(routine);
+    final spots = [
+      for (var i = 0; i < blocks.length; i++)
+        if (_arrangeable(blocks[i])) i,
+    ];
+    if (spots.length < 3) return null;
+    final pool = [for (final i in spots) blocks[i]];
+    final order = [pool.removeAt(0)];
+    while (pool.isNotEmpty) {
+      var best = 0;
+      var low = _muscleClash(order.last, pool[0]);
+      for (var i = 1; i < pool.length && low > 0; i++) {
+        final clash = _muscleClash(order.last, pool[i]);
+        if (clash < low) {
+          low = clash;
+          best = i;
+        }
+      }
+      order.add(pool.removeAt(best));
+    }
+    for (var k = 0; k < spots.length; k++) {
+      blocks[spots[k]] = order[k];
+    }
+    final next = [for (final block in blocks) ...block];
+    if (listEquals(next, routine.exerciseIds)) return null;
+    final undo = _arrangeUndo(routine);
+    routine.exerciseIds
+      ..clear()
+      ..addAll(next);
+    persistNow();
+    notifyListeners();
+    return undo;
+  }
+
+  ({int pairs, VoidCallback undo})? pairRoutineSupersets(String routineId) {
+    final routine = _routine(routineId);
+    if (routine == null) return null;
+    final blocks = _routineBlocks(routine);
+    final picks = <String>[];
+    for (var i = 0; i < blocks.length - 1; i++) {
+      final a = blocks[i];
+      final b = blocks[i + 1];
+      if (a.length != 1 || b.length != 1 || !_arrangeable(a) || !_arrangeable(b)) continue;
+      if (_muscleClash(a, b) > 0) continue;
+      picks.add(a.single);
+      i++;
+    }
+    if (picks.isEmpty) return null;
+    final undo = _arrangeUndo(routine);
+    routine.chained.addAll(picks);
+    persistNow();
+    notifyListeners();
+    return (pairs: picks.length, undo: undo);
+  }
+
   void bumpRoutineSets(String routineId, String exId, int delta) {
     final r = _routine(routineId);
     if (r == null || !r.exerciseIds.contains(exId)) return;
@@ -955,9 +1188,11 @@ mixin RoutinesState on FitCore, LibraryState {
       final next = [...planned];
       if (delta > 0) {
         for (var i = 0; i < delta && next.length < 20; i++) {
-          next.add(next
-              .lastWhere((s) => s.kind != SetKind.warmup, orElse: () => const PlannedSet())
-              .copyWith(kind: SetKind.normal));
+          next.add(
+            next
+                .lastWhere((s) => s.kind != SetKind.warmup, orElse: () => const PlannedSet())
+                .copyWith(kind: SetKind.normal),
+          );
         }
       } else {
         for (var i = 0; i < -delta; i++) {
@@ -974,9 +1209,11 @@ mixin RoutinesState on FitCore, LibraryState {
     notifyListeners();
   }
 
-  bool routineHas(String routineId, String exId) => _routine(routineId)?.hasExercise(slotExercise(exId)) ?? false;
+  bool routineHas(String routineId, String exId) =>
+      _routine(routineId)?.hasExercise(slotExercise(exId)) ?? false;
 
-  int routineCountOf(String routineId, String exId) => _routine(routineId)?.slotsOf(slotExercise(exId)).length ?? 0;
+  int routineCountOf(String routineId, String exId) =>
+      _routine(routineId)?.slotsOf(slotExercise(exId)).length ?? 0;
 
   void reorderRoutineExercise(String routineId, int from, int to) {
     final ids = _routine(routineId)?.exerciseIds;

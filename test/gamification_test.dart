@@ -1,13 +1,19 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/catalog/awards.dart';
+import 'package:jesselicious/catalog/medal_look.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/day_clock.dart' as day_clock;
+import 'package:jesselicious/models/nutrition.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/progress_reminder.dart';
 import 'package:jesselicious/services/train_reminder.dart';
+import 'package:jesselicious/services/workout_import.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/widgets/medal_shelf.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -16,6 +22,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
+    day_clock.dayCutoffHour = 0;
     ProgressReminder.instance.enabled = false;
     TrainReminder.instance.enabled = false;
     fit.resetAllData();
@@ -27,9 +34,21 @@ void main() {
   void logWorkouts(int n) {
     final now = DateTime.now();
     for (var i = 0; i < n; i++) {
-      fit.sessions.add(LoggedSession(now.subtract(Duration(days: i + 1)), 1800, [
-        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 60)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(now.subtract(Duration(days: i + 1)), 1800, [
+          LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 60)]),
+        ]),
+      );
+    }
+  }
+
+  void logOn(List<DateTime> days) {
+    for (final d in days) {
+      fit.sessions.add(
+        LoggedSession(d, 1800, [
+          LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 60)]),
+        ]),
+      );
     }
   }
 
@@ -103,5 +122,137 @@ void main() {
     expect(find.text(t.awardsTitle), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
+  });
+
+  test('imported workouts keep their start time and are idempotent', () {
+    final start = DateTime.now().subtract(const Duration(days: 3));
+    final run = ParsedSession(DateTime(start.year, start.month, start.day, 23, 30), 3600);
+    run.exercises.add(ParsedExercise('Running', null)..sets.add(ParsedSet(0, 0, sec: 3600, km: 6)));
+    expect(fit.importParsedSessions([run]), 1);
+    final s = fit.sessions.single;
+    expect(s.day, run.date);
+    expect(fit.pendingAwards, isEmpty);
+    expect(fit.importParsedSessions([run]), 0, reason: 'reimporting the same file adds nothing');
+    fit.sessions
+      ..clear()
+      ..add(LoggedSession(s.day, s.durationSec, s.exercises));
+    expect(fit.importParsedSessions([run]), 0, reason: 'legacy start-dated imports are also deduplicated');
+  });
+
+  test('the retired winter medal is not awarded for workouts across new year', () {
+    logOn([
+      DateTime(2024, 12, 20, 9),
+      DateTime(2024, 12, 27, 9),
+      DateTime(2024, 12, 31, 9),
+      DateTime(2025, 1, 2, 9),
+    ]);
+    logOn([DateTime(2025, 12, 21, 9)]);
+    fit.refreshAwards();
+    expect(fit.hasAward(AwardId.winter), isFalse);
+    logOn([DateTime(2025, 1, 6, 20)]);
+    fit.refreshAwards();
+    expect(fit.hasAward(AwardId.winter), isFalse);
+  });
+
+  test('outside the season the winter medal is hidden until you have it', () {
+    expect(winterSeasonOf(DateTime(2026, 12, 19)), isNull);
+    expect(winterSeasonOf(DateTime(2026, 12, 20)), 2026);
+    expect(winterSeasonOf(DateTime(2027, 1, 6)), 2026);
+    expect(winterSeasonOf(DateTime(2027, 1, 7)), isNull);
+  });
+
+  test('records are counted each time a best is beaten, not once per exercise', () {
+    final now = DateTime.now();
+    for (final (i, kg) in [60.0, 62.5, 62.5, 65.0].indexed) {
+      fit.sessions.add(
+        LoggedSession(now.subtract(Duration(days: 10 - i)), 1800, [
+          LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, kg)]),
+        ]),
+      );
+    }
+    expect(fit.awardValue(AwardId.records100), 2);
+  });
+
+  test('cardio km, heavy day, and early starts feed their medals', () {
+    final day = DateTime.now().subtract(const Duration(days: 2));
+    final start = DateTime(day.year, day.month, day.day, 6, 30);
+    fit.sessions.add(
+      LoggedSession(start.add(const Duration(hours: 1)), 3600, [
+        LoggedExercise('run', 'Run', 'cardio', [LoggedSet(0, 0, sec: 1500, km: 5.4)]),
+        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [
+          for (var i = 0; i < 10; i++) LoggedSet(10, 100),
+        ]),
+      ]),
+    );
+    fit.refreshAwards(silent: true);
+    expect(fit.hasAward(AwardId.km5), isTrue);
+    expect(fit.hasAward(AwardId.km21), isFalse);
+    expect(fit.hasAward(AwardId.heavyDay), isTrue);
+    expect(fit.awardValue(AwardId.earlyBird), 1);
+  });
+
+  test('imported workouts keep their start time and earn medals quietly', () {
+    final start = DateTime.now().subtract(const Duration(days: 3));
+    final run = ParsedSession(DateTime(start.year, start.month, start.day, 23, 30), 3600);
+    run.exercises.add(ParsedExercise('Running', null)..sets.add(ParsedSet(0, 0, sec: 3600, km: 6)));
+    expect(fit.importParsedSessions([run]), 1);
+    final session = fit.sessions.single;
+    expect(session.day, run.date);
+    expect(fit.hasAward(AwardId.km5), isTrue);
+    expect(fit.pendingAwards, isEmpty);
+    expect(fit.importParsedSessions([run]), 0, reason: 'reimporting the same file adds nothing');
+  });
+
+  test('food and water awards count distinct logical days and refresh from logs', () {
+    for (var i = 0; i < 7; i++) {
+      final day = DateTime(2026, 3, 1 + i, 12);
+      fit.foodLog.add(FoodEntry(id: 'food-$i', at: day, meal: Meal.breakfast, name: 'Breakfast'));
+    }
+    fit.foodLog.add(
+      FoodEntry(id: 'food-duplicate', at: DateTime(2026, 3, 1, 15), meal: Meal.lunch, name: 'Lunch'),
+    );
+    fit.notifyListeners();
+    expect(fit.awardValue(AwardId.food1), 7);
+    expect(fit.awardValue(AwardId.food7), 7);
+    expect(fit.hasAward(AwardId.food7), isTrue);
+    expect(fit.hasAward(AwardId.food30), isFalse);
+
+    for (var i = 0; i < 30; i++) {
+      fit.waterLog.add(WaterSip(DateTime(2026, 1, 1 + i, 12), 250));
+    }
+    fit.notifyListeners();
+    expect(fit.awardValue(AwardId.water30), 30);
+    expect(fit.hasAward(AwardId.water30), isTrue);
+  });
+
+  test('500-workout award has localized copy and the obsidian medal look', () {
+    addTearDown(() => setAppLanguage('en'));
+    setAppLanguage('en');
+    expect(awardName(AwardId.workouts500), 'Five hundred');
+    expect(awardLine(AwardId.workouts500), 'Five hundred workouts logged.');
+    expect(fit.awardGoal(AwardId.workouts500), 500);
+
+    setAppLanguage('es');
+    expect(awardName(AwardId.workouts500), 'Quinientos');
+    expect(awardLine(AwardId.workouts500), 'Quinientos entrenos registrados.');
+
+    setAppLanguage('uk');
+    expect(awardName(AwardId.workouts500), 'П’ятсот');
+    expect(awardLine(AwardId.workouts500), 'Записано 500 тренувань.');
+
+    setAppLanguage('vi');
+    expect(awardName(AwardId.workouts500), 'Năm trăm');
+    expect(awardLine(AwardId.workouts500), 'Đã ghi lại 500 buổi tập.');
+
+    final look = medalLook(AwardId.workouts500);
+    expect(look.icon, PhosphorIconsFill.barbell);
+    expect(look.metal.base, 0x1b1d22);
+    expect(look.metal.lip, 0xe4b84e);
+  });
+
+  test('untranslated source awards use a local fallback label and medal look', () {
+    expect(awardName(AwardId.food1), 'Food 1');
+    expect(awardLine(AwardId.food1), isEmpty);
+    expect(medalLook(AwardId.food1).icon, PhosphorIconsFill.medal);
   });
 }

@@ -17,11 +17,11 @@ String reportRangeLabel(RangeReport r) => r.from.year == r.to.year
     : '${t.shortDateYear(r.from)} – ${t.shortDateYear(r.to)}';
 
 String reportKicker(ReportKind kind) => switch (kind) {
-      ReportKind.summary => t.reportKicker,
-      ReportKind.training => t.reportKickerTraining,
-      ReportKind.nutrition => t.reportKickerNutrition,
-      ReportKind.full => t.reportKickerFull,
-    };
+  ReportKind.summary => t.reportKicker,
+  ReportKind.training => t.reportKickerTraining,
+  ReportKind.nutrition => t.reportKickerNutrition,
+  ReportKind.full => t.reportKickerFull,
+};
 
 bool reportHasNutrition(DateTime from, DateTime to) {
   if (!fit.nutritionBeta) return false;
@@ -61,7 +61,10 @@ List<ReportBlock> reportBlocks(RangeReport r, ReportKind kind, {DateTime? now}) 
         }
       }
     case ReportKind.nutrition:
-      final days = [for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1)) if (_hasFood(d)) d];
+      final days = [
+        for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1))
+          if (_hasFood(d)) d,
+      ];
       if (days.isNotEmpty) {
         b.add(RepSection(t.reportFoodLog));
         for (final d in days) {
@@ -106,6 +109,7 @@ bool dayHasMore(DateTime day) {
 RepHeader _header(RangeReport r, ReportKind kind, DateTime now) {
   final p = fit.profile;
   final kg = fit.bodyweightKgOn(now);
+  final genderLabel = p.gender == 'female' ? t.female : t.male;
   return RepHeader(
     kicker: reportKicker(kind),
     title: reportRangeLabel(r),
@@ -113,8 +117,13 @@ RepHeader _header(RangeReport r, ReportKind kind, DateTime now) {
     who: [if (p.name.trim().isNotEmpty) p.name.trim(), t.shortDateYear(now)].join(' · '),
     about: kind == ReportKind.summary
         ? ''
-        : t.planBody(p.gender == 'female' ? t.female : t.male, p.age, fit.heightLabel(p.heightCm),
-            fit.weightLabel(kg > 0 ? kg : p.weightKg)),
+        : t.planBody(
+            genderLabel,
+            p.age,
+            fit.heightLabel(p.heightCm),
+            fit.weightLabel(kg > 0 ? kg : p.weightKg),
+            genderLabel,
+          ),
   );
 }
 
@@ -135,13 +144,16 @@ List<ReportBlock> _trainingSummary(RangeReport r) {
       RepStat('${r.sets}', t.setsCaps, prev == null ? '' : _pct(r.sets, prev.sets)),
       RepStat(fit.volumeLabel(r.volume), t.volume, prev == null ? '' : _pct(r.volume, prev.volume)),
       RepStat(_one(r.perWeek), t.reportPerWeek),
-      if (r.minutes > 0) RepStat(decimalText((r.minutes / 60).toStringAsFixed(r.minutes < 600 ? 1 : 0)), t.reportHours),
+      if (r.minutes > 0)
+        RepStat(decimalText((r.minutes / 60).toStringAsFixed(r.minutes < 600 ? 1 : 0)), t.reportHours),
     ]),
     if (prev != null) RepNote(t.reportVsPrev),
     if (r.records.isNotEmpty) ...[
       RepSection(t.reportRecords),
       RepTable(
-        rows: [for (final x in r.records.take(12)) [x.name, fit.weightLabel(x.kg), t.shortDate(x.date)]],
+        rows: [
+          for (final x in r.records.take(12)) [x.name, fit.weightLabel(x.kg), t.shortDate(x.date)],
+        ],
         widths: const [325, 100, 90],
         accentCol: 1,
       ),
@@ -176,12 +188,12 @@ List<ReportBlock> _trainingSummary(RangeReport r) {
 }
 
 List<(String, String)> _foodAverages(ReportFood f) => [
-      (sentenceCase(t.kcalLabel), '${fit.energyOf(f.kcal)} ${fit.energyUnit}'),
-      (sentenceCase(t.macroProtein), '${f.protein.round()} g'),
-      (sentenceCase(t.macroCarbs), '${f.carbs.round()} g'),
-      (sentenceCase(t.macroFat), '${f.fat.round()} g'),
-      if (f.waterMl > 0) (sentenceCase(t.waterLabel), fit.waterLabel(f.waterMl)),
-    ];
+  (sentenceCase(t.kcalLabel), '${fit.energyOf(f.kcal)} ${fit.energyUnit}'),
+  (sentenceCase(t.macroProtein), '${f.protein.round()} g'),
+  (sentenceCase(t.macroCarbs), '${f.carbs.round()} g'),
+  (sentenceCase(t.macroFat), '${f.fat.round()} g'),
+  if (f.waterMl > 0) (sentenceCase(t.waterLabel), fit.waterLabel(f.waterMl)),
+];
 
 String _goalLine(NutritionGoals g) =>
     '${fit.energyOf(g.kcal)} ${fit.energyUnit} · ${t.proteinLetter} ${g.protein} · ${t.carbsLetter} ${g.carbs} · ${t.fatLetter} ${g.fat} g';
@@ -189,7 +201,10 @@ String _goalLine(NutritionGoals g) =>
 List<ReportBlock> _nutritionSummary(RangeReport r) {
   final f = r.food;
   if (f == null) return const [];
-  final days = [for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1)) if (fit.entriesOn(d).isNotEmpty) d];
+  final days = [
+    for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1))
+      if (fit.entriesOn(d).isNotEmpty) d,
+  ];
   var onTarget = 0, protein = 0;
   var fiber = 0.0;
   for (final d in days) {
@@ -219,7 +234,14 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
     ]),
     RepSection(t.reportDailyTotals),
     RepTable(
-      head: [t.reportDateCol, fit.energyUnit.toUpperCase(), t.proteinLetter, t.carbsLetter, t.fatLetter, t.waterLabel],
+      head: [
+        t.reportDateCol,
+        fit.energyUnit.toUpperCase(),
+        t.proteinLetter,
+        t.carbsLetter,
+        t.fatLetter,
+        t.waterLabel,
+      ],
       rows: [
         for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1))
           if (_hasFood(d))
@@ -249,12 +271,15 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
   if (taken.isNotEmpty) {
     out
       ..add(RepSection(titleCase(t.supplementsLabel)))
-      ..add(RepTable(
-        rows: [
-          for (final e in taken.entries.toList()..sort((a, b) => b.value.compareTo(a.value))) [names[e.key]!, t.reportDays(e.value)],
-        ],
-        widths: const [385, 130],
-      ));
+      ..add(
+        RepTable(
+          rows: [
+            for (final e in taken.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))
+              [names[e.key]!, t.reportDays(e.value)],
+          ],
+          widths: const [385, 130],
+        ),
+      );
   }
   return out;
 }
@@ -275,7 +300,7 @@ List<ReportBlock> _bodySummary(RangeReport r, {required bool measures}) {
         r.weightTo == null
             ? fit.weightLabel(r.weightFrom!)
             : '${fit.weightLabel(r.weightFrom!)} → ${fit.weightLabel(r.weightTo!)}'
-                '  (${r.weightTo! >= r.weightFrom! ? '+' : '−'}${fit.weightLabel((r.weightTo! - r.weightFrom!).abs())})',
+                  '  (${r.weightTo! >= r.weightFrom! ? '+' : '−'}${fit.weightLabel((r.weightTo! - r.weightFrom!).abs())})',
       ),
     if (measures)
       for (final key in fit.trackedMeasures)
@@ -289,8 +314,8 @@ List<ReportBlock> _bodySummary(RangeReport r, {required bool measures}) {
                     return '${hi.round()}/${lo.round()} mmHg · ${t.reportReadings(list.length)}';
                   }()
                 : list.length == 1
-                    ? fit.measureEntryLabel(list.single)
-                    : '${fit.measureEntryLabel(list.first)} → ${fit.measureEntryLabel(list.last)}',
+                ? fit.measureEntryLabel(list.single)
+                : '${fit.measureEntryLabel(list.first)} → ${fit.measureEntryLabel(list.last)}',
           ),
     if (r.sleep != null) (t.checkInSleep, '${_one(r.sleep!)} / 5'),
     if (r.energy != null) (t.checkInEnergy, '${_one(r.energy!)} / 5'),
@@ -309,9 +334,7 @@ List<ReportBlock> _healthSummary(RangeReport r) {
     rows.add((t.homeCardSteps, '${(steps.reduce((a, b) => a + b) / steps.length).round()}'));
   }
   for (final m in fit.healthMetrics) {
-    final vals = [
-      for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1)) ?fit.healthOnDay(m, d),
-    ];
+    final vals = [for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1)) ?fit.healthOnDay(m, d)];
     if (vals.isEmpty) continue;
     final avg = [
       for (var i = 0; i < vals.first.length; i++)
@@ -326,39 +349,41 @@ List<ReportBlock> _healthSummary(RangeReport r) {
 
 List<LoggedSession> _sessionsIn(DateTime from, DateTime to) {
   final end = shiftDays(to, 1);
-  return [for (final s in fit.sessions) if (!s.day.isBefore(from) && s.day.isBefore(end)) s]
-    ..sort((a, b) => a.date.compareTo(b.date));
+  return [
+    for (final s in fit.sessions)
+      if (!s.day.isBefore(from) && s.day.isBefore(end)) s,
+  ]..sort((a, b) => a.date.compareTo(b.date));
 }
 
 String _sessionLine(LoggedSession s, {bool title = true}) {
   final sleep = fit.healthOnDay(HealthMetric.sleep, s.day)?.firstOrNull;
   final avg = s.hrAvg;
   return [
-      if (title) ?fit.sessionTitle(s),
-      if (s.durationSec > 0) '${s.durationSec ~/ 60} min',
-      t.setCount(s.setCount),
-      if (s.volume > 0) fit.volumeLabel(s.volume),
-      if (avg != null) t.heartRateWorkoutSummary(avg, s.hrMax ?? avg),
-      if (avg != null) heartRateZoneText(avg, fit.profile.age),
-      if (sleep != null) '${t.healthSleep} ${healthValue(HealthMetric.sleep, [sleep])}',
-      if (s.sleep != null) '${t.checkInSleep} ${s.sleep}/5',
-      if (s.energy != null) '${t.checkInEnergy} ${s.energy}/5',
-      if (s.deload) t.deloadNow,
+    if (title) ?fit.sessionTitle(s),
+    if (s.durationSec > 0) '${s.durationSec ~/ 60} min',
+    t.setCount(s.setCount),
+    if (s.volume > 0) fit.volumeLabel(s.volume),
+    if (avg != null) t.heartRateWorkoutSummary(avg, s.hrMax ?? avg),
+    if (avg != null) heartRateZoneText(avg, fit.profile.age),
+    if (sleep != null) '${t.healthSleep} ${healthValue(HealthMetric.sleep, [sleep])}',
+    if (s.sleep != null) '${t.checkInSleep} ${s.sleep}/5',
+    if (s.energy != null) '${t.checkInEnergy} ${s.energy}/5',
+    if (s.deload) t.deloadNow,
   ].join(' · ');
 }
 
 List<ReportBlock> _sessionGroups(LoggedSession s) => [
-      for (final e in s.exercises)
-        if (e.sets.isNotEmpty)
-          RepGroup(
-            t.catalogName(e.id, e.name),
-            trailing: t.setCount(e.workingSets.length),
-            lines: [
-              for (final (i, x) in e.sets.indexed)
-                '${i + 1}. ${fit.setText(x)}${x.note.isEmpty ? '' : ' — ${x.note.replaceAll('\n', ' ')}'}',
-            ],
-          ),
-    ];
+  for (final e in s.exercises)
+    if (e.sets.isNotEmpty)
+      RepGroup(
+        t.catalogName(e.id, e.name),
+        trailing: t.setCount(e.workingSets.length),
+        lines: [
+          for (final (i, x) in e.sets.indexed)
+            '${i + 1}. ${fit.setText(x)}${x.note.isEmpty ? '' : ' — ${x.note.replaceAll('\n', ' ')}'}',
+        ],
+      ),
+];
 
 bool _hasFood(DateTime d) => fit.entriesOn(d).isNotEmpty || fit.waterOn(d) > 0;
 
@@ -405,7 +430,10 @@ List<ReportBlock> _mealGroups(DateTime d) {
 
 List<String> _healthLines(DateTime d) {
   final out = <String>[];
-  final weights = [for (final w in fit.bodyweight) if (w.date.year == d.year && w.date.month == d.month && w.date.day == d.day) w];
+  final weights = [
+    for (final w in fit.bodyweight)
+      if (w.date.year == d.year && w.date.month == d.month && w.date.day == d.day) w,
+  ];
   if (weights.isNotEmpty) out.add('${t.bodyweightLabel} ${fit.weightLabel(weights.last.kg)}');
   if (fit.stepsOn && fit.stepsOnDay(d) > 0) out.add('${t.homeCardSteps} ${fit.stepsOnDay(d)}');
   final shown = fit.healthMetrics;
@@ -440,9 +468,15 @@ List<ReportBlock> _dayBlocks(DateTime d, {required bool full}) {
     if (health.isNotEmpty) {
       out
         ..add(RepSub(t.reportBodyHealth))
-        ..add(RepGroup('', lines: [
-          for (var i = 0; i < health.length; i += 3) health.sublist(i, i + 3 > health.length ? health.length : i + 3).join(' · '),
-        ]));
+        ..add(
+          RepGroup(
+            '',
+            lines: [
+              for (var i = 0; i < health.length; i += 3)
+                health.sublist(i, i + 3 > health.length ? health.length : i + 3).join(' · '),
+            ],
+          ),
+        );
     }
   }
   return out;

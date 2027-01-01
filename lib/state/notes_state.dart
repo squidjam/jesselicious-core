@@ -1,5 +1,7 @@
 part of 'fit_state.dart';
 
+DateTime _notesMonthStart(DateTime day) => DateTime(day.year, day.month);
+
 mixin NotesState on FitCore, LibraryState {
   NoteKind? noteFilter;
   String noteScope = '';
@@ -10,7 +12,7 @@ mixin NotesState on FitCore, LibraryState {
   DateTime noteDraftDate = DateTime.now();
   NoteKind noteDraftKind = NoteKind.note;
   bool notesAllView = false;
-  DateTime noteMonth = DateTime(DateTime.now().year, DateTime.now().month);
+  DateTime noteMonth = _notesMonthStart(day_clock.todayDate());
   DateTime noteDay = _dayKey(DateTime.now());
   int _noteSeq = 0;
 

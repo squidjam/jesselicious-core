@@ -43,16 +43,13 @@ void main() {
 
   group('warm-ups never inflate anything', () {
     LoggedSession session(int daysAgo, List<LoggedSet> sets) => LoggedSession(
-          shiftDays(DateTime.now(), -daysAgo).add(const Duration(hours: 12)),
-          1800,
-          [LoggedExercise('EIeI8Vf', 'Bench', 'chest', sets)],
-        );
+      shiftDays(DateTime.now(), -daysAgo).add(const Duration(hours: 12)),
+      1800,
+      [LoggedExercise('EIeI8Vf', 'Bench', 'chest', sets)],
+    );
 
     test('a heavy warm-up does not become a record', () {
-      fit.sessions.add(session(1, [
-        LoggedSet(12, 90, kind: SetKind.warmup),
-        LoggedSet(5, 80),
-      ]));
+      fit.sessions.add(session(1, [LoggedSet(12, 90, kind: SetKind.warmup), LoggedSet(5, 80)]));
 
       final pr = fit.personalRecords.single;
       expect(pr.best, 80, reason: 'el récord sale de las series efectivas');
@@ -60,15 +57,16 @@ void main() {
     });
 
     test('warm-up sets stay out of the muscle map', () {
-      fit.sessions.add(session(1, [
-        LoggedSet(10, 20, kind: SetKind.warmup),
-        LoggedSet(10, 20, kind: SetKind.warmup),
-        LoggedSet(8, 80),
-      ]));
+      fit.sessions.add(
+        session(1, [
+          LoggedSet(10, 20, kind: SetKind.warmup),
+          LoggedSet(10, 20, kind: SetKind.warmup),
+          LoggedSet(8, 80),
+        ]),
+      );
 
       expect(fit.muscleSetsOver(7)['chest'], 1);
-      expect(
-          fit.muscleSetsBetween(shiftDays(DateTime.now(), -7), DateTime.now())['chest'], 1);
+      expect(fit.muscleSetsBetween(shiftDays(DateTime.now(), -7), DateTime.now())['chest'], 1);
     });
 
     test('a session of nothing but warm-up leaves no records behind', () {
@@ -114,6 +112,7 @@ void main() {
 
     test('the formula keeps working in centimetres whatever is shown', () {
       fit.setUnits('kg');
+      fit.bfSex = 'male';
       fit.bfHeight = 178;
       fit.bfNeck = 38;
       fit.bfWaist = 88;
@@ -128,12 +127,16 @@ void main() {
   group('the numbers add up', () {
     test('the all-time totals match what was logged', () {
       fit.sessions
-        ..add(LoggedSession(DateTime.now(), 3600, [
-          LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50), LoggedSet(10, 50)]),
-        ]))
-        ..add(LoggedSession(shiftDays(DateTime.now(), -2), 1800, [
-          LoggedExercise('b', 'B', 'back', [LoggedSet(5, 100)]),
-        ]));
+        ..add(
+          LoggedSession(DateTime.now(), 3600, [
+            LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50), LoggedSet(10, 50)]),
+          ]),
+        )
+        ..add(
+          LoggedSession(shiftDays(DateTime.now(), -2), 1800, [
+            LoggedExercise('b', 'B', 'back', [LoggedSet(5, 100)]),
+          ]),
+        );
 
       expect(fit.totalSessions, 2);
       expect(fit.totalSets, 3);
@@ -143,10 +146,12 @@ void main() {
     });
 
     test('the muscle split adds up to 100 and never counts a muscle twice', () {
-      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [
-        LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
-        LoggedExercise('b', 'B', 'quads', [LoggedSet(10, 50)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 1800, [
+          LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
+          LoggedExercise('b', 'B', 'quads', [LoggedSet(10, 50)]),
+        ]),
+      );
 
       final split = fit.muscleSplit;
       expect(split.fold(0, (a, e) => a + e.pct), closeTo(100, 1));
@@ -163,9 +168,11 @@ void main() {
 
     test('the volume chart only ever climbs and ends at the 30-day total', () {
       for (int i = 0; i < 10; i++) {
-        fit.sessions.add(LoggedSession(shiftDays(DateTime.now(), -i * 2), 1800, [
-          LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
-        ]));
+        fit.sessions.add(
+          LoggedSession(shiftDays(DateTime.now(), -i * 2), 1800, [
+            LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
+          ]),
+        );
       }
 
       final points = fit.volumeChartPoints;
@@ -176,9 +183,11 @@ void main() {
     });
 
     test('the heatmap lights the days that were trained and nothing else', () {
-      fit.sessions.add(LoggedSession(DateTime.now(), 1800, [
-        LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 1800, [
+          LoggedExercise('a', 'A', 'chest', [LoggedSet(10, 50)]),
+        ]),
+      );
 
       final levels = fit.heatmapLevels;
       expect(levels.length, kHeatmapDays);
@@ -189,15 +198,18 @@ void main() {
   });
 
   group('lecturas de la semana', () {
-    String idFor(String muscle) =>
-        fit.allExercises.firstWhere((e) => e.primary == muscle && fit.modeOf(e.id).isEmpty && !fit.isAssisted(e.id)).id;
+    String idFor(String muscle) => fit.allExercises
+        .firstWhere((e) => e.primary == muscle && fit.modeOf(e.id).isEmpty && !fit.isAssisted(e.id))
+        .id;
 
     void log(int daysAgo, String muscle, double kg, {int sets = 3}) {
       final now = DateTime.now();
       final at = DateTime(now.year, now.month, now.day - daysAgo, 12);
-      fit.sessions.add(LoggedSession(at, 600, [
-        LoggedExercise(idFor(muscle), muscle, muscle, [for (var i = 0; i < sets; i++) LoggedSet(5, kg)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(at, 600, [
+          LoggedExercise(idFor(muscle), muscle, muscle, [for (var i = 0; i < sets; i++) LoggedSet(5, kg)]),
+        ]),
+      );
       fit.sessions.sort((a, b) => a.date.compareTo(b.date));
     }
 
@@ -240,8 +252,11 @@ void main() {
   group('#369 par de mancuernas', () {
     test('el volumen cuenta las dos, también en lo ya hecho, y se puede quitar', () {
       final fly = fit.matchExerciseByName('Dumbbell Fly')!.id;
-      fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(hours: 2)), 1800,
-          [LoggedExercise(fly, 'Fly', 'chest', [LoggedSet(10, 24), LoggedSet(5, 30, kind: SetKind.warmup)])]));
+      fit.sessions.add(
+        LoggedSession(DateTime.now().copyWith(hour: 12), 1800, [
+          LoggedExercise(fly, 'Fly', 'chest', [LoggedSet(10, 24), LoggedSet(5, 30, kind: SetKind.warmup)]),
+        ]),
+      );
       expect(fit.canPair(fly), isTrue);
       expect(fit.totalVolumeKg, 240);
       fit.togglePaired(fly);
@@ -261,8 +276,8 @@ void main() {
   group('#433 tendencia', () {
     final day0 = DateTime(2026, 1, 1);
     List<({DateTime date, double value})> line(List<double> ys, {int every = 7}) => [
-          for (final (i, y) in ys.indexed) (date: day0.add(Duration(days: i * every)), value: y),
-        ];
+      for (final (i, y) in ys.indexed) (date: day0.add(Duration(days: i * every)), value: y),
+    ];
 
     test('la recta sale de los puntos y mide lo que sube por día', () {
       final pts = line([100, 101, 102, 103, 104]);
@@ -292,15 +307,33 @@ void main() {
     test('cada ejercicio da las métricas que tienen sentido y sus valores', () {
       final bench = fit.matchExerciseByName('Bench Press')!.id;
       fit.sessions
-        ..add(LoggedSession(DateTime.now().subtract(const Duration(days: 8)), 1800,
-            [LoggedExercise(bench, 'Bench Press', 'chest', [LoggedSet(10, 60), LoggedSet(8, 70)])]))
-        ..add(LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 1800, [
-            LoggedExercise(bench, 'Bench Press', 'chest',
-                [LoggedSet(5, 40, kind: SetKind.warmup), LoggedSet(6, 80), LoggedSet(6, 80), LoggedSet(5, 80)])
-          ]));
-      expect(fit.trendKindsFor(bench), [TrendKind.oneRm, TrendKind.top, TrendKind.reps, TrendKind.volume, TrendKind.sets]);
+        ..add(
+          LoggedSession(DateTime.now().subtract(const Duration(days: 8)), 1800, [
+            LoggedExercise(bench, 'Bench Press', 'chest', [LoggedSet(10, 60), LoggedSet(8, 70)]),
+          ]),
+        )
+        ..add(
+          LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 1800, [
+            LoggedExercise(bench, 'Bench Press', 'chest', [
+              LoggedSet(5, 40, kind: SetKind.warmup),
+              LoggedSet(6, 80),
+              LoggedSet(6, 80),
+              LoggedSet(5, 80),
+            ]),
+          ]),
+        );
+      expect(fit.trendKindsFor(bench), [
+        TrendKind.oneRm,
+        TrendKind.top,
+        TrendKind.reps,
+        TrendKind.volume,
+        TrendKind.sets,
+      ]);
       expect(fit.exerciseSeries(bench, TrendKind.top).map((p) => p.value), [70, 80]);
-      expect(fit.exerciseSeries(bench, TrendKind.sets).map((p) => p.value), [2, 3], reason: 'sin calentamiento');
+      expect(fit.exerciseSeries(bench, TrendKind.sets).map((p) => p.value), [
+        2,
+        3,
+      ], reason: 'sin calentamiento');
       expect(fit.exerciseSeries(bench, TrendKind.volume).last.value, 80 * 17);
       expect(fit.exerciseSeries(bench, TrendKind.reps).map((p) => p.value), [10, 6]);
     });

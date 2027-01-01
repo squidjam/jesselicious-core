@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart' as day_clock;
 import '../services/nutrition_day_goals.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -31,8 +32,8 @@ class NutritionWidgets {
   static const _device = MethodChannel('jesselicious/device');
   static String _signature = '';
 
-  static String signature() {
-    final today = DateTime.now();
+  static String signature({DateTime? now}) {
+    final today = day_clock.dayOf(now ?? DateTime.now());
     final g = NutritionDayGoals.goalsFor(fit, today);
     final m = fit.totalOn(today);
     return [
@@ -102,10 +103,10 @@ class NutritionWidgets {
     required GymColors night,
     required bool framed,
   }) async {
-    final today = DateTime.now();
+    final today = day_clock.todayDate();
     final g = NutritionDayGoals.goalsFor(fit, today);
     final total = fit.totalOn(today);
-    final off = fit.nutritionBeta ? null : t.widgetNutritionOff;
+    final off = fit.nutritionBeta ? null : t.widgetNutritionOffHome;
     await HomeWidget.saveWidgetData<String>('nutri_on', fit.nutritionBeta ? '1' : '0');
     await HomeWidget.saveWidgetData<String>('nutri_day', _stamp(today));
     await HomeWidget.saveWidgetData<String>('nutri_dec', decimalSeparator);

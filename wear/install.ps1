@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
-$repo = 'InlitX/jesselicious-core'
+$repo = 'squidjam/jesselicious-core'
 $tools = Join-Path $env:LOCALAPPDATA 'Jesselicious\platform-tools'
 
 function Say($t) { Write-Host "  $t" }

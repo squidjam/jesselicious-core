@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/recovery.dart';
 import '../services/beeper.dart';
+import '../services/rest_alarm.dart';
 import '../services/screen_awake.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -17,14 +18,6 @@ import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 
 bool get _sound => fit.alarmStyle != 'vibrate';
-
-String clockOf(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
-
-String recoveryPhaseName(String kind) => switch (kind) {
-      'heat' => t.recoveryHeat,
-      'cold' => t.recoveryCold,
-      _ => t.recoveryRest,
-    };
 
 class RecoveryTip extends StatelessWidget {
   const RecoveryTip({super.key, this.extra});
@@ -41,23 +34,38 @@ class RecoveryTip extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: gc.warn.withValues(alpha: 0.5)),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(PhosphorIconsRegular.info, size: 16, color: gc.warn),
-          const SizedBox(width: 8),
-          Expanded(child: Text(t.recoveryTipTitle, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text))),
-        ]),
-        const SizedBox(height: 6),
-        Text(extra == null ? t.recoveryTipBody : '$extra ${t.recoveryTipBody}',
-            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: fit.seeRecoveryTip,
-            child: Text(t.recoveryTipOk, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(PhosphorIconsRegular.info, size: 16, color: gc.warn),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  t.recoveryTipTitle,
+                  style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text),
+                ),
+              ),
+            ],
           ),
-        ),
-      ]),
+          const SizedBox(height: 6),
+          Text(
+            extra == null ? t.recoveryTipBody : '$extra ${t.recoveryTipBody}',
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              onPressed: fit.seeRecoveryTip,
+              child: Text(
+                t.recoveryTipOk,
+                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -71,46 +79,68 @@ class FeelPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.recoveryFeel, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-      const SizedBox(height: 10),
-      Row(children: [
-        for (var i = 1; i <= 5; i++) ...[
-          if (i > 1) const SizedBox(width: 8),
-          Expanded(
-            child: Semantics(
-              button: true,
-              selected: value == i,
-              label: '$i',
-              child: Pressable(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  onChanged(value == i ? null : i);
-                },
-                scale: 0.94,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: value == i ? gc.text : gc.bgRaised2,
-                    borderRadius: BorderRadius.circular(14),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          t.recoveryFeel,
+          style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++) ...[
+              if (i > 1) const SizedBox(width: 8),
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: value == i,
+                  label: '$i',
+                  child: Pressable(
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onChanged(value == i ? null : i);
+                    },
+                    scale: 0.94,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: value == i ? gc.text : gc.bgRaised2,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        '$i',
+                        style: AppTheme.f(
+                          16,
+                          weight: FontWeight.w800,
+                          color: value == i ? gc.bg : gc.textSecondary,
+                        ),
+                      ),
+                    ),
                   ),
-                  child: Text('$i',
-                      style: AppTheme.f(16, weight: FontWeight.w800, color: value == i ? gc.bg : gc.textSecondary)),
                 ),
               ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Text(
+              t.recoveryFeelLow,
+              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
             ),
-          ),
-        ],
-      ]),
-      const SizedBox(height: 6),
-      Row(children: [
-        Text(t.recoveryFeelLow, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
-        const Spacer(),
-        Text(t.recoveryFeelHigh, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
-      ]),
-    ]);
+            const Spacer(),
+            Text(
+              t.recoveryFeelHigh,
+              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -129,7 +159,8 @@ class _Ring extends CustomPainter {
       ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
     canvas.drawArc(r, 0, math.pi * 2, false, p..color = track);
-    if (progress > 0) canvas.drawArc(r, -math.pi / 2, math.pi * 2 * progress.clamp(0.0, 1.0), false, p..color = color);
+    if (progress > 0)
+      canvas.drawArc(r, -math.pi / 2, math.pi * 2 * progress.clamp(0.0, 1.0), false, p..color = color);
   }
 
   @override
@@ -137,169 +168,195 @@ class _Ring extends CustomPainter {
 }
 
 class GuidedTimer extends StatefulWidget {
-  const GuidedTimer({super.key, required this.kind, required this.plan, required this.onFinish});
+  const GuidedTimer({super.key, required this.onFinish});
 
-  final String kind;
-  final List<(String, int)> plan;
-  final void Function(({int heat, int cold, int rest, int rounds}) done) onFinish;
+  final VoidCallback onFinish;
 
   @override
   State<GuidedTimer> createState() => _GuidedTimerState();
 }
 
 class _GuidedTimerState extends State<GuidedTimer> {
-  late final DateTime _start = DateTime.now();
-  Duration _paused = Duration.zero;
-  DateTime? _pausedAt;
   Timer? _tick;
-  int _shownPhase = 0;
+  late int _shownPhase = fit.recoveryLive?.clock.phase(DateTime.now()).index ?? 0;
   int _shownLeft = -1;
-  int _skip = 0;
-
-  int get _total => widget.plan.fold(0, (a, p) => a + p.$2);
-
-  int get _elapsed {
-    final now = _pausedAt ?? DateTime.now();
-    return now.difference(_start).inSeconds - _paused.inSeconds + _skip;
-  }
-
-  bool get _openEnd => widget.kind == 'cold';
+  bool get _visible => WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
+    fit.addListener(_onFitChanged);
     ScreenAwake.keepOn(true);
-    Beeper.instance.go(sound: _sound);
+    if (fit.recoveryLive?.clock.elapsedAt(DateTime.now()) == 0) Beeper.instance.go(sound: _sound);
     _tick = Timer.periodic(const Duration(milliseconds: 200), (_) => _onTick());
   }
 
   @override
   void dispose() {
     _tick?.cancel();
+    fit.removeListener(_onFitChanged);
     ScreenAwake.keepOn(fit.session != null && fit.keepScreenOn);
     super.dispose();
   }
 
+  void _onFitChanged() {
+    if (mounted) setState(() {});
+  }
+
   void _onTick() {
-    if (!mounted || _pausedAt != null) return;
-    final e = _elapsed;
-    final at = recoveryPhaseAt(widget.plan, e);
+    if (!mounted) return;
+    final clock = fit.recoveryLive?.clock;
+    if (clock == null) {
+      _finish();
+      return;
+    }
+    if (clock.paused) return;
+    final now = DateTime.now();
+    final at = clock.phase(now);
     if (at.index != _shownPhase) {
+      final over = _shownPhase;
       _shownPhase = at.index;
-      HapticFeedback.heavyImpact();
-      Beeper.instance.go(sound: _sound);
-      if (at.index >= widget.plan.length && !_openEnd) {
-        _finish();
-        return;
-      }
-    } else if (at.index < widget.plan.length && at.left != _shownLeft && at.left <= 3 && at.left > 0) {
+      _phaseOver(over);
+    } else if (at.index < clock.plan.length &&
+        at.left != _shownLeft &&
+        at.left <= 3 &&
+        at.left > 0 &&
+        _visible) {
       Beeper.instance.tick(sound: _sound);
     }
     _shownLeft = at.left;
+    if (clock.endedAt(now) && _visible) {
+      _finish();
+      return;
+    }
     setState(() {});
+  }
+
+  void _phaseOver(int index) {
+    if (!_visible) return;
+    unawaited(RestAlarm.instance.cancelRecoveryPhase(index));
+    HapticFeedback.heavyImpact();
+    Beeper.instance.go(sound: _sound);
   }
 
   void _togglePause() {
     HapticFeedback.selectionClick();
-    setState(() {
-      if (_pausedAt == null) {
-        _pausedAt = DateTime.now();
-      } else {
-        _paused += DateTime.now().difference(_pausedAt!);
-        _pausedAt = null;
-      }
-    });
+    if (fit.recoveryLive?.clock.paused ?? false) {
+      fit.resumeRecoveryLive();
+    } else {
+      fit.pauseRecoveryLive();
+    }
+    setState(() {});
   }
 
   void _next() {
-    final at = recoveryPhaseAt(widget.plan, _elapsed);
-    if (at.index >= widget.plan.length) return;
     HapticFeedback.selectionClick();
-    setState(() => _skip += at.left);
+    fit.skipRecoveryPhase();
     _onTick();
   }
 
   void _finish() {
     _tick?.cancel();
-    widget.onFinish(recoveryDone(widget.plan, math.max(0, _elapsed)));
+    widget.onFinish();
   }
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final e = math.max(0, _elapsed);
-    final at = recoveryPhaseAt(widget.plan, e);
-    final over = at.index >= widget.plan.length;
-    final phase = over ? widget.plan.last : widget.plan[at.index];
+    final clock = fit.recoveryLive?.clock;
+    if (clock == null) return const SizedBox.shrink();
+    final plan = clock.plan;
+    final e = clock.elapsedAt(DateTime.now());
+    final at = recoveryPhaseAt(plan, e);
+    final over = at.index >= plan.length;
+    final phase = over ? plan.last : plan[at.index];
     final progress = over ? 1.0 : at.into / math.max(1, phase.$2);
-    final rounds = widget.plan.where((p) => p.$1 == 'heat').length;
-    final round = widget.plan.take(math.min(at.index + 1, widget.plan.length)).where((p) => p.$1 == 'heat').length;
+    final rounds = plan.where((p) => p.$1 == 'heat').length;
+    final round = plan.take(math.min(at.index + 1, plan.length)).where((p) => p.$1 == 'heat').length;
     final tone = switch (phase.$1) {
       'heat' => gc.teal,
       'cold' => gc.info,
       _ => gc.textSecondary,
     };
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: 6),
-      Center(
-        child: SizedBox(
-          width: 236,
-          height: 236,
-          child: CustomPaint(
-            painter: _Ring(progress, gc.bgRaised2, gc.text),
-            child: Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(over ? t.recoveryOvertime.toUpperCase() : recoveryPhaseName(phase.$1).toUpperCase(),
-                    style: AppTheme.f(12, weight: FontWeight.w800, color: tone, letterSpacing: 1.6)),
-                const SizedBox(height: 4),
-                Ltr(
-                  child: Text(over ? '+${clockOf(at.into)}' : clockOf(at.left),
-                      style: AppTheme.f(50, weight: FontWeight.w800, color: gc.text, height: 1.05)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 6),
+        Center(
+          child: SizedBox(
+            width: 236,
+            height: 236,
+            child: CustomPaint(
+              painter: _Ring(progress, gc.bgRaised2, gc.text),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      over ? t.recoveryOvertime.toUpperCase() : recoveryPhaseName(phase.$1).toUpperCase(),
+                      style: AppTheme.f(12, weight: FontWeight.w800, color: tone, letterSpacing: 1.6),
+                    ),
+                    const SizedBox(height: 4),
+                    Ltr(
+                      child: Text(
+                        over ? '+${clockOf(at.into)}' : clockOf(at.left),
+                        style: AppTheme.f(50, weight: FontWeight.w800, color: gc.text, height: 1.05),
+                      ),
+                    ),
+                    if (rounds > 1) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        t.recoveryRoundOf(math.max(1, round), rounds),
+                        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary),
+                      ),
+                    ],
+                  ],
                 ),
-                if (rounds > 1) ...[
-                  const SizedBox(height: 6),
-                  Text(t.recoveryRoundOf(math.max(1, round), rounds),
-                      style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-                ],
-              ]),
+              ),
             ),
           ),
         ),
-      ),
-      const SizedBox(height: 8),
-      Center(
-        child: Ltr(
-          child: Text(over ? clockOf(e) : '${clockOf(e)} / ${clockOf(_total)}',
-              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
-        ),
-      ),
-      const SizedBox(height: 18),
-      Row(children: [
-        Expanded(
-          child: PrimaryButton(
-            label: _pausedAt == null ? t.recoveryPause : t.recoveryResume,
-            onTap: _togglePause,
-            bg: gc.bgRaised2,
-            fg: gc.text,
+        const SizedBox(height: 8),
+        Center(
+          child: Ltr(
+            child: Text(
+              over ? clockOf(e) : '${clockOf(e)} / ${clockOf(clock.total)}',
+              style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary),
+            ),
           ),
         ),
-        if (!over && at.index < widget.plan.length - 1) ...[
-          const SizedBox(width: 10),
-          Expanded(child: PrimaryButton(label: t.recoveryNext, onTap: _next, bg: gc.bgRaised2, fg: gc.text)),
-        ],
-      ]),
-      const SizedBox(height: 10),
-      PrimaryButton(label: t.recoveryFinish, onTap: _finish),
-    ]);
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(
+              child: PrimaryButton(
+                label: clock.paused ? t.recoveryResume : t.recoveryPause,
+                onTap: _togglePause,
+                bg: gc.bgRaised2,
+                fg: gc.text,
+              ),
+            ),
+            if (!over && at.index < plan.length - 1) ...[
+              const SizedBox(width: 10),
+              Expanded(
+                child: PrimaryButton(label: t.recoveryNext, onTap: _next, bg: gc.bgRaised2, fg: gc.text),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 10),
+        PrimaryButton(label: t.recoveryFinish, onTap: _finish),
+      ],
+    );
   }
 }
 
 Future<void> showBreathSheet(BuildContext context) => showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _BreathSheet(),
-    );
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => const _BreathSheet(),
+);
 
 class _BreathSheet extends StatefulWidget {
   const _BreathSheet();
@@ -336,7 +393,8 @@ class _BreathSheetState extends State<_BreathSheet> with SingleTickerProviderSta
 
   bool get _retention => _mode == 'retention';
 
-  BreathPattern get _pattern => kBreathPatterns.firstWhere((p) => p.id == _mode, orElse: () => kBreathPatterns.first);
+  BreathPattern get _pattern =>
+      kBreathPatterns.firstWhere((p) => p.id == _mode, orElse: () => kBreathPatterns.first);
 
   @override
   void initState() {
@@ -449,83 +507,103 @@ class _BreathSheetState extends State<_BreathSheet> with SingleTickerProviderSta
   }
 
   String _phaseLabel(String id) => switch (id) {
-        'in' => t.breathIn,
-        'hold' => t.breathHold,
-        'out' => t.breathOut,
-        _ => t.breathRest,
-      };
+    'in' => t.breathIn,
+    'hold' => t.breathHold,
+    'out' => t.breathOut,
+    _ => t.breathRest,
+  };
 
-  String _numbers(BreathPattern p) => [p.inhale, if (p.hold > 0) p.hold, p.exhale, if (p.rest > 0) p.rest].join('-');
+  String _numbers(BreathPattern p) =>
+      [p.inhale, if (p.hold > 0) p.hold, p.exhale, if (p.rest > 0) p.rest].join('-');
 
   Widget _circle(GymColors gc, double scale, String title, String sub) => SizedBox(
-        height: 250,
-        child: Stack(alignment: Alignment.center, children: [
-          Container(
+    height: 250,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: 230,
+          height: 230,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: gc.text.withValues(alpha: 0.12), width: 1.5),
+          ),
+        ),
+        Transform.scale(
+          scale: scale,
+          child: Container(
             width: 230,
             height: 230,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: gc.text.withValues(alpha: 0.12), width: 1.5),
+              color: gc.text.withValues(alpha: 0.07),
+              border: Border.all(color: gc.text.withValues(alpha: 0.55), width: 2),
             ),
           ),
-          Transform.scale(
-            scale: scale,
-            child: Container(
-              width: 230,
-              height: 230,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: gc.text.withValues(alpha: 0.07),
-                border: Border.all(color: gc.text.withValues(alpha: 0.55), width: 2),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 220),
-                child: Text(title,
-                    key: ValueKey(title),
-                    textAlign: TextAlign.center,
-                    style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+                child: Text(
+                  title,
+                  key: ValueKey(title),
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.15),
+                ),
               ),
               if (sub.isNotEmpty) ...[
                 const SizedBox(height: 4),
-                Ltr(child: Text(sub, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary))),
+                Ltr(
+                  child: Text(
+                    sub,
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary),
+                  ),
+                ),
               ],
-            ]),
-          ),
-        ]),
-      );
-
-  Widget _setup(GymColors gc) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SegToggle([
-              for (final p in kBreathPatterns) SegOption(breathName(p.id), p.id == _mode, () => setState(() => _mode = p.id)),
-              SegOption(t.breathRetention, _retention, () => setState(() => _mode = 'retention')),
-            ]),
+            ],
           ),
         ),
-        const SizedBox(height: 10),
-        if (!_retention)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: SegToggle([
-              for (final m in _lengths) SegOption('$m min', m == _minutes, () => setState(() => _minutes = m)),
-            ]),
-          )
-        else
-          Text(t.breathRetentionHow(_breaths, _rounds),
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-        if (_retention && !fit.recoveryTipSeen) ...[
-          const SizedBox(height: 12),
-          RecoveryTip(extra: t.breathRetentionSafe),
-        ],
-      ]);
+      ],
+    ),
+  );
+
+  Widget _setup(GymColors gc) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SegToggle([
+            for (final p in kBreathPatterns)
+              SegOption(breathName(p.id), p.id == _mode, () => setState(() => _mode = p.id)),
+            SegOption(t.breathRetention, _retention, () => setState(() => _mode = 'retention')),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 10),
+      if (!_retention)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SegToggle([
+            for (final m in _lengths) SegOption('$m min', m == _minutes, () => setState(() => _minutes = m)),
+          ]),
+        )
+      else
+        Text(
+          t.breathRetentionHow(_breaths, _rounds),
+          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+        ),
+      if (_retention && !fit.recoveryTipSeen) ...[
+        const SizedBox(height: 12),
+        RecoveryTip(extra: t.breathRetentionSafe),
+      ],
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -536,75 +614,111 @@ class _BreathSheetState extends State<_BreathSheet> with SingleTickerProviderSta
       case _Step.paced:
         final (phase, progress, left) = _phaseAt(_elapsed);
         final remaining = Duration(minutes: _minutes) - _elapsed;
-        body = Column(children: [
-          _circle(gc, _scale(phase, progress), _phaseLabel(phase), '$left'),
-          Ltr(child: Text(clockOf(remaining.inSeconds + 1), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary))),
-        ]);
+        body = Column(
+          children: [
+            _circle(gc, _scale(phase, progress), _phaseLabel(phase), '$left'),
+            Ltr(
+              child: Text(
+                clockOf(remaining.inSeconds + 1),
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary),
+              ),
+            ),
+          ],
+        );
       case _Step.fast:
         final ms = _inStep.inMilliseconds;
         final p = (ms % _breathMs) / _breathMs;
         final scale = p < 0.5 ? _scale('in', p * 2) : _scale('out', (p - 0.5) * 2);
-        body = Column(children: [
-          _circle(gc, scale, t.breathFast, '${math.min(_breaths, ms ~/ _breathMs + 1)} / $_breaths'),
-          Text(t.recoveryRoundOf(_round + 1, _rounds), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
-        ]);
+        body = Column(
+          children: [
+            _circle(gc, scale, t.breathFast, '${math.min(_breaths, ms ~/ _breathMs + 1)} / $_breaths'),
+            Text(
+              t.recoveryRoundOf(_round + 1, _rounds),
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary),
+            ),
+          ],
+        );
       case _Step.hold:
-        body = Column(children: [
-          _circle(gc, 0.56, t.breathHoldOut, clockOf(_inStep.inSeconds)),
-          Text(best > 0 ? t.recoveryBestHold(clockOf(best)) : t.recoveryRoundOf(_round + 1, _rounds),
-              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
-        ]);
+        body = Column(
+          children: [
+            _circle(gc, 0.56, t.breathHoldOut, clockOf(_inStep.inSeconds)),
+            Text(
+              best > 0 ? t.recoveryBestHold(clockOf(best)) : t.recoveryRoundOf(_round + 1, _rounds),
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary),
+            ),
+          ],
+        );
       case _Step.recover:
-        body = Column(children: [
-          _circle(gc, 1.0, t.breathRecover, '${_recoverSec - _inStep.inSeconds}'),
-          Text(t.recoveryRoundOf(_round + 1, _rounds), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
-        ]);
+        body = Column(
+          children: [
+            _circle(gc, 1.0, t.breathRecover, '${_recoverSec - _inStep.inSeconds}'),
+            Text(
+              t.recoveryRoundOf(_round + 1, _rounds),
+              style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary),
+            ),
+          ],
+        );
       case _Step.done:
-        body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _circle(gc, 0.56, t.breathDone, _holds.isEmpty ? clockOf(_elapsed.inSeconds) : t.recoveryBestHold(clockOf(_holds.fold(0, math.max)))),
-          FeelPicker(
-            value: _feel,
-            onChanged: (v) {
-              setState(() => _feel = v);
-              if (_savedId != null) fit.setRecoveryFeel(_savedId!, v);
-            },
-          ),
-        ]);
+        body = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _circle(
+              gc,
+              0.56,
+              t.breathDone,
+              _holds.isEmpty
+                  ? clockOf(_elapsed.inSeconds)
+                  : t.recoveryBestHold(clockOf(_holds.fold(0, math.max))),
+            ),
+            FeelPicker(
+              value: _feel,
+              onChanged: (v) {
+                setState(() => _feel = v);
+                if (_savedId != null) fit.setRecoveryFeel(_savedId!, v);
+              },
+            ),
+          ],
+        );
       case _Step.idle:
-        body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _setup(gc),
-          const SizedBox(height: 10),
-          _circle(gc, 0.56, _retention ? t.breathRetention : _numbers(_pattern), ''),
-        ]);
+        body = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _setup(gc),
+            const SizedBox(height: 10),
+            _circle(gc, 0.56, _retention ? t.breathRetention : _numbers(_pattern), ''),
+          ],
+        );
     }
     final running = _step != _Step.idle && _step != _Step.done;
-    return AppSheet(children: [
-      SheetTitle(t.recoveryKindBreath, subtitle: t.recoveryDescBreath),
-      const SizedBox(height: 14),
-      AnimatedSize(
-        duration: const Duration(milliseconds: 260),
-        curve: Curves.easeOutCubic,
-        alignment: Alignment.topCenter,
-        child: body,
-      ),
-      const SizedBox(height: 16),
-      if (_step == _Step.hold) ...[
-        PrimaryButton(label: t.breathRelease, onTap: _breatheAgain),
-        const SizedBox(height: 10),
+    return AppSheet(
+      children: [
+        SheetTitle(t.recoveryKindBreath, subtitle: t.recoveryDescBreath),
+        const SizedBox(height: 14),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: body,
+        ),
+        const SizedBox(height: 16),
+        if (_step == _Step.hold) ...[
+          PrimaryButton(label: t.breathRelease, onTap: _breatheAgain),
+          const SizedBox(height: 10),
+        ],
+        if (running)
+          PrimaryButton(label: t.recoveryFinish, onTap: _end, bg: gc.bgRaised2, fg: gc.text)
+        else if (_step == _Step.done)
+          PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop())
+        else
+          PrimaryButton(label: t.breathStart, onTap: _start),
       ],
-      if (running)
-        PrimaryButton(label: t.recoveryFinish, onTap: _end, bg: gc.bgRaised2, fg: gc.text)
-      else if (_step == _Step.done)
-        PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop())
-      else
-        PrimaryButton(label: t.breathStart, onTap: _start),
-    ]);
+    );
   }
 }
 
 String breathName(String id) => switch (id) {
-      'box' => t.breathBox,
-      'relax' => t.breathRelax,
-      'retention' => t.breathRetention,
-      _ => t.breathEven,
-    };
+  'box' => t.breathBox,
+  'relax' => t.breathRelax,
+  'retention' => t.breathRetention,
+  _ => t.breathEven,
+};

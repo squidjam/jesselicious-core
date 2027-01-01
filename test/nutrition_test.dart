@@ -1,15 +1,20 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/day_clock.dart' as day_clock;
 import 'package:jesselicious/models/nutrition.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/nutrition_screen.dart';
 import 'package:jesselicious/services/food_library.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/supplement_reminder.dart';
 import 'package:jesselicious/services/sticker_cutout.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:jesselicious/services/nutrition_day_goals.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,6 +38,129 @@ void main() {
   const whey = Macros(kcal: 120, protein: 24, carbs: 3, fat: 1.5);
 
   group('comidas', () {
+    testWidgets('save a quick food from its entry sheet', (tester) async {
+      setAppLanguage('en');
+      final entry = fit.logQuick('Lunch', whey)!;
+      await tester.binding.setSurfaceSize(const Size(400, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      late BuildContext context;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Builder(
+              builder: (value) {
+                context = value;
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      showEntrySheet(context, entry);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(t.saveToMyFoods));
+      await tester.tap(find.text(t.saveToMyFoods));
+      await tester.pumpAndSettle();
+      expect(fit.foods.single.name, 'Lunch');
+      expect(fit.foodLog.single.foodId, fit.foods.single.id);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('entry editor shows the logical day and keeps an unchanged early entry', (tester) async {
+      setAppLanguage('en');
+      day_clock.dayCutoffHour = 6;
+      addTearDown(() => day_clock.dayCutoffHour = 0);
+      final entry = fit.logQuick('Lunch', whey)!.copyWith(at: DateTime(2026, 3, 1, 2, 30));
+      fit.foodLog[0] = entry;
+      fit.notifyListeners();
+      await tester.binding.setSurfaceSize(const Size(400, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      late BuildContext context;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Builder(
+              builder: (value) {
+                context = value;
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      showEntrySheet(context, entry);
+      await tester.pumpAndSettle();
+      expect(find.text(t.longDate(DateTime(2026, 2, 28))), findsOneWidget);
+      await tester.ensureVisible(find.text(titleCase(t.save)));
+      await tester.tap(find.text(titleCase(t.save)));
+      await tester.pumpAndSettle();
+      expect(fit.foodLog.single.at, entry.at);
+      expect(fit.entriesOn(DateTime(2026, 2, 28)).single.id, entry.id);
+    });
+
+    test('moving an early entry targets the chosen logical day and preserves its time', () {
+      day_clock.dayCutoffHour = 6;
+      addTearDown(() => day_clock.dayCutoffHour = 0);
+      final entry = fit.logQuick('Lunch', whey)!.copyWith(at: DateTime(2026, 3, 1, 2, 30, 45, 123, 456));
+      fit.foodLog[0] = entry;
+      fit.notifyListeners();
+      fit.moveEntryToDay(entry.id, DateTime(2026, 3, 3));
+      expect(fit.foodLog.single.at, DateTime(2026, 3, 4, 2, 30, 45, 123, 456));
+      expect(fit.entriesOn(DateTime(2026, 3, 3)).single.id, entry.id);
+      fit.moveEntryToDay(entry.id, DateTime(2026, 2, 28));
+      expect(fit.foodLog.single.at, entry.at);
+
+      final midnight = entry.copyWith(at: DateTime(2026, 3, 1));
+      fit.foodLog[0] = midnight;
+      fit.notifyListeners();
+      fit.moveEntryToDay(entry.id, DateTime(2026, 3, 3));
+      expect(fit.foodLog.single.at, DateTime(2026, 3, 3));
+      expect(fit.entriesOn(DateTime(2026, 3, 3)).single.id, entry.id);
+    });
+
+    testWidgets('moving an early entry from the editor uses the chosen logical day', (tester) async {
+      setAppLanguage('en');
+      day_clock.dayCutoffHour = 6;
+      addTearDown(() => day_clock.dayCutoffHour = 0);
+      final entry = fit.logQuick('Lunch', whey)!.copyWith(at: DateTime(2026, 3, 1, 2, 30));
+      fit.foodLog[0] = entry;
+      fit.notifyListeners();
+      await tester.binding.setSurfaceSize(const Size(400, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      late BuildContext context;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Builder(
+              builder: (value) {
+                context = value;
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      showEntrySheet(context, entry);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(t.longDate(DateTime(2026, 2, 28))));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.longDate(DateTime(2026, 2, 28))));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(MaterialLocalizations.of(context).nextMonthTooltip));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(DatePickerDialog), matching: find.text('3')));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(titleCase(t.save)));
+      await tester.tap(find.text(titleCase(t.save)));
+      await tester.pumpAndSettle();
+      expect(fit.foodLog.single.at, DateTime(2026, 3, 4, 2, 30));
+      expect(fit.entriesOn(DateTime(2026, 3, 3)).single.id, entry.id);
+    });
+
     test('apuntar un alimento suma sus macros por ración', () {
       final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
       fit.logFood(food, servings: 1.5, meal: Meal.snacks);
@@ -47,6 +175,33 @@ void main() {
       final e = fit.logQuick('', const Macros(kcal: 500, protein: 30))!;
       expect(fit.totalOn(DateTime.now()).kcal, 500);
       expect(e.name, isEmpty);
+    });
+
+    test('saving a quick entry preserves nutrition and links only matching entries', () {
+      final first = fit.logQuick('Lunch', whey)!;
+      final duplicate = fit.logQuick(' lunch ', whey)!;
+      final different = fit.logQuick('Lunch', const Macros(kcal: 200))!;
+      final saved = fit.promoteEntry(first.id);
+      expect(saved.name, 'Lunch');
+      expect(saved.macros.protein, 24);
+      expect(fit.foodLog.firstWhere((e) => e.id == duplicate.id).foodId, saved.id);
+      expect(fit.foodLog.firstWhere((e) => e.id == different.id).foodId, isEmpty);
+      expect(fit.totalOn(DateTime.now()).kcal, 440);
+      final backup = fit.toJson();
+      fit.resetAllData();
+      fit.applyBackup(backup);
+      expect(fit.foods.single.id, saved.id);
+      expect(fit.foodLog.firstWhere((e) => e.id == first.id).foodId, saved.id);
+      expect(fit.totalOn(DateTime.now()).kcal, 440);
+    });
+
+    test('saving reuses an equivalent food but not a same-name different food', () {
+      fit.saveFood(name: 'Lunch', macros: const Macros(kcal: 200));
+      final equivalent = fit.saveFood(name: 'Lunch', macros: whey);
+      final entry = fit.logQuick('Lunch', whey)!;
+      expect(fit.promoteEntry(entry.id).id, equivalent.id);
+      expect(fit.foods.length, 2);
+      expect(() => fit.promoteEntry(entry.id), throwsStateError);
     });
 
     test('quitar y deshacer deja la comida como estaba', () {
@@ -134,6 +289,79 @@ void main() {
       fit.takeSupplementsOn(day, [a.id]);
       expect(fit.takenOn(day), {a.id, b.id});
       expect(fit.takenOn(DateTime.now()), isEmpty);
+    });
+
+    test('supplement reminder payload days use the configured logical cutoff', () {
+      final oldCutoff = day_clock.dayCutoffHour;
+      day_clock.dayCutoffHour = 6;
+      addTearDown(() => day_clock.dayCutoffHour = oldCutoff);
+      final at = DateTime(2026, 12, 30, 2, 15);
+      final payload = SupplementReminder.payloadFor(at, ['supplement-id']);
+
+      expect(SupplementReminder.dayOf(payload), DateTime(2026, 12, 29));
+    });
+
+    test('changing a schedule preserves past due days and survives backup', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = shiftDays(today, -1);
+      final supplement = fit.addSupplement('Example')!;
+      fit.updateSupplement(supplement.id, every: 2);
+      var edited = fit.supplements.single;
+      expect(edited.dueOn(yesterday), isTrue);
+      expect(edited.dueOn(today), isTrue);
+      expect(edited.dueOn(shiftDays(today, 1)), isFalse);
+      fit.updateSupplement(supplement.id, every: 3);
+      edited = fit.supplements.single;
+      expect(edited.past, hasLength(1), reason: 'multiple same-day edits must not replace the old schedule');
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.applyBackup(saved);
+      expect(fit.supplements.single.dueOn(yesterday), isTrue);
+      expect(fit.supplements.single.dueOn(shiftDays(today, 1)), isFalse);
+    });
+
+    test('past interval schedules keep their original starting date', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final oldStart = shiftDays(today, -10);
+      final supplement = fit.addSupplement('Example', every: 2, from: oldStart)!;
+      final previous = [for (var i = 1; i <= 12; i++) supplement.dueOn(shiftDays(today, -i))];
+      fit.updateSupplement(supplement.id, every: 3, from: today);
+      final restored = Supplement.fromJson(fit.supplements.single.toJson());
+      expect(fit.suppStart(fit.supplements.single), oldStart);
+      expect([for (var i = 1; i <= 12; i++) restored.dueOn(shiftDays(today, -i))], previous);
+      expect(restored.dueOn(today), isTrue);
+      expect(restored.dueOn(shiftDays(today, 2)), isFalse);
+    });
+
+    test('changing weekdays leaves previous due days on the old schedule', () {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = shiftDays(today, -1);
+      final supplement = fit.addSupplement('Example', days: 1 << yesterday.weekday)!;
+      fit.updateSupplement(supplement.id, days: 1 << today.weekday);
+      final restored = Supplement.fromJson(fit.supplements.single.toJson());
+      expect(restored.dueOn(yesterday), isTrue);
+      expect(restored.dueOn(shiftDays(yesterday, -1)), isFalse);
+      expect(restored.dueOn(today), isTrue);
+      expect(restored.dueOn(shiftDays(today, 1)), isFalse);
+    });
+
+    test('legacy schedule history uses its existing interval anchor', () {
+      final restored = Supplement.fromJson({
+        'id': 'example',
+        'n': 'Example',
+        'f': '2024-01-01',
+        'h': [
+          {'u': '2024-01-08', 'e': 2},
+        ],
+      });
+      expect(restored.dueOn(DateTime(2024, 1, 3)), isTrue);
+      expect(restored.dueOn(DateTime(2024, 1, 4)), isFalse);
+      final roundTrip = Supplement.fromJson(restored.toJson());
+      expect(roundTrip.dueOn(DateTime(2024, 1, 3)), isTrue);
+      expect(roundTrip.dueOn(DateTime(2024, 1, 4)), isFalse);
     });
 
     test('#439 racha, mes y constancia de los suplementos', () {
@@ -604,7 +832,13 @@ void main() {
     });
 
     test('sin peso cocinado ni gramos no se crea el lote', () {
-      final quick = FoodEntry(id: 'x', at: DateTime.now(), meal: Meal.lunch, name: 'a', per: const Macros(kcal: 100));
+      final quick = FoodEntry(
+        id: 'x',
+        at: DateTime.now(),
+        meal: Meal.lunch,
+        name: 'a',
+        per: const Macros(kcal: 100),
+      );
       expect(fit.saveBatch(name: 'Nada', items: [quick]), isNull);
       expect(fit.saveBatch(name: 'Con peso', items: [quick], cookedGrams: 300), isNotNull);
     });
@@ -740,7 +974,9 @@ void main() {
     });
 
     test('quien ya tenía rastreadores guardados ve los planes al actualizar', () {
-      fit.loadNutrition({'trackers': ['calories', 'water']});
+      fit.loadNutrition({
+        'trackers': ['calories', 'water'],
+      });
       expect(fit.trackerOn(Tracker.plans), isTrue);
       expect(fit.trackerOn(Tracker.protein), isFalse);
     });
@@ -860,11 +1096,15 @@ void main() {
     test('un suplemento puede tocar algunos días, cada X días y con fecha de fin', () {
       final monday = DateTime(2026, 10, 5);
       final someDays = Supplement(id: 'a', name: 'Omega', days: (1 << 1) | (1 << 3) | (1 << 5));
-      expect([for (var i = 0; i < 7; i++) someDays.dueOn(monday.add(Duration(days: i)))],
-          [true, false, true, false, true, false, false]);
+      expect(
+        [for (var i = 0; i < 7; i++) someDays.dueOn(monday.add(Duration(days: i)))],
+        [true, false, true, false, true, false, false],
+      );
       final every3 = Supplement(id: 'b', name: 'Zinc', every: 3, from: monday);
-      expect([for (var i = 0; i < 7; i++) every3.dueOn(monday.add(Duration(days: i)))],
-          [true, false, false, true, false, false, true]);
+      expect(
+        [for (var i = 0; i < 7; i++) every3.dueOn(monday.add(Duration(days: i)))],
+        [true, false, false, true, false, false, true],
+      );
       final short = Supplement(id: 'c', name: 'Melatonina', from: monday, until: DateTime(2026, 10, 6));
       expect(short.dueOn(DateTime(2026, 10, 4)), isFalse);
       expect(short.dueOn(DateTime(2026, 10, 6, 23)), isTrue);
@@ -901,7 +1141,10 @@ void main() {
       final draft = fit.draftMealPlan();
       expect(fit.mealPlans, isEmpty);
       final saved = fit.saveMealPlan(
-        draft.copyWith(name: 'Lunes', items: [fit.entryFor(lib('Huevo'), servings: 2).copyWith(meal: Meal.breakfast)]),
+        draft.copyWith(
+          name: 'Lunes',
+          items: [fit.entryFor(lib('Huevo'), servings: 2).copyWith(meal: Meal.breakfast)],
+        ),
         {1, 3},
       );
       expect(fit.mealPlans.single.name, 'Lunes');
@@ -914,10 +1157,12 @@ void main() {
 
     test('el progreso del plan de hoy cuenta las comidas ya apuntadas', () {
       final plan = fit.saveMealPlan(
-        fit.draftMealPlan().copyWith(items: [
-          fit.entryFor(lib('Huevo')).copyWith(meal: Meal.breakfast),
-          fit.entryFor(lib('Arroz blanco')).copyWith(meal: Meal.lunch),
-        ]),
+        fit.draftMealPlan().copyWith(
+          items: [
+            fit.entryFor(lib('Huevo')).copyWith(meal: Meal.breakfast),
+            fit.entryFor(lib('Arroz blanco')).copyWith(meal: Meal.lunch),
+          ],
+        ),
         {fit.nutritionDay.weekday},
       );
       expect(fit.planProgress(plan, fit.nutritionDay), (done: 0, total: 2));
@@ -1016,7 +1261,11 @@ void main() {
     test('se crean, se asignan, filtran y vuelven al reabrir', () {
       final g = fit.addFoodGroup('Platos preparados');
       expect(fit.addFoodGroup('  platos PREPARADOS '), g, reason: 'el mismo nombre no duplica');
-      final fish = fit.saveFood(name: 'Merluza congelada', macros: const Macros(kcal: 90, protein: 18), group: g);
+      final fish = fit.saveFood(
+        name: 'Merluza congelada',
+        macros: const Macros(kcal: 90, protein: 18),
+        group: g,
+      );
       fit.saveFood(name: 'Manzana', macros: const Macros(kcal: 52));
       expect(fit.searchFoods('', group: g).map((f) => f.id), [fish.id]);
       expect(fit.foodsInGroup(g), hasLength(1));
@@ -1111,17 +1360,38 @@ void main() {
 
     test('no se guardan ayunos imposibles', () {
       final now = DateTime.now();
-      final a = fit.saveFast(now.subtract(const Duration(hours: 30)), now.subtract(const Duration(hours: 14)))!;
-      expect(fit.fastProblem(now.subtract(const Duration(hours: 2)), now.add(const Duration(hours: 3))), 'future');
-      expect(fit.fastProblem(now.subtract(const Duration(hours: 2)), now.subtract(const Duration(hours: 3))), 'order');
+      final a = fit.saveFast(
+        now.subtract(const Duration(hours: 30)),
+        now.subtract(const Duration(hours: 14)),
+      )!;
+      expect(
+        fit.fastProblem(now.subtract(const Duration(hours: 2)), now.add(const Duration(hours: 3))),
+        'future',
+      );
+      expect(
+        fit.fastProblem(now.subtract(const Duration(hours: 2)), now.subtract(const Duration(hours: 3))),
+        'order',
+      );
       expect(fit.fastProblem(now.subtract(const Duration(minutes: 5)), now), 'short');
-      expect(fit.fastProblem(now.subtract(const Duration(hours: 20)), now.subtract(const Duration(hours: 10))), 'overlap');
-      expect(fit.fastProblem(a.start, a.end.add(const Duration(hours: 1)), editing: a), isNull,
-          reason: 'al editar no choca consigo mismo');
+      expect(
+        fit.fastProblem(now.subtract(const Duration(hours: 20)), now.subtract(const Duration(hours: 10))),
+        'overlap',
+      );
+      expect(
+        fit.fastProblem(a.start, a.end.add(const Duration(hours: 1)), editing: a),
+        isNull,
+        reason: 'al editar no choca consigo mismo',
+      );
       fit.startFast(at: now.subtract(const Duration(hours: 4)));
-      expect(fit.fastProblem(now.subtract(const Duration(hours: 8)), now.subtract(const Duration(hours: 3))), 'overlap',
-          reason: 'tampoco con el ayuno en curso');
-      expect(fit.saveFast(now.subtract(const Duration(hours: 8)), now.subtract(const Duration(hours: 3))), isNull);
+      expect(
+        fit.fastProblem(now.subtract(const Duration(hours: 8)), now.subtract(const Duration(hours: 3))),
+        'overlap',
+        reason: 'tampoco con el ayuno en curso',
+      );
+      expect(
+        fit.saveFast(now.subtract(const Duration(hours: 8)), now.subtract(const Duration(hours: 3))),
+        isNull,
+      );
       expect(fit.fasts.length, 1);
     });
 
@@ -1163,7 +1433,11 @@ void main() {
 
   group('archivar comida', () {
     test('un alimento propio archivado sale de Mis alimentos pero se encuentra al buscarlo', () {
-      final f = fit.saveFood(name: 'Tarta de la abuela', grams: 100, macros: const Macros(kcal: 300, protein: 5, carbs: 40, fat: 12));
+      final f = fit.saveFood(
+        name: 'Tarta de la abuela',
+        grams: 100,
+        macros: const Macros(kcal: 300, protein: 5, carbs: 40, fat: 12),
+      );
       fit.setFoodArchived(f.id, true);
       expect(fit.searchFoods('').map((x) => x.id), isNot(contains(f.id)));
       expect(fit.searchFoods('abuela').map((x) => x.id), contains(f.id));
@@ -1196,12 +1470,94 @@ void main() {
     });
   });
 
+  group('ordenar suplementos e historial', () {
+    test('se ordenan por hora, permite reordenar y mantiene archivados al final', () {
+      final night = fit.addSupplement('Magnesio', at: 23 * 60)!;
+      final morning = fit.addSupplement('B-50', at: 8 * 60)!;
+      final loose = fit.addSupplement('Creatina')!;
+      final old = fit.addSupplement('Zinc')!;
+      fit.setSuppArchived(old.id, true);
+      List<String> names() => [for (final supplement in fit.activeSupplements) supplement.name];
+
+      expect(fit.canSortSuppsByTime, isTrue);
+      fit.sortSupplementsByTime();
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect(fit.canSortSuppsByTime, isFalse);
+      fit.moveSupplement(2, 0);
+      expect(names(), ['Creatina', 'B-50', 'Magnesio']);
+      fit.moveSupplement(0, 3);
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect(fit.archivedSuppList.single.id, old.id);
+      final saved = fit.nutritionJson();
+      fit.loadNutrition(saved);
+      expect(names(), ['B-50', 'Magnesio', 'Creatina']);
+      expect([night.id, morning.id, loose.id].every((id) => fit.supplements.any((s) => s.id == id)), isTrue);
+    });
+
+    test('marca solo las dosis que faltan desde la fecha de inicio y permite deshacerlas', () {
+      final today = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+      final from = shiftDays(today, -10);
+      final supplement = fit.addSupplement('Creatina', every: 2, from: from)!;
+      fit.takeSupplementsOn(shiftDays(today, -2), [supplement.id]);
+      expect(fit.suppMissedSince(supplement.id), 4);
+      final added = fit.markSuppTakenSince(supplement.id);
+      expect(added, hasLength(4));
+      expect(fit.suppMissedSince(supplement.id), 0);
+      expect(fit.takenOn(today).contains(supplement.id), isFalse);
+      expect(fit.takenOn(shiftDays(today, -1)).contains(supplement.id), isFalse);
+      expect(fit.takenOn(from).contains(supplement.id), isTrue);
+      fit.unmarkSuppTaken(supplement.id, added);
+      expect(fit.suppMissedSince(supplement.id), 4);
+      expect(fit.takenOn(shiftDays(today, -2)).contains(supplement.id), isTrue);
+      final unscheduled = fit.addSupplement('Omega 3')!;
+      expect(fit.markSuppTakenSince(unscheduled.id), isEmpty);
+    });
+  });
+
+  group('comidas en Health Connect', () {
+    test('cada comida lleva sus calorías, nutrientes e id estable', () {
+      final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
+      final entry = fit.logFood(food, servings: 2, meal: Meal.breakfast);
+      final record = fit.hcFoodRecord(entry);
+      expect(record['id'], 'gymmane-food-${entry.id}');
+      expect(record['meal'], 'breakfast');
+      expect(record['name'], 'Whey');
+      expect(record['kcal'], 240);
+      expect(record['protein'], 48);
+      expect(record['at'], entry.at.millisecondsSinceEpoch);
+    });
+
+    test('solo manda cambios recientes y genera deltas de borrado', () {
+      final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
+      final first = fit.logFood(food, meal: Meal.breakfast);
+      final second = fit.logFood(food, meal: Meal.lunch);
+      expect(fit.hcFoodChanges(DateTime.now()).put, isEmpty);
+      fit.loadNutrition({...fit.nutritionJson(), 'hcFood': true});
+      expect(fit.hcFood, isTrue);
+      expect(fit.nutritionJson()['hcFood'], isTrue);
+      expect(fit.hcFoodChanges(DateTime.now()).put, isEmpty);
+      fit.updateEntry(first.id, servings: 3);
+      fit.removeEntry(second.id);
+      final third = fit.logFood(food, meal: Meal.dinner);
+      final changes = fit.hcFoodChanges(DateTime.now());
+      expect(changes.put.map((entry) => entry.id), unorderedEquals([first.id, third.id]));
+      expect(changes.gone, [second.id]);
+      expect(fit.hcFoodChanges(DateTime.now().add(const Duration(days: 40))).put, isEmpty);
+      fit.loadNutrition(null);
+      expect(fit.hcFood, isFalse);
+      expect(fit.hcFoodChanges(DateTime.now()).gone, isEmpty);
+    });
+  });
+
   group('#394 hierro y potasio', () {
     test('viene apagado y no se enciende solo al cargar ajustes viejos', () {
       expect(fit.trackerOn(Tracker.minerals), isFalse);
       final old = fit.toJson();
       final n = Map<String, dynamic>.from(old['nutrition'] as Map);
-      n['trackers'] = [for (final t in Tracker.values) if (t != Tracker.minerals && fit.trackerOn(t)) t.name];
+      n['trackers'] = [
+        for (final t in Tracker.values)
+          if (t != Tracker.minerals && fit.trackerOn(t)) t.name,
+      ];
       old['nutrition'] = n;
       expect(fit.tryApplyBackup(old), isTrue);
       expect(fit.trackerOn(Tracker.minerals), isFalse);
@@ -1221,7 +1577,7 @@ void main() {
       expect((c.known, c.total), (1, 2));
     });
 
-    test('las metas salen del perfil hasta que pones las tuyas, y viajan en la copia', () {
+    test('las metas salen del perfil hasta que defines las personalizadas, y viajan en la copia', () {
       for (final gender in ['female', 'male', 'both', 'none']) {
         fit.updateProfile(gender: gender);
         expect(fit.ironGoal(fit.nutritionGoals), 13);
@@ -1235,41 +1591,47 @@ void main() {
   });
 
   group('control de entrenamientos semanales', () {
-    test('los días de entrenamiento planeados usan los objetivos de nutrición de entrenamiento ahora y en el futuro', () {
-      fit.setNutritionGoals(const NutritionGoals(kcal: 2600, carbs: 350));
-      fit.splitRestGoals(true);
-      final id = fit.createRoutine('Demo training day');
-      final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
-      fit.toggleRoutineExercise(id, exercise.id);
-      final future = shiftDays(DateTime.now(), 2);
-      fit.assignRoutineToDay(future.weekday, id);
+    test(
+      'los días de entrenamiento planeados usan los objetivos de nutrición de entrenamiento ahora y en el futuro',
+      () {
+        fit.setNutritionGoals(const NutritionGoals(kcal: 2600, carbs: 350));
+        fit.splitRestGoals(true);
+        final id = fit.createRoutine('Demo training day');
+        final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
+        fit.toggleRoutineExercise(id, exercise.id);
+        final future = shiftDays(DateTime.now(), 2);
+        fit.assignRoutineToDay(future.weekday, id);
 
-      expect(NutritionDayGoals.isTrainingDay(fit, future), isTrue);
-      expect(NutritionDayGoals.goalsFor(fit, future).kcal, 2600);
-      expect(NutritionDayGoals.goalsFor(fit, future).carbs, 350);
-      final rest = shiftDays(DateTime.now(), 1);
-      if (rest.weekday != future.weekday) {
-        expect(NutritionDayGoals.isTrainingDay(fit, rest), isFalse);
-        expect(NutritionDayGoals.goalsFor(fit, rest).kcal, lessThan(2600));
-      }
-    });
+        expect(NutritionDayGoals.isTrainingDay(fit, future), isTrue);
+        expect(NutritionDayGoals.goalsFor(fit, future).kcal, 2600);
+        expect(NutritionDayGoals.goalsFor(fit, future).carbs, 350);
+        final rest = shiftDays(DateTime.now(), 1);
+        if (rest.weekday != future.weekday) {
+          expect(NutritionDayGoals.isTrainingDay(fit, rest), isFalse);
+          expect(NutritionDayGoals.goalsFor(fit, rest).kcal, lessThan(2600));
+        }
+      },
+    );
 
-    test('un entrenamiento planeado movido traslada la clasificación de nutrición de entrenamiento con él', () {
-      fit.setNutritionGoals(const NutritionGoals(kcal: 2600));
-      fit.splitRestGoals(true);
-      final id = fit.createRoutine('Move me');
-      final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
-      fit.toggleRoutineExercise(id, exercise.id);
-      final from = shiftDays(DateTime.now(), 3);
-      final to = shiftDays(from, 1);
-      fit.assignRoutineToDay(from.weekday, id);
-      final undo = fit.moveRoutineDay(id, from, to);
+    test(
+      'un entrenamiento planeado movido traslada la clasificación de nutrición de entrenamiento con él',
+      () {
+        fit.setNutritionGoals(const NutritionGoals(kcal: 2600));
+        fit.splitRestGoals(true);
+        final id = fit.createRoutine('Move me');
+        final exercise = fit.matchExerciseByName('Barbell Bench Press')!;
+        fit.toggleRoutineExercise(id, exercise.id);
+        final from = shiftDays(DateTime.now(), 3);
+        final to = shiftDays(from, 1);
+        fit.assignRoutineToDay(from.weekday, id);
+        final undo = fit.moveRoutineDay(id, from, to);
 
-      expect(undo, isNotNull);
-      expect(NutritionDayGoals.isTrainingDay(fit, from), isFalse);
-      expect(NutritionDayGoals.isTrainingDay(fit, to), isTrue);
-      expect(NutritionDayGoals.goalsFor(fit, from).kcal, lessThan(2600));
-      expect(NutritionDayGoals.goalsFor(fit, to).kcal, 2600);
-    });
+        expect(undo, isNotNull);
+        expect(NutritionDayGoals.isTrainingDay(fit, from), isFalse);
+        expect(NutritionDayGoals.isTrainingDay(fit, to), isTrue);
+        expect(NutritionDayGoals.goalsFor(fit, from).kcal, lessThan(2600));
+        expect(NutritionDayGoals.goalsFor(fit, to).kcal, 2600);
+      },
+    );
   });
 }

@@ -9,8 +9,16 @@ class VoiceCoach {
   static const _channel = MethodChannel('jesselicious/voice');
   static bool enabled = true;
   static double volume = 1;
+  @visibleForTesting
+  static void Function(String text)? onSay;
+  @visibleForTesting
+  static void Function(String text, String language)? onSpeakRequest;
 
   static Future<void> say(String text, String lang) async {
+    if (enabled && text.trim().isNotEmpty) {
+      onSay?.call(text);
+      onSpeakRequest?.call(text, lang);
+    }
     if (!enabled || kIsWeb || !(Platform.isAndroid || Platform.isIOS) || text.trim().isEmpty) return;
     try {
       await _channel.invokeMethod('say', {

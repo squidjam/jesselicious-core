@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/models/route_track.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/charts.dart';
 import 'package:jesselicious/widgets/exercise_history_sheet.dart';
+import 'package:jesselicious/widgets/route_trace.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -52,9 +54,11 @@ void main() {
 
     test('cuenta en el día en que empezó', () {
       final end = day(0, 1);
-      fit.sessions.add(LoggedSession(end, 2 * 3600, [
-        LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(8, 60)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(end, 2 * 3600, [
+          LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(8, 60)]),
+        ]),
+      );
       expect(fit.trainedToday, isFalse);
       expect(fit.sessionsOn(day(-1)).length, 1);
       expect(fit.sessionsOn(DateTime.now()), isEmpty);
@@ -79,7 +83,9 @@ void main() {
 
     group('#228 editar series registradas', () {
       test('cambiar el peso no borra el tiempo, el tipo ni el RPE', () {
-        final e = LoggedExercise('plank', 'Plank', 'abdomen', [LoggedSet(0, 10, sec: 45, rpe: 8, kind: SetKind.drop)]);
+        final e = LoggedExercise('plank', 'Plank', 'abdomen', [
+          LoggedSet(0, 10, sec: 45, rpe: 8, kind: SetKind.drop),
+        ]);
         fit.sessions.add(LoggedSession(ago(1), 600, [e]));
         fit.bumpLoggedWeight(e, 0, 1);
         expect(e.sets.single.sec, 45);
@@ -113,9 +119,21 @@ void main() {
       test('el mes lista sus entrenos, del más nuevo al más viejo', () {
         final n = DateTime.now();
         final month = DateTime(n.year, n.month);
-        fit.sessions.add(LoggedSession(DateTime(n.year, n.month, 1, 18), 1800, [LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 60)])]));
-        fit.sessions.add(LoggedSession(DateTime(n.year, n.month, 2, 18), 2400, [LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 62.5), LoggedSet(8, 62.5)])]));
-        fit.sessions.add(LoggedSession(DateTime(n.year, n.month - 1, 20, 18), 600, [LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 50)])]));
+        fit.sessions.add(
+          LoggedSession(DateTime(n.year, n.month, 1, 18), 1800, [
+            LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 60)]),
+          ]),
+        );
+        fit.sessions.add(
+          LoggedSession(DateTime(n.year, n.month, 2, 18), 2400, [
+            LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 62.5), LoggedSet(8, 62.5)]),
+          ]),
+        );
+        fit.sessions.add(
+          LoggedSession(DateTime(n.year, n.month - 1, 20, 18), 600, [
+            LoggedExercise('a', 'A', 'chest', [LoggedSet(8, 50)]),
+          ]),
+        );
         final list = fit.sessionsInMonth(month);
         expect(list.length, 2);
         expect(list.first.day.day, 2);
@@ -158,7 +176,10 @@ void main() {
       });
 
       test('la mejor serie de una plancha es la más larga', () {
-        final e = LoggedExercise('plank', 'Plank', 'abdomen', [LoggedSet(0, 0, sec: 45), LoggedSet(0, 0, sec: 60)]);
+        final e = LoggedExercise('plank', 'Plank', 'abdomen', [
+          LoggedSet(0, 0, sec: 45),
+          LoggedSet(0, 0, sec: 60),
+        ]);
         expect(fit.topSetOf(e)!.sec, 60);
       });
     });
@@ -206,8 +227,8 @@ void main() {
       return fit.session!.exercises.first.id;
     }
 
-    void before(List<LoggedExercise> ex) => fit.sessions
-        .add(LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 1800, ex));
+    void before(List<LoggedExercise> ex) =>
+        fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 1800, ex));
 
     void logSet(int reps, double kg) {
       fit.setSessionReps(0, 0, reps);
@@ -218,7 +239,9 @@ void main() {
 
     test('peso corporal: compara repeticiones, no da −100 %', () {
       final id = startOne();
-      before([LoggedExercise(id, id, 'chest', [LoggedSet(10, 0)])]);
+      before([
+        LoggedExercise(id, id, 'chest', [LoggedSet(10, 0)]),
+      ]);
       logSet(12, 0);
       expect(fit.summaryVsLast, 20);
       expect(fit.summaryFirstTime, isFalse);
@@ -236,14 +259,18 @@ void main() {
 
     test('ayer con peso y hoy sin peso: pasa a repeticiones', () {
       final id = startOne();
-      before([LoggedExercise(id, id, 'chest', [LoggedSet(8, 40)])]);
+      before([
+        LoggedExercise(id, id, 'chest', [LoggedSet(8, 40)]),
+      ]);
       logSet(8, 0);
       expect(fit.summaryVsLast, 0);
     });
 
     test('sin sesión anterior con esos ejercicios es la primera vez', () {
       startOne();
-      before([LoggedExercise('otro', 'otro', 'back', [LoggedSet(10, 100)])]);
+      before([
+        LoggedExercise('otro', 'otro', 'back', [LoggedSet(10, 100)]),
+      ]);
       logSet(10, 20);
       expect(fit.summaryVsLast, isNull);
       expect(fit.summaryFirstTime, isTrue);
@@ -251,7 +278,9 @@ void main() {
 
     test('#414 cada ejercicio se compara con lo suyo: tiempo con tiempo, reps con reps', () {
       final id = startOne();
-      before([LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)])]);
+      before([
+        LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)]),
+      ]);
       fit.setSessionSeconds(0, 0, 90);
       fit.toggleSet(0, 0);
       fit.finishSession();
@@ -260,7 +289,9 @@ void main() {
 
     test('nada que comparar (solo tiempo) no enseña tarjeta', () {
       final id = startOne();
-      before([LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)])]);
+      before([
+        LoggedExercise(id, id, 'chest', [LoggedSet(0, 0, sec: 60)]),
+      ]);
       logSet(0, 0);
       expect(fit.summaryVsLast, isNull);
       expect(fit.summaryFirstTime, isFalse);
@@ -341,9 +372,11 @@ void main() {
     void logDays(List<(int, double)> list) {
       final n = DateTime.now();
       for (final (ago, kg) in list) {
-        fit.sessions.add(LoggedSession(DateTime(n.year, n.month, n.day - ago, 18), 3600, [
-          LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(5, kg)]),
-        ]));
+        fit.sessions.add(
+          LoggedSession(DateTime(n.year, n.month, n.day - ago, 18), 3600, [
+            LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(5, kg)]),
+          ]),
+        );
       }
     }
 
@@ -374,7 +407,10 @@ void main() {
     test('los récords por reps solo guardan lo que no supera una serie más larga', () {
       final n = DateTime.now();
       LoggedSession day(int ago, List<LoggedSet> sets) => LoggedSession(
-          DateTime(n.year, n.month, n.day - ago, 18), 3600, [LoggedExercise(bench(), 'Bench Press', 'chest', sets)]);
+        DateTime(n.year, n.month, n.day - ago, 18),
+        3600,
+        [LoggedExercise(bench(), 'Bench Press', 'chest', sets)],
+      );
       fit.sessions.addAll([
         day(30, [LoggedSet(5, 100), LoggedSet(8, 90)]),
         day(10, [LoggedSet(3, 100), LoggedSet(10, 80), LoggedSet(6, 85)]),
@@ -388,12 +424,58 @@ void main() {
 
     test('los récords por reps se quedan en cinco repartidos', () {
       final n = DateTime.now();
-      fit.sessions.add(LoggedSession(DateTime(n.year, n.month, n.day - 1, 18), 3600, [
-        LoggedExercise(bench(), 'Bench Press', 'chest', [
-          for (var r = 1; r <= 9; r++) LoggedSet(r, 120.0 - r * 5),
+      fit.sessions.add(
+        LoggedSession(DateTime(n.year, n.month, n.day - 1, 18), 3600, [
+          LoggedExercise(bench(), 'Bench Press', 'chest', [
+            for (var r = 1; r <= 9; r++) LoggedSet(r, 120.0 - r * 5),
+          ]),
         ]),
-      ]));
+      );
       expect([for (final r in fit.repRecords(bench())) r.reps], [1, 3, 5, 7, 9]);
+    });
+
+    test('#586 #587 a warm-up session on the same day does not distort charts', () {
+      final n = DateTime.now();
+      LoggedSession at(int ago, int hour, List<LoggedSet> sets) => LoggedSession(
+        DateTime(n.year, n.month, n.day - ago, hour),
+        1800,
+        [LoggedExercise(bench(), 'Bench Press', 'chest', sets)],
+      );
+      fit.sessions.addAll([
+        at(8, 10, [LoggedSet(15, 6, kind: SetKind.warmup)]),
+        at(8, 18, [LoggedSet(5, 80), LoggedSet(5, 80)]),
+        at(3, 10, [LoggedSet(15, 20)]),
+        at(3, 18, [LoggedSet(5, 82)]),
+        at(1, 10, [LoggedSet(15, 6, kind: SetKind.warmup)]),
+      ]);
+      final rm = fit.oneRmSeries(bench());
+      expect(rm.length, 2);
+      expect(rm.every((v) => v > 90), isTrue);
+      expect(fit.bestRepsSeries(bench()), [5, 15]);
+      final card = fit.exerciseSeries(bench(), TrendKind.oneRm);
+      expect(card.length, 2);
+      expect(card.last.value, rm.last);
+    });
+
+    test('#587 a warm-up-only workout counts its sets for display', () {
+      final n = DateTime.now();
+      final s = LoggedSession(DateTime(n.year, n.month, n.day - 1, 10), 0, [
+        LoggedExercise(bench(), 'Bench Press', 'chest', [
+          LoggedSet(15, 6, kind: SetKind.warmup),
+          LoggedSet(15, 6, kind: SetKind.warmup),
+        ]),
+        LoggedExercise(bench(), 'Bench Press', 'chest', [
+          LoggedSet(5, 80),
+          LoggedSet(15, 6, kind: SetKind.warmup),
+        ]),
+      ]);
+      expect(s.setCount, 1);
+      expect(s.shownSetCount, 1);
+      expect(s.exercises.first.shownSetCount, 2);
+      expect(s.exercises.last.shownSetCount, 1);
+      final warm = LoggedSession(DateTime(n.year, n.month, n.day - 1, 10), 0, [s.exercises.first]);
+      expect(warm.setCount, 0);
+      expect(warm.shownSetCount, 2);
     });
 
     test('el total levantado suma todo lo que has hecho', () {
@@ -404,17 +486,23 @@ void main() {
 
     testWidgets('enseña la gráfica y carga más sesiones al pedirlo', (tester) async {
       logDays([for (var i = 0; i < 20; i++) (i * 3, 60.0 + i)]);
-      await tester.pumpWidget(MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(body: Builder(builder: (context) {
-          return Center(
-            child: TextButton(
-              onPressed: () => showExerciseHistorySheet(context, bench()),
-              child: const Text('open'),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return Center(
+                  child: TextButton(
+                    onPressed: () => showExerciseHistorySheet(context, bench()),
+                    child: const Text('open'),
+                  ),
+                );
+              },
             ),
-          );
-        })),
-      ));
+          ),
+        ),
+      );
       await tester.tap(find.text('open'));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 60));
@@ -446,6 +534,70 @@ void main() {
       fit.onboarded = true;
     });
 
+    testWidgets('a workout with a route shows its trace without hiding exercises', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final session = LoggedSession(DateTime.now(), 120, [
+        LoggedExercise('route-test', 'Outdoor Test', 'other', [LoggedSet(0, 0, sec: 120, km: 1)]),
+      ], route: RouteTrack(const [RoutePoint(51.5, 0.1), RoutePoint(51.51, 0.12)]));
+      fit.sessions.add(session);
+      fit.resetRoute('history');
+      fit.openWorkout(session);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(RouteTrace), findsOneWidget);
+      expect(find.text('Outdoor Test'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('a warm-up-only workout shows its sets without counting volume', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final bench = fit.matchExerciseByName('Barbell Bench Press')!;
+      final warmup = LoggedExercise(bench.id, bench.name, bench.primary, [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(8, 30, kind: SetKind.warmup),
+      ]);
+      final s = LoggedSession(DateTime.now().subtract(const Duration(days: 1)), 0, [warmup]);
+      fit.sessions.add(s);
+      expect(s.setCount, 0);
+      expect(s.volume, 0);
+      expect(fit.oneRmSeries(bench.id), isEmpty);
+      fit.resetRoute('history');
+      fit.openWorkout(s);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text(t.setsCaps), findsOneWidget);
+      expect(find.text('2'), findsWidgets);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    test('mixed sessions retain working-set counts in summaries', () {
+      final warmup = LoggedExercise('warm', 'Warm-up', 'chest', [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(8, 30, kind: SetKind.warmup),
+      ]);
+      final working = LoggedExercise('work', 'Working', 'chest', [
+        LoggedSet(10, 20, kind: SetKind.warmup),
+        LoggedSet(5, 80),
+      ]);
+      final session = LoggedSession(DateTime(2026), 0, [warmup, working]);
+      expect(warmup.shownSetCount, 2);
+      expect(working.shownSetCount, 1);
+      expect(session.setCount, 1);
+      expect(session.shownSetCount, 1);
+    });
+
     testWidgets('enseña cada serie con su RPE, su tipo y su nota, y vuelve atrás', (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 2.75;
@@ -474,6 +626,37 @@ void main() {
       expect(find.text('W'), findsOneWidget);
       fit.handleBack();
       expect(fit.route, 'history');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('a logged workout can be saved as a routine', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.75;
+      addTearDown(tester.view.reset);
+      setAppLanguage('en');
+      final bench = fit.matchExerciseByName('Barbell Bench Press')!;
+      final logged = LoggedSession(DateTime(2026, 3, 10), 1800, [
+        LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 60)]),
+      ], name: 'Past Push');
+      fit.sessions.add(logged);
+      fit.resetRoute('history');
+      fit.openWorkout(logged);
+      await tester.pumpWidget(const JesseliciousApp());
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      final action = find.bySemanticsLabel(t.saveAsRoutine);
+      expect(action, findsOneWidget);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+
+      expect(fit.route, 'routine-edit');
+      final routine = fit.routineById(fit.activeRoutineId!)!;
+      expect(routine.name, 'Past Push');
+      expect(routine.plan[bench.id]!.single.reps, 8);
+      expect(routine.plan[bench.id]!.single.weightKg, 60);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
     });

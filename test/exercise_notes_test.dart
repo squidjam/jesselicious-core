@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/day_clock.dart' as day_clock;
 import 'package:jesselicious/models/note.dart';
 import 'package:jesselicious/screens/exercise_detail_screen.dart';
 import 'package:jesselicious/screens/notes_screen.dart';
@@ -8,14 +9,15 @@ import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/note_kit.dart';
 import 'package:jesselicious/widgets/ui_kit.dart';
+import 'package:jesselicious/widgets/workout_notes.dart';
 
 Widget _host(Widget Function() screen) => MaterialApp(
-      theme: AppTheme.dark,
-      home: AnimatedBuilder(
-        animation: fit,
-        builder: (_, _) => Scaffold(body: screen()),
-      ),
-    );
+  theme: AppTheme.dark,
+  home: AnimatedBuilder(
+    animation: fit,
+    builder: (_, _) => Scaffold(body: screen()),
+  ),
+);
 
 const _exId = 'barbell-bench-press';
 
@@ -35,6 +37,7 @@ void main() {
   setUp(() {
     setAppLanguage('en');
     exId = fit.allExercises.any((e) => e.id == _exId) ? _exId : fit.allExercises.first.id;
+    fit.repHold.clear();
     fit.notes.clear();
     fit.noteScope = '';
     fit.noteFilter = null;
@@ -42,6 +45,7 @@ void main() {
   });
 
   tearDown(() {
+    fit.repHold.clear();
     fit.notes.clear();
     fit.persistNow();
   });
@@ -68,8 +72,20 @@ void main() {
     expect(find.text(t.noteNoneForExercise), findsNothing);
   });
 
-  testWidgets('with none written the sheet says so instead of showing an empty list',
-      (tester) async {
+  testWidgets('a weighted exercise can configure a hold after each rep', (tester) async {
+    await tester.pumpWidget(_host(ExerciseDetailScreen.new));
+    await tapVisible(tester, find.text(t.exerciseSettings).first);
+
+    expect(find.text(t.repHold), findsOneWidget);
+    expect(fit.repHoldFor(exId), 0);
+    final row = find.ancestor(of: find.text(t.repHold), matching: find.byType(Row)).first;
+    await tester.tap(find.descendant(of: row, matching: find.text('+')));
+    await tester.pumpAndSettle();
+
+    expect(fit.repHoldFor(exId), 2);
+  });
+
+  testWidgets('with none written the sheet says so instead of showing an empty list', (tester) async {
     await tester.pumpWidget(_host(ExerciseDetailScreen.new));
     expect(find.text(t.noteNoneForExercise), findsOneWidget);
   });
@@ -89,8 +105,7 @@ void main() {
   testWidgets('the journal scoped to one exercise leaves the rest out', (tester) async {
     final other = fit.allExercises.firstWhere((e) => e.id != exId).id;
     addNotes(2);
-    fit.saveNote(
-        exerciseId: other, date: DateTime.now(), kind: NoteKind.note, text: 'de otro sitio');
+    fit.saveNote(exerciseId: other, date: DateTime.now(), kind: NoteKind.note, text: 'de otro sitio');
     fit.persistNow();
 
     fit.goNotes(exerciseId: exId, all: true);
@@ -102,8 +117,7 @@ void main() {
 
   testWidgets('the kind filter narrows the journal down', (tester) async {
     addNotes(2);
-    fit.saveNote(
-        exerciseId: exId, date: DateTime.now(), kind: NoteKind.pain, text: 'me tira el hombro');
+    fit.saveNote(exerciseId: exId, date: DateTime.now(), kind: NoteKind.pain, text: 'me tira el hombro');
     fit.persistNow();
 
     fit.goNotes(all: true);
@@ -128,13 +142,7 @@ void main() {
   test('editing a note keeps its place instead of adding a second one', () {
     addNotes(1);
     final note = fit.notes.single;
-    fit.saveNote(
-      id: note.id,
-      exerciseId: exId,
-      date: note.date,
-      kind: NoteKind.plan,
-      text: 'subir a 82.5',
-    );
+    fit.saveNote(id: note.id, exerciseId: exId, date: note.date, kind: NoteKind.plan, text: 'subir a 82.5');
 
     expect(fit.notes, hasLength(1));
     expect(fit.notes.single.kind, NoteKind.plan);
@@ -146,12 +154,34 @@ void main() {
     expect(fit.notes, isEmpty);
   });
 
+  test('workout note timing follows the configured logical day', () {
+    day_clock.dayCutoffHour = 6;
+    addTearDown(() => day_clock.dayCutoffHour = 0);
+    final note = GymNote(
+      id: 'plan',
+      exerciseId: exId,
+      date: DateTime(2026, 2, 28),
+      kind: NoteKind.plan,
+      text: 'Next session',
+      createdAt: DateTime(2026, 2, 28),
+    );
+
+    expect(workoutNoteTimingLabel(note, DateTime(2026, 3, 1, 1)), t.workoutNoteNext);
+    expect(
+      workoutNoteTimingLabel(note, DateTime(2026, 3, 1, 6)),
+      t.workoutNoteFromLast(t.shortDate(note.date)),
+    );
+    expect(workoutNoteTimingLabel(note.copyWith(pinned: true), DateTime(2026, 3, 1, 6)),
+        t.workoutNoteEvery);
+  });
+
   test('the title is the first line and the body the rest', () {
     fit.saveNote(
-        exerciseId: exId,
-        date: DateTime.now(),
-        kind: NoteKind.note,
-        text: 'Codos dentro\ny bajar despacio');
+      exerciseId: exId,
+      date: DateTime.now(),
+      kind: NoteKind.note,
+      text: 'Codos dentro\ny bajar despacio',
+    );
     final n = fit.notes.single;
     expect(n.title, 'Codos dentro');
     expect(n.body, 'y bajar despacio');

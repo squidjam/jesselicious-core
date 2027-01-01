@@ -18,6 +18,11 @@ void main() {
     setAppLanguage('en');
   });
 
+  tearDown(() {
+    fit.moments.clear();
+    fit.persistNow();
+  });
+
   testWidgets('fotos: con muchas fotos solo se construyen las que se ven', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
@@ -35,5 +40,21 @@ void main() {
     expect(built, lessThan(60));
     fit.moments.clear();
     fit.persistNow();
+  });
+
+  test('moment notes are trimmed, serialized and editable by file identity', () {
+    final moment = Moment(DateTime(2026, 12, 30), 'moment.webp');
+    fit.moments.add(moment);
+
+    fit.setMomentNote(moment.file, '  Morning light  ');
+    expect(fit.noteOf(moment.file), 'Morning light');
+    final saved = fit.moments.single;
+    expect(saved.date, moment.date);
+    expect(saved.file, moment.file);
+    expect(Moment.fromJson(saved.toJson()).note, 'Morning light');
+
+    fit.setMomentNote(moment.file, '');
+    expect(fit.noteOf(moment.file), isEmpty);
+    expect(fit.moments.single.toJson(), {'d': moment.date.toIso8601String(), 'f': moment.file});
   });
 }

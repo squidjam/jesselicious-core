@@ -31,6 +31,20 @@ void main() {
       expect(fit.restGlow, isFalse);
     });
 
+    test('weekly-goal streak is opt-in and survives backup and reload', () {
+      expect(fit.streakByGoal, isFalse);
+      fit.toggleStreakByGoal();
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.streakByGoal, isTrue);
+      expect(fit.toJson()['streakGoal'], isTrue);
+      final backup = fit.toJson();
+      fit.resetAllData();
+      expect(fit.streakByGoal, isFalse);
+      fit.applyBackup(backup);
+      expect(fit.streakByGoal, isTrue);
+    });
+
     test('es un tema oscuro aparte y se recuerda', () {
       fit.setThemePref('amoled');
       expect(fit.dark, isTrue);
@@ -75,6 +89,22 @@ void main() {
       if (fit.session != null) fit.saveAndExit();
     });
 
+    test('seasonal decorations preference survives reload and backup and resets to on', () {
+      expect(fit.seasonalDecorations, isTrue);
+      fit.setSeasonalDecorations(false);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.seasonalDecorations, isFalse);
+      final backup = fit.toJson();
+      expect(backup['seasonalSnowOff'], isTrue);
+      fit.resetAllData();
+      expect(fit.seasonalDecorations, isTrue);
+      fit.applyBackup(backup);
+      expect(fit.seasonalDecorations, isFalse);
+      fit.applyBackup({});
+      expect(fit.seasonalDecorations, isTrue);
+    });
+
     test('the theme can follow the phone and older backups still load', () {
       fit.setThemePref('system');
       fit.persistNow();
@@ -94,18 +124,50 @@ void main() {
       fit.setAlarmStyle('loud');
     });
 
-    test('announcer volume is clamped and survives restart and backup', () {
+    test('voice volume and language survive restart and backup', () {
       expect(fit.voiceVolume, 1);
       fit.setVoiceVolume(0.64);
+      fit.setLanguage('en');
+      fit.setVoiceLang('es');
       fit.persistNow();
       fit.loadFromStore();
       expect(fit.voiceVolume, closeTo(0.64, 0.001));
       expect(fit.toJson()['voiceVolume'], closeTo(0.64, 0.001));
+      expect(fit.language, 'en');
+      expect(fit.voiceLocale, 'es');
+      expect(voiceCode, 'es');
+      expect(fit.toJson()['voiceLang'], 'es');
 
       fit.setVoiceVolume(0);
       expect(fit.voiceVolume, 0.1);
       fit.applyBackup({...fit.toJson(), 'voiceVolume': 7});
       expect(fit.voiceVolume, 1);
+      fit.applyBackup({...fit.toJson(), 'voiceLang': 'zh_Hant'});
+      expect(fit.language, 'en');
+      expect(fit.voiceLocale, 'zh-TW');
+      expect(voiceCode, 'zh_Hant');
+      expect(voiceLocale, 'zh_TW');
+      fit.setVoiceLang('en');
+      expect(fit.voiceLang, isNull, reason: 'the display locale remains the default voice locale');
+      expect(fit.voiceLocale, 'en');
+      expect(voiceLanguage, isNull);
+    });
+
+    test('typed-first workout entry preference survives restart and backup', () {
+      expect(fit.typeNumbers, isFalse);
+      fit.setTypeNumbers(true);
+      fit.persistNow();
+      fit.loadFromStore();
+      expect(fit.typeNumbers, isTrue);
+      expect(fit.toJson()['typeNumbers'], isTrue);
+
+      final backup = fit.toJson();
+      fit.setTypeNumbers(false);
+      expect(fit.typeNumbers, isFalse);
+      fit.applyBackup(backup);
+      expect(fit.typeNumbers, isTrue);
+      fit.resetAllData();
+      expect(fit.typeNumbers, isFalse);
     });
 
     test('online food lookup is opt-in and the choice is persisted', () {
@@ -119,6 +181,29 @@ void main() {
       fit.persistNow();
       fit.loadFromStore();
       expect(fit.foodOnlineLookup, isFalse);
+    });
+
+    test('glass widget settings clamp, persist, and survive backup', () {
+      expect(fit.widgetGlass, isFalse);
+      expect(fit.widgetOpacity, 35);
+      fit.toggleWidgetGlass();
+      fit.setWidgetOpacity(78);
+      fit.setWidgetOpacity(120);
+      expect(fit.widgetOpacity, 100);
+      fit.setWidgetOpacity(78);
+      fit.persistNow();
+      fit.widgetGlass = false;
+      fit.widgetOpacity = 35;
+      fit.loadFromStore();
+      expect(fit.widgetGlass, isTrue);
+      expect(fit.widgetOpacity, 78);
+
+      final backup = fit.toJson();
+      fit.widgetGlass = false;
+      fit.widgetOpacity = 35;
+      fit.applyBackup(backup);
+      expect(fit.widgetGlass, isTrue);
+      expect(fit.widgetOpacity, 78);
     });
 
     test('product images require online lookup and revoke safely', () async {

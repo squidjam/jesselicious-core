@@ -372,6 +372,7 @@
   "importDone": "{n, plural, =1{{n} sessione importata} other{{n} sessioni importate}}",
   "aboutGymmane": "Su Jesselicious",
   "yourProfile": "IL TUO PROFILO",
+  "profileSelf": "Tu",
   "autofills": "Compila in automatico le calcolatrici",
   "nameLabel": "NOME",
   "genderLabel": "GENERE",
@@ -1526,7 +1527,6 @@
   "momentsDays": "Giorni con foto",
   "awardsPick": "Scegli per il profilo",
   "awardsPickHint": "Tocca quelle che vuoi nel profilo",
-
   "gymPassPicture": "Salva una foto del codice",
   "gymPassPictureHint": "Per i codici che l'app non legge: mostra la tua foto alla massima luminosità",
   "gymPassPictureFormat": "Foto",
@@ -1537,7 +1537,6 @@
   "rotatePhoto": "Ruota",
   "cardioNoSets": "Il cardio non conta nelle serie settimanali per muscolo",
   "estOneRm": "1RM stimato",
-
   "newInWorkout": "Nuovo in questo allenamento",
   "newInWorkoutHint": "Aggiungilo a {routine} con le serie appena fatte. Il resto della scheda non cambia.",
   "addedToRoutine": "Aggiunto",
@@ -1610,7 +1609,6 @@
   "healthLinkDenied": "Health Connect non ha dato il permesso",
   "healthOpenSettings": "Apri",
   "hrMaxShort": "max {bpm}",
-
   "setNote": "Nota per questa serie",
   "setNoteHint": "Presa, un fastidio, un consiglio che ha funzionato…",
   "setNoteLast": "L’ultima volta: {note}",
@@ -1669,17 +1667,13 @@
   "circuitNoSteps": "Aggiungi almeno un esercizio",
   "circuitPrevious": "Precedente",
   "circuitUpNext": "Ora tocca a",
-
   "onbHello": "Ciao, {name}",
   "onbPlaceHero": "esercizi che puoi fare",
-
   "settingsRests": "Recuperi",
   "settingsDuring": "Durante l’allenamento",
   "settingsLook": "Aspetto",
-
   "importCardTitle": "Porta qui i tuoi allenamenti",
   "importCardBody": "Da Hevy, Strong, FitNotes e altre",
-
   "homeCardsTitle": "Schede della Home",
   "homeCardsHint": "Ciò che attivi appare nella Home",
   "homeCardFocus": "Oggi",
@@ -1751,12 +1745,9 @@
   "reportSharePdf": "Condividi PDF",
   "reportShareCsv": "Esporta CSV",
   "reportShareCsvBoth": "Esporta CSV (allenamenti e nutrizione)",
-
   "newExerciseHint": "Serve solo il nome. Il resto aiuta, ma puoi aggiungerlo dopo.",
-
   "supportThanksTitle": "Grazie di essere qui 🤍",
   "supportThanksBody": "Jesselicious è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐",
-
   "recapPull": "Continua a tirare per vedere il tuo {month}",
   "recapRelease": "Lascia",
   "recapHi": "Ciao, {name}",
@@ -1832,7 +1823,6 @@
   "recapFoodWaterLabel": "Acqua/giorno",
   "recapFoodTimes": "{n, plural, =1{1 giorno} other{{n} giorni}}",
   "recapFoodStarKicker": "Il tuo cibo del mese",
-
   "quickAddAmount": "Quanto ne hai preso",
   "dishArchive": "Archivia",
   "dishUnarchive": "Ripristina",
@@ -2250,10 +2240,8 @@
   "webPhoneOffHow": "Per attivarla, togli GYMMANE_SYNC=off dal file .env del server e riavvialo.",
   "webPhoneDevices": "{n, plural, =0{Nessun telefono ha ancora sincronizzato} =1{1 telefono sincronizzato} other{{n} telefoni sincronizzati}}",
   "webPhoneError": "Impossibile leggere la cartella: {error}",
-
   "duplicateExercise": "Duplica",
   "exerciseCopyName": "{name} (copia)",
-
   "appIcon": "Icona dell'app",
   "appIconColors": "Colori",
   "appIconDefault": "Originale",
@@ -2316,7 +2304,6 @@
   "routineNotesAdded": "Note della routine aggiunte",
   "todayNotNow": "Non ora",
   "todayRestBody": "Riposare fa parte del piano. I muscoli crescono mentre recuperi.",
-
   "webSignOut": "Esci",
   "wearSyncTitle": "Telefono",
   "wearSyncNever": "Non ancora sincronizzato",
@@ -2403,7 +2390,6 @@
   "watchLast": "Sincronizzato il {when}.",
   "watchLastWith": "Sincronizzato con {name} il {when}.",
   "watchTip": "Beta: non ancora provato su tutti gli orologi. Se non funziona, dillo su GitHub.",
-
   "bfAbdomen": "Addome (all’altezza dell’ombelico)",
   "bfHipWide": "Fianchi (punto più largo)",
   "bfNeckBelow": "Collo (sotto il pomo d’Adamo)",
@@ -2435,7 +2421,6 @@
   "qsTitle": "Riquadri nelle impostazioni rapide",
   "qsToday": "Allenamento di oggi",
   "qsTodayHint": "Come l’adesivo NFC: apre quello che c’è oggi",
-
   "autoHold": "Collega le serie a tempo",
   "autoHoldHint": "Dopo il recupero, la serie a tempo successiva parte da sola",
   "recoveryTitle": "Recupero",
@@ -2600,5 +2585,3975 @@
   "dayTapHint": "Tocca un esercizio o la durata per correggerli.",
   "forgotEndTitle": "Ti sei dimenticato di terminare?",
   "forgotEndBody": "La tua ultima serie è stata alle {time}. Se ti sei fermato lì, termina l'allenamento a quell'ora così la durata è giusta.",
-  "forgotEndAction": "Termina alle {time}"
+  "forgotEndAction": "Termina alle {time}",
+  "seasonalDecorationsSetting": "Decorazioni stagionali",
+  "backupContinuousSync": "Mantieni sincronizzati i dispositivi",
+  "backupContinuousSyncHint": "Salva le modifiche e controlla la cartella ogni pochi minuti mentre l’app è aperta.",
+  "activityGuidance": "{level, select, sedentary{Lavoro sedentario e poco o nessun allenamento} light{Allenamento 1–2 giorni a settimana} moderate{Allenamento 3–5 giorni a settimana} other{Allenamento 6–7 giorni a settimana o lavoro fisico}} · ×{factor}",
+  "activityWorkoutSuggestion": "Usa {level}, suggerito dai tuoi allenamenti",
+  "exerciseFilterPinHint": "Tieni premuto un filtro per fissarlo o rimuoverlo.",
+  "exerciseFilterPin": "Fissa filtro",
+  "exerciseFilterUnpin": "Rimuovi filtro fissato",
+  "detailTargetAnconeus": "Anconeo",
+  "detailTargetForearmPronators": "Pronatori dell’avambraccio",
+  "detailTargetPronatorTeres": "Pronatore rotondo",
+  "detailTargetPronatorQuadratus": "Pronatore quadrato",
+  "detailTargetForearmSupinators": "Supinatori dell’avambraccio",
+  "detailTargetBrachioradialis": "Brachioradiale",
+  "detailTargetTricepsBrachii": "Tricipite brachiale",
+  "detailTargetTricepsBrachiiLong": "Capo lungo del tricipite brachiale",
+  "detailTargetTricepsBrachiiLateral": "Capo laterale del tricipite brachiale",
+  "detailTargetTricepsBrachiiMedial": "Capo mediale del tricipite brachiale",
+  "detailTargetSubscapularis": "Sottoscapolare",
+  "detailTargetBicepsBrachii": "Bicipite brachiale",
+  "detailTargetBicepsBrachiiLong": "Capo lungo del bicipite brachiale",
+  "detailTargetBicepsBrachiiShort": "Capo breve del bicipite brachiale",
+  "detailTargetBrachialis": "Brachiale",
+  "detailTargetLatissimusDorsi": "Gran dorsale",
+  "detailTargetTeresMajor": "Grande rotondo",
+  "detailTargetSupraspinatus": "Sovraspinato",
+  "detailTargetInfraspinatus": "Infraspinato",
+  "detailTargetTeresMinor": "Piccolo rotondo",
+  "detailTargetSerratusAnterior": "Dentato anteriore",
+  "detailTargetRhomboids": "Romboidi",
+  "detailTargetRhomboidMajor": "Grande romboide",
+  "detailTargetRhomboidMinor": "Piccolo romboide",
+  "detailTargetLevatorScapulae": "Elevatore della scapola",
+  "shareInstagramStory": "Condividi nella tua storia di Instagram",
+  "voicePointStart": "Quando inizi, ti indica la prima serie. Se non fai una pausa, ti indica subito la successiva.",
+  "wearHeartLive": "Frequenza cardiaca durante gli allenamenti",
+  "weightDeleteTitle": "Eliminare questa pesata?",
+  "widgetGlassHint": "Mostra lo sfondo dietro ai widget. Sui dispositivi Samsung con One UI 7 o versioni successive, lo sfondo appare sfocato.",
+  "widgetGlassSetting": "Sfondo trasparente",
+  "widgetOpacity": "Opacità",
+  "widgetNutritionOffHome": "Attiva Nutrizione in Impostazioni › Home per usare questo widget.",
+  "suppHistoryBody": "{count, plural, =1{L’unico giorno previsto viene segnato come assunto, così le statistiche iniziano dalla tua cronologia.} other{I {count} giorni previsti vengono segnati come assunti, così le statistiche iniziano dalla tua cronologia.}} In seguito puoi deselezionare qualsiasi giorno.",
+  "@suppHistoryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppHistoryYes": "Segna come assunti",
+  "suppHistoryNo": "Inizia senza dati",
+  "suppHistoryDone": "{count, plural, =1{1 giorno selezionato} other{{count} giorni selezionati}}",
+  "@suppHistoryDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppOrderTitle": "Ordina gli integratori",
+  "suppOrderHint": "Trascinali nell’ordine in cui li assumi.",
+  "suppOrderByTime": "Ordina per orario",
+  "suppHistoryTitle": "Assunto ogni giorno dal {date}?",
+  "@suppHistoryTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bpReadings": "{n, plural, =0{Nessuna misurazione} one{1 misurazione} other{{n} misurazioni}}",
+  "@bpReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bpShare": "{normal} misurazioni su {total} rientrano nell’intervallo normale.",
+  "@bpShare": {
+    "placeholders": {
+      "normal": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bpStage1": "Pressione alta · Stadio 1",
+  "bpStage2": "Pressione alta · Stadio 2",
+  "bpEmpty": "Aggiungi una misurazione della pressione per vedere i livelli e lo storico.",
+  "bpGuide": "Le categorie seguono le linee guida AHA; questo strumento non sostituisce il parere medico.",
+  "bpInNormal": "Nell’intervallo normale",
+  "bpNormal": "Normale",
+  "bpAvgPulse": "Polso medio",
+  "bpCrisis": "Crisi ipertensiva",
+  "bpDeleteTitle": "Eliminare questa misurazione della pressione?",
+  "bpElevated": "Elevata",
+  "hcFoodWrite": "Condividi i pasti con Health Connect",
+  "hcFoodWriteHint": "Esporta calorie, macronutrienti e nutrienti dei pasti.",
+  "healthLinkWorkouts": "Importa gli allenamenti da Health Connect",
+  "healthLinkWorkoutsHint": "Aggiungi alla cronologia gli allenamenti registrati in altre app.",
+  "notifRecoveryGoal": "Obiettivo di recupero raggiunto",
+  "notifRecoveryPhaseNow": "{ended} completato · inizia {next}",
+  "@notifRecoveryPhaseNow": {
+    "placeholders": {
+      "ended": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStreakQ": "Perché la mia serie si è interrotta?",
+  "helpStreakA": "Con un piano settimanale, un giorno programmato senza allenamento interrompe la serie. Tieni premuto il giorno in Home per contrassegnarlo come giorno di riposo, oppure attiva Impostazioni › {section} › {row} per conteggiare solo l’obiettivo settimanale.",
+  "@helpStreakA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTargetPectoralisMajor": "Grande pettorale",
+  "detailTargetPectoralisMajorClavicular": "Porzione clavicolare del grande pettorale",
+  "detailTargetPectoralisMajorSternocostal": "Porzione sternocostale del grande pettorale",
+  "detailTargetPectoralisMajorAbdominal": "Porzione addominale del grande pettorale",
+  "detailTargetPectoralisMinor": "Piccolo pettorale",
+  "detailTargetDeltoidAnterior": "Deltoide anteriore",
+  "detailTargetDeltoidLateral": "Deltoide laterale",
+  "detailTargetDeltoidPosterior": "Deltoide posteriore",
+  "detailTargetTrapeziusUpper": "Trapezio superiore",
+  "detailTargetTrapeziusMiddle": "Trapezio medio",
+  "detailTargetTrapeziusLower": "Trapezio inferiore",
+  "repHold": "Pausa dopo ogni ripetizione",
+  "repHoldHint": "Aggiungi una breve pausa dopo ogni ripetizione con carico",
+  "repHoldOn": "Dopo ogni ripetizione segue una breve pausa",
+  "repOfN": "Ripetizione {n} di {total}",
+  "@repOfN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "startRepHold": "Mantieni la posizione per {seconds} s in ciascuna delle {reps} ripetizioni",
+  "@startRepHold": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "nextTough": "Oltre il limite di sforzo {cap}: ripeti questo carico.",
+  "@nextTough": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "nextWave": "Settimana {n} del 5/3/1: termina con quante più ripetizioni corrette possibile.",
+  "@nextWave": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextWaveLight": "Settimana leggera: mantieni le serie facili con un massimale di allenamento ridotto.",
+  "momentAddNote": "Aggiungi una nota",
+  "momentNoteTitle": "Nota sulla foto",
+  "momentNoteHint": "Pump, illuminazione, ora del giorno…",
+  "saveChangesPickBody": "Scegli quali modifiche salvare nella routine.",
+  "arrangeTitle": "Organizza la routine",
+  "arrangeAction": "Organizza",
+  "arrangeSpread": "Distribuisci i gruppi muscolari",
+  "arrangeSpreadHint": "Allontana gli esercizi che allenano gli stessi muscoli.",
+  "arrangeSpreadDone": "Esercizi riordinati per gruppo muscolare",
+  "arrangePair": "Abbina come superserie",
+  "arrangePairHint": "Abbina esercizi vicini che allenano muscoli diversi.",
+  "arrangePairDone": "{n, plural, one{Creata {n} superserie} other{Create {n} superserie}}",
+  "@arrangePairDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arrangeNothing": "Niente da migliorare",
+  "holdToFinish": "Tieni premuto per terminare",
+  "tplCalisPush": "Passa dalle ripetizioni negative ai piegamenti rigorosi su un braccio.",
+  "tplCalisPull": "Sviluppa presa e forza di trazione passo dopo passo fino alle trazioni alla sbarra.",
+  "tplCalisSquat": "Sviluppa mobilità, equilibrio e forza per eseguire lo squat su una gamba.",
+  "awardWinterName": "Guerriero d’inverno",
+  "awardWinterLine": "Allenati cinque volte durante la stagione invernale.",
+  "librePodsHrmSetting": "Frequenza cardiaca AirPods con LibrePods",
+  "librePodsHrmHint": "Richiede LibrePods e l’accesso alla frequenza cardiaca in Health Connect.",
+  "librePodsHrmMissing": "Installa LibrePods per misurare la frequenza cardiaca con gli AirPods.",
+  "hrStrapSetting": "Cardiofrequenzimetro",
+  "hrStrapHint": "Una fascia o un orologio che trasmette la frequenza cardiaca via Bluetooth",
+  "hrStrapConnect": "Connetti",
+  "hrStrapForgetTitle": "Dimenticare questo cardiofrequenzimetro?",
+  "hrStrapForgetBody": "Jesselicious non leggerà più questo dispositivo durante gli allenamenti.",
+  "hrStrapForget": "Dimentica",
+  "routesTitle": "Percorsi",
+  "routesImport": "Importa percorso",
+  "routesSaved": "Percorsi salvati",
+  "routesFromWorkouts": "Percorsi negli allenamenti",
+  "routeLibraryEmpty": "Importa un file GPX, FIT o ZIP per creare la tua raccolta di percorsi.",
+  "routesImportFailed": "Impossibile importare il file selezionato.",
+  "routesNoRouteFound": "Nessun percorso trovato nel file selezionato.",
+  "routesImported": "Importati {count} percorsi",
+  "routesAttachWorkout": "Collega all’allenamento",
+  "routesChooseWorkout": "Scegli un allenamento con distanza",
+  "routesNoDistanceWorkouts": "Aggiungi una distanza a un allenamento registrato prima di collegare un percorso.",
+  "routesAttached": "Percorso collegato all’allenamento",
+  "routesRename": "Rinomina percorso",
+  "routesDeleteTitle": "Eliminare il percorso salvato?",
+  "routesDeleteBody": "Il percorso salvato verrà rimosso. Gli allenamenti che lo usano manterranno i propri dati del percorso.",
+  "routesReplaceTitle": "Sostituire il percorso dell’allenamento?",
+  "routesReplaceBody": "Questo allenamento ha già un percorso. Vuoi sostituirlo con questo percorso salvato?",
+  "close": "Chiudi",
+  "birthDate": "Data di nascita",
+  "stickerAnimated": "Video animato",
+  "stickerMakingVideo": "Creazione del video…",
+  "stickerVideoSaved": "Video salvato nella galleria",
+  "stickerStory": "Storia Instagram",
+  "useRuler": "Usa il righello",
+  "streakByGoalSetting": "Serie in base all’obiettivo settimanale",
+  "saveToMyFoods": "Salva nei miei alimenti",
+  "progSchemeStraight": "Serie lineari",
+  "progSchemeTop": "Serie principale",
+  "progSchemePyramid": "Piramidale",
+  "progEffortHold": "Limite di sforzo raggiunto: mantieni questo peso.",
+  "foodAiRow": "Compila con l'IA",
+  "foodAiRowHint": "Da un'etichetta, uno screenshot o un link",
+  "foodAiTitle": "Alimento con l'IA",
+  "foodAiHow": "Copia la richiesta e incollala in un chatbot insieme a una foto dell'etichetta nutrizionale, a uno screenshot del prodotto o a un link. Poi incolla qui la risposta.",
+  "foodAiCheck": "Il modulo si compila da solo. Controlla i valori sull'etichetta prima di salvare.",
+  "foodAiFill": "Compila i dati dell'alimento",
+  "foodAiFilled": "Dati dell'alimento compilati",
+  "foodAiFilledHint": "Controlla i valori prima di salvare",
+  "fastAdd": "Aggiungi un digiuno precedente",
+  "fastAddTitle": "Aggiungi un digiuno",
+  "fastEditTitle": "Modifica il digiuno",
+  "fastStartRow": "Inizio",
+  "fastEndRow": "Fine",
+  "fastEndedAt": "Quando hai terminato il digiuno?",
+  "fastLasted": "Durata: {time}",
+  "fastErrFuture": "La fine non può essere nel futuro",
+  "fastErrOrder": "La fine deve essere successiva all'inizio",
+  "fastErrShort": "Il digiuno deve durare almeno 10 minuti",
+  "fastErrOverlap": "Questo intervallo si sovrappone a un altro digiuno",
+  "fastSaved": "Digiuno salvato",
+  "fastAdjust": "Modifica",
+  "mineralsTracker": "Ferro e potassio",
+  "ironLabel": "Ferro",
+  "potassiumLabel": "Potassio",
+  "mineralsCoverage": "Oggi {known} alimenti su {total} riportano i valori di ferro e potassio",
+  "mineralsHint": "Solo pochi alimenti dell'elenco riportano i valori di ferro e potassio, quindi il totale include soltanto quelli disponibili. Aggiungi i valori ai tuoi alimenti o compilali con l'IA.",
+  "mealAiNoData": "L'IA ha risposto a parole, senza fornire dati",
+  "mealAiNoDataHint": "Incolla di nuovo la richiesta completa. Alcuni assistenti non rispondono se non vedono la foto o se il pasto non è chiaro: descrivilo in una frase.",
+  "mealAiCutOff": "La risposta è stata interrotta",
+  "mealAiCutOffHint": "Chiedi di inviare il resto o di rispondere con meno alimenti.",
+  "ramadanSuhoor": "Suhoor",
+  "ramadanIftar": "Iftar",
+  "ramadanMode": "Modalità Ramadan",
+  "ramadanModeHint": "Digiuna ogni giorno dal suhoor all'iftar e tieni traccia dei digiuni completati e dei giorni da recuperare. Colazione e cena diventano suhoor e iftar.",
+  "ramadanTimesHint": "Usa gli orari della tua città e aggiornali ogni pochi giorni.",
+  "ramadanDay": "Ramadan · giorno {n}",
+  "ramadanUntilIftar": "Fino all'iftar",
+  "ramadanEatWindow": "Puoi mangiare",
+  "ramadanIftarAt": "Iftar alle {time}",
+  "ramadanSuhoorUntil": "Suhoor fino alle {time}",
+  "ramadanSkippedToday": "Oggi non hai digiunato",
+  "ramadanSkippedHint": "Conta come un giorno da recuperare",
+  "ramadanFasted": "{n, plural, =1{1 digiuno} other{{n} digiuni}}",
+  "ramadanOwed": "{n} da recuperare",
+  "ramadanSkip": "Non digiunare oggi",
+  "ramadanSkipUndo": "Digiunare oggi",
+  "ramadanRestart": "Inizia un nuovo Ramadan",
+  "ramadanRestartBody": "Il conteggio dei digiuni e dei giorni da recuperare verrà azzerato.",
+  "suppProgressTitle": "Serie di integratori",
+  "suppProgressAll": "Tutti gli integratori",
+  "suppStreakNow": "Serie attuale",
+  "suppStreakBest": "Serie migliore",
+  "suppThisMonth": "Questo mese",
+  "suppDaysN": "{n, plural, =1{1 giorno} other{{n} giorni}}",
+  "suppLegendAll": "Tutti assunti",
+  "suppLegendSome": "Alcuni assunti",
+  "suppLegendNone": "Nessuno assunto",
+  "suppEachOne": "Per integratore, ultimi 30 giorni",
+  "suppSince": "Lo assumi dal",
+  "suppTotalTakes": "Numero di assunzioni",
+  "suppLast30": "Ultimi 30 giorni",
+  "suppNotDueYet": "Nessuna assunzione prevista per ora",
+  "scanRow": "Scansiona un codice a barre",
+  "scanRowHint": "Con GymMane Scanner",
+  "scannerTitle": "GymMane Scanner",
+  "scannerBody": "Scansiona un codice a barre e visualizza l'alimento per controllarlo.",
+  "scannerBody2": "La ricerca dei prodotti avviene online, quindi è disponibile in un'app separata.",
+  "scannerGet": "Scarica GymMane Scanner",
+  "importGymMane": "Importa da GymMane",
+  "exerciseArtwork": "Illustrazioni degli esercizi",
+  "exerciseArtworkHint": "Tutte le illustrazioni sono incluse nell'app. Per le corrispondenze mancanti o non verificate viene usata l'immagine originale. La riduzione delle animazioni segue l'impostazione delle prestazioni.",
+  "imageMissing": "Immagine mancante",
+  "foodOnlineLookupTitle": "Ricerca online degli alimenti",
+  "foodOnlineLookupHint": "Se attiva, Jesselicious invia i codici a barre e la lingua dell'app a Open Food Facts. L'elaborazione della fotocamera e la cronologia delle scansioni restano su questo dispositivo.",
+  "onboardingFoodPrivacyTitle": "Ricerca online degli alimenti facoltativa",
+  "onboardingFoodPrivacyWhy": "Lo scanner dei codici a barre funziona con la cronologia locale e l'inserimento manuale. La ricerca online degli alimenti è facoltativa.",
+  "foodProductImagesTitle": "Immagini degli alimenti",
+  "foodProductImagesHint": "Scarica l'immagine dell'alimento da Open Food Facts e conservala nella cache privata dell'app.",
+  "foodLookupPrivacyTitle": "Privacy nella ricerca degli alimenti",
+  "foodLookupPrivacyHint": "Controlla quali dati vengono inviati durante le ricerche per codice a barre e per immagine dell'alimento.",
+  "foodPrivacySheetTitle": "Ricerca degli alimenti e privacy",
+  "foodPrivacySheetSubtitle": "Attiva separatamente ogni funzione online. Jesselicious funziona anche offline.",
+  "foodPrivacyBarcodeTitle": "Ricerca per codice a barre",
+  "foodPrivacyBarcodeBody": "Se attiva, il codice a barre e la lingua dell'app vengono inviati a Open Food Facts per trovare dati nutrizionali pubblici sull'alimento. Le immagini della fotocamera, i dati sulla salute, i dettagli del profilo e il resto della cronologia non vengono inviati.",
+  "foodPrivacyBarcodeFooter": "Anche senza questa impostazione puoi usare la fotocamera e l'inserimento manuale, con la cronologia salvata sul dispositivo.",
+  "foodPrivacyImageTitle": "Immagini degli alimenti",
+  "foodPrivacyImageBody": "Se attivi questa funzione separatamente, Jesselicious segue l'indirizzo dell'immagine fornito da Open Food Facts e scarica una piccola immagine del fronte della confezione. Il server dell'immagine può vedere il tuo indirizzo IP e che è stata richiesta un'immagine dell'alimento.",
+  "foodPrivacyImageFooter": "Le immagini restano solo nella cache privata dell'app. Non vengono aggiunte a Foto e non viene richiesta l'autorizzazione di archiviazione.",
+  "foodPrivacyRetentionTitle": "Conservazione ed eliminazione",
+  "foodPrivacyRetentionBody": "La cronologia delle ricerche viene conservata in locale. Cancellando la cronologia delle scansioni elimini anche le immagini degli alimenti nella cache. Disattivando le immagini si bloccano i download futuri e si svuota la cache privata dell'app.",
+  "foodPrivacyRetentionFooter": "Il sistema operativo può eliminare automaticamente i file della cache privata per liberare spazio.",
+  "foodPrivacyRevenueNote": "Non ci sono ricavi pubblicitari né link affiliati. Puoi tenere attiva la ricerca online e lasciare disattivate le immagini degli alimenti.",
+  "scannerLookupTitle": "Cercare questo alimento online?",
+  "scannerLookupBody": "Jesselicious invia il codice a barre e la lingua dell'app a Open Food Facts. Le immagini della fotocamera, l'attività e i dati del profilo restano su questo dispositivo.",
+  "scannerLookupAllow": "Consenti la ricerca",
+  "scannerLookupFailed": "Impossibile trovare l'alimento. Riprova o inseriscilo manualmente.",
+  "scannerLookupTimeout": "Il servizio di ricerca ha impiegato troppo tempo a rispondere. Controlla la connessione e riprova.",
+  "scannerLookupNetwork": "Nessuna connessione disponibile per cercare l'alimento. Puoi usare un alimento salvato in locale o inserirlo manualmente.",
+  "scannerCameraPermissionTitle": "Accesso alla fotocamera disattivato",
+  "scannerCameraPermissionBody": "Consenti l'accesso alla fotocamera nelle impostazioni dell'app per scansionare i codici a barre. L'inserimento manuale e la cronologia locale restano disponibili.",
+  "scannerCameraOpenSettings": "Apri le impostazioni dell'app",
+  "scannerCameraUnavailableTitle": "Fotocamera non disponibile",
+  "scannerCameraUnavailable": "Impossibile avviare la fotocamera. Chiudi le altre app che la stanno usando e riprova, oppure inserisci l'alimento manualmente.",
+  "scannerHistoryTooltip": "Cronologia delle scansioni",
+  "scannerFlashTooltip": "Attiva o disattiva il flash",
+  "scannerAimBarcode": "Inquadra il codice a barre nel riquadro",
+  "scannerEnterManually": "Inserisci un alimento manualmente",
+  "scannerCameraLocal": "L'elaborazione della fotocamera avviene su questo dispositivo. La ricerca online è facoltativa.",
+  "scannerEnergy": "Energia",
+  "scannerProtein": "Proteine",
+  "scannerCarbohydrates": "Carboidrati",
+  "scannerFat": "Grassi",
+  "scannerFiber": "Fibre",
+  "scannerSugar": "Zuccheri",
+  "scannerSodium": "Sodio",
+  "scannerImageCached": "Immagine dell'alimento salvata nella cache di questo dispositivo.",
+  "scannerServing": "Porzione: {serving}",
+  "scannerNoValues": "Non sono indicati valori nutrizionali. Puoi inserirli nell'editor degli alimenti.",
+  "scannerSource": "Fonte: Open Food Facts (ODbL). Valori per 100 g/ml; controllali sulla confezione.",
+  "scannerUseValues": "Usa questi valori",
+  "scannerClearTitle": "Cancellare la cronologia delle scansioni?",
+  "scannerClearBody": "Rimuove da questo dispositivo gli alimenti dello scanner salvati in locale.",
+  "scannerClearConfirm": "Cancella la cronologia",
+  "scannerHistoryTitle": "Cronologia delle scansioni",
+  "scannerHistorySubtitle": "Salvata in locale per riutilizzarla offline",
+  "scannerHistoryEmpty": "Non hai ancora scansionato alimenti",
+  "scannerManualInvalid": "Inserisci un codice a barre EAN/UPC valido e il nome dell'alimento.",
+  "scannerManualTitle": "Inserisci un alimento manualmente",
+  "scannerManualSubtitle": "Non servono fotocamera né catalogo online",
+  "scannerBarcode": "Codice a barre",
+  "scannerProductName": "Nome dell'alimento",
+  "scannerServingLabel": "Porzione",
+  "scannerServingExample": "es. 30 g o 250 ml",
+  "nutritionAboutScanTitle": "La scansione è una tua scelta",
+  "nutritionAboutScan": "Puoi usare la fotocamera in locale senza inviare immagini. La ricerca facoltativa per codice a barre invia a Open Food Facts solo il codice a barre e la lingua dell'app; il download delle immagini degli alimenti richiede un consenso separato. Inserimento manuale e cronologia locale delle scansioni restano disponibili anche se entrambe le opzioni sono disattivate.",
+  "healthDashboard": "Cronologia della salute",
+  "healthDashboardHint": "La tua salute a colpo d'occhio",
+  "healthWeightSource": "Cronologia Jesselicious · misurazioni manuali, dati delle bilance e dati importati",
+  "healthStress": "Stress",
+  "healthStressSource": "Le tue registrazioni dell'umore · autovalutazione da 1 a 5",
+  "healthWorkoutHeart": "Frequenza cardiaca media dell'intero allenamento",
+  "healthVo2Max": "VO₂ max",
+  "healthSkinTemperatureDelta": "Variazione della temperatura cutanea",
+  "healthDeepSleep": "Sonno profondo",
+  "healthRemSleep": "Sonno REM",
+  "healthTotalKcal": "Calorie totali",
+  "heartRateWatchTitle": "Frequenza cardiaca dall'orologio",
+  "heartRateWatchWaiting": "In attesa di una lettura recente dall'orologio",
+  "heartRateBelowZone": "Sotto le zone di allenamento stimate",
+  "heartRateZoneRecovery": "Recupero",
+  "heartRateZoneEasy": "Leggera",
+  "heartRateZoneAerobic": "Aerobica",
+  "heartRateZoneThreshold": "Soglia",
+  "heartRateZoneMaximum": "Massima",
+  "heartRateZoneRange": "Zona {zone} · {name} · {low}–{high} bpm",
+  "heartRateAgeEstimate": "Età {age}: frequenza massima stimata {max} bpm. Queste zone sono solo indicative.",
+  "heartRateZoneDisclaimer": "Non è un obiettivo personalizzato né un consiglio medico. Se non ti senti bene, fermati, riposa e chiedi assistenza sanitaria.",
+  "heartRateWorkoutSummary": "Media {avg} bpm · massimo {max} bpm",
+  "healthHeartPermission": "Consenti l'accesso ai dati sulla frequenza cardiaca",
+  "scannerKicker": "App della community · indipendente da Jesselicious",
+  "backupPreflightTitle": "Controlla il backup prima di sostituire i dati",
+  "backupPreflightSubtitle": "Non cambia nulla finché non confermi. Controlla i contenuti e gli avvisi qui sotto.",
+  "backupPreflightInvalidTitle": "Impossibile importare il backup",
+  "backupPreflightInvalidSubtitle": "L'archivio è stato esaminato senza modificare i dati attuali.",
+  "backupPreflightSessions": "Allenamenti",
+  "backupPreflightRoutines": "Routine",
+  "backupPreflightNotes": "Note",
+  "backupPreflightMedia": "File multimediali associati",
+  "backupPreflightFiles": "File",
+  "backupPreflightExpanded": "Dimensione dopo l'estrazione",
+  "backupPreflightUnknown": "Sconosciuta",
+  "backupPreflightReplace": "Sostituisci i dati attuali",
+  "aboutBasedOn": "Basato su GymMane di InlitX",
+  "homeSlowDown": "Oggi rallenta un po'",
+  "openJournal": "Apri il diario",
+  "draftRoutine": "Bozza della routine",
+  "routineNameRequired": "Inserisci un nome per la routine.",
+  "routineUnavailableExercises": "Rimuovi o sostituisci gli esercizi non disponibili.",
+  "weeklyDebriefEmpty": "Registra prima un allenamento, poi controlla cosa è cambiato.",
+  "weeklyDebriefSignals": "Segnali dalla settimana registrata",
+  "weeklyDebriefNoSignals": "Questa settimana non ci sono segnali insoliti. Continua a usare il programma registrato come riferimento stabile.",
+  "weeklyDebriefDraft": "Rivedi una bozza della routine",
+  "weeklyDebriefDraftDisclaimer": "La bozza è solo un suggerimento. Nulla cambia finché non la esamini e la salvi.",
+  "foodPackageWarning": "Controlla i valori sulla confezione prima di salvare.",
+  "coachingEvidenceTitle": "Perché questo segnale?",
+  "coachingEvidenceSubtitle": "Fonti verificate e limiti importanti",
+  "coachingEvidenceUnavailable": "Al momento non è disponibile una fonte verificata per questo segnale.",
+  "coachingEvidenceStrength": "Solidità delle prove: {strength}",
+  "coachingEvidenceConsensus": "Consenso",
+  "coachingEvidenceModerate": "Moderata",
+  "coachingEvidenceLimited": "Limitata",
+  "coachingEvidenceLimitations": "LIMITI",
+  "coachingEvidenceReviewed": "Verificata il {date}",
+  "coachingEvidenceOpen": "Apri la fonte originale",
+  "groceryListTitle": "Lista della spesa",
+  "groceryListSubtitle": "{plans, plural, one{1 piano in programma} other{{plans} piani in programma}} · {left, plural, one{rimane {left} articolo} other{rimangono {left} articoli}}",
+  "groceryListEmpty": "Assegna un piano alimentare ad almeno un giorno per creare una lista della spesa.",
+  "groceryRawCooked": "{raw} crudo · {cooked} cotto",
+  "groceryPortions": "{portions} porzioni",
+  "groceryClearChecked": "Reimposta gli elementi selezionati",
+  "groceryOther": "Altro",
+  "readinessExerciseGap": "{count, plural, one{{count} esercizio non viene registrato da {days} giorni} other{Tra {count} esercizi, uno non viene registrato da {days} giorni}}",
+  "readinessLowSleep": "La media delle registrazioni recenti del sonno è {value}.",
+  "readinessHealthSleep": "Health Connect indica {duration} di sonno recente, che potrebbe influire sull'allenamento di oggi.",
+  "readinessLowEnergy": "La media delle registrazioni recenti dell'energia è {value}.",
+  "readinessBeforeStartTitle": "Controlla prima di iniziare",
+  "readinessBeforeStartHint": "Un avvio prudente mantiene la routine, ma dimezza le serie di lavoro (arrotondando per eccesso) e riduce del 10% il peso esterno. Nulla cambia finché non lo scegli e la routine stessa resta invariata.",
+  "readinessStartPlanned": "Inizia come previsto",
+  "readinessStartConservative": "Inizia con cautela",
+  "@languageName": {
+    "description": "This language, written in itself. Shown in the language picker."
+  },
+  "@vsLastMonthLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelStreakLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "@set": {
+    "description": "Button that confirms a number you picked, like your weight or height. The verb, not a workout set."
+  },
+  "@exerciseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pickedHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@startCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exerciseUnitSwitch": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@finishBodyPr": {
+    "placeholders": {
+      "prs": {
+        "type": "int"
+      }
+    }
+  },
+  "@finishBodyStreak": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "@prCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exerciseXofY": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@markSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionsLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightChangeRange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleMapBehind": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@ofTarget": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@oneRmEst": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteEntryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@libraryCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notHere": {
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@placeExercises": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@placeActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@noteCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@noteMonthCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@measureCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@posePhoto": {
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysApart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timelineWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifPhotoBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@platesPerSide": {
+    "placeholders": {
+      "plates": {
+        "type": "String"
+      }
+    }
+  },
+  "@setCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@volumeSuffix": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@exercisesWithCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@setDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@reorderHandle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@dropExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@alarmChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportGymMane": {
+    "description": "Exports a backup compatible with GymMane."
+  },
+  "@importWeights": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@importDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@profileSelf": {
+    "description": "Neutral display name shown until the user enters their own name."
+  },
+  "@calculatorsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perSideCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@exercisesInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@onbStep": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@liveSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@platesOwned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@plateAchievable": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "@habitFocus": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@copySuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@templateAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dayCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@aiMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@awardWonOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@badgeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelToNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "@levelShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@heightCm": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@heatToneName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@setsThisWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekOfGoal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "@momentCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photosSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@deletePhotosTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@setsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@distanceCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@distanceTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@startHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@routineCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@routinesAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryOverall": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryStill": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@readyInHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "@liveUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sideOfTwo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@radarFocus": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "@repCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@saveChangesTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@createNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepsOfGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepsTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoneAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@routineOfDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@planBody": {
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      },
+      "height": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@planDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planHistory": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@groupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@groupDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpBody": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpSwap": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpSwapped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@rmAtPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalToGo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@alsoCalled": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@inRoutines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@swapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapSameMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "@raceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalDaysShort": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "@rpeResultHint": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "rpe": {
+        "type": "String"
+      }
+    }
+  },
+  "@rpeOneRmLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@dotsTotalLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@ffmiLeanLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@mergeExerciseInto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@mergeExerciseBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionHomeDetail": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
+  "@removeSupplementTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteFoodTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@addToMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@loggedToast": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterTapHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@shakeTapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@amountIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@copiedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ofGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@per100": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@portionUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionScoop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionTbsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionTsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionCup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionGlass": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@recipeItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@searchFoodsNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@weekProteinAvg": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekDaysOnTarget": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekLoggedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@weightGoalTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightGoalLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightToLose": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightToGain": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@qualityLimiting": {
+    "placeholders": {
+      "amino": {
+        "type": "String"
+      }
+    }
+  },
+  "@qualityCoverage": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@satLimitLine": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@prepCookedHint": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@prepLeftOf": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@prepLogAmount": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@per100Line": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookedHint": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@logAmount": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookedYieldLine": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightLastLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@kcalFromMacros": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@mealPlanDefault": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fromPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@planLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@scannerServing": {
+    "placeholders": {
+      "serving": {
+        "type": "String"
+      }
+    }
+  },
+  "@planImported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifSuppTitleFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppFromDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppEveryTail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planSetForDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppTakenOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@movedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@createFoodNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@savedMealsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rotationProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@rotationPlace": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@untrainedWaiting": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "@trainedAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@workoutNoteFromLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@trainAgainAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@nextDeload": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@historyWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@historyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@kcalTotalRest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@progFails": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fillDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterBoth": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@perDayUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@timesBodyweight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@autoBackupLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@rotationRestUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@heartRateZoneRange": {
+    "placeholders": {
+      "zone": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "@heartRateAgeEstimate": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@heartRateWorkoutSummary": {
+    "placeholders": {
+      "avg": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@ladderStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@newInWorkoutHint": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveringIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@readyIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@restUsual": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@balanceBehind": {
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
+  "@holdProgressOn": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "@stackCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@hrMaxShort": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "@setNoteLast": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@setNoteLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@measureDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@measureNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifMeasureBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@circuitSummary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@circuitNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitDoneBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@foodGroupCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@foodGroupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onbHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessSleepLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessSleepMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessEnergyLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessEnergyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@clearWorkoutsTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportFood": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportRecordsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportLiftsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportFoodLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastTitle": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "eat": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastReached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastFromMeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifFastLiveBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifFastDoneBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perfMaxHint": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
+  "@perfHz": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
+  "@altsPickHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tuneNext": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@insightLoad": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightPushHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightPullHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightStronger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapPull": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapHi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapReady": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapEmpty": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapLongest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapCars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapNoRecords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapHabitStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapAvg": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCalendarLine": {
+    "placeholders": {
+      "workouts": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapStepsAvg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapStepsBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapSameAs": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapMoreThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapLessThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapMedalsMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapSleepBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapFresh": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapYearAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapForgot": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapFoodProtein": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapFoodStarDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapFoodTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceRest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "load": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceLoad": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceReps": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "@deloadEvery": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "@deloadIn": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitCapsule": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitPill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitScoop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitDrop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitServing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppLeftFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppForDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sidesReps": {
+    "placeholders": {
+      "l": {
+        "type": "int"
+      },
+      "r": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiOption": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiAddTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@mealAiAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiTargetLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@webPhoneLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@wearSyncLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@wearSyncWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@webPhoneDevices": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@webPhoneError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exerciseCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastLasted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpLbA": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpRestA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpSidesA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "sides": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPairA": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpKeepA": {
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpImportA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPhoneA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "import": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpSlowA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "perf": {
+        "type": "String"
+      },
+      "lite": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPlatesA": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpRaceA": {
+    "placeholders": {
+      "race": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpFastA": {
+    "placeholders": {
+      "adjust": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpHomeOrderA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpCustomA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpWarmupA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "warm": {
+        "type": "String"
+      },
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPassA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpStepsA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpNfcA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpCleanA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "@alsoWorksMuscles": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "@watchLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@watchLastWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@mineralsCoverage": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@qsPassHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryRoundsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryHomeDetail": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryOfGoal": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryBestCold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryBestHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@breathRetentionHow": {
+    "placeholders": {
+      "breaths": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "@routineRepeatTag": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@bodyweightRatio": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "@reportReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportDetailCap": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanIftarAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ramadanSuhoorUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ramadanFasted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanOwed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@trendUpMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendDownMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendUpWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendDownWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendPerMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendPerWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleOfGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleGoalsMet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@bodyShareCustom": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@forgotEndBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@forgotEndAction": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppDaysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "moodWriteAboutIt": "Write about it?",
+  "moodSavedJournalPrompt": "Your mood is saved. Would you like to continue in your private journal?",
+  "moodCheckIn": "Mood check-in",
+  "moodHowFeel": "How do you feel?",
+  "moodRememberHint": "Anything useful to remember?",
+  "moodTracking": "Mood tracking",
+  "periodTracking": "Period tracking",
+  "periodLogTitle": "Period log",
+  "periodEstimateDisclaimer": "Calendar estimates only. They are not contraception or medical advice.",
+  "periodMarkOngoing": "Mark ongoing",
+  "periodAverageCycle": "Average cycle",
+  "periodSymptoms": "Symptoms",
+  "periodOptionalDetails": "Optional details",
+  "periodAddEntry": "Add a new entry",
+  "@coachingEvidenceStrength": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "@coachingEvidenceReviewed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@groceryListSubtitle": {
+    "placeholders": {
+      "plans": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "@groceryRawCooked": {
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      },
+      "cooked": {
+        "type": "String"
+      }
+    }
+  },
+  "@groceryPortions": {
+    "placeholders": {
+      "portions": {
+        "type": "num"
+      }
+    }
+  },
+  "@readinessExerciseGap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessLowSleep": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessHealthSleep": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessLowEnergy": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "periodOngoing": "Ongoing",
+  "periodCalendarIntro": "Choose a day to log your period and optional daily details.",
+  "periodLegendLogged": "Logged period",
+  "periodLegendProjected": "Projected period",
+  "periodLegendFertile": "Estimated fertile window",
+  "periodLegendDetails": "Day details logged",
+  "periodShowPeriodForecast": "Show projected period",
+  "periodShowFertilityForecast": "Show estimated fertile window",
+  "periodForecastNeedsHistory": "No personal estimate yet. Log at least two cycle starts and two completed periods.",
+  "periodNextExpected": "Estimated next period",
+  "periodEstimatedPhase": "Estimated phase for this day",
+  "periodLearnPhases": "Learn about phases",
+  "periodPhasesTitle": "Cycle phases",
+  "periodPhasesIntro": "A general guide only. Phase timing varies between people and cycles.",
+  "periodPhaseMenstrual": "Menstrual phase",
+  "periodPhaseFollicular": "Follicular phase",
+  "periodPhaseOvulatory": "Ovulatory phase",
+  "periodPhaseLuteal": "Luteal phase",
+  "periodPhaseMenstrualInfo": "The uterine lining is shed during menstrual bleeding.",
+  "periodPhaseFollicularInfo": "Follicles develop and the uterine lining may build again.",
+  "periodPhaseOvulatoryInfo": "Ovulation may occur around this phase; a calendar estimate cannot confirm it.",
+  "periodPhaseLutealInfo": "This phase follows ovulation; its length and symptoms can vary.",
+  "periodPhaseCaveat": "These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.",
+  "periodSelectedDay": "Selected day",
+  "periodEndOnSelectedDay": "Mark period ended on this day",
+  "periodStartOnSelectedDay": "Mark period started on this day",
+  "periodAlreadyStarted": "A period is already recorded as starting on this day.",
+  "periodAlreadyRecorded": "This day is already within a recorded period.",
+  "periodDailyDetailsTitle": "Daily details",
+  "periodFromHealthConnect": "From Health Connect",
+  "periodFlow": "Flow",
+  "periodFlowIntensity": "Flow intensity",
+  "periodFlowSpotting": "Spotting",
+  "periodFlowLight": "Light",
+  "periodFlowMedium": "Medium",
+  "periodFlowHeavy": "Heavy",
+  "periodClots": "Clots noticed",
+  "periodClotsNone": "None",
+  "periodClotsSmall": "Small",
+  "periodClotsMedium": "Medium",
+  "periodClotsLarge": "Large",
+  "periodPainLevel": "Pain or cramps (0–10)",
+  "periodPainNone": "No pain",
+  "periodPainSevere": "Severe",
+  "periodPainScaleValue": "{value}/10",
+  "@periodPainScaleValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "periodNone": "none",
+  "periodAdditionalDetails": "Additional details",
+  "periodCervicalMucus": "Cervical mucus",
+  "periodMucusDry": "Dry",
+  "periodMucusSticky": "Sticky",
+  "periodMucusCreamy": "Creamy",
+  "periodMucusWatery": "Watery",
+  "periodMucusEggWhite": "Egg-white-like",
+  "periodProduct": "Period product",
+  "periodProductPad": "Pad",
+  "periodProductTampon": "Tampon",
+  "periodProductCup": "Cup",
+  "periodProductDisc": "Disc",
+  "periodProductOther": "Other",
+  "periodCheckProduct": "Check product",
+  "periodProductEventTime": "When did this product action happen?",
+  "periodChangeProduct": "Changed / emptied",
+  "periodProductChecked": "Checked",
+  "periodProductChanged": "Changed or emptied",
+  "periodPrivateNotes": "Notes",
+  "periodHealthConnectHint": "If enabled, supported flow and cervical mucus records can sync to Health Connect. Notes and other details stay in Jesselicious.",
+  "periodOptional": "Optional",
+  "periodNotRecorded": "Not recorded",
+  "periodTrainingReadiness": "Training readiness (self-rated)",
+  "periodDaySaved": "Daily details saved.",
+  "periodCycleDetails": "Cycle details",
+  "periodCycleNotes": "Cycle notes",
+  "periodCycleLength": "Cycle length",
+  "periodDays": "{days} days",
+  "@periodDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCycleRecord": "Period record",
+  "periodStarted": "Started",
+  "periodEnded": "Ended",
+  "periodEditCycle": "Edit cycle details",
+  "periodSymptomCramps": "Cramps",
+  "periodSymptomBloating": "Bloating",
+  "periodSymptomHeadache": "Headache",
+  "periodSymptomFatigue": "Fatigue",
+  "periodSymptomLowMood": "Low mood",
+  "periodSymptomNausea": "Nausea",
+  "periodSymptomBackPain": "Back pain",
+  "periodSymptomBreastTenderness": "Breast tenderness",
+  "periodSymptomDiarrhea": "Diarrhea",
+  "periodSymptomCravings": "Cravings",
+  "periodSymptomInsomnia": "Sleep difficulty",
+  "periodSymptomDizziness": "Dizziness",
+  "periodDailyWellbeing": "Daily wellbeing",
+  "periodInsightsTitle": "Cycle insights",
+  "periodInsightsSubtitle": "Daily ratings and workout-session check-ins are shown separately.",
+  "periodInsightsDailyTitle": "Daily ratings · unique days",
+  "periodInsightsWorkoutTitle": "Workout-session ratings",
+  "periodInsightsNoData": "No logged ratings or workout sessions have an estimated phase yet.",
+  "periodInsightsNoPhaseData": "No recorded data",
+  "periodInsightsMetric": "{metric}: {value}/5 · n={count}",
+  "@periodInsightsMetric": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsSessions": "Workout sessions: {count}",
+  "@periodInsightsSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsAverageDuration": "Average session length: {value} min (n={count})",
+  "@periodInsightsAverageDuration": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsSmallSample": "Small sample — interpret cautiously",
+  "periodInsightsDisclaimer": "Cycle phases and cycle days are estimates. Patterns are associations, not causes; daily ratings count logged dates, and workout check-ins count sessions.",
+  "periodInsightsUnassigned": "Not included in phase summaries: {days} daily-rating days and {sessions} workout sessions without an estimated phase.",
+  "@periodInsightsUnassigned": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsPhaseHeader": "Estimated phase: {phase}",
+  "@periodInsightsPhaseHeader": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductProfile": "Product profile",
+  "periodProductAddProfile": "Add profile",
+  "periodProductEditProfile": "Edit profile",
+  "periodProductDeleteProfile": "Delete profile",
+  "periodProductDeleteProfileBody": "Remove “{name}”? Logged events keep their saved product details.",
+  "@periodProductDeleteProfileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductProfileName": "Profile name",
+  "periodProductProfileNameHint": "e.g., Everyday cup",
+  "periodProductCapacity": "Capacity (mL)",
+  "periodProductCapacityHint": "Enter the stated capacity",
+  "periodProductCapacityInvalid": "Enter a whole number above 0.",
+  "periodProductAbsorbency": "Absorbency",
+  "periodProductAbsorbencyLight": "Light",
+  "periodProductAbsorbencyRegular": "Regular",
+  "periodProductAbsorbencyMaxi": "Maxi",
+  "periodProductAbsorbencySuperPlus": "Super Plus",
+  "periodProductRecordFullness": "Record fullness / saturation",
+  "periodProductMeasurementHint": "Optional rough observation, not a safety measure.",
+  "periodProductFullness": "Observed fullness / saturation: {percent}%",
+  "@periodProductFullness": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "periodStopProduct": "Stop use (no new product)",
+  "periodProductStopped": "Stopped using",
+  "periodProductCancel": "Cancel",
+  "periodProductTimerTitle": "Product check estimate",
+  "periodProductTimerNone": "No active product interval",
+  "periodProductTimerActive": "Estimated check time",
+  "periodProductTimerOverdue": "Estimated check time has passed",
+  "periodProductTimerStopped": "Product use stopped",
+  "periodProductTimerNeedsReadings": "Not enough readings for an estimate",
+  "periodProductTimerDueAt": "Estimated check: {date} at {time}",
+  "@periodProductTimerDueAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductTimerMeasured": "Estimated from your saved readings",
+  "periodProductTimerFallback": "Using your manual interval",
+  "periodProductTimerCaveat": "This is only an estimate, not a safety guarantee. Check or change products based on your needs.",
+  "periodProductReminderEnabled": "Product check reminders",
+  "periodProductReminderDescription": "Optional reminder before the estimated time, with one bounded follow-up.",
+  "periodProductReminderLeadTime": "Remind me before the estimate",
+  "periodProductManualInterval": "Manual fallback interval",
+  "periodProductManualIntervalUnset": "Not set",
+  "periodProductManualIntervalHint": "Used only when there are not enough measured readings to estimate a time.",
+  "periodProductReminderLeadTitle": "Product check reminder",
+  "periodProductReminderLeadBody": "Your estimated product check time is approaching.",
+  "periodProductReminderOverdueTitle": "Product check follow-up",
+  "periodProductReminderOverdueBody": "Your estimated product check time has passed. Check based on your needs.",
+  "periodProductHours": "{hours, plural, one{1 hour} other{{hours} hours}}",
+  "@periodProductHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductMinutes": "{minutes, plural, one{1 minute} other{{minutes} minutes}}",
+  "@periodProductMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsByPhase": "By phase",
+  "periodInsightsByCycleDay": "By cycle day",
+  "periodInsightsDuration": "Session length",
+  "periodInsightsNoCycleDays": "No cycle-day estimates yet.",
+  "periodInsightsNoMetric": "No observations for this measure yet.",
+  "periodInsightsPhasePoint": "Estimated {phase}: {value} from {count} observations",
+  "@periodInsightsPhasePoint": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsPhasePointEmpty": "No observations for estimated {phase}",
+  "@periodInsightsPhasePointEmpty": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "periodInsightsCycleDayLabel": "Day {day}",
+  "@periodInsightsCycleDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsCycleDayPoint": "Cycle day {day}: {value} from {count} observations",
+  "@periodInsightsCycleDayPoint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsCount": "n={count}",
+  "@periodInsightsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsObservationCount": "Observations: {count}",
+  "@periodInsightsObservationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsUnassignedCycleDay": "Not included in the cycle-day chart: {days} daily-rating days and {sessions} workout sessions without a cycle-day estimate.",
+  "@periodInsightsUnassignedCycleDay": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsTitle": "Product-use observations",
+  "periodProductInsightsEventCount": "Events: {count}",
+  "@periodProductInsightsEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsFullnessAtChange": "Recorded fullness at change (%)",
+  "periodProductInsightsMissingChanges": "Changes without a fullness reading: {count}",
+  "@periodProductInsightsMissingChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsUnassignedPhase": "Not included in phase groups: {count} product events without an estimated phase.",
+  "@periodProductInsightsUnassignedPhase": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsUnassignedCycleDay": "Not included in cycle-day groups: {count} product events without an estimated cycle day.",
+  "@periodProductInsightsUnassignedCycleDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsDisclaimer": "Fullness entries are descriptive observations only; they do not represent blood volume or a product safety threshold.",
+  "periodProductInsightsMpUnavailable": "No Menstrual Pictogram result is shown; the instrument’s exact requirements and permission for use in this app have not been confirmed.",
+  "periodCycleComparisonTitle": "Cycle-to-cycle comparison",
+  "periodCycleComparisonStart": "Cycle starting {date}",
+  "@periodCycleComparisonStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCycleComparisonLoggedDays": "Days with pain or flow logged: {count}",
+  "@periodCycleComparisonLoggedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodTrackingPrivacyTitle": "A note about period data",
+  "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
+  "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",
+  "periodHealthConnectWriteWarningBody": "If you continue, Jesselicious will request permission to write period entries and daily logs to Health Connect. It may also add existing local period records. Apps you authorize in Health Connect may be able to access this data.",
+  "healthLinkReadPeriods": "Read period records",
+  "healthLinkReadPeriodsHint": "Import periods recorded by your other health apps.",
+  "healthLinkWritePeriods": "Share periods with Health Connect",
+  "healthLinkWritePeriodsHint": "Send completed periods you log here to Health Connect.",
+  "periodExportFilename": "jesselicious-period-history.json",
+  "periodExportSubject": "Jesselicious period history",
+  "periodExportTitle": "Export local period history",
+  "periodExportHint": "JSON export of local period records only; excludes workouts and Health Connect imports.",
+  "periodDeleteLocalTitle": "Delete local period data",
+  "periodDeleteLocalHint": "Removes local entries, daily logs, profiles, and events; imported Health Connect records remain.",
+  "periodDeleteLocalBody": "Delete all locally recorded period history and product profiles from Jesselicious? This cannot be undone. Imported Health Connect records and Health Connect permissions are managed separately.",
+  "@seasonalDecorationsSetting": {
+    "description": "Setting to show seasonal snow and the festive year recap shortcut."
+  },
+  "@activityGuidance": {
+    "description": "Description and factor of the selected activity level.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityWorkoutSuggestion": {
+    "description": "Action applying an activity level suggested by workout history.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "@exerciseFilterPinHint": {
+    "description": "Hint explaining how to pin exercise filters."
+  },
+  "@exerciseFilterPin": {
+    "description": "Accessibility action to pin an exercise filter."
+  },
+  "@exerciseFilterUnpin": {
+    "description": "Accessibility action to unpin an exercise filter."
+  },
+  "@librePodsHrmSetting": {
+    "description": "Setting to control AirPods heart-rate monitoring through LibrePods."
+  },
+  "@librePodsHrmHint": {
+    "description": "Requirements for AirPods heart-rate monitoring."
+  },
+  "@librePodsHrmMissing": {
+    "description": "Shown when LibrePods is not installed."
+  },
+  "@hrStrapSetting": {
+    "description": "Settings label for a Bluetooth heart rate monitor."
+  },
+  "@birthDate": {
+    "description": "Label for the optional date of birth."
+  },
+  "awardWorkouts500Name": "Five hundred",
+  "awardWorkouts500Line": "Five hundred workouts logged.",
+  "@streakByGoalSetting": {
+    "description": "Setting to calculate workout streaks by the weekly training goal instead of scheduled days."
+  },
+  "@saveToMyFoods": {
+    "description": "Action to save a quick food entry to the user's food library."
+  },
+  "hcSection": "Health Connect",
+  "detailTargetSupinator": "Supinator",
+  "detailTargetWristFlexors": "Wrist flexors",
+  "detailTargetFlexorCarpiRadialis": "Flexor carpi radialis",
+  "detailTargetFlexorCarpiUlnaris": "Flexor carpi ulnaris",
+  "detailTargetPalmarisLongus": "Palmaris longus",
+  "detailTargetWristExtensors": "Wrist extensors",
+  "detailTargetExtensorCarpiRadialisLongus": "Extensor carpi radialis longus",
+  "detailTargetExtensorCarpiRadialisBrevis": "Extensor carpi radialis brevis",
+  "detailTargetExtensorCarpiUlnaris": "Extensor carpi ulnaris",
+  "detailTargetExtrinsicFingerFlexors": "Extrinsic finger flexors",
+  "detailTargetFlexorDigitorumSuperficialis": "Flexor digitorum superficialis",
+  "detailTargetFlexorDigitorumProfundus": "Flexor digitorum profundus",
+  "detailTargetFlexorPollicisLongus": "Flexor pollicis longus",
+  "detailTargetExtrinsicFingerExtensors": "Extrinsic finger extensors",
+  "detailTargetExtensorDigitorum": "Extensor digitorum",
+  "detailTargetExtensorIndicis": "Extensor indicis",
+  "detailTargetExtensorDigitiMinimi": "Extensor digiti minimi",
+  "detailTargetExtensorPollicisLongus": "Extensor pollicis longus",
+  "detailTargetExtensorPollicisBrevis": "Extensor pollicis brevis",
+  "detailTargetThenarMuscles": "Thenar muscles",
+  "detailTargetHypothenarMuscles": "Hypothenar muscles",
+  "detailTargetHandInterossei": "Hand interossei",
+  "detailTargetHandLumbricals": "Hand lumbricals",
+  "detailTargetAdductorPollicis": "Adductor pollicis",
+  "detailTargetRectusAbdominis": "Rectus abdominis",
+  "detailTargetAbdominalObliques": "Abdominal obliques",
+  "detailTargetExternalOblique": "External oblique",
+  "detailTargetInternalOblique": "Internal oblique",
+  "detailTargetTransversusAbdominis": "Transversus abdominis",
+  "detailTargetErectorSpinae": "Erector spinae",
+  "detailTargetIliocostalis": "Iliocostalis (erector spinae column)",
+  "detailTargetLongissimus": "Longissimus (erector spinae column)",
+  "detailTargetSpinalis": "Spinalis (erector spinae column)",
+  "detailTargetLumbarMultifidus": "Lumbar multifidus",
+  "detailTargetSemispinalisThoracis": "Semispinalis thoracis",
+  "detailTargetQuadratusLumborum": "Quadratus lumborum",
+  "detailTargetQuadriceps": "Quadriceps",
+  "detailTargetVasti": "Vasti",
+  "detailTargetRectusFemoris": "Rectus femoris",
+  "detailTargetVastusLateralis": "Vastus lateralis",
+  "detailTargetVastusMedialis": "Vastus medialis",
+  "detailTargetVastusIntermedius": "Vastus intermedius",
+  "detailTargetHipExtendingHamstrings": "Hip-extending hamstrings",
+  "detailTargetKneeFlexingHamstrings": "Knee-flexing hamstrings",
+  "detailTargetBicepsFemorisLong": "Biceps femoris (long head)",
+  "detailTargetBicepsFemorisShort": "Biceps femoris (short head)",
+  "detailTargetSemitendinosus": "Semitendinosus",
+  "detailTargetSemimembranosus": "Semimembranosus",
+  "detailTargetGluteusMaximus": "Gluteus maximus",
+  "detailTargetGluteusMedius": "Gluteus medius",
+  "detailTargetGluteusMinimus": "Gluteus minimus",
+  "detailTargetGlutealAbductors": "Gluteal abductors",
+  "detailTargetTricepsSurae": "Triceps surae",
+  "detailTargetGastrocnemiusMedial": "Gastrocnemius (medial head)",
+  "detailTargetGastrocnemiusLateral": "Gastrocnemius (lateral head)",
+  "detailTargetSoleus": "Soleus",
+  "detailRegionChest": "Chest",
+  "detailRegionShoulders": "Shoulders and upper back",
+  "detailRegionArms": "Arms and hands",
+  "detailRegionTrunk": "Trunk and spine",
+  "detailRegionLegs": "Glutes and legs",
+  "detailTargets": "Muscles in detail",
+  "detailSets": "Muscles in detail",
+  "detailEmptySelection": "None yet",
+  "detailSearchTargets": "Search muscles",
+  "detailClear": "Clear all",
+  "detailReset": "Restore default",
+  "detailCreate": "Your own label",
+  "detailLabelName": "New label",
+  "detailDuplicateLabel": "That name is already in use",
+  "detailUnavailable": "Removed label",
+  "detailExplain": "A set counts for every muscle it works.",
+  "detailAnatomy": "Muscles",
+  "detailGroups": "Groups",
+  "detailCustom": "Your labels",
+  "detailNoSets": "No sets in this period yet",
+  "detailNoAssigned": "Edit your exercises to sort these sets",
+  "detailShowZero": "Show untrained ones",
+  "detailZero": "No sets",
+  "detailTargetNeckFlexors": "Neck flexors",
+  "detailTargetNeckExtensors": "Neck extensors",
+  "detailTargetNeckLateralFlexors": "Neck lateral flexors",
+  "detailTargetSternocleidomastoid": "Sternocleidomastoid",
+  "detailTargetScaleneAnterior": "Anterior scalene",
+  "detailTargetScaleneMiddle": "Middle scalene",
+  "detailTargetScalenePosterior": "Posterior scalene",
+  "detailTargetLongusColli": "Longus colli",
+  "detailTargetLongusCapitis": "Longus capitis",
+  "detailTargetSpleniusCapitis": "Splenius capitis",
+  "detailTargetSpleniusCervicis": "Splenius cervicis",
+  "detailTargetSemispinalisCapitis": "Semispinalis capitis",
+  "detailTargetSemispinalisCervicis": "Semispinalis cervicis",
+  "detailTargetCervicalMultifidus": "Cervical multifidus",
+  "detailTargetHipAdductors": "Hip adductors",
+  "detailTargetAdductorMagnus": "Adductor magnus",
+  "detailTargetAdductorMagnusAdductor": "Adductor magnus (adductor part)",
+  "detailTargetAdductorMagnusIschiocondylar": "Adductor magnus (ischiocondylar part)",
+  "detailTargetAdductorLongus": "Adductor longus",
+  "detailTargetAdductorBrevis": "Adductor brevis",
+  "detailTargetGracilis": "Gracilis",
+  "detailTargetPectineus": "Pectineus",
+  "detailTargetHipFlexors": "Hip flexors",
+  "detailTargetIliopsoas": "Iliopsoas",
+  "detailTargetIliacus": "Iliacus",
+  "detailTargetPsoasMajor": "Psoas major",
+  "detailTargetSartorius": "Sartorius",
+  "detailTargetTensorFasciaeLatae": "Tensor fasciae latae",
+  "detailTargetDeepHipRotators": "Deep hip rotators",
+  "detailTargetPiriformis": "Piriformis",
+  "detailTargetObturatorInternus": "Obturator internus",
+  "detailTargetObturatorExternus": "Obturator externus",
+  "detailTargetGemellusSuperior": "Superior gemellus",
+  "detailTargetGemellusInferior": "Inferior gemellus",
+  "detailTargetQuadratusFemoris": "Quadratus femoris",
+  "detailTargetAnkleDorsiflexors": "Ankle dorsiflexors",
+  "detailTargetLateralFibularis": "Lateral fibularis muscles",
+  "detailTargetTibialisAnterior": "Tibialis anterior",
+  "detailTargetTibialisPosterior": "Tibialis posterior",
+  "detailTargetFibularisLongus": "Fibularis longus",
+  "detailTargetFibularisBrevis": "Fibularis brevis",
+  "detailTargetFibularisTertius": "Fibularis tertius",
+  "detailTargetExtrinsicToeFlexors": "Extrinsic toe flexors",
+  "detailTargetExtrinsicToeExtensors": "Extrinsic toe extensors",
+  "detailTargetFlexorHallucisLongus": "Flexor hallucis longus",
+  "detailTargetFlexorDigitorumLongus": "Flexor digitorum longus",
+  "detailTargetExtensorHallucisLongus": "Extensor hallucis longus",
+  "detailTargetExtensorDigitorumLongus": "Extensor digitorum longus",
+  "detailTargetIntrinsicFootMuscles": "Intrinsic foot muscles",
+  "detailTargetAbductorHallucis": "Abductor hallucis",
+  "detailTargetFlexorHallucisBrevis": "Flexor hallucis brevis",
+  "detailTargetAdductorHallucis": "Adductor hallucis",
+  "detailTargetAbductorDigitiMinimiFoot": "Abductor digiti minimi (foot)",
+  "detailTargetFlexorDigitiMinimiBrevisFoot": "Flexor digiti minimi brevis (foot)",
+  "detailTargetFlexorDigitorumBrevis": "Flexor digitorum brevis",
+  "detailTargetQuadratusPlantae": "Quadratus plantae",
+  "detailTargetFootLumbricals": "Foot lumbricals",
+  "detailTargetPlantarInterossei": "Plantar interossei",
+  "detailTargetDorsalFootInterossei": "Dorsal foot interossei",
+  "detailTargetExtensorDigitorumBrevis": "Extensor digitorum brevis",
+  "detailTargetExtensorHallucisBrevis": "Extensor hallucis brevis",
+  "detailRegionNeck": "Neck",
+  "detailRegionHip": "Hip",
+  "detailRegionFoot": "Lower leg and foot",
+  "detailNoMatches": "Nothing found",
+  "detailSelected": "Selected",
+  "detailTargetGastrocnemius": "Gastrocnemius",
+  "detailManageLabel": "Rename or delete",
+  "detailDeleteLabel": "Delete label?",
+  "detailDeleteLabelBody": "{name} is removed from every exercise that uses it. Your workouts stay as they are.",
+  "@detailDeleteLabelBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCustomName": "{name} (yours)",
+  "@detailCustomName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDuplicateName": "{name} ({index})",
+  "@detailDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "detailLabelHint": "Grip, mobility…",
+  "detailCreateNamed": "Add “{name}”",
+  "@detailCreateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailUnclassifiedSets": "{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}",
+  "@detailUnclassifiedSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRenameLabel": "Rename label",
+  "detailDeleteAction": "Delete",
+  "detailPinTarget": "Pin target",
+  "detailUnpinTarget": "Unpin target",
+  "detailSaveTargets": "Save targets",
+  "detailLast30Days": "Last 30 days",
+  "detailPinnedTargets": "Pinned targets",
+  "detailClearTargetFilter": "Clear detailed target filter",
+  "@routesImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

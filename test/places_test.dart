@@ -7,15 +7,16 @@ import 'package:jesselicious/screens/places_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _host(Widget Function() screen) => MaterialApp(
-      theme: AppTheme.dark,
-      home: AnimatedBuilder(
-        animation: fit,
-        builder: (_, _) => Scaffold(body: screen()),
-      ),
-    );
+  theme: AppTheme.dark,
+  home: AnimatedBuilder(
+    animation: fit,
+    builder: (_, _) => Scaffold(body: screen()),
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -52,8 +53,7 @@ void main() {
     final list = fit.exercisesFiltered;
     expect(list, isNotEmpty);
     expect(list.every((e) => e.equipment == 'Dumbbell' || e.equipment == 'Bodyweight'), true);
-    expect(list.any((e) => e.equipment == 'Bodyweight'), true,
-        reason: 'sin material siempre se puede');
+    expect(list.any((e) => e.equipment == 'Bodyweight'), true, reason: 'sin material siempre se puede');
     expect(list.length, lessThan(fit.allExercises.length));
   });
 
@@ -191,6 +191,33 @@ void main() {
     fit.persistNow();
   });
 
+  testWidgets('the places list uses the shared scroll fade', (tester) async {
+    fit.addPlace('Casa', equipment: {'Dumbbell'});
+    fit.goPlaces();
+    await tester.pumpWidget(_host(PlacesScreen.new));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(ScrollFade), findsOneWidget);
+  });
+
+  testWidgets('the exported plate sheet uses the shared scroll fade', (tester) async {
+    fit.addPlace('Casa', equipment: {'Barbell'});
+    final place = fit.places.single;
+    await tester.pumpWidget(
+      _host(
+        () => Builder(
+          builder: (context) =>
+              TextButton(onPressed: () => showPlatesSheet(context, place), child: const Text('Open plates')),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open plates'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SheetScroll), findsOneWidget);
+  });
+
   testWidgets('the empty screen offers the three starters', (tester) async {
     fit.goPlaces();
     await tester.pumpWidget(_host(PlacesScreen.new));
@@ -215,11 +242,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.placeAll), findsOneWidget);
-    await tester.tap(find.text('Casa'));
+    final placeChip = find.text('Casa');
+    await tester.ensureVisible(placeChip);
+    await tester.pumpAndSettle();
+    await tester.tap(placeChip);
     await tester.pumpAndSettle();
     expect(fit.activePlace?.name, 'Casa');
 
-    await tester.tap(find.text(t.placeAll));
+    final allPlacesChip = find.text(t.placeAll);
+    await tester.ensureVisible(allPlacesChip);
+    await tester.pumpAndSettle();
+    await tester.tap(allPlacesChip);
     await tester.pumpAndSettle();
     expect(fit.activePlaceId, '');
     fit.persistNow();

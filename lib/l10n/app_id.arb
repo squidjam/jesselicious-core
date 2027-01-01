@@ -1,6 +1,5 @@
 {
   "@@locale": "id",
-
   "languageName": "Bahasa Indonesia",
   "vsLastMonthLabel": "{pct}% vs bulan lalu",
   "levelStreakLabel": "Level {level} · {streak}",
@@ -281,7 +280,6 @@
   "measureChest": "Dada",
   "measureArm": "Lengan",
   "measureForearm": "Lengan bawah",
-
   "measureWaist": "Pinggang",
   "measureHips": "Pinggul",
   "measureThigh": "Paha",
@@ -431,6 +429,7 @@
   "importDone": "{n, plural, other{{n} sesi diimpor}}",
   "aboutGymmane": "Tentang Jesselicious",
   "yourProfile": "PROFILMU",
+  "profileSelf": "Kamu",
   "autofills": "Mengisi kalkulator secara otomatis",
   "onbUnitsWhy": "Untuk beban, ukuran tubuh, dan jarak. Bisa diubah kapan saja di Pengaturan.",
   "nameLabel": "NAMA",
@@ -566,7 +565,6 @@
   "onbGoalTitle": "Seberapa sering kamu latihan?",
   "onbGoalWhy": "Mengatur cincin target mingguanmu. Jujur saja, tidak perlu ambisius.",
   "perWeek": "{n, plural, other{{n} sesi seminggu}}",
-
   "onbUnitsTitle": "Kilo atau pon?",
   "next": "BERIKUTNYA",
   "back": "KEMBALI",
@@ -847,7 +845,6 @@
   "timeOnly": "Waktu saja",
   "autoValue": "Otomatis",
   "clearPlan": "Hapus rencana",
-
   "shareRoutine": "Bagikan rutinitas",
   "shareWeek": "Bagikan mingguku",
   "shareWeekHint": "Semua rutinitasmu dan hari masing-masing.",
@@ -1128,7 +1125,6 @@
   "removeSupplementBody": "Hari-hari yang kamu tandai sebagai diminum ikut terhapus.",
   "suppCreatine": "Kreatin",
   "suppVitaminD": "Vitamin D",
-
   "suppOmega3": "Omega-3",
   "suppMagnesium": "Magnesium",
   "suppMultivitamin": "Multivitamin",
@@ -1407,7 +1403,6 @@
   "dishNew": "Buat hidanganku",
   "dishNewHint": "Pilih bahan dan jumlahnya, simpan, lalu catat dengan satu ketukan.",
   "dishEdit": "Edit hidangan",
-
   "dishNameHint": "Mis. Lentil buatan ibu",
   "dishIngredients": "Bahan",
   "dishEmptyHint": "Tambahkan isinya dengan jumlah yang biasa kamu makan.",
@@ -1688,7 +1683,6 @@
   "addedToRoutine": "Ditambahkan",
   "addShort": "Tambah",
   "allTimeLifted": "DIANGKAT",
-
   "pctBodyweight": "% berat badan",
   "ofBodyweight": "dari berat badanmu",
   "recoveryStateMid": "Memulihkan",
@@ -1969,7 +1963,6 @@
   "recapGo": "Ayo",
   "recapEmpty": "Belum ada latihan di {month}. Latihan pertamamu membukanya.",
   "recapClose": "Tutup",
-
   "recapShare": "Bagikan",
   "recapWorkoutsKicker": "Bulan ini kamu latihan",
   "recapWorkouts": "{n, plural, other{latihan}}",
@@ -2244,10 +2237,8 @@
   "webPhoneOffHow": "Untuk menyalakannya, hapus GYMMANE_SYNC=off dari file .env server lalu mulai ulang.",
   "webPhoneDevices": "{n, plural, =0{Belum ada ponsel yang tersinkron} other{{n} ponsel tersinkron}}",
   "webPhoneError": "Folder tidak bisa dibaca: {error}",
-
   "duplicateExercise": "Duplikat",
   "exerciseCopyName": "{name} (salinan)",
-
   "appIcon": "Ikon aplikasi",
   "appIconColors": "Warna",
   "appIconDefault": "Asli",
@@ -2310,7 +2301,6 @@
   "routineNotesAdded": "Catatan rutinitas ditambahkan",
   "todayNotNow": "Nanti saja",
   "todayRestBody": "Istirahat juga bagian dari rencana. Ototmu tumbuh saat kamu pulih.",
-
   "webSignOut": "Keluar",
   "wearSyncTitle": "Ponsel",
   "wearSyncNever": "Belum disinkronkan",
@@ -2397,7 +2387,6 @@
   "watchLast": "Disinkronkan {when}.",
   "watchLastWith": "Disinkronkan dengan {name} {when}.",
   "watchTip": "Beta: belum diuji di semua jam. Jika gagal, beri tahu kami di GitHub.",
-
   "bfAbdomen": "Perut (setinggi pusar)",
   "bfHipWide": "Pinggul (bagian terlebar)",
   "bfNeckBelow": "Leher (di bawah jakun)",
@@ -2429,7 +2418,6 @@
   "qsTitle": "Ubin Setelan cepat",
   "qsToday": "Latihan hari ini",
   "qsTodayHint": "Seperti stiker NFC: membuka yang dijadwalkan hari ini",
-
   "jumpSet": "Set lompat",
   "jumpSetHint": "Istirahat juga setelah tiap latihan yang terhubung, lalu lanjut ke berikutnya.",
   "jumpSetLink": "Jadikan set lompat",
@@ -2597,5 +2585,3975 @@
   "dayTapHint": "Ketuk latihan atau waktu untuk memperbaikinya.",
   "forgotEndTitle": "Lupa mengakhiri?",
   "forgotEndBody": "Set terakhirmu pukul {time}. Kalau kamu berhenti di situ, akhiri latihan pada jam itu agar durasinya benar.",
-  "forgotEndAction": "Akhiri pukul {time}"
+  "forgotEndAction": "Akhiri pukul {time}",
+  "seasonalDecorationsSetting": "Dekorasi musiman",
+  "backupContinuousSync": "Sinkronkan perangkat terus-menerus",
+  "backupContinuousSyncHint": "Menyimpan perubahan dan memeriksa folder setiap beberapa menit saat aplikasi terbuka.",
+  "activityGuidance": "{level, select, sedentary{Pekerjaan duduk dan sedikit atau tanpa latihan} light{Latihan 1–2 hari per minggu} moderate{Latihan 3–5 hari per minggu} other{Latihan 6–7 hari per minggu atau pekerjaan fisik}} · ×{factor}",
+  "activityWorkoutSuggestion": "Gunakan {level}, disarankan dari latihanmu",
+  "exerciseFilterPinHint": "Sentuh dan tahan filter untuk menyematkan atau melepasnya.",
+  "exerciseFilterPin": "Sematkan filter",
+  "exerciseFilterUnpin": "Lepas filter",
+  "detailTargetAnconeus": "Otot anconeus",
+  "detailTargetForearmPronators": "Otot pronator lengan bawah",
+  "detailTargetPronatorTeres": "Otot pronator teres",
+  "detailTargetPronatorQuadratus": "Otot pronator quadratus",
+  "detailTargetForearmSupinators": "Otot supinator lengan bawah",
+  "detailTargetBrachioradialis": "Otot brakioradialis",
+  "detailTargetTricepsBrachii": "Otot trisep brakialis",
+  "detailTargetTricepsBrachiiLong": "Kepala panjang otot trisep brakialis",
+  "detailTargetTricepsBrachiiLateral": "Kepala lateral otot trisep brakialis",
+  "detailTargetTricepsBrachiiMedial": "Kepala medial otot trisep brakialis",
+  "detailTargetSubscapularis": "Otot subskapularis",
+  "detailTargetBicepsBrachii": "Otot bisep brakialis",
+  "detailTargetBicepsBrachiiLong": "Kepala panjang otot bisep brakialis",
+  "detailTargetBicepsBrachiiShort": "Kepala pendek otot bisep brakialis",
+  "detailTargetBrachialis": "Otot brakialis",
+  "detailTargetLatissimusDorsi": "Otot latissimus dorsi",
+  "detailTargetTeresMajor": "Otot teres mayor",
+  "detailTargetSupraspinatus": "Otot supraspinatus",
+  "detailTargetInfraspinatus": "Otot infraspinatus",
+  "detailTargetTeresMinor": "Otot teres minor",
+  "detailTargetSerratusAnterior": "Otot serratus anterior",
+  "detailTargetRhomboids": "Otot romboid",
+  "detailTargetRhomboidMajor": "Otot romboid mayor",
+  "detailTargetRhomboidMinor": "Otot romboid minor",
+  "detailTargetLevatorScapulae": "Otot pengangkat skapula",
+  "suppHistoryBody": "{count, plural, =1{1 hari yang seharusnya dikonsumsi akan ditandai sudah dikonsumsi agar statistik Anda dimulai dari riwayat yang ada.} other{{count} hari yang seharusnya dikonsumsi akan ditandai sudah dikonsumsi agar statistik Anda dimulai dari riwayat yang ada.}} Anda dapat menghapus tanda pada hari mana pun nanti.",
+  "@suppHistoryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppHistoryYes": "Tandai sudah dikonsumsi",
+  "suppHistoryNo": "Mulai tanpa riwayat",
+  "suppHistoryDone": "{count, plural, =1{1 hari ditandai} other{{count} hari ditandai}}",
+  "@suppHistoryDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppOrderTitle": "Urutkan suplemen",
+  "suppOrderHint": "Seret sesuai urutan Anda mengonsumsinya.",
+  "suppOrderByTime": "Urutkan berdasarkan waktu",
+  "suppHistoryTitle": "Diminum setiap hari sejak {date}?",
+  "@suppHistoryTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bpReadings": "{n, plural, =0{Belum ada pembacaan} one{1 pembacaan} other{{n} pembacaan}}",
+  "@bpReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bpShare": "{normal} dari {total} pembacaan berada dalam rentang normal.",
+  "@bpShare": {
+    "placeholders": {
+      "normal": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bpStage1": "Tekanan darah tinggi · Tahap 1",
+  "bpStage2": "Tekanan darah tinggi · Tahap 2",
+  "bpEmpty": "Tambahkan pembacaan tekanan darah untuk melihat tingkat dan riwayat Anda.",
+  "bpGuide": "Kategori mengikuti panduan AHA; pelacak ini bukan pengganti saran medis.",
+  "bpInNormal": "Dalam rentang normal",
+  "bpNormal": "Normal",
+  "bpAvgPulse": "Rata-rata denyut nadi",
+  "bpCrisis": "Krisis hipertensi",
+  "bpDeleteTitle": "Hapus pembacaan tekanan darah ini?",
+  "bpElevated": "Meningkat",
+  "hcFoodWrite": "Bagikan makanan dengan Health Connect",
+  "hcFoodWriteHint": "Ekspor kalori, makro, dan nutrisi makanan.",
+  "healthLinkWorkouts": "Impor latihan dari Health Connect",
+  "healthLinkWorkoutsHint": "Tambahkan latihan yang dicatat di aplikasi lain ke riwayat Anda.",
+  "notifRecoveryGoal": "Target pemulihan tercapai",
+  "notifRecoveryPhaseNow": "{ended} selesai · {next} dimulai",
+  "@notifRecoveryPhaseNow": {
+    "placeholders": {
+      "ended": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStreakQ": "Mengapa streak saya terputus?",
+  "helpStreakA": "Dengan rencana mingguan, hari terjadwal tanpa latihan akan memutus streak. Tekan lama hari itu di Beranda untuk menandainya sebagai hari libur, atau aktifkan Setelan › {section} › {row} agar hanya target mingguan yang dihitung.",
+  "@helpStreakA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTargetPectoralisMajor": "Otot dada besar",
+  "detailTargetPectoralisMajorClavicular": "Bagian klavikula otot dada besar",
+  "detailTargetPectoralisMajorSternocostal": "Bagian sternokostal otot dada besar",
+  "detailTargetPectoralisMajorAbdominal": "Bagian abdominal otot dada besar",
+  "detailTargetPectoralisMinor": "Otot dada kecil",
+  "detailTargetDeltoidAnterior": "Bagian depan otot deltoid",
+  "detailTargetDeltoidLateral": "Bagian samping otot deltoid",
+  "detailTargetDeltoidPosterior": "Bagian belakang otot deltoid",
+  "detailTargetTrapeziusUpper": "Bagian atas otot trapezius",
+  "detailTargetTrapeziusMiddle": "Bagian tengah otot trapezius",
+  "detailTargetTrapeziusLower": "Bagian bawah otot trapezius",
+  "repHold": "Jeda setelah setiap repetisi",
+  "repHoldHint": "Tambahkan jeda singkat setelah setiap repetisi dengan beban",
+  "repHoldOn": "Ada jeda singkat setelah setiap repetisi",
+  "repOfN": "Repetisi {n} dari {total}",
+  "@repOfN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "startRepHold": "Tahan selama {seconds} dtk pada setiap repetisi ({reps} kali)",
+  "@startRepHold": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "nextTough": "Melebihi batas usaha {cap}: ulangi beban ini.",
+  "@nextTough": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "nextWave": "Minggu {n} 5/3/1: akhiri dengan repetisi bagus sebanyak mungkin.",
+  "@nextWave": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextWaveLight": "Minggu ringan: buat set tetap mudah dengan maksimum latihan yang dikurangi.",
+  "momentAddNote": "Tambahkan catatan",
+  "momentNoteTitle": "Catatan foto",
+  "momentNoteHint": "Pump, pencahayaan, waktu…",
+  "saveChangesPickBody": "Pilih perubahan yang ingin disimpan ke rutinitas.",
+  "arrangeTitle": "Atur rutinitas",
+  "arrangeAction": "Atur",
+  "arrangeSpread": "Sebarkan kelompok otot",
+  "arrangeSpreadHint": "Beri jarak lebih jauh antara latihan untuk otot yang sama.",
+  "arrangeSpreadDone": "Latihan diurutkan ulang berdasarkan kelompok otot",
+  "arrangePair": "Pasangkan sebagai superset",
+  "arrangePairHint": "Pasangkan latihan berdekatan yang melatih otot berbeda.",
+  "arrangePairDone": "{n, plural, one{{n} superset dibuat} other{{n} superset dibuat}}",
+  "@arrangePairDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arrangeNothing": "Tidak ada yang perlu diperbaiki",
+  "holdToFinish": "Tekan dan tahan untuk menyelesaikan",
+  "tplCalisPush": "Tingkatkan kemampuan dari repetisi negatif hingga push-up satu tangan yang sempurna.",
+  "tplCalisPull": "Bangun kekuatan genggaman dan tarikan selangkah demi selangkah menuju pull-up.",
+  "tplCalisSquat": "Kembangkan mobilitas, keseimbangan, dan kekuatan untuk pistol squat.",
+  "awardWinterName": "Pejuang musim dingin",
+  "awardWinterLine": "Berlatih lima kali selama musim dingin.",
+  "librePodsHrmSetting": "Detak jantung AirPods dengan LibrePods",
+  "librePodsHrmHint": "Memerlukan LibrePods dan akses detak jantung di Health Connect.",
+  "librePodsHrmMissing": "Instal LibrePods untuk mengukur detak jantung dengan AirPods.",
+  "hrStrapSetting": "Monitor detak jantung",
+  "hrStrapHint": "Tali atau jam yang mengirimkan detak jantung melalui Bluetooth",
+  "hrStrapConnect": "Hubungkan",
+  "hrStrapForgetTitle": "Lupakan monitor ini?",
+  "hrStrapForgetBody": "Jesselicious tidak akan lagi membaca monitor ini saat latihan.",
+  "hrStrapForget": "Lupakan",
+  "routesTitle": "Rute",
+  "routesImport": "Impor rute",
+  "routesSaved": "Rute tersimpan",
+  "routesFromWorkouts": "Rute di latihan",
+  "routeLibraryEmpty": "Impor file GPX, FIT, atau ZIP untuk membuat pustaka rute.",
+  "routesImportFailed": "File yang dipilih tidak dapat diimpor.",
+  "routesNoRouteFound": "Tidak ada rute dalam file yang dipilih.",
+  "routesImported": "{count} rute diimpor",
+  "routesAttachWorkout": "Lampirkan ke latihan",
+  "routesChooseWorkout": "Pilih latihan yang memiliki jarak",
+  "routesNoDistanceWorkouts": "Tambahkan jarak ke latihan yang tercatat sebelum melampirkan rute.",
+  "routesAttached": "Rute dilampirkan ke latihan",
+  "routesRename": "Ubah nama rute",
+  "routesDeleteTitle": "Hapus rute tersimpan?",
+  "routesDeleteBody": "Rute tersimpan akan dihapus. Latihan yang sudah menggunakannya tetap menyimpan data rutenya sendiri.",
+  "routesReplaceTitle": "Ganti rute latihan?",
+  "routesReplaceBody": "Latihan ini sudah memiliki rute. Ganti dengan rute tersimpan ini?",
+  "close": "Tutup",
+  "birthDate": "Tanggal lahir",
+  "stickerAnimated": "Video animasi",
+  "stickerMakingVideo": "Membuat video…",
+  "stickerVideoSaved": "Video tersimpan di galerimu",
+  "stickerStory": "Instagram Story",
+  "useRuler": "Gunakan penggaris",
+  "streakByGoalSetting": "Rangkaian mengikuti target mingguan",
+  "saveToMyFoods": "Simpan ke Makananku",
+  "progSchemeStraight": "Set lurus",
+  "progSchemeTop": "Set utama",
+  "progSchemePyramid": "Piramida",
+  "progEffortHold": "Batas usaha tercapai; pertahankan beban ini.",
+  "importGymMane": "Impor dari GymMane",
+  "exerciseArtwork": "Ilustrasi latihan",
+  "exerciseArtworkHint": "Semua ilustrasi disertakan di aplikasi. Gambar asli digunakan jika ilustrasi tidak tersedia atau belum diverifikasi. Pengurangan gerakan mengikuti pengaturan performa.",
+  "imageMissing": "Gambar tidak tersedia",
+  "foodOnlineLookupTitle": "Pencarian makanan online",
+  "foodOnlineLookupHint": "Jika diaktifkan, Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Pemrosesan kamera dan riwayat pemindaian tetap di perangkat ini.",
+  "onboardingFoodPrivacyTitle": "Pencarian makanan online bersifat opsional",
+  "onboardingFoodPrivacyWhy": "Pemindai kode batang tetap berfungsi dengan riwayat lokal dan input manual. Pencarian makanan online bersifat opsional.",
+  "foodProductImagesTitle": "Gambar produk makanan",
+  "foodProductImagesHint": "Unduh gambar produk dari Open Food Facts dan simpan di cache pribadi aplikasi.",
+  "foodLookupPrivacyTitle": "Privasi pencarian makanan",
+  "foodLookupPrivacyHint": "Tinjau data yang dikirim saat mencari dengan kode batang dan gambar produk.",
+  "foodPrivacySheetTitle": "Pencarian makanan dan privasi",
+  "foodPrivacySheetSubtitle": "Aktifkan setiap fitur online secara terpisah. Jesselicious tetap berfungsi offline.",
+  "foodPrivacyBarcodeTitle": "Pencarian kode batang",
+  "foodPrivacyBarcodeBody": "Jika diaktifkan, kode batang dan bahasa aplikasi dikirim ke Open Food Facts untuk mencari informasi nutrisi publik produk. Gambar kamera, data kesehatan, detail profil, dan riwayat lainnya tidak dikirim.",
+  "foodPrivacyBarcodeFooter": "Kamera dan input manual tetap dapat digunakan saat pengaturan ini mati, dan riwayat tetap disimpan secara lokal.",
+  "foodPrivacyImageTitle": "Gambar produk makanan",
+  "foodPrivacyImageBody": "Jika diaktifkan secara terpisah, Jesselicious mengikuti alamat gambar dari Open Food Facts dan mengunduh gambar kecil bagian depan produk. Server gambar dapat melihat alamat IP-mu dan permintaan gambar tersebut.",
+  "foodPrivacyImageFooter": "Gambar hanya disimpan di cache pribadi aplikasi ini. Gambar tidak ditambahkan ke Photos dan izin penyimpanan tidak diminta.",
+  "foodPrivacyRetentionTitle": "Penyimpanan dan penghapusan",
+  "foodPrivacyRetentionBody": "Riwayat pencarian disimpan secara lokal. Menghapus riwayat pemindaian juga menghapus gambar produk yang tersimpan di cache. Menonaktifkan gambar menghentikan unduhan berikutnya dan mengosongkan cache pribadi aplikasi.",
+  "foodPrivacyRetentionFooter": "Sistem operasi dapat menghapus file cache pribadi secara otomatis untuk mengosongkan ruang.",
+  "foodPrivacyRevenueNote": "Tidak ada pendapatan iklan atau tautan afiliasi. Pencarian online dapat tetap aktif sementara gambar produk dinonaktifkan.",
+  "scannerLookupTitle": "Cari produk ini secara online?",
+  "scannerLookupBody": "Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Gambar kamera, aktivitas, dan data profil tetap di perangkat ini.",
+  "scannerLookupAllow": "Izinkan pencarian",
+  "scannerLookupFailed": "Produk tidak ditemukan. Coba lagi atau masukkan detailnya secara manual.",
+  "scannerLookupTimeout": "Layanan pencarian produk terlalu lama merespons. Periksa koneksi lalu coba lagi.",
+  "scannerLookupNetwork": "Tidak ada koneksi untuk mencari produk. Kamu dapat memakai produk yang tersimpan lokal atau memasukkannya secara manual.",
+  "scannerCameraPermissionTitle": "Izin kamera dinonaktifkan",
+  "scannerCameraPermissionBody": "Izinkan akses kamera di pengaturan aplikasi untuk memindai kode batang. Input manual dan riwayat lokal tetap tersedia.",
+  "scannerCameraOpenSettings": "Buka pengaturan aplikasi",
+  "scannerCameraUnavailableTitle": "Kamera tidak tersedia",
+  "scannerCameraUnavailable": "Kamera tidak dapat dimulai. Tutup aplikasi lain yang sedang menggunakannya lalu coba lagi, atau masukkan produk secara manual.",
+  "scannerHistoryTooltip": "Riwayat pemindaian",
+  "scannerFlashTooltip": "Nyalakan atau matikan lampu kilat",
+  "scannerAimBarcode": "Posisikan kode batang di dalam bingkai",
+  "scannerEnterManually": "Masukkan produk secara manual",
+  "scannerCameraLocal": "Pemrosesan kamera berlangsung di perangkat ini. Pencarian online bersifat opsional.",
+  "scannerEnergy": "Energi",
+  "scannerProtein": "Protein",
+  "scannerCarbohydrates": "Karbohidrat",
+  "scannerFat": "Lemak",
+  "scannerFiber": "Serat",
+  "scannerSugar": "Gula",
+  "scannerSodium": "Natrium",
+  "scannerImageCached": "Gambar produk disimpan di cache perangkat ini.",
+  "scannerServing": "Takaran saji: {serving}",
+  "scannerNoValues": "Nilai nutrisi belum diberikan. Kamu dapat menambahkannya di editor makanan.",
+  "scannerSource": "Sumber: Open Food Facts (ODbL). Nilai per 100 g/ml; cocokkan dengan kemasan.",
+  "scannerUseValues": "Gunakan nilai ini",
+  "scannerClearTitle": "Hapus riwayat pemindaian?",
+  "scannerClearBody": "Produk pemindai yang disimpan secara lokal akan dihapus dari perangkat ini.",
+  "scannerClearConfirm": "Hapus riwayat",
+  "scannerHistoryTitle": "Riwayat pemindaian",
+  "scannerHistorySubtitle": "Disimpan secara lokal agar dapat digunakan kembali secara offline",
+  "scannerHistoryEmpty": "Belum ada produk yang dipindai",
+  "scannerManualInvalid": "Masukkan kode batang EAN/UPC yang valid dan nama produk.",
+  "scannerManualTitle": "Masukkan produk secara manual",
+  "scannerManualSubtitle": "Tidak memerlukan kamera atau katalog online",
+  "scannerBarcode": "Kode batang",
+  "scannerProductName": "Nama produk",
+  "scannerServingLabel": "Takaran saji",
+  "scannerServingExample": "mis. 30 g atau 250 ml",
+  "nutritionAboutScanTitle": "Pemindaian adalah pilihanmu",
+  "nutritionAboutScan": "Kamera dapat digunakan secara lokal tanpa membagikan gambar. Pencarian kode batang opsional hanya mengirim kode batang dan bahasa aplikasi ke Open Food Facts; pengunduhan gambar produk memerlukan pilihan terpisah. Input manual dan riwayat pemindaian lokal tetap tersedia meskipun kedua pengaturan mati.",
+  "healthDashboard": "Riwayat metrik kesehatan",
+  "healthDashboardHint": "Kesehatanmu sekilas",
+  "healthWeightSource": "Riwayat Jesselicious · pengukuran manual, data timbangan, dan data impor",
+  "healthStress": "Stres",
+  "healthStressSource": "Catatan suasana hati · penilaian diri dari 1 sampai 5",
+  "healthWorkoutHeart": "Rata-rata detak jantung selama seluruh latihan",
+  "healthVo2Max": "VO₂ maks",
+  "healthSkinTemperatureDelta": "Perubahan suhu kulit",
+  "healthDeepSleep": "Tidur nyenyak",
+  "healthRemSleep": "Tidur REM",
+  "healthTotalKcal": "Total kalori",
+  "heartRateWatchTitle": "Detak jantung dari jam tangan",
+  "heartRateWatchWaiting": "Menunggu pengukuran terbaru dari jam tangan",
+  "heartRateBelowZone": "Di bawah zona latihan perkiraan",
+  "heartRateZoneRecovery": "Pemulihan",
+  "heartRateZoneEasy": "Ringan",
+  "heartRateZoneAerobic": "Aerobik",
+  "heartRateZoneThreshold": "Ambang batas",
+  "heartRateZoneMaximum": "Maksimum",
+  "heartRateZoneRange": "Zona {zone} · {name} · {low}–{high} bpm",
+  "heartRateAgeEstimate": "Usia {age}: perkiraan detak jantung maksimum {max} bpm. Zona ini hanya panduan umum.",
+  "heartRateZoneDisclaimer": "Ini bukan target pribadi atau saran medis. Jika merasa tidak sehat, berhenti, beristirahat, dan cari bantuan medis.",
+  "heartRateWorkoutSummary": "Rata-rata {avg} bpm · maksimum {max} bpm",
+  "healthHeartPermission": "Izinkan akses ke data detak jantung",
+  "foodAiRow": "Lengkapi makanan dengan AI",
+  "foodAiRowHint": "Dari label, tangkapan layar, atau tautan",
+  "foodAiTitle": "Makanan dengan AI",
+  "foodAiHow": "Salin permintaan, lalu tempelkan di chatbot bersama foto label nutrisi, tangkapan layar produk, atau tautannya. Setelah itu, tempelkan jawabannya di sini.",
+  "foodAiCheck": "Formulir akan terisi otomatis. Periksa nilainya pada label sebelum menyimpan.",
+  "foodAiFill": "Lengkapi makanan",
+  "foodAiFilled": "Makanan dilengkapi",
+  "foodAiFilledHint": "Periksa nilai sebelum menyimpan",
+  "fastAdd": "Tambahkan puasa yang lalu",
+  "fastAddTitle": "Tambahkan puasa",
+  "fastEditTitle": "Edit puasa",
+  "fastStartRow": "Mulai",
+  "fastEndRow": "Selesai",
+  "fastEndedAt": "Kapan kamu mengakhiri puasa?",
+  "fastLasted": "Durasi: {time}",
+  "fastErrFuture": "Waktu selesai tidak boleh di masa depan",
+  "fastErrOrder": "Waktu selesai harus setelah waktu mulai",
+  "fastErrShort": "Puasa harus berlangsung setidaknya 10 menit",
+  "fastErrOverlap": "Waktu ini bertumpang tindih dengan puasa lain",
+  "fastSaved": "Puasa disimpan",
+  "fastAdjust": "Sesuaikan",
+  "mineralsTracker": "Zat besi dan kalium",
+  "ironLabel": "Zat besi",
+  "potassiumLabel": "Kalium",
+  "mineralsCoverage": "Hari ini, data zat besi dan kalium tersedia untuk {known} dari {total} makanan",
+  "mineralsHint": "Hanya sedikit makanan dalam daftar yang memiliki data zat besi dan kalium, jadi total hanya menghitung makanan yang memiliki data tersebut. Tambahkan datanya atau lengkapi dengan AI.",
+  "mealAiNoData": "AI menjawab dengan teks, bukan data",
+  "mealAiNoDataHint": "Tempelkan kembali permintaan lengkap. Beberapa asisten menolak menjawab jika tidak dapat melihat gambar atau makanannya kurang jelas; jelaskan dalam satu kalimat.",
+  "mealAiCutOff": "Jawaban terpotong",
+  "mealAiCutOffHint": "Minta asisten mengirim sisanya atau menjawab dengan lebih sedikit makanan.",
+  "ramadanSuhoor": "Sahur",
+  "ramadanIftar": "Buka puasa",
+  "ramadanMode": "Mode Ramadan",
+  "ramadanModeHint": "Berpuasa setiap hari dari sahur hingga berbuka dan catat hari puasa serta hari yang perlu diganti. Sarapan dan makan malam akan menjadi sahur dan berbuka.",
+  "ramadanTimesHint": "Gunakan waktu di kotamu dan sesuaikan setiap beberapa hari.",
+  "ramadanDay": "Ramadan · hari {n}",
+  "ramadanUntilIftar": "Hingga berbuka",
+  "ramadanEatWindow": "Kamu dapat makan",
+  "ramadanIftarAt": "Berbuka pukul {time}",
+  "ramadanSuhoorUntil": "Sahur hingga {time}",
+  "ramadanSkippedToday": "Tidak berpuasa hari ini",
+  "ramadanSkippedHint": "Dihitung sebagai satu hari yang perlu diganti",
+  "ramadanFasted": "{n, plural, =1{1 hari puasa} other{{n} hari puasa}}",
+  "ramadanOwed": "{n} hari perlu diganti",
+  "ramadanSkip": "Tidak berpuasa hari ini",
+  "ramadanSkipUndo": "Berpuasa hari ini",
+  "ramadanRestart": "Mulai Ramadan baru",
+  "ramadanRestartBody": "Jumlah hari puasa dan hari yang perlu diganti akan diatur ulang ke nol.",
+  "suppProgressTitle": "Rangkaian konsumsi suplemen",
+  "suppProgressAll": "Semua suplemen",
+  "suppStreakNow": "Rangkaian saat ini",
+  "suppStreakBest": "Rangkaian terbaik",
+  "suppThisMonth": "Bulan ini",
+  "suppDaysN": "{n, plural, =1{1 hari} other{{n} hari}}",
+  "suppLegendAll": "Semua diminum",
+  "suppLegendSome": "Sebagian diminum",
+  "suppLegendNone": "Tidak ada yang diminum",
+  "suppEachOne": "Per suplemen, 30 hari terakhir",
+  "suppSince": "Diminum sejak",
+  "suppTotalTakes": "Total konsumsi",
+  "suppLast30": "30 hari terakhir",
+  "suppNotDueYet": "Belum ada suplemen yang perlu diminum",
+  "scanRow": "Pindai kode batang",
+  "scanRowHint": "Dengan GymMane Scanner",
+  "scannerTitle": "GymMane Scanner",
+  "scannerKicker": "Aplikasi komunitas · bukan bagian dari Jesselicious",
+  "scannerBody": "Pindai kode batang untuk menampilkan produk dan meninjaunya.",
+  "scannerBody2": "Pencarian produk dilakukan online, jadi tersedia sebagai aplikasi terpisah.",
+  "scannerGet": "Unduh GymMane Scanner",
+  "backupPreflightTitle": "Periksa cadangan sebelum mengganti data",
+  "backupPreflightSubtitle": "Tidak ada yang berubah sebelum kamu mengonfirmasi. Periksa isi dan peringatan di bawah.",
+  "backupPreflightInvalidTitle": "Cadangan tidak dapat diimpor",
+  "backupPreflightInvalidSubtitle": "Arsip telah diperiksa tanpa mengubah data saat ini.",
+  "backupPreflightSessions": "Sesi",
+  "backupPreflightRoutines": "Rutinitas",
+  "backupPreflightNotes": "Catatan",
+  "backupPreflightMedia": "Media terlampir",
+  "backupPreflightFiles": "File",
+  "backupPreflightExpanded": "Ukuran setelah diekstrak",
+  "backupPreflightUnknown": "Tidak diketahui",
+  "backupPreflightReplace": "Ganti data saat ini",
+  "aboutBasedOn": "Berdasarkan GymMane dari InlitX",
+  "homeSlowDown": "Coba sedikit lebih santai hari ini",
+  "openJournal": "Buka jurnal",
+  "draftRoutine": "Draf rutinitas",
+  "routineNameRequired": "Masukkan nama rutinitas.",
+  "routineUnavailableExercises": "Hapus atau ganti latihan yang tidak tersedia.",
+  "weeklyDebriefEmpty": "Catat latihan terlebih dahulu, lalu tinjau perubahannya.",
+  "weeklyDebriefSignals": "Sinyal dari minggu yang tercatat",
+  "weeklyDebriefNoSignals": "Tidak ada sinyal yang tidak biasa minggu ini. Terus gunakan rencana yang tercatat sebagai dasar yang stabil.",
+  "weeklyDebriefDraft": "Tinjau draf rutinitas",
+  "weeklyDebriefDraftDisclaimer": "Draf ini hanya saran. Tidak ada yang berubah sebelum kamu meninjau dan menyimpannya.",
+  "foodPackageWarning": "Periksa nilainya pada kemasan sebelum menyimpan.",
+  "coachingEvidenceTitle": "Mengapa sinyal ini muncul?",
+  "coachingEvidenceSubtitle": "Sumber yang ditinjau dan batasan penting",
+  "coachingEvidenceUnavailable": "Belum ada referensi yang ditinjau untuk sinyal ini.",
+  "coachingEvidenceStrength": "Kekuatan bukti: {strength}",
+  "coachingEvidenceConsensus": "Konsensus",
+  "coachingEvidenceModerate": "Sedang",
+  "coachingEvidenceLimited": "Terbatas",
+  "coachingEvidenceLimitations": "BATASAN",
+  "coachingEvidenceReviewed": "Ditinjau {date}",
+  "coachingEvidenceOpen": "Buka sumber asli",
+  "groceryListTitle": "Daftar belanja",
+  "groceryListSubtitle": "{plans, plural, =1{1 rencana terjadwal} other{{plans} rencana terjadwal}} · {left, plural, =1{1 item tersisa} other{{left} item tersisa}}",
+  "groceryListEmpty": "Tetapkan rencana makan setidaknya untuk satu hari untuk membuat daftar belanja.",
+  "groceryRawCooked": "{raw} mentah · {cooked} matang",
+  "groceryPortions": "{portions} porsi",
+  "groceryClearChecked": "Atur ulang item yang dicentang",
+  "groceryOther": "Lainnya",
+  "readinessExerciseGap": "{count, plural, =1{{count} latihan belum dicatat selama {days} hari} other{ada latihan yang belum dicatat selama {days} hari dari {count} latihan}}",
+  "readinessLowSleep": "Rata-rata catatan tidur terbaru adalah {value}.",
+  "readinessHealthSleep": "Health Connect menunjukkan tidur terbaru selama {duration}; ini dapat memengaruhi latihan hari ini.",
+  "readinessLowEnergy": "Rata-rata catatan energi terbaru adalah {value}.",
+  "readinessBeforeStartTitle": "Tinjau sebelum mulai",
+  "readinessBeforeStartHint": "Memulai dengan hati-hati mempertahankan rutinitas, tetapi mengurangi set kerja menjadi setengah (dibulatkan ke atas) dan menurunkan beban eksternal sebesar 10%. Tidak ada yang berubah sampai kamu memilihnya, dan rutinitas tetap utuh.",
+  "readinessStartPlanned": "Mulai sesuai rencana",
+  "readinessStartConservative": "Mulai dengan hati-hati",
+  "shareInstagramStory": "Bagikan ke Instagram Story",
+  "voicePointStart": "Saat kamu mulai, suara akan memberi tahu set pertama. Jika kamu tidak beristirahat, suara akan langsung memberi tahu set berikutnya.",
+  "wearHeartLive": "Detak jantung saat latihan",
+  "weightDeleteTitle": "Hapus catatan berat badan ini?",
+  "widgetGlassHint": "Opsi ini membuat wallpaper terlihat di balik widget. Pada perangkat Samsung dengan One UI 7 atau versi lebih baru, latar belakang akan tampak buram.",
+  "widgetGlassSetting": "Latar belakang transparan",
+  "widgetOpacity": "Opasitas",
+  "widgetNutritionOffHome": "Aktifkan Nutrisi di Pengaturan › Beranda untuk menggunakan widget ini.",
+  "@languageName": {
+    "description": "This language, written in itself. Shown in the language picker."
+  },
+  "@vsLastMonthLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelStreakLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "@set": {
+    "description": "Button that confirms a number you picked, like your weight or height. The verb, not a workout set."
+  },
+  "@exerciseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pickedHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@startCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exerciseUnitSwitch": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@finishBodyPr": {
+    "placeholders": {
+      "prs": {
+        "type": "int"
+      }
+    }
+  },
+  "@finishBodyStreak": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "@prCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exerciseXofY": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@markSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionsLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightChangeRange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleMapBehind": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@ofTarget": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@oneRmEst": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteEntryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@libraryCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notHere": {
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@placeExercises": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@placeActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@noteCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@noteMonthCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@measureCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@posePhoto": {
+    "placeholders": {
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysApart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timelineWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifPhotoBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@platesPerSide": {
+    "placeholders": {
+      "plates": {
+        "type": "String"
+      }
+    }
+  },
+  "@setCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@volumeSuffix": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@exercisesWithCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@setDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@reorderHandle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@dropExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@alarmChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportGymMane": {
+    "description": "Exports a backup compatible with GymMane."
+  },
+  "@importWeights": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@importDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@profileSelf": {
+    "description": "Neutral display name shown until the user enters their own name."
+  },
+  "@calculatorsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perSideCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@exercisesInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@onbStep": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@liveSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@platesOwned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@plateAchievable": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "@habitFocus": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@copySuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@templateAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dayCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@aiMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@awardWonOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@badgeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelToNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "@levelShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@heightCm": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@heatToneName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@setsThisWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekOfGoal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "@momentCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@photosSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@deletePhotosTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@setsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@distanceCol": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@distanceTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@startHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@routineCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@routinesAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryOverall": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryStill": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@readyInHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "@liveUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sideOfTwo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@radarFocus": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "@repCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@saveChangesTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@createNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepsOfGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepsTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoneAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@routineOfDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@planBody": {
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      },
+      "height": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@planDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planHistory": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteExerciseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@groupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@groupDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpBody": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpSwap": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@levelUpSwapped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@rmAtPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalToGo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@alsoCalled": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@inRoutines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@swapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapSameMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "@raceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalDaysShort": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "@rpeResultHint": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "rpe": {
+        "type": "String"
+      }
+    }
+  },
+  "@rpeOneRmLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@dotsTotalLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@ffmiLeanLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@mergeExerciseInto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@mergeExerciseBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionHomeDetail": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
+  "@removeSupplementTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteFoodTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@addToMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@loggedToast": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterTapHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@shakeTapHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@amountIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@copiedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ofGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@per100": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@portionUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionScoop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionTbsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionTsp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionCup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@portionGlass": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@recipeItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@searchFoodsNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@weekProteinAvg": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekDaysOnTarget": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@weekLoggedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@weightGoalTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightGoalLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightToLose": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightToGain": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@qualityLimiting": {
+    "placeholders": {
+      "amino": {
+        "type": "String"
+      }
+    }
+  },
+  "@qualityCoverage": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@satLimitLine": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@prepCookedHint": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@prepLeftOf": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@prepLogAmount": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@per100Line": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookedHint": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@logAmount": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookedYieldLine": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightLastLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@kcalFromMacros": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@mealPlanDefault": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fromPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@planLogged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@scannerServing": {
+    "placeholders": {
+      "serving": {
+        "type": "String"
+      }
+    }
+  },
+  "@planImported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifSuppTitleFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppFromDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppEveryTail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planSetForDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppTakenOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@movedMealToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@createFoodNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@savedMealsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rotationProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@rotationPlace": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@untrainedWaiting": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "@trainedAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@workoutNoteFromLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@trainAgainAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@nextDeload": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@historyWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@historyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@kcalTotalRest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@progFails": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fillDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterBoth": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftAfterOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@perDayUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@timesBodyweight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@autoBackupLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@rotationRestUpNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@heartRateZoneRange": {
+    "placeholders": {
+      "zone": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "@heartRateAgeEstimate": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@heartRateWorkoutSummary": {
+    "placeholders": {
+      "avg": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@ladderStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@newInWorkoutHint": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveringIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@readyIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@restUsual": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@balanceBehind": {
+    "placeholders": {
+      "lift": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
+  "@holdProgressOn": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "@stackCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@hrMaxShort": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "@setNoteLast": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@setNoteLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@measureDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@measureNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifMeasureBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@circuitSummary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@circuitNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitDoneBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@circuitDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@foodGroupCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@foodGroupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onbHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessSleepLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessSleepMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessEnergyLess": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessEnergyMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@clearWorkoutsTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportFood": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportRecordsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportLiftsLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportFoodLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastTitle": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "eat": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@fastReached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastFromMeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifFastLiveBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifFastDoneBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@perfMaxHint": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
+  "@perfHz": {
+    "placeholders": {
+      "hz": {
+        "type": "int"
+      }
+    }
+  },
+  "@altsPickHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tuneNext": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@insightLoad": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightMuscle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightPushHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightPullHeavy": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "@insightStronger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapPull": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapHi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapReady": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapEmpty": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapWorkouts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapLongest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapCars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapNoRecords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapHabitStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapAvg": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCalendarLine": {
+    "placeholders": {
+      "workouts": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapCardioTop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapStepsAvg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapStepsBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapSameAs": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapMoreThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapLessThan": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapMedalsMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapSleepBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapFresh": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapYearAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapForgot": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapFoodProtein": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapFoodStarDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recapFoodTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceRest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "load": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceLoad": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceReps": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "@deloadEvery": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "@deloadIn": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@voiceSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitCapsule": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitPill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitScoop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitDrop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppUnitServing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppLeftFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@suppForDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@sidesReps": {
+    "placeholders": {
+      "l": {
+        "type": "int"
+      },
+      "r": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiOption": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiAddTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@mealAiAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@mealAiTargetLine": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "@webPhoneLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@wearSyncLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@wearSyncWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@webPhoneDevices": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@webPhoneError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exerciseCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@fastLasted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpLbA": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpRestA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpSidesA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "sides": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPairA": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpKeepA": {
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpImportA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPhoneA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "import": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpSlowA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "perf": {
+        "type": "String"
+      },
+      "lite": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPlatesA": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpRaceA": {
+    "placeholders": {
+      "race": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpFastA": {
+    "placeholders": {
+      "adjust": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpHomeOrderA": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpCustomA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpWarmupA": {
+    "placeholders": {
+      "settings": {
+        "type": "String"
+      },
+      "warm": {
+        "type": "String"
+      },
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpPassA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpStepsA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpNfcA": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@helpCleanA": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "@alsoWorksMuscles": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "@watchLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@watchLastWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@mineralsCoverage": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@qsPassHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryRoundsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryHomeDetail": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryOfGoal": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@recoveryBestCold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@recoveryBestHold": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@breathRetentionHow": {
+    "placeholders": {
+      "breaths": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "@routineRepeatTag": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@bodyweightRatio": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "@reportReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@reportDetailCap": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanIftarAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ramadanSuhoorUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ramadanFasted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ramadanOwed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@trendUpMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendDownMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendUpWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendDownWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendPerMonth": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@trendPerWeek": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleOfGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@muscleGoalsMet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@bodyShareCustom": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@forgotEndBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@forgotEndAction": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@suppDaysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "moodWriteAboutIt": "Write about it?",
+  "moodSavedJournalPrompt": "Your mood is saved. Would you like to continue in your private journal?",
+  "moodCheckIn": "Mood check-in",
+  "moodHowFeel": "How do you feel?",
+  "moodRememberHint": "Anything useful to remember?",
+  "moodTracking": "Mood tracking",
+  "periodTracking": "Period tracking",
+  "periodLogTitle": "Period log",
+  "periodEstimateDisclaimer": "Calendar estimates only. They are not contraception or medical advice.",
+  "periodMarkOngoing": "Mark ongoing",
+  "periodAverageCycle": "Average cycle",
+  "periodSymptoms": "Symptoms",
+  "periodOptionalDetails": "Optional details",
+  "periodAddEntry": "Add a new entry",
+  "@coachingEvidenceStrength": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "@coachingEvidenceReviewed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@groceryListSubtitle": {
+    "placeholders": {
+      "plans": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "@groceryRawCooked": {
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      },
+      "cooked": {
+        "type": "String"
+      }
+    }
+  },
+  "@groceryPortions": {
+    "placeholders": {
+      "portions": {
+        "type": "num"
+      }
+    }
+  },
+  "@readinessExerciseGap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessLowSleep": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessHealthSleep": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@readinessLowEnergy": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "periodOngoing": "Ongoing",
+  "periodCalendarIntro": "Choose a day to log your period and optional daily details.",
+  "periodLegendLogged": "Logged period",
+  "periodLegendProjected": "Projected period",
+  "periodLegendFertile": "Estimated fertile window",
+  "periodLegendDetails": "Day details logged",
+  "periodShowPeriodForecast": "Show projected period",
+  "periodShowFertilityForecast": "Show estimated fertile window",
+  "periodForecastNeedsHistory": "No personal estimate yet. Log at least two cycle starts and two completed periods.",
+  "periodNextExpected": "Estimated next period",
+  "periodEstimatedPhase": "Estimated phase for this day",
+  "periodLearnPhases": "Learn about phases",
+  "periodPhasesTitle": "Cycle phases",
+  "periodPhasesIntro": "A general guide only. Phase timing varies between people and cycles.",
+  "periodPhaseMenstrual": "Menstrual phase",
+  "periodPhaseFollicular": "Follicular phase",
+  "periodPhaseOvulatory": "Ovulatory phase",
+  "periodPhaseLuteal": "Luteal phase",
+  "periodPhaseMenstrualInfo": "The uterine lining is shed during menstrual bleeding.",
+  "periodPhaseFollicularInfo": "Follicles develop and the uterine lining may build again.",
+  "periodPhaseOvulatoryInfo": "Ovulation may occur around this phase; a calendar estimate cannot confirm it.",
+  "periodPhaseLutealInfo": "This phase follows ovulation; its length and symptoms can vary.",
+  "periodPhaseCaveat": "These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.",
+  "periodSelectedDay": "Selected day",
+  "periodEndOnSelectedDay": "Mark period ended on this day",
+  "periodStartOnSelectedDay": "Mark period started on this day",
+  "periodAlreadyStarted": "A period is already recorded as starting on this day.",
+  "periodAlreadyRecorded": "This day is already within a recorded period.",
+  "periodDailyDetailsTitle": "Daily details",
+  "periodFromHealthConnect": "From Health Connect",
+  "periodFlow": "Flow",
+  "periodFlowIntensity": "Flow intensity",
+  "periodFlowSpotting": "Spotting",
+  "periodFlowLight": "Light",
+  "periodFlowMedium": "Medium",
+  "periodFlowHeavy": "Heavy",
+  "periodClots": "Clots noticed",
+  "periodClotsNone": "None",
+  "periodClotsSmall": "Small",
+  "periodClotsMedium": "Medium",
+  "periodClotsLarge": "Large",
+  "periodPainLevel": "Pain or cramps (0–10)",
+  "periodPainNone": "No pain",
+  "periodPainSevere": "Severe",
+  "periodPainScaleValue": "{value}/10",
+  "@periodPainScaleValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "periodNone": "none",
+  "periodAdditionalDetails": "Additional details",
+  "periodCervicalMucus": "Cervical mucus",
+  "periodMucusDry": "Dry",
+  "periodMucusSticky": "Sticky",
+  "periodMucusCreamy": "Creamy",
+  "periodMucusWatery": "Watery",
+  "periodMucusEggWhite": "Egg-white-like",
+  "periodProduct": "Period product",
+  "periodProductPad": "Pad",
+  "periodProductTampon": "Tampon",
+  "periodProductCup": "Cup",
+  "periodProductDisc": "Disc",
+  "periodProductOther": "Other",
+  "periodCheckProduct": "Check product",
+  "periodProductEventTime": "When did this product action happen?",
+  "periodChangeProduct": "Changed / emptied",
+  "periodProductChecked": "Checked",
+  "periodProductChanged": "Changed or emptied",
+  "periodPrivateNotes": "Notes",
+  "periodHealthConnectHint": "If enabled, supported flow and cervical mucus records can sync to Health Connect. Notes and other details stay in Jesselicious.",
+  "periodOptional": "Optional",
+  "periodNotRecorded": "Not recorded",
+  "periodTrainingReadiness": "Training readiness (self-rated)",
+  "periodDaySaved": "Daily details saved.",
+  "periodCycleDetails": "Cycle details",
+  "periodCycleNotes": "Cycle notes",
+  "periodCycleLength": "Cycle length",
+  "periodDays": "{days} days",
+  "@periodDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCycleRecord": "Period record",
+  "periodStarted": "Started",
+  "periodEnded": "Ended",
+  "periodEditCycle": "Edit cycle details",
+  "periodSymptomCramps": "Cramps",
+  "periodSymptomBloating": "Bloating",
+  "periodSymptomHeadache": "Headache",
+  "periodSymptomFatigue": "Fatigue",
+  "periodSymptomLowMood": "Low mood",
+  "periodSymptomNausea": "Nausea",
+  "periodSymptomBackPain": "Back pain",
+  "periodSymptomBreastTenderness": "Breast tenderness",
+  "periodSymptomDiarrhea": "Diarrhea",
+  "periodSymptomCravings": "Cravings",
+  "periodSymptomInsomnia": "Sleep difficulty",
+  "periodSymptomDizziness": "Dizziness",
+  "periodDailyWellbeing": "Daily wellbeing",
+  "periodInsightsTitle": "Cycle insights",
+  "periodInsightsSubtitle": "Daily ratings and workout-session check-ins are shown separately.",
+  "periodInsightsDailyTitle": "Daily ratings · unique days",
+  "periodInsightsWorkoutTitle": "Workout-session ratings",
+  "periodInsightsNoData": "No logged ratings or workout sessions have an estimated phase yet.",
+  "periodInsightsNoPhaseData": "No recorded data",
+  "periodInsightsMetric": "{metric}: {value}/5 · n={count}",
+  "@periodInsightsMetric": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsSessions": "Workout sessions: {count}",
+  "@periodInsightsSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsAverageDuration": "Average session length: {value} min (n={count})",
+  "@periodInsightsAverageDuration": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsSmallSample": "Small sample — interpret cautiously",
+  "periodInsightsDisclaimer": "Cycle phases and cycle days are estimates. Patterns are associations, not causes; daily ratings count logged dates, and workout check-ins count sessions.",
+  "periodInsightsUnassigned": "Not included in phase summaries: {days} daily-rating days and {sessions} workout sessions without an estimated phase.",
+  "@periodInsightsUnassigned": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsPhaseHeader": "Estimated phase: {phase}",
+  "@periodInsightsPhaseHeader": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductProfile": "Product profile",
+  "periodProductAddProfile": "Add profile",
+  "periodProductEditProfile": "Edit profile",
+  "periodProductDeleteProfile": "Delete profile",
+  "periodProductDeleteProfileBody": "Remove “{name}”? Logged events keep their saved product details.",
+  "@periodProductDeleteProfileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductProfileName": "Profile name",
+  "periodProductProfileNameHint": "e.g., Everyday cup",
+  "periodProductCapacity": "Capacity (mL)",
+  "periodProductCapacityHint": "Enter the stated capacity",
+  "periodProductCapacityInvalid": "Enter a whole number above 0.",
+  "periodProductAbsorbency": "Absorbency",
+  "periodProductAbsorbencyLight": "Light",
+  "periodProductAbsorbencyRegular": "Regular",
+  "periodProductAbsorbencyMaxi": "Maxi",
+  "periodProductAbsorbencySuperPlus": "Super Plus",
+  "periodProductRecordFullness": "Record fullness / saturation",
+  "periodProductMeasurementHint": "Optional rough observation, not a safety measure.",
+  "periodProductFullness": "Observed fullness / saturation: {percent}%",
+  "@periodProductFullness": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "periodStopProduct": "Stop use (no new product)",
+  "periodProductStopped": "Stopped using",
+  "periodProductCancel": "Cancel",
+  "periodProductTimerTitle": "Product check estimate",
+  "periodProductTimerNone": "No active product interval",
+  "periodProductTimerActive": "Estimated check time",
+  "periodProductTimerOverdue": "Estimated check time has passed",
+  "periodProductTimerStopped": "Product use stopped",
+  "periodProductTimerNeedsReadings": "Not enough readings for an estimate",
+  "periodProductTimerDueAt": "Estimated check: {date} at {time}",
+  "@periodProductTimerDueAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "periodProductTimerMeasured": "Estimated from your saved readings",
+  "periodProductTimerFallback": "Using your manual interval",
+  "periodProductTimerCaveat": "This is only an estimate, not a safety guarantee. Check or change products based on your needs.",
+  "periodProductReminderEnabled": "Product check reminders",
+  "periodProductReminderDescription": "Optional reminder before the estimated time, with one bounded follow-up.",
+  "periodProductReminderLeadTime": "Remind me before the estimate",
+  "periodProductManualInterval": "Manual fallback interval",
+  "periodProductManualIntervalUnset": "Not set",
+  "periodProductManualIntervalHint": "Used only when there are not enough measured readings to estimate a time.",
+  "periodProductReminderLeadTitle": "Product check reminder",
+  "periodProductReminderLeadBody": "Your estimated product check time is approaching.",
+  "periodProductReminderOverdueTitle": "Product check follow-up",
+  "periodProductReminderOverdueBody": "Your estimated product check time has passed. Check based on your needs.",
+  "periodProductHours": "{hours, plural, one{1 hour} other{{hours} hours}}",
+  "@periodProductHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductMinutes": "{minutes, plural, one{1 minute} other{{minutes} minutes}}",
+  "@periodProductMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsByPhase": "By phase",
+  "periodInsightsByCycleDay": "By cycle day",
+  "periodInsightsDuration": "Session length",
+  "periodInsightsNoCycleDays": "No cycle-day estimates yet.",
+  "periodInsightsNoMetric": "No observations for this measure yet.",
+  "periodInsightsPhasePoint": "Estimated {phase}: {value} from {count} observations",
+  "@periodInsightsPhasePoint": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsPhasePointEmpty": "No observations for estimated {phase}",
+  "@periodInsightsPhasePointEmpty": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "periodInsightsCycleDayLabel": "Day {day}",
+  "@periodInsightsCycleDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsCycleDayPoint": "Cycle day {day}: {value} from {count} observations",
+  "@periodInsightsCycleDayPoint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsCount": "n={count}",
+  "@periodInsightsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsObservationCount": "Observations: {count}",
+  "@periodInsightsObservationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInsightsUnassignedCycleDay": "Not included in the cycle-day chart: {days} daily-rating days and {sessions} workout sessions without a cycle-day estimate.",
+  "@periodInsightsUnassignedCycleDay": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsTitle": "Product-use observations",
+  "periodProductInsightsEventCount": "Events: {count}",
+  "@periodProductInsightsEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsFullnessAtChange": "Recorded fullness at change (%)",
+  "periodProductInsightsMissingChanges": "Changes without a fullness reading: {count}",
+  "@periodProductInsightsMissingChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsUnassignedPhase": "Not included in phase groups: {count} product events without an estimated phase.",
+  "@periodProductInsightsUnassignedPhase": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsUnassignedCycleDay": "Not included in cycle-day groups: {count} product events without an estimated cycle day.",
+  "@periodProductInsightsUnassignedCycleDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodProductInsightsDisclaimer": "Fullness entries are descriptive observations only; they do not represent blood volume or a product safety threshold.",
+  "periodProductInsightsMpUnavailable": "No Menstrual Pictogram result is shown; the instrument’s exact requirements and permission for use in this app have not been confirmed.",
+  "periodCycleComparisonTitle": "Cycle-to-cycle comparison",
+  "periodCycleComparisonStart": "Cycle starting {date}",
+  "@periodCycleComparisonStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCycleComparisonLoggedDays": "Days with pain or flow logged: {count}",
+  "@periodCycleComparisonLoggedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodTrackingPrivacyTitle": "A note about period data",
+  "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
+  "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",
+  "periodHealthConnectWriteWarningBody": "If you continue, Jesselicious will request permission to write period entries and daily logs to Health Connect. It may also add existing local period records. Apps you authorize in Health Connect may be able to access this data.",
+  "healthLinkReadPeriods": "Read period records",
+  "healthLinkReadPeriodsHint": "Import periods recorded by your other health apps.",
+  "healthLinkWritePeriods": "Share periods with Health Connect",
+  "healthLinkWritePeriodsHint": "Send completed periods you log here to Health Connect.",
+  "periodExportFilename": "jesselicious-period-history.json",
+  "periodExportSubject": "Jesselicious period history",
+  "periodExportTitle": "Export local period history",
+  "periodExportHint": "JSON export of local period records only; excludes workouts and Health Connect imports.",
+  "periodDeleteLocalTitle": "Delete local period data",
+  "periodDeleteLocalHint": "Removes local entries, daily logs, profiles, and events; imported Health Connect records remain.",
+  "periodDeleteLocalBody": "Delete all locally recorded period history and product profiles from Jesselicious? This cannot be undone. Imported Health Connect records and Health Connect permissions are managed separately.",
+  "@seasonalDecorationsSetting": {
+    "description": "Setting to show seasonal snow and the festive year recap shortcut."
+  },
+  "@activityGuidance": {
+    "description": "Description and factor of the selected activity level.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityWorkoutSuggestion": {
+    "description": "Action applying an activity level suggested by workout history.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "@exerciseFilterPinHint": {
+    "description": "Hint explaining how to pin exercise filters."
+  },
+  "@exerciseFilterPin": {
+    "description": "Accessibility action to pin an exercise filter."
+  },
+  "@exerciseFilterUnpin": {
+    "description": "Accessibility action to unpin an exercise filter."
+  },
+  "@librePodsHrmSetting": {
+    "description": "Setting to control AirPods heart-rate monitoring through LibrePods."
+  },
+  "@librePodsHrmHint": {
+    "description": "Requirements for AirPods heart-rate monitoring."
+  },
+  "@librePodsHrmMissing": {
+    "description": "Shown when LibrePods is not installed."
+  },
+  "@hrStrapSetting": {
+    "description": "Settings label for a Bluetooth heart rate monitor."
+  },
+  "@birthDate": {
+    "description": "Label for the optional date of birth."
+  },
+  "awardWorkouts500Name": "Five hundred",
+  "awardWorkouts500Line": "Five hundred workouts logged.",
+  "@streakByGoalSetting": {
+    "description": "Setting to calculate workout streaks by the weekly training goal instead of scheduled days."
+  },
+  "@saveToMyFoods": {
+    "description": "Action to save a quick food entry to the user's food library."
+  },
+  "hcSection": "Health Connect",
+  "detailTargetSupinator": "Supinator",
+  "detailTargetWristFlexors": "Wrist flexors",
+  "detailTargetFlexorCarpiRadialis": "Flexor carpi radialis",
+  "detailTargetFlexorCarpiUlnaris": "Flexor carpi ulnaris",
+  "detailTargetPalmarisLongus": "Palmaris longus",
+  "detailTargetWristExtensors": "Wrist extensors",
+  "detailTargetExtensorCarpiRadialisLongus": "Extensor carpi radialis longus",
+  "detailTargetExtensorCarpiRadialisBrevis": "Extensor carpi radialis brevis",
+  "detailTargetExtensorCarpiUlnaris": "Extensor carpi ulnaris",
+  "detailTargetExtrinsicFingerFlexors": "Extrinsic finger flexors",
+  "detailTargetFlexorDigitorumSuperficialis": "Flexor digitorum superficialis",
+  "detailTargetFlexorDigitorumProfundus": "Flexor digitorum profundus",
+  "detailTargetFlexorPollicisLongus": "Flexor pollicis longus",
+  "detailTargetExtrinsicFingerExtensors": "Extrinsic finger extensors",
+  "detailTargetExtensorDigitorum": "Extensor digitorum",
+  "detailTargetExtensorIndicis": "Extensor indicis",
+  "detailTargetExtensorDigitiMinimi": "Extensor digiti minimi",
+  "detailTargetExtensorPollicisLongus": "Extensor pollicis longus",
+  "detailTargetExtensorPollicisBrevis": "Extensor pollicis brevis",
+  "detailTargetThenarMuscles": "Thenar muscles",
+  "detailTargetHypothenarMuscles": "Hypothenar muscles",
+  "detailTargetHandInterossei": "Hand interossei",
+  "detailTargetHandLumbricals": "Hand lumbricals",
+  "detailTargetAdductorPollicis": "Adductor pollicis",
+  "detailTargetRectusAbdominis": "Rectus abdominis",
+  "detailTargetAbdominalObliques": "Abdominal obliques",
+  "detailTargetExternalOblique": "External oblique",
+  "detailTargetInternalOblique": "Internal oblique",
+  "detailTargetTransversusAbdominis": "Transversus abdominis",
+  "detailTargetErectorSpinae": "Erector spinae",
+  "detailTargetIliocostalis": "Iliocostalis (erector spinae column)",
+  "detailTargetLongissimus": "Longissimus (erector spinae column)",
+  "detailTargetSpinalis": "Spinalis (erector spinae column)",
+  "detailTargetLumbarMultifidus": "Lumbar multifidus",
+  "detailTargetSemispinalisThoracis": "Semispinalis thoracis",
+  "detailTargetQuadratusLumborum": "Quadratus lumborum",
+  "detailTargetQuadriceps": "Quadriceps",
+  "detailTargetVasti": "Vasti",
+  "detailTargetRectusFemoris": "Rectus femoris",
+  "detailTargetVastusLateralis": "Vastus lateralis",
+  "detailTargetVastusMedialis": "Vastus medialis",
+  "detailTargetVastusIntermedius": "Vastus intermedius",
+  "detailTargetHipExtendingHamstrings": "Hip-extending hamstrings",
+  "detailTargetKneeFlexingHamstrings": "Knee-flexing hamstrings",
+  "detailTargetBicepsFemorisLong": "Biceps femoris (long head)",
+  "detailTargetBicepsFemorisShort": "Biceps femoris (short head)",
+  "detailTargetSemitendinosus": "Semitendinosus",
+  "detailTargetSemimembranosus": "Semimembranosus",
+  "detailTargetGluteusMaximus": "Gluteus maximus",
+  "detailTargetGluteusMedius": "Gluteus medius",
+  "detailTargetGluteusMinimus": "Gluteus minimus",
+  "detailTargetGlutealAbductors": "Gluteal abductors",
+  "detailTargetTricepsSurae": "Triceps surae",
+  "detailTargetGastrocnemiusMedial": "Gastrocnemius (medial head)",
+  "detailTargetGastrocnemiusLateral": "Gastrocnemius (lateral head)",
+  "detailTargetSoleus": "Soleus",
+  "detailRegionChest": "Chest",
+  "detailRegionShoulders": "Shoulders and upper back",
+  "detailRegionArms": "Arms and hands",
+  "detailRegionTrunk": "Trunk and spine",
+  "detailRegionLegs": "Glutes and legs",
+  "detailTargets": "Muscles in detail",
+  "detailSets": "Muscles in detail",
+  "detailEmptySelection": "None yet",
+  "detailSearchTargets": "Search muscles",
+  "detailClear": "Clear all",
+  "detailReset": "Restore default",
+  "detailCreate": "Your own label",
+  "detailLabelName": "New label",
+  "detailDuplicateLabel": "That name is already in use",
+  "detailUnavailable": "Removed label",
+  "detailExplain": "A set counts for every muscle it works.",
+  "detailAnatomy": "Muscles",
+  "detailGroups": "Groups",
+  "detailCustom": "Your labels",
+  "detailNoSets": "No sets in this period yet",
+  "detailNoAssigned": "Edit your exercises to sort these sets",
+  "detailShowZero": "Show untrained ones",
+  "detailZero": "No sets",
+  "detailTargetNeckFlexors": "Neck flexors",
+  "detailTargetNeckExtensors": "Neck extensors",
+  "detailTargetNeckLateralFlexors": "Neck lateral flexors",
+  "detailTargetSternocleidomastoid": "Sternocleidomastoid",
+  "detailTargetScaleneAnterior": "Anterior scalene",
+  "detailTargetScaleneMiddle": "Middle scalene",
+  "detailTargetScalenePosterior": "Posterior scalene",
+  "detailTargetLongusColli": "Longus colli",
+  "detailTargetLongusCapitis": "Longus capitis",
+  "detailTargetSpleniusCapitis": "Splenius capitis",
+  "detailTargetSpleniusCervicis": "Splenius cervicis",
+  "detailTargetSemispinalisCapitis": "Semispinalis capitis",
+  "detailTargetSemispinalisCervicis": "Semispinalis cervicis",
+  "detailTargetCervicalMultifidus": "Cervical multifidus",
+  "detailTargetHipAdductors": "Hip adductors",
+  "detailTargetAdductorMagnus": "Adductor magnus",
+  "detailTargetAdductorMagnusAdductor": "Adductor magnus (adductor part)",
+  "detailTargetAdductorMagnusIschiocondylar": "Adductor magnus (ischiocondylar part)",
+  "detailTargetAdductorLongus": "Adductor longus",
+  "detailTargetAdductorBrevis": "Adductor brevis",
+  "detailTargetGracilis": "Gracilis",
+  "detailTargetPectineus": "Pectineus",
+  "detailTargetHipFlexors": "Hip flexors",
+  "detailTargetIliopsoas": "Iliopsoas",
+  "detailTargetIliacus": "Iliacus",
+  "detailTargetPsoasMajor": "Psoas major",
+  "detailTargetSartorius": "Sartorius",
+  "detailTargetTensorFasciaeLatae": "Tensor fasciae latae",
+  "detailTargetDeepHipRotators": "Deep hip rotators",
+  "detailTargetPiriformis": "Piriformis",
+  "detailTargetObturatorInternus": "Obturator internus",
+  "detailTargetObturatorExternus": "Obturator externus",
+  "detailTargetGemellusSuperior": "Superior gemellus",
+  "detailTargetGemellusInferior": "Inferior gemellus",
+  "detailTargetQuadratusFemoris": "Quadratus femoris",
+  "detailTargetAnkleDorsiflexors": "Ankle dorsiflexors",
+  "detailTargetLateralFibularis": "Lateral fibularis muscles",
+  "detailTargetTibialisAnterior": "Tibialis anterior",
+  "detailTargetTibialisPosterior": "Tibialis posterior",
+  "detailTargetFibularisLongus": "Fibularis longus",
+  "detailTargetFibularisBrevis": "Fibularis brevis",
+  "detailTargetFibularisTertius": "Fibularis tertius",
+  "detailTargetExtrinsicToeFlexors": "Extrinsic toe flexors",
+  "detailTargetExtrinsicToeExtensors": "Extrinsic toe extensors",
+  "detailTargetFlexorHallucisLongus": "Flexor hallucis longus",
+  "detailTargetFlexorDigitorumLongus": "Flexor digitorum longus",
+  "detailTargetExtensorHallucisLongus": "Extensor hallucis longus",
+  "detailTargetExtensorDigitorumLongus": "Extensor digitorum longus",
+  "detailTargetIntrinsicFootMuscles": "Intrinsic foot muscles",
+  "detailTargetAbductorHallucis": "Abductor hallucis",
+  "detailTargetFlexorHallucisBrevis": "Flexor hallucis brevis",
+  "detailTargetAdductorHallucis": "Adductor hallucis",
+  "detailTargetAbductorDigitiMinimiFoot": "Abductor digiti minimi (foot)",
+  "detailTargetFlexorDigitiMinimiBrevisFoot": "Flexor digiti minimi brevis (foot)",
+  "detailTargetFlexorDigitorumBrevis": "Flexor digitorum brevis",
+  "detailTargetQuadratusPlantae": "Quadratus plantae",
+  "detailTargetFootLumbricals": "Foot lumbricals",
+  "detailTargetPlantarInterossei": "Plantar interossei",
+  "detailTargetDorsalFootInterossei": "Dorsal foot interossei",
+  "detailTargetExtensorDigitorumBrevis": "Extensor digitorum brevis",
+  "detailTargetExtensorHallucisBrevis": "Extensor hallucis brevis",
+  "detailRegionNeck": "Neck",
+  "detailRegionHip": "Hip",
+  "detailRegionFoot": "Lower leg and foot",
+  "detailNoMatches": "Nothing found",
+  "detailSelected": "Selected",
+  "detailTargetGastrocnemius": "Gastrocnemius",
+  "detailManageLabel": "Rename or delete",
+  "detailDeleteLabel": "Delete label?",
+  "detailDeleteLabelBody": "{name} is removed from every exercise that uses it. Your workouts stay as they are.",
+  "@detailDeleteLabelBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCustomName": "{name} (yours)",
+  "@detailCustomName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDuplicateName": "{name} ({index})",
+  "@detailDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "detailLabelHint": "Grip, mobility…",
+  "detailCreateNamed": "Add “{name}”",
+  "@detailCreateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailUnclassifiedSets": "{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}",
+  "@detailUnclassifiedSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRenameLabel": "Rename label",
+  "detailDeleteAction": "Delete",
+  "detailPinTarget": "Pin target",
+  "detailUnpinTarget": "Unpin target",
+  "detailSaveTargets": "Save targets",
+  "detailLast30Days": "Last 30 days",
+  "detailPinnedTargets": "Pinned targets",
+  "detailClearTargetFilter": "Clear detailed target filter",
+  "@routesImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

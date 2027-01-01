@@ -103,7 +103,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
     private fun decode(path: String?): Bitmap? = path?.let { runCatching { BitmapFactory.decodeFile(it) }.getOrNull() }
 
     private fun current(data: SharedPreferences): Int {
-        val today = dayStamp(Calendar.getInstance())
+        val today = dayStamp(logicalDay(data))
         val saved = if (data.getString("nutri_day", null) == today) {
             data.getString("${prefix}_value", null)?.toIntOrNull() ?: 0
         } else {
@@ -116,7 +116,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
             val p = item.split(',')
             if (p.size != 3 || p[0] != kind) continue
             val ms = p[1].toLongOrNull() ?: continue
-            if (dayStamp(Calendar.getInstance().apply { timeInMillis = ms }) != today) continue
+            if (dayStamp(logicalDay(data, Calendar.getInstance().apply { timeInMillis = ms })) != today) continue
             extra += if (kind == "w") p[2].toIntOrNull() ?: 0 else step
         }
         return saved + extra
@@ -176,6 +176,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
     private fun views(context: Context, state: State, day: Bitmap?, night: Bitmap?): RemoteViews {
         val target = javaClass
         return RemoteViews(context.packageName, R.layout.widget_vessel).apply {
+            bindCard(state.data)
             if (day == null && night == null) {
                 setImageViewResource(R.id.widget_image, preview)
                 setImageViewResource(R.id.widget_image_night, preview)
@@ -347,10 +348,11 @@ class KcalWidgetProvider : DayWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences
     ) {
-        val today = dayStamp(Calendar.getInstance())
+        val today = dayStamp(logicalDay(widgetData))
         val key = if (widgetData.getString("nutri_day", null) == today) "kcal_img" else "kcal_fresh_img"
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_kcal).apply {
+                bindCard(widgetData)
                 val day = widgetData.getString(key, null)?.let { BitmapFactory.decodeFile(it) }
                 val night = widgetData.getString("${key}_night", null)?.let { BitmapFactory.decodeFile(it) } ?: day
                 if (day == null) {

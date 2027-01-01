@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "runtimeNetworkRequired": false,
+  "mappingPolicy": "reviewed-exact-match-v1",
+  "source": {
+    "repository": "https://github.com/cihataykas/talktofit-3d-exercises",
+    "revision": "af19398b6309c9985e064c4cedbbab2cdc6414cc",
+    "license": "MIT",
+    "sourceRig": "body-grip-male",
+    "sourceRigSha256": "74dbf25e5123e25fbd6178ea344805875edd8fe1729af413f0da38d81c71ab24",
+    "sourceClip": "barbell-squat-male.bin",
+    "sourceClipSha256": "b046b36c14f02b16c80d4a393f2b877f6f29a7bdd92d928d0431aa420ddd6e66"
+  },
+  "sharedAssets": {
+    "catalog": "catalog.json",
+    "skin": "skins/male.jpg",
+    "equipment": [
+      {
+        "id": "bar-heavy",
+        "metadata": "equipment/bar-heavy.json",
+        "binary": "equipment/bar-heavy.bin"
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "jesseliciousId": "qXTaZnJ",
+      "jesseliciousName": "Barbell Full Squat",
+      "upstreamId": "barbell-squat",
+      "upstreamName": "Barbell Squat",
+      "mappingEvidence": "Reviewed Jesselicious back-squat instructions against the upstream barbell squat clip.",
+      "modelSource": "body-grip-male muscle-only rig",
+      "breastTissueIncluded": false,
+      "forms": [
+        {
+          "id": "good",
+          "label": "Correct form",
+          "kind": "correct"
+        },
+        {
+          "id": "knees",
+          "label": "Knees cave in",
+          "region": "knees",
+          "kind": "mistake"
+        },
+        {
+          "id": "lean",
+          "label": "Chest falls forward",
+          "region": "torso",
+          "kind": "mistake"
+        },
+        {
+          "id": "half",
+          "label": "Squat is too shallow",
+          "region": "hips",
+          "kind": "mistake"
+        }
+      ],
+      "variants": {
+        "a": {
+          "id": "a",
+          "shoulderWidth": "narrow",
+          "hipWidth": "wide",
+          "shoulderScale": 0.78,
+          "hipScale": 1.2,
+          "shoulderTranslationOffset": 0.08,
+          "nativeExerciseId": "barbell-squat-a",
+          "rigName": "body-grip-a",
+          "rigBinary": "rigs/body-grip-a.bin",
+          "rigMetadata": "rigs/body-grip-a.json",
+          "rigSha256": "3defa2ecaa33f02a50a13407d1f1f2304e69dbfb0990e9fca661d42d616dcc7c",
+          "clip": "clips/barbell-squat-a-male.bin"
+        },
+        "b": {
+          "id": "b",
+          "shoulderWidth": "wide",
+          "hipWidth": "wide",
+          "shoulderScale": 1.0,
+          "hipScale": 1.2,
+          "shoulderTranslationOffset": 0.0,
+          "nativeExerciseId": "barbell-squat-b",
+          "rigName": "body-grip-b",
+          "rigBinary": "rigs/body-grip-b.bin",
+          "rigMetadata": "rigs/body-grip-b.json",
+          "rigSha256": "a6d2d9ccb81fe8560c8a32a9d88849e9417858ce6a40e99cb6ddb068e9bf5f07",
+          "clip": "clips/barbell-squat-b-male.bin"
+        },
+        "c": {
+          "id": "c",
+          "shoulderWidth": "wide",
+          "hipWidth": "narrow",
+          "shoulderScale": 1.0,
+          "hipScale": 0.82,
+          "shoulderTranslationOffset": 0.0,
+          "nativeExerciseId": "barbell-squat-c",
+          "rigName": "body-grip-c",
+          "rigBinary": "rigs/body-grip-c.bin",
+          "rigMetadata": "rigs/body-grip-c.json",
+          "rigSha256": "2aab812ddb39d1bf2f186a386f18cdeef8e8ca48b5433b85c235776c1d29fe36",
+          "clip": "clips/barbell-squat-c-male.bin"
+        },
+        "d": {
+          "id": "d",
+          "shoulderWidth": "narrow",
+          "hipWidth": "narrow",
+          "shoulderScale": 0.78,
+          "hipScale": 0.82,
+          "shoulderTranslationOffset": 0.08,
+          "nativeExerciseId": "barbell-squat-d",
+          "rigName": "body-grip-d",
+          "rigBinary": "rigs/body-grip-d.bin",
+          "rigMetadata": "rigs/body-grip-d.json",
+          "rigSha256": "e32c8b20a3a8112544cdcbbe33ed4f9205250742faa540311672ba84e2e33d0f",
+          "clip": "clips/barbell-squat-d-male.bin"
+        }
+      }
+    }
+  ]
+}

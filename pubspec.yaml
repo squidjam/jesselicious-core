@@ -27,9 +27,18 @@ dependencies:
   timezone: ^0.11.1
   url_launcher: ^6.3.2
   video_player: ^2.9.2
-  archive: ^4.0.9
+  archive: ^4.7.1
+  xml: ^7.0.1
   sync:
     path: packages/sync
+  jesselicious_contracts:
+    path: packages/jesselicious_contracts
+  jesselicious_journal_insights:
+    path: packages/jesselicious_journal_insights
+  jesselicious_sync:
+    path: packages/jesselicious_sync
+  jesselicious_training:
+    path: packages/jesselicious_training
   barcode: ^2.2.9
   zxing2: ^0.2.4
   app_settings: ^9.0.1
@@ -42,6 +51,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.1
+  crypto: ^3.0.8
 
 flutter_launcher_icons:
   android: true
@@ -65,12 +75,14 @@ flutter:
     - assets/artwork/LICENSES/
     - assets/audio/
     - assets/badges/
+    - assets/badges3d/
     - assets/data/
     - assets/food/
     - assets/icon/variants/
 
   shaders:
     - assets/shaders/medal.frag
+    - assets/shaders/medal3d.frag
     - assets/shaders/edge_fade.frag
 
   fonts:

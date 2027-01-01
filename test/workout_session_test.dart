@@ -120,9 +120,11 @@ void main() {
     });
 
     test('copiar la serie anterior y mover ejercicios', () {
-      fit.sessions.add(LoggedSession(day(-2), 600, [
-        LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(6, 82.5)]),
-      ]));
+      fit.sessions.add(
+        LoggedSession(day(-2), 600, [
+          LoggedExercise(bench(), 'Bench Press', 'chest', [LoggedSet(6, 82.5)]),
+        ]),
+      );
       final r = routine('P');
       fit.startRoutine(r);
       fit.endCountdown();
@@ -335,7 +337,13 @@ void main() {
         fit.sessions.add(LoggedSession(ago(days), 1200, [LoggedExercise(id, id, 'back', sets)]));
 
     test('una nota fijada sale siempre en el entreno', () {
-      fit.saveNote(exerciseId: 'row', date: ago(10), kind: NoteKind.note, text: 'Asiento en el 2', pinned: true);
+      fit.saveNote(
+        exerciseId: 'row',
+        date: ago(10),
+        kind: NoteKind.note,
+        text: 'Asiento en el 2',
+        pinned: true,
+      );
       logged('row', 5, [LoggedSet(8, 40)]);
       expect(fit.workoutNotesFor('row').map((n) => n.text), ['Asiento en el 2']);
     });
@@ -410,8 +418,10 @@ void main() {
       });
 
       test('viaja en el plan compartido', () {
-        final plans = parsePlan('{"name":"A","exercises":[{"name":"Barbell Full Squat",'
-            '"plan":[{"type":"cluster","reps":12,"weight":100}]}]}');
+        final plans = parsePlan(
+          '{"name":"A","exercises":[{"name":"Barbell Full Squat",'
+          '"plan":[{"type":"cluster","reps":12,"weight":100}]}]}',
+        );
         expect(plans.single.items.single.plan.single.kind, SetKind.cluster.index);
         fit.applyPlan(plans);
         final r = fit.routines.single;
@@ -464,17 +474,32 @@ void main() {
       return fit.routines.firstWhere((r) => r.id == id);
     }
 
-    test('salir pausa y deja volver donde estabas', () {
+    test('salir conserva la sesión y el descanso activos', () {
       fit.startRoutine(routineOf(['Barbell Bench Press']));
       fit.endCountdown();
+      fit.startRest(seconds: 90);
+      final restEndsAt = fit.session!.restEndsAt;
       fit.stepOutOfSession();
       expect(fit.route, 'home');
-      expect(fit.sessionPaused, isTrue);
+      expect(fit.sessionPaused, isFalse);
       expect(fit.sessionParked, isTrue);
+      expect(fit.session!.restEndsAt, restEndsAt);
+      expect(fit.session!.restFrozen, isNull);
 
       fit.stepBackIntoSession();
       expect(fit.route, 'session');
       expect(fit.sessionPaused, isFalse);
+      expect(fit.session!.restEndsAt, restEndsAt);
+      expect(fit.session!.restRemaining, isNotNull);
+    });
+
+    test('pausado a mano sigue pausado al salir y volver', () {
+      fit.startRoutine(routineOf(['Barbell Bench Press']));
+      fit.endCountdown();
+      fit.toggleSessionPause();
+      fit.stepOutOfSession();
+      fit.stepBackIntoSession();
+      expect(fit.sessionPaused, isTrue);
     });
 
     test('empezar otra cosa con uno aparcado vuelve al aparcado', () {
@@ -497,7 +522,10 @@ void main() {
 
     test('la última serie guarda su hora y se puede acabar ahí', () {
       final ex = fit.allExercises.first;
-      fit.session = WorkoutSession()..exercises = [SessionExercise(ex.id, ex.name, ex.primary, [SessionSet(10, 20, false), SessionSet(10, 20, false)])];
+      fit.session = WorkoutSession()
+        ..exercises = [
+          SessionExercise(ex.id, ex.name, ex.primary, [SessionSet(10, 20, false), SessionSet(10, 20, false)]),
+        ];
       fit.toggleSet(0, 0);
       final s = fit.session!;
       expect(s.lastDoneAt, isNotNull);

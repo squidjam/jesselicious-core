@@ -20,6 +20,7 @@ import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/detailed_muscle_breakdown.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
@@ -481,7 +482,11 @@ class ProgressScreen extends StatelessWidget {
     for (final session in fit.sessions) {
       final day = DateTime(session.day.year, session.day.month, session.day.day);
       final i = day.difference(start).inDays;
-      if (i >= 0 && i < 7) sets[i] += session.setCount;
+      if (i >= 0 && i < 7) {
+        sets[i] += session.exercises
+            .where((exercise) => fit.countsForMuscles(exercise.id))
+            .fold<int>(0, (total, exercise) => total + exercise.sets.length);
+      }
     }
     final top = sets.fold(0, (m, v) => v > m ? v : m);
     final todayIndex = fit.todayIndex;
@@ -1641,7 +1646,11 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
-          if (sets.isNotEmpty) ..._muscleList(gc, heat),
+          if (sets.isNotEmpty) ...[
+            ..._muscleList(gc, heat),
+            const SizedBox(height: 14),
+            DetailedMuscleBreakdown(week: week),
+          ],
         ],
       ),
     );
@@ -1892,17 +1901,35 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        t.muscle(focus),
-                        style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
-                      ),
-                      const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
-                          days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
-                          style: AppTheme.s(13, color: gc.textSecondary),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.muscle(focus),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
+                            ),
+                            Text(
+                              days[focus] == null ? t.neverTrained : t.trainedAgo(days[focus]!),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.s(12, color: gc.textSecondary),
+                            ),
+                          ],
                         ),
                       ),
+                      if (fit.canBrowseMuscle(focus))
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsetsDirectional.only(start: 8),
+                            minimumSize: const Size(0, 32),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: () => fit.browseMuscle(focus),
+                          child: Text(t.exercises),
+                        ),
                     ],
                   )
                 : Text(
@@ -2038,9 +2065,13 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
       children: [
         Row(
           children: [
-            Text(
-              t.muscle(id),
-              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+            Expanded(
+              child: Text(
+                t.muscle(id),
+                style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             const SizedBox(width: 8),
             Container(
@@ -2054,7 +2085,6 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                 style: AppTheme.f(11, weight: FontWeight.w700, color: color),
               ),
             ),
-            const Spacer(),
             Text(
               '${(value * 100).round()}%',
               style: AppTheme.d(20, weight: FontWeight.w800, color: gc.text),
@@ -2117,6 +2147,11 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           ].join(' · '),
           style: AppTheme.s(12.5, color: gc.textSecondary),
         ),
+        if (fit.canBrowseMuscle(id))
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(onPressed: () => fit.browseMuscle(id), child: Text(t.exercises)),
+          ),
       ],
     );
   }
@@ -2130,17 +2165,35 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           decoration: BoxDecoration(color: heatColor(gc, heat), shape: BoxShape.circle),
         ),
         const SizedBox(width: 8),
-        Text(
-          t.muscle(id),
-          style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
-        ),
-        const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            '${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
-            style: AppTheme.s(13, color: gc.textSecondary),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                t.muscle(id),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text),
+              ),
+              Text(
+                '${t.setCount(sets.round())} · ${t.ofTarget((heat * 100).round())}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.s(12, color: gc.textSecondary),
+              ),
+            ],
           ),
         ),
+        if (fit.canBrowseMuscle(id))
+          TextButton(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsetsDirectional.only(start: 8),
+              minimumSize: const Size(0, 32),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () => fit.browseMuscle(id),
+            child: Text(t.exercises),
+          ),
       ],
     );
   }

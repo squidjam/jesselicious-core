@@ -97,44 +97,44 @@ class Macros {
   }
 
   Macros operator +(Macros o) => Macros(
-        kcal: kcal + o.kcal,
-        protein: protein + o.protein,
-        carbs: carbs + o.carbs,
-        fat: fat + o.fat,
-        fiber: fiber + o.fiber,
-        sugar: sugar + o.sugar,
-        sodium: sodium + o.sodium,
-        chol: chol + o.chol,
-        animal: animal + o.animal,
-        sat: sat + o.sat,
-        trans: trans + o.trans,
-        mono: mono + o.mono,
-        poly: poly + o.poly,
-        iron: iron + o.iron,
-        potassium: potassium + o.potassium,
-        aminoProtein: aminoProtein + o.aminoProtein,
-        amino: _addAmino(amino, o.amino),
-      );
+    kcal: kcal + o.kcal,
+    protein: protein + o.protein,
+    carbs: carbs + o.carbs,
+    fat: fat + o.fat,
+    fiber: fiber + o.fiber,
+    sugar: sugar + o.sugar,
+    sodium: sodium + o.sodium,
+    chol: chol + o.chol,
+    animal: animal + o.animal,
+    sat: sat + o.sat,
+    trans: trans + o.trans,
+    mono: mono + o.mono,
+    poly: poly + o.poly,
+    iron: iron + o.iron,
+    potassium: potassium + o.potassium,
+    aminoProtein: aminoProtein + o.aminoProtein,
+    amino: _addAmino(amino, o.amino),
+  );
 
   Macros operator *(double k) => Macros(
-        kcal: kcal * k,
-        protein: protein * k,
-        carbs: carbs * k,
-        fat: fat * k,
-        fiber: fiber * k,
-        sugar: sugar * k,
-        sodium: sodium * k,
-        chol: chol * k,
-        animal: animal * k,
-        sat: sat * k,
-        trans: trans * k,
-        mono: mono * k,
-        poly: poly * k,
-        iron: iron * k,
-        potassium: potassium * k,
-        aminoProtein: aminoProtein * k,
-        amino: [for (final a in amino) a * k],
-      );
+    kcal: kcal * k,
+    protein: protein * k,
+    carbs: carbs * k,
+    fat: fat * k,
+    fiber: fiber * k,
+    sugar: sugar * k,
+    sodium: sodium * k,
+    chol: chol * k,
+    animal: animal * k,
+    sat: sat * k,
+    trans: trans * k,
+    mono: mono * k,
+    poly: poly * k,
+    iron: iron * k,
+    potassium: potassium * k,
+    aminoProtein: aminoProtein * k,
+    amino: [for (final a in amino) a * k],
+  );
 
   bool get isEmpty => kcal <= 0 && protein <= 0 && carbs <= 0 && fat <= 0;
 
@@ -166,26 +166,26 @@ class Macros {
   }
 
   Map<String, dynamic> toJson() => {
-        if (kcal > 0) 'k': kcal,
-        if (protein > 0) 'p': protein,
-        if (carbs > 0) 'c': carbs,
-        if (fat > 0) 'f': fat,
-        if (fiber > 0) 'fi': fiber,
-        if (sugar > 0) 'su': sugar,
-        if (sodium > 0) 'na': sodium,
-        if (chol > 0) 'ch': chol,
-        if (animal > 0) 'an': animal,
-        if (sat > 0) 'sa': sat,
-        if (trans > 0) 'tf': trans,
-        if (mono > 0) 'mu': mono,
-        if (poly > 0) 'po': poly,
-        if (iron > 0) 'fe': iron,
-        if (potassium > 0) 'ka': potassium,
-        if (aminoProtein > 0 && amino.length == Amino.values.length) ...{
-          'ap': aminoProtein,
-          'aa': [for (final a in amino) (a * 1000).round() / 1000],
-        },
-      };
+    if (kcal > 0) 'k': kcal,
+    if (protein > 0) 'p': protein,
+    if (carbs > 0) 'c': carbs,
+    if (fat > 0) 'f': fat,
+    if (fiber > 0) 'fi': fiber,
+    if (sugar > 0) 'su': sugar,
+    if (sodium > 0) 'na': sodium,
+    if (chol > 0) 'ch': chol,
+    if (animal > 0) 'an': animal,
+    if (sat > 0) 'sa': sat,
+    if (trans > 0) 'tf': trans,
+    if (mono > 0) 'mu': mono,
+    if (poly > 0) 'po': poly,
+    if (iron > 0) 'fe': iron,
+    if (potassium > 0) 'ka': potassium,
+    if (aminoProtein > 0 && amino.length == Amino.values.length) ...{
+      'ap': aminoProtein,
+      'aa': [for (final a in amino) (a * 1000).round() / 1000],
+    },
+  };
 
   factory Macros.fromJson(Map<String, dynamic>? j) {
     final aa = [for (final v in (j?['aa'] as List?) ?? const []) _num(v)];
@@ -226,7 +226,23 @@ bool isAssetPhoto(String photo) => photo.startsWith('asset:');
 
 String assetOfPhoto(String photo) => photo.substring(6);
 
-enum FoodCat { fruit, veg, meat, fish, egg, dairy, grain, bakery, legume, nut, oil, pantry, drink, sauce, spice }
+enum FoodCat {
+  fruit,
+  veg,
+  meat,
+  fish,
+  egg,
+  dairy,
+  grain,
+  bakery,
+  legume,
+  nut,
+  oil,
+  pantry,
+  drink,
+  sauce,
+  spice,
+}
 
 class FoodGroup {
   FoodGroup(this.id, this.name);
@@ -293,51 +309,50 @@ class FoodItem {
     FoodCat? Function()? cat,
     int? water,
     String? group,
-  }) =>
-      FoodItem(
-        id: id,
-        name: name ?? this.name,
-        photo: photo ?? this.photo,
-        serving: serving ?? this.serving,
-        grams: grams ?? this.grams,
-        liquid: liquid ?? this.liquid,
-        portion: portion,
-        portionGrams: portionGrams,
-        macros: macros ?? this.macros,
-        cookedYield: cookedYield ?? this.cookedYield,
-        approx: approx,
-        cat: cat == null ? this.cat : cat(),
-        water: water ?? this.water,
-        group: group ?? this.group,
-      );
+  }) => FoodItem(
+    id: id,
+    name: name ?? this.name,
+    photo: photo ?? this.photo,
+    serving: serving ?? this.serving,
+    grams: grams ?? this.grams,
+    liquid: liquid ?? this.liquid,
+    portion: portion,
+    portionGrams: portionGrams,
+    macros: macros ?? this.macros,
+    cookedYield: cookedYield ?? this.cookedYield,
+    approx: approx,
+    cat: cat == null ? this.cat : cat(),
+    water: water ?? this.water,
+    group: group ?? this.group,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'n': name,
-        if (photo.isNotEmpty) 'ph': photo,
-        if (serving.isNotEmpty) 's': serving,
-        if (grams > 0) 'g': grams,
-        if (liquid) 'lq': true,
-        if (cookedYield > 0) 'cy': cookedYield,
-        if (cat != null) 'c': cat!.name,
-        if (water > 0) 'w': water,
-        if (group.isNotEmpty) 'uc': group,
-        'm': macros.toJson(),
-      };
+    'id': id,
+    'n': name,
+    if (photo.isNotEmpty) 'ph': photo,
+    if (serving.isNotEmpty) 's': serving,
+    if (grams > 0) 'g': grams,
+    if (liquid) 'lq': true,
+    if (cookedYield > 0) 'cy': cookedYield,
+    if (cat != null) 'c': cat!.name,
+    if (water > 0) 'w': water,
+    if (group.isNotEmpty) 'uc': group,
+    'm': macros.toJson(),
+  };
 
   factory FoodItem.fromJson(Map<String, dynamic> j) => FoodItem(
-        id: j['id'] as String? ?? '',
-        name: j['n'] as String? ?? '',
-        photo: j['ph'] as String? ?? '',
-        serving: j['s'] as String? ?? '',
-        grams: _num(j['g']),
-        liquid: j['lq'] as bool? ?? false,
-        cookedYield: _num(j['cy']).clamp(0, 5).toDouble(),
-        macros: Macros.fromJson((j['m'] as Map?)?.cast<String, dynamic>()),
-        cat: FoodCat.values.asNameMap()[j['c']],
-        water: _waterMl(j['w']),
-        group: j['uc'] as String? ?? '',
-      );
+    id: j['id'] as String? ?? '',
+    name: j['n'] as String? ?? '',
+    photo: j['ph'] as String? ?? '',
+    serving: j['s'] as String? ?? '',
+    grams: _num(j['g']),
+    liquid: j['lq'] as bool? ?? false,
+    cookedYield: _num(j['cy']).clamp(0, 5).toDouble(),
+    macros: Macros.fromJson((j['m'] as Map?)?.cast<String, dynamic>()),
+    cat: FoodCat.values.asNameMap()[j['c']],
+    water: _waterMl(j['w']),
+    group: j['uc'] as String? ?? '',
+  );
 }
 
 int _waterMl(Object? v) => ((v as num?)?.toInt() ?? 0).clamp(0, 5000);
@@ -377,47 +392,55 @@ class FoodEntry {
 
   double get shownGrams => cooked > 0 ? totalGrams * cooked : totalGrams;
 
-  FoodEntry copyWith({String? id, DateTime? at, double? servings, Meal? meal, String? name, Macros? per}) => FoodEntry(
-        id: id ?? this.id,
-        at: at ?? this.at,
-        meal: meal ?? this.meal,
-        name: name ?? this.name,
-        foodId: foodId,
-        servings: servings ?? this.servings,
-        grams: grams,
-        liquid: liquid,
-        cooked: cooked,
-        per: per ?? this.per,
-        water: water,
-      );
+  FoodEntry copyWith({
+    String? id,
+    DateTime? at,
+    double? servings,
+    Meal? meal,
+    String? name,
+    Macros? per,
+    String? foodId,
+  }) => FoodEntry(
+    id: id ?? this.id,
+    at: at ?? this.at,
+    meal: meal ?? this.meal,
+    name: name ?? this.name,
+    foodId: foodId ?? this.foodId,
+    servings: servings ?? this.servings,
+    grams: grams,
+    liquid: liquid,
+    cooked: cooked,
+    per: per ?? this.per,
+    water: water,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'at': at.toIso8601String(),
-        'ml': meal.id,
-        'n': name,
-        if (foodId.isNotEmpty) 'fd': foodId,
-        if (servings != 1) 'x': servings,
-        if (grams > 0) 'g': grams,
-        if (liquid) 'lq': true,
-        if (cooked > 0) 'ck': cooked,
-        if (water > 0) 'w': water,
-        'm': per.toJson(),
-      };
+    'id': id,
+    'at': at.toIso8601String(),
+    'ml': meal.id,
+    'n': name,
+    if (foodId.isNotEmpty) 'fd': foodId,
+    if (servings != 1) 'x': servings,
+    if (grams > 0) 'g': grams,
+    if (liquid) 'lq': true,
+    if (cooked > 0) 'ck': cooked,
+    if (water > 0) 'w': water,
+    'm': per.toJson(),
+  };
 
   factory FoodEntry.fromJson(Map<String, dynamic> j) => FoodEntry(
-        id: j['id'] as String? ?? '',
-        at: DateTime.tryParse(j['at'] as String? ?? '') ?? DateTime.now(),
-        meal: Meal(j['ml'] as String? ?? Meal.snacks.id),
-        name: j['n'] as String? ?? '',
-        foodId: j['fd'] as String? ?? '',
-        servings: _servings(j['x']),
-        grams: _num(j['g']),
-        liquid: j['lq'] as bool? ?? false,
-        cooked: _num(j['ck']).clamp(0, 5).toDouble(),
-        per: Macros.fromJson((j['m'] as Map?)?.cast<String, dynamic>()),
-        water: _waterMl(j['w']),
-      );
+    id: j['id'] as String? ?? '',
+    at: DateTime.tryParse(j['at'] as String? ?? '') ?? DateTime.now(),
+    meal: Meal(j['ml'] as String? ?? Meal.snacks.id),
+    name: j['n'] as String? ?? '',
+    foodId: j['fd'] as String? ?? '',
+    servings: _servings(j['x']),
+    grams: _num(j['g']),
+    liquid: j['lq'] as bool? ?? false,
+    cooked: _num(j['ck']).clamp(0, 5).toDouble(),
+    per: Macros.fromJson((j['m'] as Map?)?.cast<String, dynamic>()),
+    water: _waterMl(j['w']),
+  );
 }
 
 double _servings(Object? v) {
@@ -438,18 +461,22 @@ class Recipe {
   Recipe copyWith({String? name, List<FoodEntry>? items, String? photo}) =>
       Recipe(id: id, name: name ?? this.name, items: items ?? this.items, photo: photo ?? this.photo);
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'n': name, 'i': items.map((e) => e.toJson()).toList(), if (photo.isNotEmpty) 'ph': photo};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'n': name,
+    'i': items.map((e) => e.toJson()).toList(),
+    if (photo.isNotEmpty) 'ph': photo,
+  };
 
   factory Recipe.fromJson(Map<String, dynamic> j) => Recipe(
-        id: j['id'] as String? ?? '',
-        name: j['n'] as String? ?? '',
-        photo: j['ph'] as String? ?? '',
-        items: [
-          for (final e in (j['i'] as List?) ?? const [])
-            if (e is Map) FoodEntry.fromJson(e.cast<String, dynamic>()),
-        ],
-      );
+    id: j['id'] as String? ?? '',
+    name: j['n'] as String? ?? '',
+    photo: j['ph'] as String? ?? '',
+    items: [
+      for (final e in (j['i'] as List?) ?? const [])
+        if (e is Map) FoodEntry.fromJson(e.cast<String, dynamic>()),
+    ],
+  );
 }
 
 class MealPlan {
@@ -462,27 +489,30 @@ class MealPlan {
 
   Macros get total => items.fold(Macros.zero, (s, e) => s + e.total);
 
-  List<FoodEntry> itemsOf(Meal meal) => [for (final e in items) if (e.meal == meal) e];
+  List<FoodEntry> itemsOf(Meal meal) => [
+    for (final e in items)
+      if (e.meal == meal) e,
+  ];
 
   MealPlan copyWith({String? name, List<FoodEntry>? items, int? color}) =>
       MealPlan(id: id, name: name ?? this.name, items: items ?? this.items, color: color ?? this.color);
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'n': name,
-        if (color >= 0) 'c': color,
-        'i': items.map((e) => e.toJson()).toList(),
-      };
+    'id': id,
+    'n': name,
+    if (color >= 0) 'c': color,
+    'i': items.map((e) => e.toJson()).toList(),
+  };
 
   factory MealPlan.fromJson(Map<String, dynamic> j) => MealPlan(
-        id: j['id'] as String? ?? '',
-        name: j['n'] as String? ?? '',
-        color: (j['c'] as num?)?.toInt() ?? -1,
-        items: [
-          for (final e in (j['i'] as List?) ?? const [])
-            if (e is Map) FoodEntry.fromJson(e.cast<String, dynamic>()),
-        ],
-      );
+    id: j['id'] as String? ?? '',
+    name: j['n'] as String? ?? '',
+    color: (j['c'] as num?)?.toInt() ?? -1,
+    items: [
+      for (final e in (j['i'] as List?) ?? const [])
+        if (e is Map) FoodEntry.fromJson(e.cast<String, dynamic>()),
+    ],
+  );
 }
 
 class WaterSip {
@@ -494,16 +524,27 @@ class WaterSip {
   Map<String, dynamic> toJson() => {'at': at.toIso8601String(), 'ml': ml};
 
   factory WaterSip.fromJson(Map<String, dynamic> j) => WaterSip(
-        DateTime.tryParse(j['at'] as String? ?? '') ?? DateTime.now(),
-        ((j['ml'] as num?)?.toInt() ?? 0).clamp(0, 5000),
-      );
+    DateTime.tryParse(j['at'] as String? ?? '') ?? DateTime.now(),
+    ((j['ml'] as num?)?.toInt() ?? 0).clamp(0, 5000),
+  );
 }
 
 const kSuppUnits = ['capsule', 'pill', 'scoop', 'g', 'mg', 'ml', 'drop', 'iu', 'serving'];
 
 const _suppUnitWords = {
   'capsule': ['capsule', 'capsules', 'caps', 'cap', 'cápsula', 'cápsulas', 'capsula', 'capsulas'],
-  'pill': ['pill', 'pills', 'tablet', 'tablets', 'tab', 'tabs', 'pastilla', 'pastillas', 'comprimido', 'comprimidos'],
+  'pill': [
+    'pill',
+    'pills',
+    'tablet',
+    'tablets',
+    'tab',
+    'tabs',
+    'pastilla',
+    'pastillas',
+    'comprimido',
+    'comprimidos',
+  ],
   'scoop': ['scoop', 'scoops', 'cazo', 'cazos', 'cacito', 'cacitos', 'medida', 'medidas'],
   'g': ['g', 'gr', 'grs', 'gram', 'grams', 'gramo', 'gramos'],
   'mg': ['mg'],
@@ -526,6 +567,8 @@ const _suppUnitWords = {
   return null;
 }
 
+typedef SupplementSchedule = ({DateTime until, int days, int every, DateTime? from});
+
 class Supplement {
   const Supplement({
     required this.id,
@@ -540,6 +583,7 @@ class Supplement {
     this.every = 1,
     this.from,
     this.until,
+    this.past = const [],
   });
 
   final String id;
@@ -554,6 +598,7 @@ class Supplement {
   final int every;
   final DateTime? from;
   final DateTime? until;
+  final List<SupplementSchedule> past;
 
   bool get everyDay => days == 0 && every <= 1;
 
@@ -563,12 +608,23 @@ class Supplement {
 
   bool dueOn(DateTime day) {
     final d = DateTime.utc(day.year, day.month, day.day);
-    final start = from == null ? null : DateTime.utc(from!.year, from!.month, from!.day);
+    var days = this.days, every = this.every;
+    var from = this.from;
+    for (final era in past) {
+      final until = DateTime.utc(era.until.year, era.until.month, era.until.day);
+      if (!d.isAfter(until)) {
+        days = era.days;
+        every = era.every;
+        from = era.from;
+        break;
+      }
+    }
+    final start = from == null ? null : DateTime.utc(from.year, from.month, from.day);
     final end = until == null ? null : DateTime.utc(until!.year, until!.month, until!.day);
     if (start != null && d.isBefore(start)) return false;
     if (end != null && d.isAfter(end)) return false;
     if (every > 1) return d.difference(start ?? d).inDays % every == 0;
-    return onWeekday(day.weekday);
+    return days == 0 || days & (1 << day.weekday) != 0;
   }
 
   Supplement copyWith({
@@ -587,21 +643,22 @@ class Supplement {
     DateTime? from,
     DateTime? until,
     bool clearUntil = false,
-  }) =>
-      Supplement(
-        id: id,
-        name: name ?? this.name,
-        dose: dose ?? this.dose,
-        amount: clearAmount ? null : (amount ?? this.amount),
-        unit: unit ?? this.unit,
-        stock: clearStock ? null : (stock ?? this.stock),
-        photo: photo ?? this.photo,
-        at: clearAt ? null : (at ?? this.at),
-        days: days ?? this.days,
-        every: every ?? this.every,
-        from: from ?? this.from,
-        until: clearUntil ? null : (until ?? this.until),
-      );
+    List<SupplementSchedule>? past,
+  }) => Supplement(
+    id: id,
+    name: name ?? this.name,
+    dose: dose ?? this.dose,
+    amount: clearAmount ? null : (amount ?? this.amount),
+    unit: unit ?? this.unit,
+    stock: clearStock ? null : (stock ?? this.stock),
+    photo: photo ?? this.photo,
+    at: clearAt ? null : (at ?? this.at),
+    days: days ?? this.days,
+    every: every ?? this.every,
+    from: from ?? this.from,
+    until: clearUntil ? null : (until ?? this.until),
+    past: past ?? this.past,
+  );
 
   static String _date(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -612,19 +669,29 @@ class Supplement {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'n': name,
-        if (dose.isNotEmpty) 'd': dose,
-        'q': ?amount,
-        if (unit.isNotEmpty) 'un': unit,
-        'st': ?stock,
-        if (photo.isNotEmpty) 'p': photo,
-        'at': ?at,
-        if (days != 0) 'w': days,
-        if (every > 1) 'e': every,
-        if (from != null) 'f': _date(from!),
-        if (until != null) 'u': _date(until!),
-      };
+    'id': id,
+    'n': name,
+    if (dose.isNotEmpty) 'd': dose,
+    'q': ?amount,
+    if (unit.isNotEmpty) 'un': unit,
+    'st': ?stock,
+    if (photo.isNotEmpty) 'p': photo,
+    'at': ?at,
+    if (days != 0) 'w': days,
+    if (every > 1) 'e': every,
+    if (from != null) 'f': _date(from!),
+    if (until != null) 'u': _date(until!),
+    if (past.isNotEmpty)
+      'h': [
+        for (final era in past)
+          {
+            'u': _date(era.until),
+            if (era.days != 0) 'w': era.days,
+            if (era.every > 1) 'e': era.every,
+            'f': era.from == null ? null : _date(era.from!),
+          },
+      ],
+  };
 
   factory Supplement.fromJson(Map<String, dynamic> j) {
     final dose = j['d'] as String? ?? '';
@@ -632,20 +699,32 @@ class Supplement {
     final unit = j['un'] as String? ?? '';
     final parsed = q == null ? parseSuppDose(dose) : null;
     final stock = (j['st'] as num?)?.toDouble();
+    final currentFrom = _readDate(j['f']);
+    final history = <SupplementSchedule>[
+      for (final entry in (j['h'] is List ? j['h'] as List : const []))
+        if ((entry is Map ? _readDate(entry['u']) : null) case final DateTime end)
+          (
+            until: end,
+            days: ((entry['w'] as num?)?.toInt() ?? 0) & 0xFE,
+            every: ((entry['e'] as num?)?.toInt() ?? 1).clamp(1, 90),
+            from: entry.containsKey('f') ? _readDate(entry['f']) : currentFrom,
+          ),
+    ]..sort((a, b) => a.until.compareTo(b.until));
     return Supplement(
-        id: j['id'] as String? ?? '',
-        name: j['n'] as String? ?? '',
-        dose: dose,
-        amount: q != null && q > 0 ? q : parsed?.amount,
-        unit: q != null ? (kSuppUnits.contains(unit) ? unit : '') : parsed?.unit ?? '',
-        stock: stock == null ? null : math.max(0.0, stock),
-        photo: j['p'] as String? ?? '',
-        at: (j['at'] as num?)?.toInt().clamp(0, 24 * 60 - 1),
-        days: ((j['w'] as num?)?.toInt() ?? 0) & 0xFE,
-        every: ((j['e'] as num?)?.toInt() ?? 1).clamp(1, 90),
-        from: _readDate(j['f']),
-        until: _readDate(j['u']),
-      );
+      id: j['id'] as String? ?? '',
+      name: j['n'] as String? ?? '',
+      dose: dose,
+      amount: q != null && q > 0 ? q : parsed?.amount,
+      unit: q != null ? (kSuppUnits.contains(unit) ? unit : '') : parsed?.unit ?? '',
+      stock: stock == null ? null : math.max(0.0, stock),
+      photo: j['p'] as String? ?? '',
+      at: (j['at'] as num?)?.toInt().clamp(0, 24 * 60 - 1),
+      days: ((j['w'] as num?)?.toInt() ?? 0) & 0xFE,
+      every: ((j['e'] as num?)?.toInt() ?? 1).clamp(1, 90),
+      from: currentFrom,
+      until: _readDate(j['u']),
+      past: history,
+    );
   }
 }
 
@@ -662,6 +741,7 @@ class NutritionGoals {
     this.sodium = 2300,
     this.iron = 0,
     this.potassium = 0,
+    this.split,
   });
 
   final int kcal;
@@ -675,8 +755,49 @@ class NutritionGoals {
   final int sodium;
   final int iron;
   final int potassium;
+  final List<int>? split;
 
   int get satLimit => (kcal * 0.1 / 9).round();
+
+  List<int> get shares => split ?? _sharesOf(protein * 4, carbs * 4, fat * 9);
+
+  static List<int> _sharesOf(int protein, int carbs, int fat) {
+    final sum = protein + carbs + fat;
+    if (sum <= 0) return const [30, 40, 30];
+    final p = (protein * 100 / sum).round().clamp(1, 98).toInt();
+    final f = (fat * 100 / sum).round().clamp(1, 99 - p).toInt();
+    return [p, 100 - p - f, f];
+  }
+
+  NutritionGoals withShares(List<int> shares, {int? kcal}) {
+    final total = kcal ?? this.kcal;
+    int grams(int share, int perGram, int most) =>
+        (total * share / 100 / perGram).round().clamp(1, most).toInt();
+    return copyWith(
+      kcal: total,
+      protein: grams(shares[0], 4, 600),
+      carbs: grams(shares[1], 4, 1500),
+      fat: grams(shares[2], 9, 500),
+      split: shares,
+    );
+  }
+
+  NutritionGoals withShare(int which, int value) {
+    final current = shares;
+    final own = value.clamp(1, 98).toInt();
+    final firstOther = (which + 1) % 3;
+    final secondOther = (which + 2) % 3;
+    final rest = 100 - own;
+    final first = (rest * current[firstOther] / (current[firstOther] + current[secondOther]))
+        .round()
+        .clamp(1, rest - 1)
+        .toInt();
+    final next = [0, 0, 0];
+    next[which] = own;
+    next[firstOther] = first;
+    next[secondOther] = rest - first;
+    return withShares(next);
+  }
 
   NutritionGoals copyWith({
     int? kcal,
@@ -690,34 +811,36 @@ class NutritionGoals {
     int? sodium,
     int? iron,
     int? potassium,
-  }) =>
-      NutritionGoals(
-        kcal: kcal ?? this.kcal,
-        protein: protein ?? this.protein,
-        carbs: carbs ?? this.carbs,
-        fat: fat ?? this.fat,
-        waterMl: waterMl ?? this.waterMl,
-        glassMl: glassMl ?? this.glassMl,
-        fiber: fiber ?? this.fiber,
-        sugar: sugar ?? this.sugar,
-        sodium: sodium ?? this.sodium,
-        iron: iron ?? this.iron,
-        potassium: potassium ?? this.potassium,
-      );
+    List<int>? split,
+  }) => NutritionGoals(
+    kcal: kcal ?? this.kcal,
+    protein: protein ?? this.protein,
+    carbs: carbs ?? this.carbs,
+    fat: fat ?? this.fat,
+    waterMl: waterMl ?? this.waterMl,
+    glassMl: glassMl ?? this.glassMl,
+    fiber: fiber ?? this.fiber,
+    sugar: sugar ?? this.sugar,
+    sodium: sodium ?? this.sodium,
+    iron: iron ?? this.iron,
+    potassium: potassium ?? this.potassium,
+    split: split ?? (kcal == null && protein == null && carbs == null && fat == null ? this.split : null),
+  );
 
   Map<String, dynamic> toJson() => {
-        'k': kcal,
-        'p': protein,
-        'c': carbs,
-        'f': fat,
-        'w': waterMl,
-        'g': glassMl,
-        'fi': fiber,
-        'su': sugar,
-        'na': sodium,
-        if (iron > 0) 'fe': iron,
-        if (potassium > 0) 'ka': potassium,
-      };
+    'k': kcal,
+    'p': protein,
+    'c': carbs,
+    'f': fat,
+    'w': waterMl,
+    'g': glassMl,
+    'fi': fiber,
+    'su': sugar,
+    'na': sodium,
+    if (iron > 0) 'fe': iron,
+    if (potassium > 0) 'ka': potassium,
+    if (split != null) 'pc': split,
+  };
 
   factory NutritionGoals.fromJson(Map<String, dynamic>? j) {
     const d = NutritionGoals();
@@ -738,7 +861,14 @@ class NutritionGoals {
       sodium: read('na', d.sodium, 20000),
       iron: read('fe', 0, 200),
       potassium: read('ka', 0, 20000),
+      split: _readSplit(j?['pc']),
     );
+  }
+
+  static List<int>? _readSplit(Object? raw) {
+    if (raw is! List || raw.length != 3 || raw.any((value) => value is! num || value < 1)) return null;
+    final values = [for (final value in raw) (value as num).toInt()];
+    return values[0] + values[1] + values[2] == 100 ? values : null;
   }
 }
 
@@ -773,25 +903,31 @@ class Batch {
 
   Macros get per100 => totalGrams <= 0 ? Macros.zero : total * (100 / totalGrams);
 
-  Batch copyWith({String? name, List<FoodEntry>? items, double? cookedGrams, double? leftGrams, int? portions}) => Batch(
-        id: id,
-        name: name ?? this.name,
-        items: items ?? this.items,
-        created: created,
-        cookedGrams: cookedGrams ?? this.cookedGrams,
-        leftGrams: leftGrams ?? this.leftGrams,
-        portions: portions ?? this.portions,
-      );
+  Batch copyWith({
+    String? name,
+    List<FoodEntry>? items,
+    double? cookedGrams,
+    double? leftGrams,
+    int? portions,
+  }) => Batch(
+    id: id,
+    name: name ?? this.name,
+    items: items ?? this.items,
+    created: created,
+    cookedGrams: cookedGrams ?? this.cookedGrams,
+    leftGrams: leftGrams ?? this.leftGrams,
+    portions: portions ?? this.portions,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'n': name,
-        'i': items.map((e) => e.toJson()).toList(),
-        'at': created.toIso8601String(),
-        if (cookedGrams > 0) 'cg': cookedGrams,
-        'left': leftGrams,
-        if (portions != 4) 'p': portions,
-      };
+    'id': id,
+    'n': name,
+    'i': items.map((e) => e.toJson()).toList(),
+    'at': created.toIso8601String(),
+    if (cookedGrams > 0) 'cg': cookedGrams,
+    'left': leftGrams,
+    if (portions != 4) 'p': portions,
+  };
 
   static Batch? fromJson(Map<String, dynamic> j) {
     final id = j['id'] as String? ?? '';

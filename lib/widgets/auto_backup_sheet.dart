@@ -17,7 +17,7 @@ void showAutoBackupSheet(BuildContext context) {
   Future<void> choose(AutoBackupMode m) async {
     if (m != AutoBackupMode.off && !b.hasFolder && !await b.pickFolder()) return;
     b.setMode(m);
-    if (m != AutoBackupMode.off && b.lastAt == null) await b.run();
+    if (m != AutoBackupMode.off && m != AutoBackupMode.sync && b.lastAt == null) await b.run();
   }
 
   Future<void> now(BuildContext sheet) async {
@@ -26,9 +26,12 @@ void showAutoBackupSheet(BuildContext context) {
     final ok = await b.run(force: true);
     if (!sheet.mounted) return;
     final merged = n > 0;
-    showNotchToast(sheet, ok ? (merged ? t.autoBackupMerged : t.autoBackupSaved) : t.autoBackupLost,
-        icon: ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
-        accent: ok ? sheet.gc.lavender : sheet.gc.danger);
+    showNotchToast(
+      sheet,
+      ok ? (merged ? t.autoBackupMerged : t.autoBackupSaved) : t.autoBackupLost,
+      icon: ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
+      accent: ok ? sheet.gc.lavender : sheet.gc.danger,
+    );
   }
 
   String status() {
@@ -43,6 +46,7 @@ void showAutoBackupSheet(BuildContext context) {
     (AutoBackupMode.workout, t.autoBackupWorkout, null),
     (AutoBackupMode.daily, t.autoBackupDaily, t.autoBackupOnLeave),
     (AutoBackupMode.weekly, t.autoBackupWeekly, t.autoBackupOnLeave),
+    (AutoBackupMode.sync, t.backupContinuousSync, t.backupContinuousSyncHint),
   ];
 
   showAppSheet<void>(
@@ -82,15 +86,19 @@ void showAutoBackupSheet(BuildContext context) {
               const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Text(t.autoBackupSyncHint,
-                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                child: Text(
+                  t.autoBackupSyncHint,
+                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                ),
               ),
               const SizedBox(height: 16),
               Row(
                 children: [
                   Expanded(
-                    child: Text(t.autoBackupKeep,
-                        style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+                    child: Text(
+                      t.autoBackupKeep,
+                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
+                    ),
                   ),
                   StepperControl(
                     value: '${b.keep}',

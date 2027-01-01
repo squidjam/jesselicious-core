@@ -22,7 +22,12 @@ mixin GymPassState on FitCore {
     return gymPasses.firstWhere((p) => p.id == lastPassId, orElse: () => gymPasses.first);
   }
 
-  String addGymPass({required String name, required String code, PassFormat format = PassFormat.qr, int hue = 0}) {
+  String addGymPass({
+    required String name,
+    required String code,
+    PassFormat format = PassFormat.qr,
+    int hue = 0,
+  }) {
     var id = 'pass${DateTime.now().microsecondsSinceEpoch}';
     while (gymPasses.any((p) => p.id == id)) {
       id = '${id}x';
@@ -78,12 +83,16 @@ mixin GymPassState on FitCore {
     gymPasses.clear();
     final raw = data['passes'];
     if (raw is List) {
-      gymPasses.addAll(raw
-          .map((e) => GymPass.fromJson((e as Map).cast<String, dynamic>()))
-          .map((p) => p.photo && restored != null && restored[p.code] != null
-              ? p.copyWith(code: restored[p.code])
-              : p)
-          .where((p) => p.code.isNotEmpty));
+      gymPasses.addAll(
+        raw
+            .map((e) => GymPass.fromJson((e as Map).cast<String, dynamic>()))
+            .map(
+              (p) => p.photo && restored != null && restored[p.code] != null
+                  ? p.copyWith(code: restored[p.code])
+                  : p,
+            )
+            .where((p) => p.code.isNotEmpty),
+      );
     }
     lastPassId = data['lastPass'] as String? ?? '';
     quickPassId = data['quickPass'] as String? ?? '';

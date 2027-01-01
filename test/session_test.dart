@@ -1,6 +1,7 @@
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/voice_coach.dart';
 import 'package:jesselicious/state/fit_state.dart';
 
 void _reset() {
@@ -14,6 +15,114 @@ void main() {
   tearDown(_reset);
 
   strengthTests();
+
+  group('voice workout cues', () {
+    late List<String> heard;
+    late String routineId;
+    late bool oldEnabled;
+    late String? heardLanguage;
+
+    setUp(() {
+      setAppLanguage('en');
+      heard = [];
+      heardLanguage = null;
+      oldEnabled = VoiceCoach.enabled;
+      VoiceCoach.enabled = true;
+      VoiceCoach.onSay = heard.add;
+      VoiceCoach.onSpeakRequest = (_, language) => heardLanguage = language;
+      fit.voiceCoach = true;
+      fit.startCountdown = true;
+      fit.restSeconds = 90;
+      routineId = fit.createRoutine('Voice');
+      fit.toggleRoutineExercise(routineId, fit.matchExerciseByName('Barbell Bench Press')!.id);
+      fit.toggleRoutineExercise(routineId, fit.matchExerciseByName('Barbell Squat')!.id);
+    });
+
+    tearDown(() {
+      VoiceCoach.onSay = null;
+      VoiceCoach.onSpeakRequest = null;
+      VoiceCoach.enabled = oldEnabled;
+      fit.voiceCoach = false;
+      fit.setVoiceLang(null);
+      fit.setLanguage('en');
+      fit.startCountdown = true;
+      fit.restSeconds = 90;
+      fit.saveAndExit();
+      fit.deleteRoutine(routineId);
+    });
+
+    void start({DateTime? on}) => fit.startRoutine(fit.routines.firstWhere((r) => r.id == routineId), on: on);
+
+    test('announces the first set after countdown or immediately when disabled', () {
+      start();
+      expect(heard, isEmpty);
+      fit.endCountdown();
+      expect(heard, hasLength(1));
+      fit.saveAndExit();
+      heard.clear();
+      fit.startCountdown = false;
+      start();
+      expect(heard, hasLength(1));
+    });
+
+    test('announces the next set without rest and does not duplicate rest announcements', () {
+      start();
+      fit.endCountdown();
+      heard.clear();
+      fit.restSeconds = 0;
+      fit.toggleSet(0, 0);
+      expect(heard, hasLength(1));
+      heard.clear();
+      fit.restSeconds = 90;
+      fit.toggleSet(0, 1);
+      expect(heard, hasLength(1));
+      expect(heard.single, startsWith(t.voiceRest(fit.voiceDuration(90))));
+    });
+
+    test('announces the next linked exercise when its rest is zero', () {
+      fit.startCountdown = false;
+      fit.restSeconds = 0;
+      start();
+      final exercises = fit.session!.exercises;
+      exercises[0].linkedNext = true;
+      exercises[0].jumpNext = true;
+      heard.clear();
+      fit.toggleSet(0, 0);
+      expect(heard.single, contains(t.catalogName(exercises[1].id, exercises[1].name)));
+    });
+
+    test('manual workout logging is silent', () {
+      start(on: DateTime.now().subtract(const Duration(days: 2)));
+      fit.endCountdown();
+      fit.toggleSet(0, 0);
+      expect(heard, isEmpty);
+    });
+
+    test('workout cues use an independent persisted voice language', () {
+      fit.setLanguage('en');
+      fit.setVoiceLang('es');
+      fit.startCountdown = false;
+      start();
+
+      expect(fit.language, 'en');
+      expect(fit.voiceLocale, 'es');
+      expect(heardLanguage, 'es');
+      expect(heard, hasLength(1));
+      final exercise = fit.session!.exercises.first;
+      final name = voiceCatalogName(exercise.id, exercise.name);
+      final set = exercise.sets.first;
+      expect(voiceCode, 'es');
+      expect(name, isNot(exercise.name));
+      expect(heard.single, vt.voiceNext(name, vt.voiceLoad(set.reps, fit.weightLabel(set.weight))));
+      expect(t.trainAgain, 'Train again', reason: 'the app keeps its language');
+      fit.setVoiceLang('en');
+      expect(fit.voiceLang, isNull, reason: 'the same as the app is not stored apart');
+      final saved = fit.toJson();
+      fit.setVoiceLang('es');
+      expect(fit.toJson()['voiceLang'], 'es');
+      expect(saved.containsKey('voiceLang'), isFalse);
+    });
+  });
 
   test('a leg day proposes a session, not the whole catalogue', () {
     fit.startWorkout();
@@ -107,8 +216,11 @@ void main() {
 
     final left = fit.session!.restRemaining!;
     fit.session!.restEndsAt = fit.session!.restEndsAt!.subtract(const Duration(seconds: 30));
-    expect(fit.session!.restRemaining, lessThanOrEqualTo(left - 29),
-        reason: 'el tiempo que pasa fuera de la app cuenta igual');
+    expect(
+      fit.session!.restRemaining,
+      lessThanOrEqualTo(left - 29),
+      reason: 'el tiempo que pasa fuera de la app cuenta igual',
+    );
 
     fit.session!.restEndsAt = DateTime.now().subtract(const Duration(seconds: 1));
     expect(fit.session!.restRemaining, isNull, reason: 'un descanso vencido no se queda clavado');
@@ -166,9 +278,11 @@ void main() {
     expect(fit.heatmapLevels.length, kHeatmapDays);
     final last = fit.heatmapDate(kHeatmapDays - 1);
     final today = DateTime.now();
-    expect(DateTime(last.year, last.month, last.day),
-        DateTime(today.year, today.month, today.day),
-        reason: 'the last cell is today');
+    expect(
+      DateTime(last.year, last.month, last.day),
+      DateTime(today.year, today.month, today.day),
+      reason: 'the last cell is today',
+    );
   });
 
   test('day summary reflects a logged session', () {
@@ -261,5 +375,35 @@ void strengthTests() {
     expect(text, contains(t.catalogName(ex.id, ex.name)));
     expect(text, contains('8 repeticiones'));
     setAppLanguage('en');
+  });
+
+  test('picking exercises with no focus lists what you usually do, not an empty step', () {
+    fit.sessions.clear();
+    fit.favorites.clear();
+    fit.startPicking();
+    expect(fit.reviewExercises(), isNotEmpty);
+    final bench = fit.matchExerciseByName('Bench Press')!;
+    fit.sessions.add(
+      LoggedSession(DateTime.now(), 600, [
+        LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(8, 60)]),
+      ]),
+    );
+    fit.startPicking();
+    expect(fit.reviewExercises().map((e) => e.id), [bench.id]);
+    fit.sessions.clear();
+  });
+
+  test('the last time line leaves warm-up sets out', () {
+    final bench = fit.matchExerciseByName('Bench Press')!;
+    fit.sessions.add(
+      LoggedSession(DateTime.now(), 600, [
+        LoggedExercise(bench.id, bench.name, bench.primary, [
+          LoggedSet(10, 20, kind: SetKind.warmup),
+          LoggedSet(8, 60),
+        ]),
+      ]),
+    );
+    expect(fit.lastSummaryFor(bench.id), fit.setsSummary([LoggedSet(8, 60)]));
+    fit.sessions.clear();
   });
 }

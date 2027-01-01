@@ -1,12 +1,17 @@
 import 'dart:convert';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/note.dart';
 import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/plan_import_sheet.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/plan_pdf.dart';
 import 'package:jesselicious/services/plan_share.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -35,12 +40,14 @@ void main() {
     }
 
     test('an AI plan with weeks, days, reps, weight and supersets', () {
-      final plans = parsePlan('Here you go!\n```json\n'
-          '{"program": "Base", "unit": "lb", "weeks": ['
-          '{"name": "Week 1", "routines": [{"name": "A", "days": ["Monday", "jue"], "exercises": ['
-          '{"name": "Barbell Bench Press", "sets": 3, "reps": "8-10", "weight": 135, "rest": "2 min", "superset": true},'
-          '{"name": "Barbell Bent Over Row", "sets": 3, "reps": 8}]}]},'
-          '{"name": "Week 2", "routines": [{"name": "A", "exercises": ["Pull Up"]}]}]}\n```');
+      final plans = parsePlan(
+        'Here you go!\n```json\n'
+        '{"program": "Base", "unit": "lb", "weeks": ['
+        '{"name": "Week 1", "routines": [{"name": "A", "days": ["Monday", "jue"], "exercises": ['
+        '{"name": "Barbell Bench Press", "sets": 3, "reps": "8-10", "weight": 135, "rest": "2 min", "superset": true},'
+        '{"name": "Barbell Bent Over Row", "sets": 3, "reps": 8}]}]},'
+        '{"name": "Week 2", "routines": [{"name": "A", "exercises": ["Pull Up"]}]}]}\n```',
+      );
       expect(plans.length, 2);
       expect(plans.first.group, 'Base · Week 1');
       expect(plans.first.days, [1, 4]);
@@ -52,9 +59,32 @@ void main() {
       expect(plans.last.group, 'Base · Week 2');
     });
 
+    testWidgets('plan import sheet uses the shared scroll fade', (tester) async {
+      setAppLanguage('en');
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showPlanImportSheet(context, text: 'not a plan'),
+                child: const Text('Open import'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open import'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SheetScroll), findsOneWidget);
+    });
+
     test('a csv plan', () {
-      final plans = parsePlan('routine;exercise;sets;reps;weight\n'
-          'Push;Barbell Bench Press;4;8;60\nPush;Push Up;3;15;\nLegs;Barbell Full Squat;5;5;100');
+      final plans = parsePlan(
+        'routine;exercise;sets;reps;weight\n'
+        'Push;Barbell Bench Press;4;8;60\nPush;Push Up;3;15;\nLegs;Barbell Full Squat;5;5;100',
+      );
       expect(plans.map((p) => p.name), ['Push', 'Legs']);
       expect(plans.first.items.first.weightKg, 60);
       expect(plans.last.items.single.sets, 5);
@@ -65,7 +95,8 @@ void main() {
     });
 
     test('importing builds planned sets, supersets and the week, once', () {
-      final text = '{"routines": [{"name": "Upper", "days": [2], "exercises": ['
+      final text =
+          '{"routines": [{"name": "Upper", "days": [2], "exercises": ['
           '{"name": "Barbell Bench Press", "sets": 2, "reps": 8, "weight": 60, "superset": true,'
           ' "plan": [{"type": "warmup", "reps": 10, "weight": 30}]},'
           '{"name": "Barbell Bent Over Row", "sets": 3}]}]}';
@@ -86,7 +117,11 @@ void main() {
 
     test('a shared plan round-trips to another phone, custom exercises included', () {
       final mine = fit.addCustomExercise(
-          name: 'Landmine Twist', primary: 'obliques', equipment: 'Barbell', steps: ['Twist']);
+        name: 'Landmine Twist',
+        primary: 'obliques',
+        equipment: 'Barbell',
+        steps: ['Twist'],
+      );
       final bench = idOf('Barbell Bench Press');
       final r = routineWith([bench, mine], name: 'Mixed');
       fit.setRoutineGroup(r.id, 'Couple');
@@ -201,7 +236,8 @@ void main() {
       expect(text.startsWith('%PDF-1.4'), isTrue);
       expect(text.trimRight().endsWith('%%EOF'), isTrue);
       expect(RegExp(r'/Type /Page ').allMatches(text).length, 1);
-      String hex(String v) => '<FEFF${v.codeUnits.map((u) => u.toRadixString(16).padLeft(4, '0').toUpperCase()).join()}>';
+      String hex(String v) =>
+          '<FEFF${v.codeUnits.map((u) => u.toRadixString(16).padLeft(4, '0').toUpperCase()).join()}>';
       expect(text, contains('/Author ${hex('InlitX')}'));
       expect(text, contains('/Lang (es)'));
       expect(text, contains('<dc:creator><rdf:Seq><rdf:li>InlitX</rdf:li></rdf:Seq></dc:creator>'));

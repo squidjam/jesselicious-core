@@ -22,6 +22,7 @@ import '../widgets/body_map.dart';
 import '../widgets/entrance.dart';
 import '../widgets/keyboard_guard.dart';
 import '../widgets/photo_source_sheet.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/speed_panel.dart';
 import '../widgets/ui_kit.dart';
@@ -175,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         border: Border.all(color: gc.border, width: 1.5),
                       ),
                       child: bytes == null
-                          ? Icon(PhosphorIconsRegular.user, size: size * 0.4, color: gc.textTertiary)
+                          ? DefaultProfileAvatar(size: size)
                           : Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
                     ),
                     Positioned(
@@ -1065,27 +1066,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Ltr(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  MediaQuery.withNoTextScaling(
-                    child: RollingText(
-                      kg ? '100' : '225',
-                      style: AppTheme.d(h * 0.42, weight: FontWeight.w800, color: gc.text, height: 1.4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    MediaQuery.withNoTextScaling(
+                      child: RollingText(
+                        kg ? '100' : '225',
+                        style: AppTheme.d(h * 0.42, weight: FontWeight.w800, color: gc.text, height: 1.4),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 240),
-                    child: Text(
-                      fit.units,
-                      key: ValueKey(fit.units),
-                      style: AppTheme.f(h * 0.15, weight: FontWeight.w800, color: gc.magenta),
+                    const SizedBox(width: 8),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 240),
+                      child: Text(
+                        fit.units,
+                        key: ValueKey(fit.units),
+                        style: AppTheme.f(h * 0.15, weight: FontWeight.w800, color: gc.magenta),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

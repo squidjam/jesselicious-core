@@ -20,25 +20,21 @@ void main() {
     final state = FitState();
     state.calActivity = 1;
     final calories = <int>[];
-    final bodyFat = <double>[];
     final dots = <double>[];
     final wilks = <double>[];
     final ffmi = <int>[];
 
     for (final gender in ['male', 'female', 'both', 'none']) {
       state.setCalGender(gender);
-      state.setBfGender(gender);
       state.setDotsGender(gender);
       state.setFfmiGender(gender);
       calories.add(state.tdee);
-      bodyFat.add(state.bfVal);
       dots.add(state.dotsScore);
       wilks.add(state.wilksScore);
       ffmi.add(state.ffmiLevel);
     }
 
     expect(calories.toSet(), hasLength(1));
-    expect(bodyFat.toSet(), hasLength(1));
     expect(dots.toSet(), hasLength(1));
     expect(wilks.toSet(), hasLength(1));
     expect(ffmi.toSet(), hasLength(1));

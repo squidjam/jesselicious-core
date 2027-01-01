@@ -283,7 +283,8 @@ void main() {
       final today = DateTime.now().weekday;
       fit.togglePlanDay(today, a.id);
       fit.togglePlanDay(today, b.id);
-      LoggedSession done(String id) => LoggedSession(DateTime.now(), 1800, const [], routineId: id);
+      LoggedSession done(String id) =>
+          LoggedSession(DateTime.now().copyWith(hour: 12), 1800, const [], routineId: id);
 
       fit.sessions.add(done(a.id));
       fit.sessions.add(done(a.id));
@@ -341,7 +342,9 @@ void main() {
       fit.togglePlanDay(1, c.id);
       fit.deleteRoutine(a.id);
       expect(fit.planIdsOn(1), [b.id, c.id]);
-      expect(fit.toJson()['planExtras'], {'1': [c.id]});
+      expect(fit.toJson()['planExtras'], {
+        '1': [c.id],
+      });
       fit.toggleMultiPlan();
       expect(fit.planIdsOn(1), [b.id], reason: 'apagado se ignoran las extra');
     });

@@ -1,10 +1,11 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:archive/archive.dart' show ZLibEncoder;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -52,6 +53,16 @@ Future<void> sharePlanPdf(List<Routine> routines, {bool week = false}) async {
 String _slug(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
 
+@visibleForTesting
+String planPdfDetail(Routine routine, Exercise exercise, String slot) {
+  final warm = fit.plannedSets(routine, slot).where((set) => set.kind == SetKind.warmup).length;
+  return [
+    t.muscle(exercise.primary),
+    if (fit.sidesInRoutine(routine.id, slot)) t.eachSide,
+    if (warm > 0) '+$warm ${t.setTypeWarmup.toLowerCase()}',
+  ].join(' · ');
+}
+
 Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateTime? now}) async {
   final runner = await _loadImage('assets/img/runner.png');
   final arts = <String, ExerciseArtData>{};
@@ -86,7 +97,8 @@ Future<List<(int, int, Uint8List)>> _rasterize(_PlanDoc doc) async {
     image.dispose();
     if (raw == null) continue;
     final rgba = raw.buffer.asUint8List();
-    pages.add((w, h, await Isolate.run(() => _deflateRgb(rgba))));
+    final compressed = kIsWeb ? _deflateRgb(rgba) : await Isolate.run(() => _deflateRgb(rgba));
+    pages.add((w, h, compressed));
   }
   doc.dispose();
   return pages;
@@ -99,7 +111,7 @@ Uint8List _deflateRgb(Uint8List rgba) {
     rgb[j + 1] = rgba[i + 1];
     rgb[j + 2] = rgba[i + 2];
   }
-  return Uint8List.fromList(zlib.encode(rgb));
+  return ZLibEncoder().encodeBytes(rgb);
 }
 
 Future<ui.Image> _loadImage(String asset) async {
@@ -305,7 +317,7 @@ class _PlanDoc {
     var x = 0.0;
     const h = 26.0;
     for (var i = 0; i < list.length; i++) {
-      final routine = fit.routineById(list[i]);
+      final routine = fit.rotationStepRoutine(list[i]);
       final label = '${i + 1}  ${routine == null ? t.restDayShort : fit.routineTitle(routine)}';
       final w = math.min(160.0, _textWidth(label, _st(10, weight: FontWeight.w800))) + 24;
       final arrow = i < list.length - 1 ? 18.0 : 0.0;
@@ -411,14 +423,7 @@ class _PlanDoc {
     _y += 1;
   }
 
-  String _detail(Routine r, Exercise ex, String slot) {
-    final warm = fit.plannedSets(r, slot).where((p) => p.kind == SetKind.warmup).length;
-    return [
-      t.muscle(ex.primary),
-      if (fit.isEachSide(ex.id)) t.eachSide,
-      if (warm > 0) '+$warm ${t.setTypeWarmup.toLowerCase()}',
-    ].join(' · ');
-  }
+  String _detail(Routine r, Exercise ex, String slot) => planPdfDetail(r, ex, slot);
 
   double _rowHeight(Routine r, Exercise ex, String slot) {
     final name = _measure(exerciseName(ex), _st(11.5, weight: FontWeight.w800), _cSets - _cName - 8, maxLines: 2);

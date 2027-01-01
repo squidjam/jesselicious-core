@@ -1,16 +1,18 @@
 part of '../nutrition_screen.dart';
 
-Future<void> showSuppProgress(BuildContext context, {String? id}) => showAppSheet<void>(
+Future<void> showSuppProgress(BuildContext context, {String? id, DateTime Function()? now}) =>
+    showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _SuppProgressSheet(initial: id),
+      builder: (_) => _SuppProgressSheet(initial: id, now: now),
     );
 
 class _SuppProgressSheet extends StatefulWidget {
-  const _SuppProgressSheet({this.initial});
+  const _SuppProgressSheet({this.initial, this.now});
 
   final String? initial;
+  final DateTime Function()? now;
 
   @override
   State<_SuppProgressSheet> createState() => _SuppProgressSheetState();
@@ -18,7 +20,12 @@ class _SuppProgressSheet extends StatefulWidget {
 
 class _SuppProgressSheetState extends State<_SuppProgressSheet> {
   late String? _id = widget.initial;
-  late DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+  late DateTime _month = DateTime(_today.year, _today.month);
+
+  DateTime get _today {
+    final now = widget.now?.call();
+    return now == null ? todayDate() : dayOf(now);
+  }
 
   void _pick(String? id) {
     if (id == _id) return;
@@ -43,7 +50,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     final streak = fit.suppStreak(id: _id);
     final month = fit.suppMonth(_month, id: _id);
     final pct = month.due == 0 ? null : (month.taken * 100 / month.due).round();
-    final now = DateTime.now();
+    final now = _today;
     final thisMonth = _month.year == now.year && _month.month == now.month;
     return _sheetFrame(context, [
       SheetTitle(t.suppProgressTitle, subtitle: one?.name ?? t.suppProgressAll),
@@ -61,41 +68,56 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
         ),
         const SizedBox(height: 16),
       ],
-      Row(children: [
-        Expanded(child: _stat(gc, t.suppStreakNow, t.suppDaysN(streak.current))),
-        const SizedBox(width: 8),
-        Expanded(child: _stat(gc, t.suppStreakBest, t.suppDaysN(streak.best))),
-        const SizedBox(width: 8),
-        Expanded(child: _stat(gc, thisMonth ? t.suppThisMonth : t.monthName(_month.month), pct == null ? '–' : '$pct %')),
-      ]),
+      Row(
+        children: [
+          Expanded(child: _stat(gc, t.suppStreakNow, t.suppDaysN(streak.current))),
+          const SizedBox(width: 8),
+          Expanded(child: _stat(gc, t.suppStreakBest, t.suppDaysN(streak.best))),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _stat(
+              gc,
+              thisMonth ? t.suppThisMonth : t.monthName(_month.month),
+              pct == null ? '–' : '$pct %',
+            ),
+          ),
+        ],
+      ),
       const SizedBox(height: 18),
       Container(
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
-        child: Column(children: [
-          Row(children: [
-            _arrow(gc, PhosphorIconsBold.caretLeft, () => _shift(-1)),
-            Expanded(
-              child: Text(t.monthYear(_month),
-                  textAlign: TextAlign.center, style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                _arrow(gc, PhosphorIconsBold.caretLeft, () => _shift(-1)),
+                Expanded(
+                  child: Text(
+                    t.monthYear(_month),
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text),
+                  ),
+                ),
+                _arrow(gc, PhosphorIconsBold.caretRight, thisMonth ? null : () => _shift(1)),
+              ],
             ),
-            _arrow(gc, PhosphorIconsBold.caretRight, thisMonth ? null : () => _shift(1)),
-          ]),
-          const SizedBox(height: 6),
-          _calendar(gc),
-          const SizedBox(height: 10),
-          _legend(gc),
-        ]),
+            const SizedBox(height: 6),
+            _calendar(gc),
+            const SizedBox(height: 10),
+            _legend(gc),
+          ],
+        ),
       ),
-      if (one != null) ...[
-        const SizedBox(height: 14),
-        _cycle(gc, one),
-      ],
+      if (one != null) ...[const SizedBox(height: 14), _cycle(gc, one)],
       if (_id == null && all.isNotEmpty) ...[
         const SizedBox(height: 22),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
-          child: Text(t.suppEachOne, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+          child: Text(
+            t.suppEachOne,
+            style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text),
+          ),
         ),
         for (final s in all) _suppRow(gc, s),
       ],
@@ -103,58 +125,72 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
   }
 
   Widget _chip(GymColors gc, String label, bool on, VoidCallback tap) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: Pill(
-          label: label,
-          bg: on ? gc.teal : gc.bgRaised2,
-          fg: on ? gc.onTeal : gc.textSecondary,
-          hPad: 13,
-          vPad: 6,
-          fontSize: 12.5,
-          onTap: tap,
-        ),
-      );
+    padding: const EdgeInsetsDirectional.only(end: 8),
+    child: Pill(
+      label: label,
+      bg: on ? gc.teal : gc.bgRaised2,
+      fg: on ? gc.onTeal : gc.textSecondary,
+      hPad: 13,
+      vPad: 6,
+      fontSize: 12.5,
+      onTap: tap,
+    ),
+  );
 
   Widget _stat(GymColors gc, String label, String value) => Container(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FitText(label.toUpperCase(),
-              style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
-          const SizedBox(height: 4),
-          FitText(value, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
-        ]),
-      );
+    padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FitText(
+          label.toUpperCase(),
+          style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9),
+        ),
+        const SizedBox(height: 4),
+        FitText(
+          value,
+          style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text),
+        ),
+      ],
+    ),
+  );
 
   Widget _arrow(GymColors gc, IconData icon, VoidCallback? onTap) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
-          width: 40,
-          height: 40,
-          child: Icon(icon, size: 15, color: onTap == null ? gc.border : gc.textSecondary),
-        ),
-      );
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: SizedBox(
+      width: 40,
+      height: 40,
+      child: Icon(icon, size: 15, color: onTap == null ? gc.border : gc.textSecondary),
+    ),
+  );
 
   Widget _calendar(GymColors gc) {
     final days = fit.suppMonthDays(_month, id: _id);
     final start = fit.weekStartDay;
     final lead = (DateTime(_month.year, _month.month, 1).weekday - start + 7) % 7;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = _today;
     final cells = <Widget>[
       for (var i = 0; i < 7; i++)
         Center(
-          child: Text(t.weekdayShort((start - 1 + i) % 7 + 1).characters.first.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary)),
+          child: Text(
+            t.weekdayShort((start - 1 + i) % 7 + 1).characters.first.toUpperCase(),
+            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary),
+          ),
         ),
       for (var i = 0; i < lead; i++) const SizedBox.shrink(),
-      for (var i = 0; i < days.length; i++) _day(gc, DateTime(_month.year, _month.month, i + 1), days[i], today),
+      for (var i = 0; i < days.length; i++)
+        _day(gc, DateTime(_month.year, _month.month, i + 1), days[i], today),
     ];
-    return LayoutBuilder(builder: (context, box) {
-      final w = box.maxWidth / 7;
-      return Wrap(children: [for (final c in cells) SizedBox(width: w, height: math.min(w, 42), child: c)]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth / 7;
+        return Wrap(
+          children: [for (final c in cells) SizedBox(width: w, height: math.min(w, 42), child: c)],
+        );
+      },
+    );
   }
 
   Widget _day(GymColors gc, DateTime d, ({int due, int taken}) c, DateTime today) {
@@ -163,25 +199,34 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     final done = c.due > 0 && c.taken >= c.due;
     final partial = c.due > 0 && c.taken > 0 && !done;
     final missed = c.due > 0 && c.taken == 0 && !future && !isToday;
-    final label = Text('${d.day}',
-        style: AppTheme.f(12, weight: FontWeight.w700, color: done ? gc.bg : (c.due == 0 || future ? gc.textTertiary : gc.text)));
+    final label = Text(
+      '${d.day}',
+      style: AppTheme.f(
+        12,
+        weight: FontWeight.w700,
+        color: done ? gc.bg : (c.due == 0 || future ? gc.textTertiary : gc.text),
+      ),
+    );
     return Center(
       child: AspectRatio(
         aspectRatio: 1,
         child: Padding(
           padding: const EdgeInsets.all(3),
           child: DecoratedBox(
+            key: ValueKey('supp-progress-day-${d.day}'),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: done ? gc.lavender : (partial ? gc.lavender.withValues(alpha: 0.18) : Colors.transparent),
+              color: done
+                  ? gc.lavender
+                  : (partial ? gc.lavender.withValues(alpha: 0.18) : Colors.transparent),
               border: Border.all(
                 color: isToday
                     ? gc.text
                     : partial
-                        ? gc.lavender
-                        : missed
-                            ? gc.textTertiary.withValues(alpha: 0.6)
-                            : Colors.transparent,
+                    ? gc.lavender
+                    : missed
+                    ? gc.textTertiary.withValues(alpha: 0.6)
+                    : Colors.transparent,
                 width: isToday ? 1.6 : 1.2,
               ),
             ),
@@ -193,20 +238,35 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
   }
 
   Widget _legend(GymColors gc) {
-    Widget dot(Color fill, Color border, String text) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: fill, border: Border.all(color: border, width: 1.2)),
+    Widget dot(Color fill, Color border, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: fill,
+            border: Border.all(color: border, width: 1.2),
           ),
-          const SizedBox(width: 5),
-          Text(text, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
-        ]);
-    return Wrap(alignment: WrapAlignment.center, spacing: 14, runSpacing: 6, children: [
-      dot(gc.lavender, gc.lavender, t.suppLegendAll),
-      dot(gc.lavender.withValues(alpha: 0.18), gc.lavender, t.suppLegendSome),
-      dot(Colors.transparent, gc.textTertiary.withValues(alpha: 0.6), t.suppLegendNone),
-    ]);
+        ),
+        const SizedBox(width: 5),
+        Text(
+          text,
+          style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+        ),
+      ],
+    );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 14,
+      runSpacing: 6,
+      children: [
+        dot(gc.lavender, gc.lavender, t.suppLegendAll),
+        dot(gc.lavender.withValues(alpha: 0.18), gc.lavender, t.suppLegendSome),
+        dot(Colors.transparent, gc.textTertiary.withValues(alpha: 0.6), t.suppLegendNone),
+      ],
+    );
   }
 
   Widget _cycle(GymColors gc, Supplement s) {
@@ -214,7 +274,8 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     final total = fit.suppTakenTotal(s.id);
     final last30 = fit.suppAdherence(id: s.id);
     final rows = [
-      if (since != null) (t.suppSince, since.year == DateTime.now().year ? t.shortDate(since) : t.shortDateYear(since)),
+      if (since != null)
+        (t.suppSince, since.year == DateTime.now().year ? t.shortDate(since) : t.shortDateYear(since)),
       (t.suppTotalTakes, groupedInt(total)),
       if (last30.due > 0) (t.suppLast30, t.suppTakenOf(last30.taken, last30.due)),
       if (s.until != null) (t.suppEnds, t.shortDate(s.until!)),
@@ -222,18 +283,30 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-      child: Column(children: [
-        for (final (i, r) in rows.indexed) ...[
-          if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 11),
-            child: Row(children: [
-              Expanded(child: Text(r.$1, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary))),
-              Text(r.$2, style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
-            ]),
-          ),
+      child: Column(
+        children: [
+          for (final (i, r) in rows.indexed) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 11),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      r.$1,
+                      style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+                    ),
+                  ),
+                  Text(
+                    r.$2,
+                    style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
   }
 
@@ -248,46 +321,61 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
         child: Container(
           padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-          child: Row(children: [
-            FoodSticker(photo: _suppPhoto(s), name: s.name, size: 40, tilt: false, shadow: false),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  Expanded(
-                    child: Text(s.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(share == null ? '–' : '${(share * 100).round()} %',
-                      style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
-                ]),
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: SizedBox(
-                    height: 5,
-                    child: Stack(children: [
-                      Positioned.fill(child: ColoredBox(color: gc.border.withValues(alpha: 0.6))),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: FractionallySizedBox(
-                          widthFactor: (share ?? 0).clamp(0.0, 1.0),
-                          heightFactor: 1,
-                          child: ColoredBox(color: gc.text),
+          child: Row(
+            children: [
+              FoodSticker(photo: _suppPhoto(s), name: s.name, size: 40, tilt: false, shadow: false),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            s.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          share == null ? '–' : '${(share * 100).round()} %',
+                          style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: SizedBox(
+                        height: 5,
+                        child: Stack(
+                          children: [
+                            Positioned.fill(child: ColoredBox(color: gc.border.withValues(alpha: 0.6))),
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: FractionallySizedBox(
+                                widthFactor: (share ?? 0).clamp(0.0, 1.0),
+                                heightFactor: 1,
+                                child: ColoredBox(color: gc.text),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ]),
-                  ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      a.due == 0 ? t.suppNotDueYet : '${t.suppTakenOf(a.taken, a.due)} · ${t.days30}',
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 5),
-                Text(a.due == 0 ? t.suppNotDueYet : '${t.suppTakenOf(a.taken, a.due)} · ${t.days30}',
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
-              ]),
-            ),
-          ]),
+              ),
+            ],
+          ),
         ),
       ),
     );

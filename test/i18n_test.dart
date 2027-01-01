@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
 import 'package:jesselicious/l10n/catalog_es.dart';
+import 'package:jesselicious/l10n/catalog_uk.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/exercise.dart';
 import 'package:jesselicious/models/workout.dart';
@@ -17,14 +18,15 @@ void main() {
   tearDown(() => setAppLanguage('en'));
 
   test('every ARB file in lib/l10n ships as a language of the app', () {
-    final arbs = Directory('lib/l10n')
-        .listSync()
-        .whereType<File>()
-        .map((f) => f.uri.pathSegments.last)
-        .where((n) => n.startsWith('app_') && n.endsWith('.arb'))
-        .map((n) => n.substring(4, n.length - 4))
-        .toList()
-      ..sort();
+    final arbs =
+        Directory('lib/l10n')
+            .listSync()
+            .whereType<File>()
+            .map((f) => f.uri.pathSegments.last)
+            .where((n) => n.startsWith('app_') && n.endsWith('.arb'))
+            .map((n) => n.substring(4, n.length - 4))
+            .toList()
+          ..sort();
     expect(appLanguages.toList()..sort(), arbs);
     for (final code in appLanguages) {
       expect(languageNameOf(code).trim(), isNotEmpty, reason: 'falta languageName en $code');
@@ -36,15 +38,114 @@ void main() {
         jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map<String, dynamic>;
 
     final template = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-    final beta = File('test/nutrition_beta_keys.txt').readAsLinesSync().where((k) => k.isNotEmpty).toSet();
-    final pending =
-        File('test/pending_translation_keys.txt').readAsLinesSync().where((k) => k.isNotEmpty).toSet();
     for (final code in appLanguages.where((c) => c != 'en')) {
-      final keys = arb(code).keys.where((k) => !k.startsWith('@')).toSet();
-      expect(template.difference(keys).difference(beta).difference(pending), isEmpty,
-          reason: 'faltan claves en $code');
+      final catalog = arb(code);
+      final keys = catalog.keys.where((k) => !k.startsWith('@')).toSet();
+      expect(template.difference(keys), isEmpty, reason: 'faltan claves en $code');
       expect(keys.difference(template), isEmpty, reason: 'claves de más en $code');
+      for (final key in template) {
+        expect((catalog[key] as String).trim(), isNotEmpty, reason: 'traducción vacía: $code/$key');
+      }
     }
+  });
+
+  test('localized messages retain all English placeholders', () {
+    Map<String, dynamic> arb(String code) =>
+        jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map<String, dynamic>;
+
+    final english = arb('en');
+    final keys = english.keys.where((key) => !key.startsWith('@'));
+
+    for (final code in appLanguages.where((language) => language != 'en')) {
+      final catalog = arb(code);
+      for (final key in keys) {
+        final metadata = english['@$key'] as Map<String, dynamic>?;
+        final placeholders = metadata?['placeholders'] as Map<String, dynamic>? ?? const {};
+        final message = catalog[key] as String;
+        for (final name in placeholders.keys) {
+          final pattern = RegExp(r'\{\{?' + RegExp.escape(name) + r'(?:[,}])');
+          expect(pattern.hasMatch(message), isTrue, reason: 'missing {$name} in $code/$key');
+        }
+      }
+    }
+  });
+
+  test('Russian and Ukrainian ICU plurals cover category boundaries', () {
+    setAppLanguage('ru');
+    const russianFasts = <(int, String)>[
+      (1, '1 день поста'),
+      (2, '2 дня поста'),
+      (5, '5 дней поста'),
+      (21, '21 день поста'),
+      (22, '22 дня поста'),
+      (25, '25 дней поста'),
+    ];
+    for (final (count, expected) in russianFasts) {
+      expect(t.ramadanFasted(count), contains(expected));
+    }
+    for (final (count, expected) in const <(int, String)>[
+      (1, '1 день'),
+      (2, '2 дня'),
+      (5, '5 дней'),
+      (21, '21 день'),
+      (22, '22 дня'),
+      (25, '25 дней'),
+    ]) {
+      expect(t.suppDaysN(count), contains(expected));
+    }
+    const russianGroceries = <(int, String, String)>[
+      (1, 'Запланирован 1 план', 'Остался 1 продукт'),
+      (2, 'Запланировано 2 плана', 'Осталось 2 продукта'),
+      (5, 'Запланировано 5 планов', 'Осталось 5 продуктов'),
+      (21, 'Запланирован 21 план', 'Остался 21 продукт'),
+      (22, 'Запланировано 22 плана', 'Осталось 22 продукта'),
+      (25, 'Запланировано 25 планов', 'Осталось 25 продуктов'),
+    ];
+    for (final (count, plans, items) in russianGroceries) {
+      final subtitle = t.groceryListSubtitle(count, count);
+      expect(subtitle, contains(plans));
+      expect(subtitle, contains(items));
+    }
+    expect(t.readinessExerciseGap(1, 3), contains('1 упражнение'));
+    expect(t.readinessExerciseGap(2, 3), contains('из 2 упражнений'));
+
+    setAppLanguage('uk');
+    const ukrainianFasts = <(int, String)>[
+      (1, '1 період посту'),
+      (2, '2 періоди посту'),
+      (5, '5 періодів посту'),
+      (21, '21 період посту'),
+      (22, '22 періоди посту'),
+      (25, '25 періодів посту'),
+    ];
+    for (final (count, expected) in ukrainianFasts) {
+      expect(t.ramadanFasted(count), contains(expected));
+    }
+    for (final (count, expected) in const <(int, String)>[
+      (1, '1 день'),
+      (2, '2 дні'),
+      (5, '5 днів'),
+      (21, '21 день'),
+      (22, '22 дні'),
+      (25, '25 днів'),
+    ]) {
+      expect(t.suppDaysN(count), contains(expected));
+    }
+    const ukrainianGroceries = <(int, String, String)>[
+      (1, '1 план у розкладі', 'залишився 1 товар'),
+      (2, '2 плани в розкладі', 'залишилося 2 товари'),
+      (5, '5 планів у розкладі', 'залишилося 5 товарів'),
+      (21, '21 план у розкладі', 'залишився 21 товар'),
+      (22, '22 плани в розкладі', 'залишилося 22 товари'),
+      (25, '25 планів у розкладі', 'залишилося 25 товарів'),
+    ];
+    for (final (count, plans, items) in ukrainianGroceries) {
+      final subtitle = t.groceryListSubtitle(count, count);
+      expect(subtitle, contains(plans));
+      expect(subtitle, contains(items));
+    }
+    expect(t.readinessExerciseGap(1, 3), contains('1 вправа'));
+    expect(t.readinessExerciseGap(2, 3), contains('Серед 2 вправ'));
   });
 
   test('the screens that show an exercise ask the catalogue for its name', () {
@@ -52,8 +153,11 @@ void main() {
     final logged = kExercises.take(30).where((e) => kExerciseNameEs.containsKey(e.id)).toList();
     expect(logged, isNotEmpty);
     for (final e in logged) {
-      expect(t.catalogName(e.id, e.name), kExerciseNameEs[e.id],
-          reason: 'catalogName es lo que tienen que llamar las pantallas, no e.name');
+      expect(
+        t.catalogName(e.id, e.name),
+        kExerciseNameEs[e.id],
+        reason: 'catalogName es lo que tienen que llamar las pantallas, no e.name',
+      );
     }
     expect(fit.personalRecords, isA<List<PersonalRecord>>());
   });
@@ -92,7 +196,6 @@ void main() {
   });
 
   test('every key says something different in each language', () {
-
     final same = <String>[];
     for (final probe in <(String, String Function())>[
       ('startWorkout', () => t.startWorkout),
@@ -210,8 +313,14 @@ void main() {
 
     test("a user's own exercise is never translated away", () {
       final mine = Exercise(
-        id: 'c123', name: 'Mi invento', primary: 'chest', secondary: const [],
-        equipment: 'Other', difficulty: 'Beginner', art: '', steps: const [],
+        id: 'c123',
+        name: 'Mi invento',
+        primary: 'chest',
+        secondary: const [],
+        equipment: 'Other',
+        difficulty: 'Beginner',
+        art: '',
+        steps: const [],
       );
       setAppLanguage('es');
       expect(exerciseName(mine), 'Mi invento');
@@ -258,8 +367,14 @@ void main() {
 
     test("a user's own exercise keeps its own steps", () {
       final mine = Exercise(
-        id: 'c999', name: 'Mío', primary: 'chest', secondary: const [],
-        equipment: 'Other', difficulty: 'Beginner', art: '', steps: const ['Mi paso'],
+        id: 'c999',
+        name: 'Mío',
+        primary: 'chest',
+        secondary: const [],
+        equipment: 'Other',
+        difficulty: 'Beginner',
+        art: '',
+        steps: const ['Mi paso'],
       );
       setAppLanguage('es');
       expect(exerciseSteps(mine), const ['Mi paso']);
@@ -268,6 +383,67 @@ void main() {
     test('no leftover mojibake in the catalogue', () {
       final bad = kExercises.where((e) => e.name.contains('Â') || e.name.contains('�'));
       expect(bad.map((e) => e.name), isEmpty);
+    });
+  });
+
+  group('каталог українською', () {
+    test('every factory exercise has a Ukrainian name', () {
+      final missing = kExercises.where((e) => !kExerciseNameUk.containsKey(e.id)).map((e) => e.name);
+      expect(missing, isEmpty);
+    });
+
+    test('the map has no entries for exercises that do not exist', () {
+      final ids = kExercises.map((e) => e.id).toSet();
+      expect(kExerciseNameUk.keys.where((k) => !ids.contains(k)), isEmpty);
+    });
+
+    test('no Ukrainian name is left in English or empty', () {
+      final bad = <String>[];
+      kExerciseNameUk.forEach((id, uk) {
+        if (uk.trim().isEmpty) bad.add('$id empty');
+        final english = kExercises.firstWhere((e) => e.id == id).name;
+        if (uk == english) bad.add('$id untranslated: "$uk"');
+      });
+      expect(bad, isEmpty);
+    });
+
+    test('every factory exercise has Ukrainian steps', () {
+      final missing = kExercises.where((e) => !kExerciseStepsUk.containsKey(e.id)).map((e) => e.name);
+      expect(missing, isEmpty);
+    });
+
+    test('the Ukrainian steps line up one-to-one with the English ones', () {
+      final bad = <String>[];
+      for (final e in kExercises) {
+        final uk = kExerciseStepsUk[e.id];
+        if (uk == null) continue;
+        if (uk.length != e.steps.length) bad.add('${e.name}: ${uk.length} vs ${e.steps.length}');
+        for (final step in uk) {
+          if (step.trim().isEmpty) bad.add('${e.name}: empty step');
+        }
+      }
+      expect(bad, isEmpty);
+    });
+
+    test('no step was left in English', () {
+      final bad = <String>[];
+      for (final e in kExercises) {
+        final uk = kExerciseStepsUk[e.id];
+        if (uk == null) continue;
+        for (var i = 0; i < uk.length && i < e.steps.length; i++) {
+          if (uk[i] == e.steps[i]) bad.add('${e.name}: "${uk[i]}"');
+        }
+      }
+      expect(bad, isEmpty);
+    });
+
+    test('names and steps follow the active language', () {
+      final bench = kExercises.firstWhere((e) => e.id == 'EIeI8Vf');
+      setAppLanguage('en');
+      expect(t.catalogName(bench.id, bench.name), bench.name);
+      setAppLanguage('uk');
+      expect(t.catalogName(bench.id, bench.name), kExerciseNameUk[bench.id]);
+      expect(t.catalogSteps(bench.id, bench.steps), kExerciseStepsUk[bench.id]);
     });
   });
 
@@ -297,14 +473,26 @@ void main() {
   });
 
   test('no English strings left hard-coded in the widgets', () {
-
     final pattern = RegExp(
       r"""(?:Text\(\s*|label:\s*|hintText:\s*|ScreenTitle\(\s*|title:\s*)'([^']{2,})'""",
     );
 
     bool looksLikeUi(String t) => RegExp(r'^[A-Z]').hasMatch(t) || t.contains(' ');
 
-    const allowed = {'Jesselicious', 'JESSELICIOUS', 'GYM · MANE', 'M', 'F', 'kg', 'lb', 'cm', 'EN', 'ES', 'NFC'};
+    const allowed = {
+      'Jesselicious',
+      'JESSELICIOUS',
+      'Hevy',
+      'GYM · MANE',
+      'M',
+      'F',
+      'kg',
+      'lb',
+      'cm',
+      'EN',
+      'ES',
+      'NFC',
+    };
 
     final offenders = <String>[];
 

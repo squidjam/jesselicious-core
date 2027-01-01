@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../state/fit_state.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
@@ -21,9 +22,9 @@ String dayOffLabel(String reason) => switch (reason) {
       _ => t.dayOffRest,
     };
 
-void showDayOffSheet(BuildContext context, DateTime day) {
-  final today = DateTime.now();
-  final future = DateTime(day.year, day.month, day.day).isAfter(DateTime(today.year, today.month, today.day));
+void showDayOffSheet(BuildContext context, DateTime day, {DateTime? today}) {
+  final logicalToday = today == null ? todayDate() : dayOf(today);
+  final future = dayOf(day).isAfter(logicalToday);
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,

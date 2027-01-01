@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/services/live_workout.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,6 +37,22 @@ void main() {
     fit.loadFromStore();
   }
 
+  int position() {
+    final s = fit.session!;
+    var p = 0;
+    for (var i = 0; i < s.currentIndex; i++) {
+      p += s.exercises[i].sets.length;
+    }
+    return p + s.exercises[s.currentIndex].sets.indexWhere((st) => !st.done);
+  }
+
+  Map<String, dynamic> pending(List<String> ids, {int? index, int? progress}) => {
+    'session': fit.session!.sessionId,
+    'index': index ?? fit.session!.currentIndex,
+    'progress': progress ?? position(),
+    'ids': ids,
+  };
+
   test('a workout in progress survives the app being killed', () {
     startAndLog();
     killAndReopen();
@@ -48,6 +65,23 @@ void main() {
     expect(firstSet.reps, 8);
     expect(firstSet.weight, 72.5);
     expect(firstSet.done, true, reason: 'la serie marcada sigue marcada');
+  });
+
+  test('a legacy live workout gets a persisted session ID when restored', () {
+    startAndLog();
+    fit.persistNow();
+    final data = Store.instance.load();
+    (data['live'] as Map).remove('sid');
+    Store.instance.save(data);
+
+    fit.session = null;
+    fit.loadFromStore();
+
+    final sessionId = fit.session!.sessionId;
+    expect((Store.instance.load()['live'] as Map)['sid'], sessionId);
+    fit.session = null;
+    fit.loadFromStore();
+    expect(fit.session!.sessionId, sessionId);
   });
 
   test('the clock keeps counting real time while the app is dead', () {
@@ -124,5 +158,71 @@ void main() {
     fit.persistNow();
     expect(Store.instance.load().containsKey('live'), false,
         reason: 'la sesión completa ya está en el historial');
+  });
+
+  test('a set ticked off from the notification while the app was killed counts', () {
+    startAndLog();
+    final queued = pending(['done']);
+    final sessionId = fit.session!.sessionId;
+    killAndReopen();
+    expect(fit.session!.sessionId, sessionId);
+    final at = position();
+
+    LiveWorkout.replayPending(queued);
+
+    expect(fit.session!.exercises[1].sets[0].done, true);
+    expect(position(), at + 1);
+  });
+
+  test('notification taps from an older point of the workout are dropped', () {
+    startAndLog();
+    final at = position();
+    final oldPosition = pending(['done'], progress: at - 1);
+    final oldIndex = pending(['done'], index: 0);
+    killAndReopen();
+
+    LiveWorkout.replayPending(oldPosition);
+    LiveWorkout.replayPending(oldIndex);
+
+    expect(fit.session!.exercises[1].sets[0].done, false,
+        reason: 'the workout moved on since the tap, so it would tick the wrong set');
+  });
+
+  test('notification taps from an older session are dropped', () {
+    startAndLog();
+    final queued = pending(['done']);
+    fit.discardSession();
+    startAndLog();
+
+    expect(fit.session!.sessionId, isNot(queued['session']));
+    LiveWorkout.replayPending(queued);
+
+    expect(fit.session!.exercises[1].sets[0].done, false);
+  });
+
+  test('skip rest from the notification ends the rest on reopen', () {
+    startAndLog();
+    fit.session!.restEndsAt = DateTime.now().add(const Duration(seconds: 60));
+    final queued = pending(['skip']);
+    killAndReopen();
+
+    LiveWorkout.replayPending(queued);
+
+    expect(fit.session!.restEndsAt, isNull);
+  });
+
+  test('pause and resume from the notification never flip the wrong way', () {
+    startAndLog();
+    final queuedPause = pending(['pause', 'pause']);
+    killAndReopen();
+
+    LiveWorkout.replayPending(queuedPause);
+    expect(fit.sessionPaused, true, reason: 'a second pause tap is not a resume');
+
+    LiveWorkout.replayPending(pending(['resume', 'resume']));
+    expect(fit.sessionPaused, false, reason: 'a second resume tap is not a pause');
+
+    LiveWorkout.replayPending(pending(['pause', 'resume']));
+    expect(fit.sessionPaused, false, reason: 'a pause and resume queued while killed both count');
   });
 }

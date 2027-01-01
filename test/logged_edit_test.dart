@@ -21,14 +21,9 @@ void main() {
   });
 
   LoggedSession log({int daysAgo = 0, List<LoggedSet>? sets}) {
-    final s = LoggedSession(
-      DateTime.now().subtract(Duration(days: daysAgo)),
-      1800,
-      [
-        LoggedExercise(bench.id, bench.name, bench.primary,
-            sets ?? [LoggedSet(10, 60), LoggedSet(8, 70)])
-      ],
-    );
+    final s = LoggedSession(DateTime.now().subtract(Duration(days: daysAgo)), 1800, [
+      LoggedExercise(bench.id, bench.name, bench.primary, sets ?? [LoggedSet(10, 60), LoggedSet(8, 70)]),
+    ]);
     fit.sessions.add(s);
     return s;
   }
@@ -128,6 +123,84 @@ void main() {
       fit.resumeLoggedSession(s);
       expect(identical(fit.session, live), true);
       expect(fit.sessions.single, s);
+    });
+  });
+
+  group('history fixes', () {
+    test('a past set can become a warm-up and stops counting', () {
+      final s = log();
+      final e = s.exercises.single;
+      fit.setLoggedKind(e, 0, SetKind.warmup);
+
+      expect(e.sets[0].kind, SetKind.warmup);
+      expect(e.sets[0].reps, 10);
+      expect(s.volume, 8 * 70);
+    });
+
+    test('a whole workout can be marked as warm-up and undone', () {
+      final s = log();
+      expect(fit.allWarmup(s), false);
+
+      fit.setAllWarmup(s, true);
+      expect(fit.allWarmup(s), true);
+      expect(s.volume, 0);
+
+      fit.setAllWarmup(s, false);
+      expect(fit.allWarmup(s), false);
+      expect(s.volume, 10 * 60 + 8 * 70);
+    });
+
+    test('a past workout becomes a routine with its set kinds planned', () {
+      final s = log(
+        sets: [
+          LoggedSet(5, 40, kind: SetKind.warmup),
+          LoggedSet(8, 70),
+        ],
+      );
+      final id = fit.routineFromLogged(s, 'Push');
+      final routine = fit.routines.firstWhere((r) => r.id == id);
+      final plan = fit.plannedSets(routine, routine.exerciseIds.single);
+
+      expect(routine.name, 'Push');
+      expect(plan.length, 2);
+      expect(plan[0].kind, SetKind.warmup);
+      expect(plan[1].reps, 8);
+      expect(plan[1].weightKg, 70);
+    });
+
+    test('same-day workouts merge trend values by metric', () {
+      final now = DateTime.now();
+      final day = DateTime(now.year, now.month, now.day, 9);
+      fit.sessions.add(
+        LoggedSession(day, 600, [
+          LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(10, 20)]),
+        ]),
+      );
+      fit.sessions.add(
+        LoggedSession(day.add(const Duration(hours: 1)), 1800, [
+          LoggedExercise(bench.id, bench.name, bench.primary, [LoggedSet(5, 100)]),
+        ]),
+      );
+
+      final top = fit.exerciseSeries(bench.id, TrendKind.top);
+      expect(top.length, 1);
+      expect(top.single.value, 100);
+      expect(fit.exerciseSeries(bench.id, TrendKind.sets).single.value, 2);
+    });
+
+    test('bulk warm-up toggles preserve Jesselicious special set kinds', () {
+      final s = log(
+        sets: [
+          LoggedSet(5, 40, kind: SetKind.drop),
+          LoggedSet(8, 70),
+        ],
+      );
+      final e = s.exercises.single;
+
+      fit.setAllWarmup(s, true);
+      expect(e.sets.map((set) => set.kind), [SetKind.drop, SetKind.warmup]);
+      fit.setAllWarmup(s, false);
+      expect(e.sets.map((set) => set.kind), [SetKind.drop, SetKind.normal]);
     });
   });
 }

@@ -10,35 +10,48 @@ import 'glass.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
 
+Future<bool> askPeriodTrackingPrivacyWarning(BuildContext context) => askConfirm(
+  context,
+  title: t.periodTrackingPrivacyTitle,
+  body: t.periodTrackingPrivacyBody,
+  confirmLabel: t.done,
+);
+
+Future<bool> askPeriodHealthConnectWriteWarning(BuildContext context) => askConfirm(
+  context,
+  title: t.periodHealthConnectWriteWarningTitle,
+  body: t.periodHealthConnectWriteWarningBody,
+  confirmLabel: t.done,
+);
+
 AlertDialog appDialog(
   GymColors gc, {
   required Widget title,
   required Widget content,
   required List<Widget> actions,
-}) =>
-    AlertDialog(
-      backgroundColor: gc.bgRaised,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 10),
-      contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-      title: title,
-      content: content,
-      actions: actions,
-    );
+}) => AlertDialog(
+  backgroundColor: gc.bgRaised,
+  insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+  titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 10),
+  contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+  actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+  title: title,
+  content: content,
+  actions: actions,
+);
 
-Widget dialogAction(String label, Color color, VoidCallback onPressed, {bool strong = true}) =>
-    TextButton(
-      onPressed: onPressed,
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-      ),
-      child: Text(titleCase(label),
-          style: AppTheme.f(14,
-              weight: strong ? FontWeight.w700 : FontWeight.w600, color: color)),
-    );
+Widget dialogAction(String label, Color color, VoidCallback onPressed, {bool strong = true}) => TextButton(
+  onPressed: onPressed,
+  style: TextButton.styleFrom(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+  ),
+  child: Text(
+    titleCase(label),
+    style: AppTheme.f(14, weight: strong ? FontWeight.w700 : FontWeight.w600, color: color),
+  ),
+);
 
 Future<bool> askConfirm(
   BuildContext context, {
@@ -53,13 +66,21 @@ Future<bool> askConfirm(
     context: context,
     builder: (dctx) => appDialog(
       gc,
-      title: Text(title, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
-      content: Text(body,
-          style: AppTheme.f(13.5,
-              weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+      title: Text(
+        title,
+        style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text),
+      ),
+      content: Text(
+        body,
+        style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+      ),
       actions: [
-        dialogAction(cancelLabel ?? t.cancel, gc.textSecondary, () => Navigator.of(dctx).pop(false),
-            strong: false),
+        dialogAction(
+          cancelLabel ?? t.cancel,
+          gc.textSecondary,
+          () => Navigator.of(dctx).pop(false),
+          strong: false,
+        ),
         dialogAction(confirmLabel, danger ? gc.danger : gc.teal, () => Navigator.of(dctx).pop(true)),
       ],
     ),
@@ -82,7 +103,10 @@ Future<String?> askText(
     context: context,
     builder: (dctx) => appDialog(
       gc,
-      title: Text(title, style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text)),
+      title: Text(
+        title,
+        style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text),
+      ),
       content: TextField(
         controller: controller,
         autofocus: true,
@@ -114,6 +138,17 @@ Future<double?> askNumber(
   required String title,
   required String initial,
   required bool decimal,
+}) async => (await askNumberOr(context, title: title, initial: initial, decimal: decimal)).value;
+
+const _switchMode = '\u0000switch';
+
+Future<({double? value, bool switched})> askNumberOr(
+  BuildContext context, {
+  required String title,
+  required String initial,
+  required bool decimal,
+  IconData? switchIcon,
+  String? switchLabel,
 }) async {
   final gc = context.gc;
   final controller = TextEditingController(text: initial)
@@ -123,7 +158,37 @@ Future<double?> askNumber(
     context: context,
     builder: (dctx) => appDialog(
       gc,
-      title: Text(titleCase(title), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+      title: switchIcon == null
+          ? Text(
+              titleCase(title),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text),
+            )
+          : Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    titleCase(title),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text),
+                  ),
+                ),
+                Semantics(
+                  button: true,
+                  label: switchLabel,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.of(dctx).pop(_switchMode),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(switchIcon, size: 20, color: gc.textSecondary),
+                    ),
+                  ),
+                ),
+              ],
+            ),
       content: TextField(
         controller: controller,
         autofocus: true,
@@ -145,9 +210,12 @@ Future<double?> askNumber(
       ],
     ),
   );
-  Future<void>.delayed(const Duration(milliseconds: 600), controller.dispose);
+  Future<void>.delayed(const Duration(milliseconds: 600), () {
+    WidgetsBinding.instance.addPostFrameCallback((_) => controller.dispose());
+  });
 
-  return double.tryParse((raw ?? '').trim().replaceAll(',', '.'));
+  if (raw == _switchMode) return (value: null, switched: true);
+  return (value: double.tryParse((raw ?? '').trim().replaceAll(',', '.')), switched: false);
 }
 
 Future<NoteLink?> askLink(BuildContext context, {NoteLink? initial}) async {
@@ -156,15 +224,15 @@ Future<NoteLink?> askLink(BuildContext context, {NoteLink? initial}) async {
   final url = TextEditingController(text: initial?.url ?? '');
   bool bad = false;
   InputDecoration deco(String hint, {String? error}) => InputDecoration(
-        hintText: hint,
-        errorText: error,
-        hintStyle: AppTheme.s(15, color: gc.textTertiary),
-        errorStyle: AppTheme.s(12, color: gc.danger),
-        enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.border)),
-        focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.teal)),
-        errorBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.danger)),
-        focusedErrorBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.danger)),
-      );
+    hintText: hint,
+    errorText: error,
+    hintStyle: AppTheme.s(15, color: gc.textTertiary),
+    errorStyle: AppTheme.s(12, color: gc.danger),
+    enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.border)),
+    focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.teal)),
+    errorBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.danger)),
+    focusedErrorBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.danger)),
+  );
   final result = await showAppDialog<NoteLink>(
     context: context,
     builder: (dctx) => StatefulBuilder(
@@ -176,16 +244,17 @@ Future<NoteLink?> askLink(BuildContext context, {NoteLink? initial}) async {
             return;
           }
           final label = name.text.trim();
-          Navigator.of(dctx).pop(NoteLink(
-            name: label.isEmpty ? uri.host.replaceFirst('www.', '') : label,
-            url: uri.toString(),
-          ));
+          Navigator.of(dctx).pop(
+            NoteLink(name: label.isEmpty ? uri.host.replaceFirst('www.', '') : label, url: uri.toString()),
+          );
         }
 
         return appDialog(
           gc,
-          title: Text(initial == null ? t.noteLinkAdd : t.noteLinkEdit,
-              style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text)),
+          title: Text(
+            initial == null ? t.noteLinkAdd : t.noteLinkEdit,
+            style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -243,17 +312,3 @@ Future<void> openNoteLink(BuildContext context, NoteLink link) async {
     showNotchToast(context, t.cantOpenLink, icon: PhosphorIconsFill.warningCircle, accent: context.gc.danger);
   }
 }
-
-Future<bool> askPeriodTrackingPrivacyWarning(BuildContext context) => askConfirm(
-  context,
-  title: t.periodTrackingPrivacyTitle,
-  body: t.periodTrackingPrivacyBody,
-  confirmLabel: t.done,
-);
-
-Future<bool> askPeriodHealthConnectWriteWarning(BuildContext context) => askConfirm(
-  context,
-  title: t.periodHealthConnectWriteWarningTitle,
-  body: t.periodHealthConnectWriteWarningBody,
-  confirmLabel: t.done,
-);

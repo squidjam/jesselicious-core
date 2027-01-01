@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart';
 import '../models/report_doc.dart';
 import '../services/plan_pdf.dart';
 import '../services/report_content.dart';
@@ -27,6 +28,11 @@ class ReportSheet extends StatefulWidget {
 
   @override
   State<ReportSheet> createState() => _ReportSheetState();
+
+  static DateTimeRange lastDaysRange(int days, {DateTime? now}) {
+    final end = now == null ? todayDate() : dayOf(now);
+    return DateTimeRange(start: end.subtract(Duration(days: days - 1)), end: end);
+  }
 }
 
 class _ReportSheetState extends State<ReportSheet> {
@@ -64,11 +70,7 @@ class _ReportSheetState extends State<ReportSheet> {
     showNotchToast(context, t.copiedDone, subtitle: t.reportCopyMarkdown, icon: PhosphorIconsRegular.copy, accent: gc.teal);
   }
 
-  static DateTimeRange _last(int days) {
-    final now = DateTime.now();
-    final end = DateTime(now.year, now.month, now.day);
-    return DateTimeRange(start: end.subtract(Duration(days: days - 1)), end: end);
-  }
+  static DateTimeRange _last(int days) => ReportSheet.lastDaysRange(days);
 
   String _presetLabel(int d) => switch (d) {
         7 => t.days7,
@@ -78,12 +80,12 @@ class _ReportSheetState extends State<ReportSheet> {
       };
 
   Future<void> _pickRange() async {
-    final now = DateTime.now();
-    final first = fit.sessions.isEmpty ? DateTime(now.year - 1) : fit.sessions.first.day;
+    final now = todayDate();
+    final first = fit.sessions.isEmpty ? DateTime(now.year - 1) : fit.sessions.first.dayKey;
     final picked = await showDateRangePicker(
       context: context,
-      firstDate: DateTime(first.year, first.month, first.day).subtract(const Duration(days: 365)),
-      lastDate: DateTime(now.year, now.month, now.day),
+      firstDate: dayOf(first).subtract(const Duration(days: 365)),
+      lastDate: now,
       initialDateRange: _range,
       helpText: t.reportPickRange,
     );
@@ -157,7 +159,7 @@ class _ReportSheetState extends State<ReportSheet> {
       padding: sheetPad(context),
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SheetHandle(),
           const SizedBox(height: 16),

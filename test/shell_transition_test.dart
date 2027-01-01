@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/app/jesselicious_app.dart';
 import 'package:jesselicious/l10n/l10n.dart';
@@ -58,8 +60,11 @@ void main() {
     expect(find.byType(AwardCelebration), findsNothing);
 
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(AwardCelebration), findsNothing,
-        reason: 'no da tiempo a ver la app antes de la medalla');
+    expect(
+      find.byType(AwardCelebration),
+      findsNothing,
+      reason: 'no da tiempo a ver la app antes de la medalla',
+    );
 
     await tester.pump(const Duration(seconds: 2));
     expect(find.byType(AwardCelebration), findsNothing);
@@ -75,9 +80,11 @@ void main() {
     await tester.pumpWidget(const JesseliciousApp());
     await tester.pump();
 
-    fit.sessions.add(LoggedSession(DateTime.now(), 1200, [
-      LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(10, 60)]),
-    ]));
+    fit.sessions.add(
+      LoggedSession(DateTime.now(), 1200, [
+        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(10, 60)]),
+      ]),
+    );
     fit.refreshAwards();
     expect(fit.pendingAwards.length, greaterThan(1));
 
@@ -89,8 +96,11 @@ void main() {
     expect(find.byType(AwardCelebration), findsNothing);
 
     await tester.pump(const Duration(seconds: 4));
-    expect(find.byType(AwardCelebration), findsNothing,
-        reason: 'la segunda medalla salía pegada a la primera');
+    expect(
+      find.byType(AwardCelebration),
+      findsNothing,
+      reason: 'la segunda medalla salía pegada a la primera',
+    );
 
     await tester.pump(const Duration(milliseconds: 2500));
     expect(find.byType(AwardCelebration), findsOneWidget);
@@ -115,6 +125,33 @@ void main() {
     await gesture.up();
     await tester.pump();
     expect(fit.route, 'settings');
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 1300));
+  });
+
+  testWidgets('resuming the app resynchronizes the configured train reminder', (tester) async {
+    const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+    final calls = <MethodCall>[];
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      if (call.method == 'canScheduleExactNotifications') return true;
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    fit.trainReminderMin = 19 * 60;
+
+    await tester.pumpWidget(const JesseliciousApp());
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    calls.clear();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    for (var i = 0; i < 20 && !calls.any((call) => call.method == 'zonedSchedule'); i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(calls.any((call) => call.method == 'zonedSchedule'), isTrue);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
   });
 }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/services/health_metrics.dart';
+import 'package:jesselicious/services/host.dart';
 import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
 import 'package:jesselicious/widgets/health_cards.dart';
@@ -91,7 +94,10 @@ void main() {
   group('#281 estado de salud', () {
     test('lo elegido y los datos se guardan y vuelven al reabrir', () {
       fit.healthShown.addAll({HealthMetric.sleep, HealthMetric.restingHr});
-      fit.healthByDay[HealthMetric.restingHr] = {key(0): [58], key(2): [61]};
+      fit.healthByDay[HealthMetric.restingHr] = {
+        key(0): [58],
+        key(2): [61],
+      };
       fit.persistNow();
       expect(Store.instance.load()['health'], isNotNull);
       fit.healthShown.clear();
@@ -110,14 +116,20 @@ void main() {
 
     test('borrar todo deja la salud vacía', () {
       fit.healthShown.add(HealthMetric.hrv);
-      fit.healthByDay[HealthMetric.hrv] = {key(0): [42]};
+      fit.healthByDay[HealthMetric.hrv] = {
+        key(0): [42],
+      };
       fit.resetAllData();
       expect(fit.healthShown, isEmpty);
       expect(fit.healthByDay, isEmpty);
     });
 
     test('lo último es el día más reciente con datos', () {
-      fit.healthByDay[HealthMetric.spo2] = {key(5): [95], key(1): [97], key(3): [96]};
+      fit.healthByDay[HealthMetric.spo2] = {
+        key(5): [95],
+        key(1): [97],
+        key(3): [96],
+      };
       final last = fit.healthLatest(HealthMetric.spo2)!;
       expect(last.values, [97]);
       expect(HealthMetrics.dayKey(last.day), key(1));
@@ -184,39 +196,129 @@ void main() {
       expect(fit.bodyweight.length, 1);
     });
 
+    test('external workouts import once, skip short/unknown rows and persist seen ids', () {
+      final start = DateTime.now().subtract(const Duration(hours: 2));
+      final row = [
+        start.millisecondsSinceEpoch.toDouble(),
+        start.add(const Duration(minutes: 30)).millisecondsSinceEpoch.toDouble(),
+        HealthState.hcWorkoutKinds.indexOf('outdoor-run').toDouble(),
+      ];
+      expect(fit.importWatchWorkouts([row, row]), 1);
+      expect(fit.sessions.single.durationSec, 1800);
+      expect(fit.sessions.single.exercises.single.id, 'outdoor-run');
+      expect(fit.isWatchImport(fit.sessions.single), isTrue);
+      expect(fit.importWatchWorkouts([row]), 0, reason: 'the start minute is deduplicated');
+
+      final short = [row[0], row[0] + 179000, row[2]];
+      final unknown = [row[0], row[1], 999.0];
+      expect(fit.importWatchWorkouts([short, unknown]), 0);
+
+      fit.hcWorkouts = true;
+      final saved = fit.healthJson();
+      fit.loadHealth(null);
+      expect(fit.hcWorkouts, isFalse);
+      fit.loadHealth(saved);
+      expect(fit.hcWorkouts, isTrue);
+      expect(fit.hcSeenWorkouts, isNotEmpty);
+    });
+
+    test('external period records import once and preserve local notes', () {
+      final localStart = DateTime(2026, 10, 20);
+      final local = fit.addPeriodEntry(
+        startDate: localStart,
+        endDate: DateTime(2026, 10, 22),
+        cycleLength: 27,
+        notes: 'Keep my note',
+      );
+      final records = [
+        HealthPeriodRecord(id: 'remote-1', start: DateTime(2026, 10, 1), end: DateTime(2026, 10, 4)),
+        HealthPeriodRecord(id: 'remote-copy', start: DateTime(2026, 10, 20), end: DateTime(2026, 10, 23)),
+      ];
+
+      expect(fit.importHealthConnectPeriods(records), isTrue);
+      expect(fit.periodEntries, hasLength(2));
+      final imported = fit.periodEntries.singleWhere((entry) => entry.id == 'hc-period-remote-1');
+      expect(imported.startDate, DateTime(2026, 10, 1));
+      expect(imported.endDate, DateTime(2026, 10, 3), reason: 'Health Connect end times are exclusive');
+      expect(fit.periodEntries.singleWhere((entry) => entry.id == local.id).notes, 'Keep my note');
+      expect(fit.importHealthConnectPeriods(records), isFalse);
+      expect(fit.periodEntries, hasLength(2));
+    });
+
     test('previously recorded workout heart rates survive serialization', () {
       final end = DateTime(2026, 10, 20, 19);
-      final s = LoggedSession(end, 3600, const [])..hrAvg = 145..hrMax = 165;
+      final s = LoggedSession(end, 3600, const [])
+        ..hrAvg = 145
+        ..hrMax = 165;
       final back = LoggedSession.fromJson(s.toJson());
       expect((back.hrAvg, back.hrMax), (145, 165));
     });
 
-    test('other health settings are retained while the old heart sync is removed', () {
+    test('workout heart sync and other health settings are retained', () {
       fit.hcWeights = true;
+      fit.hcHeart = true;
       fit.hcSeenWeights.add(42);
       final j = fit.healthJson();
-      j['hr'] = true;
       fit.loadHealth(null);
-      expect(fit.hcWeights, isFalse);
+      expect((fit.hcHeart, fit.hcWeights), (false, false));
       fit.loadHealth(j);
-      expect(fit.hcWeights, isTrue);
+      expect((fit.hcHeart, fit.hcWeights), (true, true));
       expect(fit.hcSeenWeights, {42});
-      expect(fit.healthJson(), isNot(contains('hr')));
+      expect(fit.healthJson()['hr'], isTrue);
+    });
+
+    test('workout heart imports only in-range samples in the supported BPM range', () {
+      final end = DateTime(2026, 10, 20, 19);
+      final start = end.subtract(const Duration(hours: 1));
+      final rows = <List<double>>[
+        [start.subtract(const Duration(milliseconds: 1)).millisecondsSinceEpoch.toDouble(), 220],
+        [start.millisecondsSinceEpoch.toDouble(), 120],
+        [start.add(const Duration(minutes: 1)).millisecondsSinceEpoch.toDouble(), 150],
+        [start.add(const Duration(minutes: 2)).millisecondsSinceEpoch.toDouble(), 165],
+        [end.add(const Duration(milliseconds: 1)).millisecondsSinceEpoch.toDouble(), 80],
+        [start.add(const Duration(minutes: 5)).millisecondsSinceEpoch.toDouble(), 30],
+        [start.add(const Duration(minutes: 6)).millisecondsSinceEpoch.toDouble(), 240],
+      ];
+      final session = LoggedSession(end, 3600, const []);
+
+      expect(fit.applyWorkoutHeart(session, rows), isTrue);
+      expect((session.hrAvg, session.hrMax), (145, 165));
+
+      final tooFew = LoggedSession(end, 3600, const []);
+      expect(fit.applyWorkoutHeart(tooFew, rows.sublist(1, 3)), isFalse);
+      expect((tooFew.hrAvg, tooFew.hrMax), (null, null));
+    });
+
+    test('workout heart opt-in stays off when Health Connect is unavailable', () async {
+      expect(await fit.setHcHeart(true), isFalse);
+      expect(fit.hcHeart, isFalse);
+      expect(fit.healthJson().containsKey('hr'), isFalse);
     });
 
     test('heart-rate imports are unavailable but saved readings are preserved', () async {
       fit.loadHealth({
         'on': ['restingHr', 'heartRate', 'hrv'],
-        'days': {'restingHr': {'2026-10-20': [58]}, 'hrv': {'2026-10-20': [42]}},
+        'days': {
+          'restingHr': {
+            '2026-10-20': [58],
+          },
+          'hrv': {
+            '2026-10-20': [42],
+          },
+        },
       });
       expect(HealthMetric.restingHr.available, isFalse);
       expect(HealthMetric.heartRate.available, isFalse);
       expect(HealthMetric.hrv.available, isTrue);
       expect(await fit.setHealthMetric(HealthMetric.heartRate, true), isFalse);
-      expect((fit.healthJson()['days'] as Map)['restingHr'], {'2026-10-20': [58.0]});
-      expect((fit.healthJson()['days'] as Map)['hrv'], {'2026-10-20': [42.0]});
+      expect((fit.healthJson()['days'] as Map)['restingHr'], {
+        '2026-10-20': [58.0],
+      });
+      expect((fit.healthJson()['days'] as Map)['hrv'], {
+        '2026-10-20': [42.0],
+      });
     });
-  
+
     test('un entreno guardado en Salud lleva un id fijo y el tipo que toca', () {
       final end = DateTime(2026, 11, 2, 19);
       LoggedExercise ex(String id) => LoggedExercise(id, id, 'legs', [LoggedSet(0, 0, sec: 1200, km: 3)]);
@@ -228,9 +330,43 @@ void main() {
       expect(fit.healthWorkoutType(walk), 'treadmill');
       expect(fit.healthWorkoutType(LoggedSession(end, 60, const [])), 'strength');
       expect(HealthState.healthWorkoutId(lift), 'jesselicious-${end.millisecondsSinceEpoch}');
-      expect(HealthState.healthWorkoutId(lift), HealthState.healthWorkoutId(run),
-          reason: 'mismo final, mismo registro: al reanudarlo se actualiza en vez de duplicarse');
+      expect(
+        HealthState.healthWorkoutId(lift),
+        HealthState.healthWorkoutId(run),
+        reason: 'mismo final, mismo registro: al reanudarlo se actualiza en vez de duplicarse',
+      );
       expect(fit.healthWorkoutNotes(lift), contains(' · '));
+    });
+
+    test('#595 each exercise exports to Health Connect with its kind and repetitions', () {
+      final end = DateTime(2026, 12, 14, 20);
+      LoggedSet set(int reps) => LoggedSet(reps, 100);
+      final legs = LoggedSession(end, 3000, [
+        LoggedExercise('a', 'Leg Press', 'quads', [set(10), set(10), set(8)]),
+        LoggedExercise('b', 'Barbell Front Squat', 'quads', [set(5), set(5)]),
+        LoggedExercise('c', 'Lying Leg Curl', 'hamstrings', [set(12)]),
+        LoggedExercise('d', 'Romanian Deadlift', 'hamstrings', [set(8), set(8)]),
+        LoggedExercise('e', 'Hip Adduction Machine', 'adductors', const []),
+        LoggedExercise('f', 'Barbell Seated Calf Raise', 'calves', [LoggedSet(0, 0, left: 12, right: 12)]),
+      ]);
+      final parts = fit.healthWorkoutSegments(legs);
+      expect(parts.map((p) => p['type']), ['legPress', 'squat', 'legCurl', 'deadlift', 'weightlifting']);
+      expect(parts.map((p) => p['reps']), [28, 10, 12, 16, 24]);
+      expect(parts.first['start'], legs.day.millisecondsSinceEpoch);
+      expect(parts.last['end'], end.millisecondsSinceEpoch);
+      for (var i = 1; i < parts.length; i++) {
+        expect(parts[i]['start'], parts[i - 1]['end'], reason: 'segments touch without overlapping');
+      }
+      expect((parts[0]['end'] as int) - (parts[0]['start'] as int), 3000 * 1000 * 3 ~/ 9);
+      final run = LoggedSession(end, 1800, [LoggedExercise('running', 'Running', 'cardio', [LoggedSet(0, 0, sec: 1800)])]);
+      expect(fit.healthWorkoutSegments(run), isEmpty, reason: 'cardio workouts do not contain strength segments');
+      expect(fit.healthWorkoutSegments(LoggedSession(end, 60, const [])), isEmpty);
+      expect(HealthState.healthSegmentKind('Seated Dumbbell Curl'), 'armCurl');
+      expect(HealthState.healthSegmentKind('Bulgarian Split Squat'), 'lunge');
+      expect(HealthState.healthSegmentKind('Wide-Grip Lat Pulldown'), 'latPullDown');
+      expect(HealthState.healthSegmentKind('Rope Tricep Pushdown'), 'doubleArmTricepsExtension');
+      expect(HealthState.healthSegmentKind('Barbell Overhead Press'), 'barbellShoulderPress');
+      expect(HealthState.healthSegmentKind('Hamstring Stretch'), 'unknown');
     });
 
     test('guardar en Salud se recuerda al reabrir', () {
@@ -243,18 +379,76 @@ void main() {
     });
   });
 
+  test('Health Connect exports and deletes nutrition records through the channel', () async {
+    const channel = MethodChannel('jesselicious/health');
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      calls.add(call);
+      return true;
+    });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+
+    final record = {'id': 'gymmane-food-f1', 'kcal': 240};
+    expect(await HealthMetrics.writeFoods([record]), isTrue);
+    expect(await HealthMetrics.deleteFoods(['gymmane-food-f1']), isTrue);
+    expect(calls.map((call) => call.method), ['writeFoods', 'deleteFoods']);
+    expect((calls.first.arguments as Map)['foods'], [record]);
+    expect((calls.last.arguments as Map)['ids'], ['gymmane-food-f1']);
+  }, skip: !onMobile);
+
+  test('Health Connect-imported period records are not shared back', () async {
+    fit.hcPeriodsWrite = true;
+    final imported = PeriodEntry(
+      id: 'hc-period-source-record',
+      startDate: DateTime(2026, 12, 1),
+      endDate: DateTime(2026, 12, 4),
+    );
+
+    expect(await fit.sharePeriodEntry(imported), isFalse);
+  });
+
+  testWidgets('health dashboard shows period history and opens its log', (tester) async {
+    fit.periodTrackingEnabled = true;
+    final start = DateTime.now().subtract(const Duration(days: 3));
+    fit.addPeriodEntry(startDate: start, endDate: start.add(const Duration(days: 2)));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: HealthScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.periodTracking), findsOneWidget);
+    await tester.tap(find.text(t.periodTracking));
+    expect(fit.route, 'period');
+  });
+
   testWidgets('health picker excludes heart-rate imports but keeps other options', (tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: Builder(builder: (context) => TextButton(
-        onPressed: () => showHealthPicker(context),
-        child: const Text('Open health'),
-      ))),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Builder(
+            builder: (context) =>
+                TextButton(onPressed: () => showHealthPicker(context), child: const Text('Open health')),
+          ),
+        ),
+      ),
+    );
     await tester.tap(find.text('Open health'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin HealthState on FitCore {
+mixin HealthState on FitCore, LibraryState {
   static const healthDays = 30;
 
   final Set<HealthMetric> healthShown = {};
@@ -10,8 +10,44 @@ mixin HealthState on FitCore {
   final Map<HealthMetric, Map<String, List<double>>> healthByDay = {};
   Future<void>? _healthRunning;
   bool hcWeights = false;
+  bool hcHeart = false;
   bool hcWrite = false;
+  bool hcWorkouts = false;
   final Set<int> hcSeenWeights = {};
+  final Set<int> hcSeenWorkouts = {};
+
+  static const hcWorkoutKinds = [
+    'outdoor-run',
+    'running',
+    'outdoor-walk',
+    'outdoor-hike',
+    'outdoor-cycling',
+    'cycling',
+    'rowing',
+    'rowing',
+    'elliptical',
+    'stair-climber',
+    'stair-climber',
+    'swim',
+    'swim',
+    'climbing',
+    'football',
+    'basketball',
+    'volleyball',
+    'tennis',
+    'padel',
+    'badminton',
+    'squash',
+    'table-tennis',
+    'handball',
+    'rugby',
+    'boxing',
+    'martial-arts',
+    'skiing',
+    'surfing',
+    'dance',
+    'golf',
+  ];
 
   Future<bool> setHcWrite(bool on) async {
     if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
@@ -25,6 +61,36 @@ mixin HealthState on FitCore {
     _persist();
     notifyListeners();
     if (on) _backfillWorkouts();
+    return true;
+  }
+
+  Future<bool> setHcWorkouts(bool on) async {
+    if (on && !(await HealthMetrics.grantedKeys()).contains('workouts')) {
+      await HealthMetrics.requestKeys(['workouts']);
+      if (!(await HealthMetrics.grantedKeys()).contains('workouts')) {
+        notifyListeners();
+        return false;
+      }
+    }
+    hcWorkouts = on;
+    _persist();
+    notifyListeners();
+    if (on) refreshHealth();
+    return true;
+  }
+
+  Future<bool> setHcHeart(bool on) async {
+    if (on && !(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
+      await HealthMetrics.requestKeys(['workoutHr']);
+      if (!(await HealthMetrics.grantedKeys()).contains('workoutHr')) {
+        notifyListeners();
+        return false;
+      }
+    }
+    hcHeart = on;
+    _persist();
+    notifyListeners();
+    if (on) refreshHealth();
     return true;
   }
 
@@ -69,8 +135,79 @@ mixin HealthState on FitCore {
     return text.length > 500 ? '${text.substring(0, 497)}…' : text;
   }
 
+  static String healthSegmentKind(String name) {
+    final n = ' ${name.toLowerCase().replaceAll(RegExp(r'[-_]'), ' ')} ';
+    bool has(List<String> words) => words.any(n.contains);
+    if (has(['stretch'])) return 'unknown';
+    if (has(['deadlift'])) return 'deadlift';
+    if (has(['hip thrust', 'glute bridge'])) return 'hipThrust';
+    if (has(['leg press'])) return 'legPress';
+    if (has(['leg curl', 'hamstring curl', 'nordic'])) return 'legCurl';
+    if (has(['leg extension'])) return 'legExtension';
+    if (has(['leg raise', 'knee raise'])) return 'legRaise';
+    if (has(['lunge', 'split squat'])) return 'lunge';
+    if (has(['squat thrust', 'burpee'])) return 'burpee';
+    if (has(['squat'])) return 'squat';
+    if (has(['bench press', 'chest press', 'floor press'])) return 'benchPress';
+    if (has(['pulldown', 'pull down'])) return 'latPullDown';
+    if (has(['pull up', 'pullup', 'chin up', 'chinup'])) return 'pullUp';
+    if (has(['tricep']) && has(['extension', 'pushdown', 'skull'])) {
+      return has(['single arm', 'one arm']) ? 'singleArmTricepsExtension' : 'doubleArmTricepsExtension';
+    }
+    if (has(['lateral raise'])) return has(['dumbbell']) ? 'dumbbellLateralRaise' : 'lateralRaise';
+    if (has(['front raise'])) return has(['dumbbell']) ? 'dumbbellFrontRaise' : 'frontRaise';
+    if (has([' curl'])) return 'armCurl';
+    if (has(['shoulder press', 'overhead press', 'military press', 'arnold press', 'push press'])) {
+      return has(['barbell']) ? 'barbellShoulderPress' : 'shoulderPress';
+    }
+    if (has(['dumbbell row'])) return 'dumbbellRow';
+    if (has(['plank'])) return 'plank';
+    if (has(['crunch'])) return 'crunch';
+    if (has(['sit up', 'situp'])) return 'sitUp';
+    if (has(['kettlebell swing'])) return 'kettlebellSwing';
+    if (has(['back extension', 'hyperextension'])) return 'backExtension';
+    if (has(['mountain climber'])) return 'mountainClimber';
+    if (has(['jumping jack'])) return 'jumpingJack';
+    if (has(['jump rope'])) return 'jumpRope';
+    if (has(['ball slam', 'slam ball'])) return 'ballSlam';
+    return 'weightlifting';
+  }
+
+  List<Map<String, Object>> healthWorkoutSegments(LoggedSession s) {
+    if (healthWorkoutType(s) != 'strength') return const [];
+    final done = s.exercises.where((e) => e.sets.isNotEmpty).toList();
+    final total = done.fold<int>(0, (n, e) => n + e.sets.length);
+    final start = s.day.millisecondsSinceEpoch;
+    final span = s.date.millisecondsSinceEpoch - start;
+    if (total == 0 || span <= 0) return const [];
+    final out = <Map<String, Object>>[];
+    var count = 0;
+    for (final e in done) {
+      final from = start + span * count ~/ total;
+      count += e.sets.length;
+      final to = start + span * count ~/ total;
+      if (to <= from) continue;
+      final reps = e.sets.fold<int>(0, (n, x) => n + (x.sided ? x.left! + x.right! : x.reps));
+      out.add({
+        'start': from,
+        'end': to,
+        'type': countsForMuscles(e.id) ? healthSegmentKind(exerciseById(e.id)?.name ?? e.name) : 'unknown',
+        'reps': reps,
+      });
+    }
+    return out;
+  }
+
+  bool isWatchImport(LoggedSession s) =>
+      s.routineId == null &&
+      s.name == null &&
+      s.exercises.length == 1 &&
+      s.exercises.single.sets.length == 1 &&
+      s.exercises.single.sets.single.sec == s.durationSec &&
+      hcSeenWorkouts.contains(s.day.millisecondsSinceEpoch ~/ 60000);
+
   Future<bool> _sendWorkout(LoggedSession s) async {
-    if (!hcWrite || s.durationSec <= 0) return false;
+    if (!hcWrite || s.durationSec <= 0 || isWatchImport(s)) return false;
     final title = s.name?.trim().isNotEmpty == true ? s.name!.trim() : t.healthWorkoutTitle;
     return HealthMetrics.writeWorkout(
       id: healthWorkoutId(s),
@@ -79,6 +216,7 @@ mixin HealthState on FitCore {
       type: healthWorkoutType(s),
       title: title,
       notes: healthWorkoutNotes(s),
+      segments: healthWorkoutSegments(s),
     );
   }
 
@@ -114,7 +252,9 @@ mixin HealthState on FitCore {
       final kg = r[1];
       final key = r[0].round() ~/ 60000;
       if (!kg.isFinite || kg < 20 || kg > 400 || !hcSeenWeights.add(key)) continue;
-      final dup = bodyweight.any((b) => (b.date.difference(at).inMinutes).abs() <= 120 && (b.kg - kg).abs() < 0.06);
+      final dup = bodyweight.any(
+        (b) => (b.date.difference(at).inMinutes).abs() <= 120 && (b.kg - kg).abs() < 0.06,
+      );
       if (dup) continue;
       bodyweight.add(BodyweightEntry(at, (kg * 100).round() / 100));
       added = true;
@@ -123,8 +263,50 @@ mixin HealthState on FitCore {
     return added;
   }
 
+  int importWatchWorkouts(List<List<double>> rows) {
+    var added = 0;
+    for (final row in rows) {
+      if (row.length < 3) continue;
+      final kind = row[2].round();
+      if (kind < 0 || kind >= hcWorkoutKinds.length) continue;
+      final exercise = exerciseById(hcWorkoutKinds[kind]);
+      final start = DateTime.fromMillisecondsSinceEpoch(row[0].round());
+      final seconds = (row[1] - row[0]) ~/ 1000;
+      final end = start.add(Duration(seconds: seconds));
+      if (exercise == null || seconds < 180 || seconds > 24 * 3600) continue;
+      final key = row[0].round() ~/ 60000;
+      if (!hcSeenWorkouts.add(key)) continue;
+      final overlaps = sessions.any((session) {
+        final from = session.day.isAfter(start) ? session.day : start;
+        final to = session.date.isBefore(end) ? session.date : end;
+        return to.difference(from).inSeconds > seconds ~/ 2;
+      });
+      if (overlaps) continue;
+      sessions.add(
+        LoggedSession(end, seconds, [
+          LoggedExercise(exercise.id, exercise.name, exercise.primary, [LoggedSet(0, 0, sec: seconds)]),
+        ]),
+      );
+      added++;
+    }
+    if (added > 0) sessions.sort((a, b) => a.date.compareTo(b.date));
+    return added;
+  }
+
+  bool applyWorkoutHeart(LoggedSession s, List<List<double>> samples) {
+    final start = s.day.millisecondsSinceEpoch, end = s.date.millisecondsSinceEpoch;
+    final bpm = [
+      for (final row in samples)
+        if (row[0] >= start && row[0] <= end && row[1] > 30 && row[1] < 240) row[1],
+    ];
+    if (bpm.length < 3) return false;
+    s.hrAvg = (bpm.reduce((a, b) => a + b) / bpm.length).round();
+    s.hrMax = bpm.reduce((a, b) => a > b ? a : b).round();
+    return true;
+  }
+
   Future<void> syncHealthExtras() async {
-    if (!hcWeights) return;
+    if (!hcWeights && !hcHeart && !hcWorkouts) return;
     final keys = await HealthMetrics.grantedKeys();
     final now = DateTime.now();
     var dirty = false;
@@ -132,21 +314,43 @@ mixin HealthState on FitCore {
       final rows = await HealthMetrics.readKey('weight', now.subtract(const Duration(days: 30)), now);
       if (rows != null && importWeighIns(rows)) dirty = true;
     }
+    if (hcWorkouts && keys.contains('workouts')) {
+      final rows = await HealthMetrics.readKey('workouts', now.subtract(const Duration(days: 30)), now);
+      if (rows != null && importWatchWorkouts(rows) > 0) dirty = true;
+    }
+    if (hcHeart && keys.contains('workoutHr')) {
+      final since = now.subtract(const Duration(days: 2));
+      for (final s in sessions.where((s) => s.hrAvg == null && s.date.isAfter(since)).toList()) {
+        final rows = await HealthMetrics.readKey('workoutHr', s.day, s.date);
+        if (rows != null && applyWorkoutHeart(s, rows)) dirty = true;
+      }
+    }
     if (!dirty) return;
     _persist();
     notifyListeners();
   }
 
-  List<HealthMetric> get healthMetrics =>
-      [for (final m in HealthMetric.values) if (healthShown.contains(m) && (!m.available || m.availableOnThisPlatform)) m];
+  List<HealthMetric> get healthMetrics => [
+    for (final m in HealthMetric.values)
+      if (healthShown.contains(m) && (!m.available || m.availableOnThisPlatform)) m,
+  ];
 
   List<HealthMetric> get healthTop {
-    final pinned = [for (final m in healthPinned) if (healthMetrics.contains(m)) m];
+    final pinned = [
+      for (final m in healthPinned)
+        if (healthMetrics.contains(m)) m,
+    ];
     if (pinned.isNotEmpty) return pinned;
     const preferred = [HealthMetric.sleep, HealthMetric.restingHr, HealthMetric.activeKcal];
     return [
-      ...[for (final m in preferred) if (healthShown.contains(m)) m],
-      ...[for (final m in healthMetrics) if (!preferred.contains(m)) m],
+      ...[
+        for (final m in preferred)
+          if (healthShown.contains(m)) m,
+      ],
+      ...[
+        for (final m in healthMetrics)
+          if (!preferred.contains(m)) m,
+      ],
     ].take(3).toList();
   }
 
@@ -167,14 +371,20 @@ mixin HealthState on FitCore {
 
   Future<bool> allowAllHealth() async {
     final available = HealthMetrics.available;
-    final missing = [for (final m in available) if (!healthGranted.contains(m)) m.name];
+    final missing = [
+      for (final m in available)
+        if (!healthGranted.contains(m)) m.name,
+    ];
     if (!(await HealthMetrics.grantedKeys()).contains('steps')) missing.add('steps');
     if (missing.isNotEmpty) {
       await HealthMetrics.requestKeys(missing);
       healthGranted = await HealthMetrics.granted();
     }
     if ((await HealthMetrics.grantedKeys()).contains('steps')) await stepsAllowed();
-    final now = [for (final m in available) if (healthGranted.contains(m)) m];
+    final now = [
+      for (final m in available)
+        if (healthGranted.contains(m)) m,
+    ];
     if (now.isEmpty) {
       notifyListeners();
       return false;
@@ -189,10 +399,21 @@ mixin HealthState on FitCore {
 
   void loadHealth(Map<String, dynamic>? j) {
     hcWeights = j?['w'] == true;
+    hcHeart = j?['hr'] == true;
     hcWrite = j?['wo'] == true;
+    hcWorkouts = j?['imp'] == true;
+    hcSeenWorkouts
+      ..clear()
+      ..addAll([
+        for (final k in (j?['seenWo'] as List?) ?? const [])
+          if (k is num) k.toInt(),
+      ]);
     hcSeenWeights
       ..clear()
-      ..addAll([for (final k in (j?['seen'] as List?) ?? const []) if (k is num) k.toInt()]);
+      ..addAll([
+        for (final k in (j?['seen'] as List?) ?? const [])
+          if (k is num) k.toInt(),
+      ]);
     final byName = HealthMetric.values.asNameMap();
     healthShown
       ..clear()
@@ -204,18 +425,23 @@ mixin HealthState on FitCore {
     ((j?['days'] as Map?) ?? const {}).forEach((k, v) {
       final m = byName[k];
       if (m == null || v is! Map) return;
-      healthByDay[m] = v.map((d, xs) => MapEntry(d as String, [for (final x in xs as List) (x as num).toDouble()]));
+      healthByDay[m] = v.map(
+        (d, xs) => MapEntry(d as String, [for (final x in xs as List) (x as num).toDouble()]),
+      );
     });
   }
 
   Map<String, dynamic> healthJson() => {
-        if (healthShown.isNotEmpty) 'on': [for (final m in healthMetrics) m.name],
-        if (healthPinned.isNotEmpty) 'pin': [for (final m in healthPinned) m.name],
-        if (healthByDay.isNotEmpty) 'days': {for (final e in healthByDay.entries) e.key.name: e.value},
-        if (hcWeights) 'w': true,
-        if (hcWrite) 'wo': true,
-        if (hcSeenWeights.isNotEmpty) 'seen': [...hcSeenWeights.toList()..sort()].reversed.take(400).toList(),
-      };
+    if (healthShown.isNotEmpty) 'on': [for (final m in healthMetrics) m.name],
+    if (healthPinned.isNotEmpty) 'pin': [for (final m in healthPinned) m.name],
+    if (healthByDay.isNotEmpty) 'days': {for (final e in healthByDay.entries) e.key.name: e.value},
+    if (hcWeights) 'w': true,
+    if (hcHeart) 'hr': true,
+    if (hcWrite) 'wo': true,
+    if (hcWorkouts) 'imp': true,
+    if (hcSeenWorkouts.isNotEmpty) 'seenWo': [...hcSeenWorkouts.toList()..sort()].reversed.take(400).toList(),
+    if (hcSeenWeights.isNotEmpty) 'seen': [...hcSeenWeights.toList()..sort()].reversed.take(400).toList(),
+  };
 
   Iterable<BodyMeasure> get _handPressure => measures.where((m) => m.key == 'bp' && m.low != null);
 
@@ -229,9 +455,7 @@ mixin HealthState on FitCore {
       if (synced != null && synced.length > 1) synced,
     ];
     if (readings.isEmpty) return synced;
-    return [
-      for (var i = 0; i < 2; i++) readings.fold(0.0, (s, r) => s + r[i]) / readings.length,
-    ];
+    return [for (var i = 0; i < 2; i++) readings.fold(0.0, (s, r) => s + r[i]) / readings.length];
   }
 
   ({DateTime day, List<double> values})? healthLatest(HealthMetric m) {
@@ -264,14 +488,14 @@ mixin HealthState on FitCore {
     return [for (var i = n - 1; i >= 0; i--) DateTime(now.year, now.month, now.day - i)];
   }
 
-  List<double?> healthSeries(HealthMetric m, int n) =>
-      [for (final d in healthLastDays(n)) healthOnDay(m, d)?.first];
+  List<double?> healthSeries(HealthMetric m, int n) => [
+    for (final d in healthLastDays(n)) healthOnDay(m, d)?.first,
+  ];
 
   Future<void> refreshHealth() => _healthRunning ??= () async {
-        await _syncHealth();
-        await syncHealthExtras();
-      }()
-          .whenComplete(() => _healthRunning = null);
+    await _syncHealth();
+    await syncHealthExtras();
+  }().whenComplete(() => _healthRunning = null);
 
   Future<void> _syncHealth() async {
     if (healthShown.isEmpty) return;

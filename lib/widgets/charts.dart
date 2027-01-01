@@ -227,8 +227,17 @@ Path smoothPath(List<Offset> pts) {
   var n = (((hi / step).ceilToDouble() * step - a) / step).round();
   if (n < 2) n = 2;
   if (n.isOdd) n++;
-  return (a, a + n * step);
+  return (_tidyAxisNumber(a), _tidyAxisNumber(a + n * step));
 }
+
+double _tidyAxisNumber(double value) {
+  if (!value.isFinite) return value;
+  final rounded = double.parse(value.toStringAsPrecision(12));
+  const epsilon = 2.220446049250313e-16;
+  return (rounded - value).abs() <= 2 * epsilon * value.abs() ? rounded : value;
+}
+
+double tidyNumber(double value) => _tidyAxisNumber(value);
 
 class ChartScale extends StatelessWidget {
   const ChartScale({
@@ -252,9 +261,9 @@ class ChartScale extends StatelessWidget {
     final (lo, hi) = bounds;
     final (top, bottom) = stops;
     final marks = [
-      (top, label(hi)),
-      if (fontSize >= 10) ((top + bottom) / 2, label((hi + lo) / 2)),
-      (bottom, label(lo)),
+      (top, label(tidyNumber(hi))),
+      if (fontSize >= 10) ((top + bottom) / 2, label(tidyNumber((hi + lo) / 2))),
+      (bottom, label(tidyNumber(lo))),
     ];
     final style = AppTheme.f(fontSize, weight: FontWeight.w600, color: gc.textTertiary, height: 1);
     final scaler = MediaQuery.textScalerOf(context);

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/catalog/detailed_muscles.dart';
 import 'package:jesselicious/catalog/merged_exercises.dart';
 import 'package:jesselicious/services/merged_ids.dart';
 
@@ -39,5 +40,21 @@ void main() {
     });
     expect((data['routines'] as List).first['ex'], [kept]);
     expect(data['favorites'], {kept: false});
+  });
+
+  test('merged exercises preserve the detailed-muscle payload unchanged', () {
+    final detailed = {
+      'assignments': {old: ['custom:grip']},
+      'labels': {'custom:grip': 'Grip support'},
+    };
+    final data = withMergedExercises({
+      detailedMusclesKey: detailed,
+      'routines': [
+        {'ex': [old]},
+      ],
+    });
+
+    expect(data[detailedMusclesKey], same(detailed));
+    expect((data['routines'] as List).first['ex'], [kept]);
   });
 }

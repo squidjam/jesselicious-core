@@ -106,6 +106,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.ensureVisible(find.text(t.healthDashboardHint));
     await tester.tap(find.text(t.healthDashboardHint));
+    await tester.pump(const Duration(milliseconds: 300));
     expect(fit.route, 'health');
   });
 

@@ -5,29 +5,38 @@ import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/routine_draft.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Set<RoutineDraftIssue> validate(RoutineDraft draft) => draft.validate(
-        exerciseExists: (id) => id == 'available' || id == 'unavailable',
-        equipmentAvailable: (id) => id == 'available',
-      );
+    exerciseExists: (id) => id == 'available' || id == 'unavailable',
+    equipmentAvailable: (id) => id == 'available',
+  );
 
   test('accepts a complete draft with available equipment', () {
-    const draft = RoutineDraft(name: 'Full body', exercises: [RoutineDraftExercise(id: 'available', sets: 3)]);
+    const draft = RoutineDraft(
+      name: 'Full body',
+      exercises: [RoutineDraftExercise(id: 'available', sets: 3)],
+    );
     expect(validate(draft), isEmpty);
   });
 
   test('reports missing names, exercises, references, equipment, duplicates and set limits', () {
-    expect(validate(const RoutineDraft(name: ' ', exercises: [])),
-        {RoutineDraftIssue.emptyName, RoutineDraftIssue.emptyExercises});
-    const draft = RoutineDraft(name: 'Draft', exercises: [
-      RoutineDraftExercise(id: 'missing', sets: 0),
-      RoutineDraftExercise(id: 'unavailable', sets: 13),
-      RoutineDraftExercise(id: 'unavailable', sets: 1),
-    ]);
+    expect(validate(const RoutineDraft(name: ' ', exercises: [])), {
+      RoutineDraftIssue.emptyName,
+      RoutineDraftIssue.emptyExercises,
+    });
+    const draft = RoutineDraft(
+      name: 'Draft',
+      exercises: [
+        RoutineDraftExercise(id: 'missing', sets: 0),
+        RoutineDraftExercise(id: 'unavailable', sets: 13),
+        RoutineDraftExercise(id: 'unavailable', sets: 1),
+      ],
+    );
     expect(validate(draft), {
       RoutineDraftIssue.unknownExercise,
       RoutineDraftIssue.unavailableEquipment,
@@ -41,11 +50,17 @@ void main() {
     await Store.instance.init();
     fit.resetAllData();
     final exercise = fit.allExercises.firstWhere((item) => fit.fitsHere(item));
-    const invalid = RoutineDraft(name: 'Invalid', exercises: [RoutineDraftExercise(id: 'missing', sets: 3)]);
+    const invalid = RoutineDraft(
+      name: 'Invalid',
+      exercises: [RoutineDraftExercise(id: 'missing', sets: 3)],
+    );
     expect(fit.saveRoutineDraft(invalid), isNull);
     expect(fit.routines, isEmpty);
 
-    final draft = RoutineDraft(name: 'Draft', exercises: [RoutineDraftExercise(id: exercise.id, sets: 4)]);
+    final draft = RoutineDraft(
+      name: 'Draft',
+      exercises: [RoutineDraftExercise(id: exercise.id, sets: 4)],
+    );
     expect(fit.routines, isEmpty);
     final id = fit.saveRoutineDraft(draft)!;
     final routine = fit.routines.single;
@@ -68,7 +83,10 @@ void main() {
     await Store.instance.init();
     fit.resetAllData();
     final exercise = fit.allExercises.firstWhere((item) => item.equipment == 'Barbell');
-    final draft = RoutineDraft(name: 'Draft', exercises: [RoutineDraftExercise(id: exercise.id, sets: 3)]);
+    final draft = RoutineDraft(
+      name: 'Draft',
+      exercises: [RoutineDraftExercise(id: exercise.id, sets: 3)],
+    );
     fit.activePlaceId = fit.addPlace('Demo home', equipment: {'Bodyweight'});
     expect(fit.validateRoutineDraft(draft), contains(RoutineDraftIssue.unavailableEquipment));
     expect(fit.saveRoutineDraft(draft), isNull);
@@ -108,8 +126,9 @@ void main() {
     await tester.tap(find.text('Draft routine'));
     await tester.pumpAndSettle();
     expect(fit.routines, isEmpty);
-    await tester.ensureVisible(find.text(t.save).last);
-    await tester.tap(find.text(t.save).last);
+    final save = find.text(titleCase(t.save)).last;
+    await tester.ensureVisible(save);
+    await tester.tap(save);
     await tester.pumpAndSettle();
     expect(fit.routines, hasLength(1));
     expect(fit.routines.single.exerciseIds, isNotEmpty);

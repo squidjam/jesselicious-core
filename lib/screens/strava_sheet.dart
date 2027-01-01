@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_clock.dart' as day_clock;
 import '../models/workout.dart';
 import '../services/fit_export.dart';
 import '../state/fit_state.dart';
@@ -34,7 +35,7 @@ class _StravaSheetState extends State<_StravaSheet> {
   late DateTime _month;
   DateTime? _day;
 
-  static DateTime _key(DateTime d) => DateTime(d.year, d.month, d.day);
+  static DateTime _key(DateTime d) => day_clock.dayOf(d);
 
   @override
   void initState() {
@@ -44,7 +45,7 @@ class _StravaSheetState extends State<_StravaSheet> {
       (_byDay[_key(s.day)] ??= []).add(s);
     }
     _day = list.isEmpty ? null : _key(list.first.day);
-    final base = _day ?? DateTime.now();
+    final base = _day ?? day_clock.todayDate();
     _month = DateTime(base.year, base.month);
   }
 
@@ -56,7 +57,7 @@ class _StravaSheetState extends State<_StravaSheet> {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
       padding: sheetPad(context),
       decoration: sheetDecoration(gc),
-      child: SingleChildScrollView(
+      child: SheetScroll(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,7 +100,7 @@ class _StravaSheetState extends State<_StravaSheet> {
   }
 
   Widget _calendar(GymColors gc) {
-    final today = _key(DateTime.now());
+    final today = _key(day_clock.todayDate());
     final days = DateTime(_month.year, _month.month + 1, 0).day;
     final lead = (_month.weekday - fit.weekStartDay + 7) % 7;
     return Column(children: [
@@ -195,7 +196,7 @@ class _StravaSheetState extends State<_StravaSheet> {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.longDate(s.day),
+              Text(t.longDate(s.dayKey),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),

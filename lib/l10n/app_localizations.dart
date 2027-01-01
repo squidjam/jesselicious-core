@@ -95,17 +95,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2621,7 +2618,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose a .zip (or older .json) backup exported from GymMane. This replaces your current data, media included.'**
+  /// **'Choose a .zip (or older .json) backup exported from Jesselicious. This replaces your current data, media included.'**
   String get importHint;
 
   /// No description provided for @import.
@@ -2690,11 +2687,11 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{Imported {n} session} other{Imported {n} sessions}}'**
   String importDone(int n);
 
-  /// No description provided for @aboutGymmane.
+  /// No description provided for @aboutJesselicious.
   ///
   /// In en, this message translates to:
-  /// **'About GymMane'**
-  String get aboutGymmane;
+  /// **'About Jesselicious'**
+  String get aboutJesselicious;
 
   /// No description provided for @yourProfile.
   ///
@@ -2762,7 +2759,7 @@ abstract class AppLocalizations {
   /// **'AGE'**
   String get ageLabel;
 
-  /// No description provided for @birthDate.
+  /// Label for the optional date of birth.
   ///
   /// In en, this message translates to:
   /// **'Date of birth'**
@@ -3722,7 +3719,7 @@ abstract class AppLocalizations {
   /// **'Keep the screen on while training'**
   String get keepScreenOn;
 
-  /// No description provided for @hrStrapSetting.
+  /// Settings label for a Bluetooth heart rate monitor.
   ///
   /// In en, this message translates to:
   /// **'Heart rate monitor'**
@@ -3749,7 +3746,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrStrapForgetBody.
   ///
   /// In en, this message translates to:
-  /// **'GymMane will stop reading its heart rate during workouts.'**
+  /// **'Jesselicious will stop reading its heart rate during workouts.'**
   String get hrStrapForgetBody;
 
   /// No description provided for @hrStrapForget.
@@ -4217,7 +4214,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In en, this message translates to:
-  /// **'GymMane never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
+  /// **'Jesselicious never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
   String get aiIntro;
 
   /// No description provided for @aiMissing.
@@ -4253,7 +4250,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardFirstStepLine.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to GymMane. This one is on the house.'**
+  /// **'Welcome to Jesselicious. This one is on the house.'**
   String get awardFirstStepLine;
 
   /// No description provided for @awardFirstWorkoutName.
@@ -4964,48 +4961,6 @@ abstract class AppLocalizations {
   /// **'Five workouts between 20 December and 6 January. Only while winter lasts.'**
   String get awardWinterLine;
 
-  /// No description provided for @festiveSetting.
-  ///
-  /// In en, this message translates to:
-  /// **'Christmas'**
-  String get festiveSetting;
-
-  /// No description provided for @festiveSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Snow, a hat and lights until 6 January'**
-  String get festiveSettingHint;
-
-  /// No description provided for @festiveEve.
-  ///
-  /// In en, this message translates to:
-  /// **'Christmas Eve'**
-  String get festiveEve;
-
-  /// No description provided for @festiveChristmas.
-  ///
-  /// In en, this message translates to:
-  /// **'Christmas Day'**
-  String get festiveChristmas;
-
-  /// No description provided for @festiveNewYearsEve.
-  ///
-  /// In en, this message translates to:
-  /// **'New Year\'s Eve'**
-  String get festiveNewYearsEve;
-
-  /// No description provided for @festiveNewYear.
-  ///
-  /// In en, this message translates to:
-  /// **'New Year\'s Day'**
-  String get festiveNewYear;
-
-  /// No description provided for @festiveKings.
-  ///
-  /// In en, this message translates to:
-  /// **'Epiphany'**
-  String get festiveKings;
-
   /// No description provided for @yearCardTitle.
   ///
   /// In en, this message translates to:
@@ -5627,7 +5582,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessage.
   ///
   /// In en, this message translates to:
-  /// **'{name}: open the file with GymMane to add it.'**
+  /// **'{name}: open the file with Jesselicious to add it.'**
   String shareMessage(String name);
 
   /// No description provided for @importRoutines.
@@ -5639,7 +5594,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteHint.
   ///
   /// In en, this message translates to:
-  /// **'Paste a routine here: one shared from GymMane, an AI answer, JSON or CSV.'**
+  /// **'Paste a routine here: one shared from Jesselicious, an AI answer, JSON or CSV.'**
   String get importPasteHint;
 
   /// No description provided for @pasteAction.
@@ -5681,13 +5636,13 @@ abstract class AppLocalizations {
   /// No description provided for @nothingToImport.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here GymMane can import'**
+  /// **'Nothing here Jesselicious can import'**
   String get nothingToImport;
 
   /// No description provided for @aiStepCopy.
   ///
   /// In en, this message translates to:
-  /// **'Copy the request. It carries your exercise list and the format GymMane reads.'**
+  /// **'Copy the request. It carries your exercise list and the format Jesselicious reads.'**
   String get aiStepCopy;
 
   /// No description provided for @aiStepAsk.
@@ -5987,7 +5942,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareIntroBody.
   ///
   /// In en, this message translates to:
-  /// **'Send it to your partner, a friend or your family. They get a small file that opens in GymMane and adds it in one tap, with its sets and weights.'**
+  /// **'Send it to your partner, a friend or your family. They get a small file that opens in Jesselicious and adds it in one tap, with its sets and weights.'**
   String get shareIntroBody;
 
   /// No description provided for @removedFromRoutine.
@@ -6092,7 +6047,7 @@ abstract class AppLocalizations {
   /// **'Week starts on'**
   String get weekStartSetting;
 
-  /// No description provided for @streakByGoalSetting.
+  /// Setting to calculate workout streaks by the weekly training goal instead of scheduled days.
   ///
   /// In en, this message translates to:
   /// **'Streak by weekly goal'**
@@ -6263,7 +6218,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepsInfoLocal.
   ///
   /// In en, this message translates to:
-  /// **'Your steps stay on your phone. GymMane never connects to the internet.'**
+  /// **'Your steps stay on your phone. Jesselicious never connects to the internet.'**
   String get stepsInfoLocal;
 
   /// No description provided for @stepsInfoOff.
@@ -6857,7 +6812,7 @@ abstract class AppLocalizations {
   /// No description provided for @appIconHint.
   ///
   /// In en, this message translates to:
-  /// **'How GymMane looks on your home screen'**
+  /// **'How Jesselicious looks on your home screen'**
   String get appIconHint;
 
   /// No description provided for @appIconColors.
@@ -7454,19 +7409,19 @@ abstract class AppLocalizations {
   /// **'The screen stays on while you train'**
   String get keepScreenOnHint;
 
-  /// No description provided for @librePodsHrmSetting.
+  /// Setting to control AirPods heart-rate monitoring through LibrePods.
   ///
   /// In en, this message translates to:
   /// **'Control AirPods heart rate with LibrePods'**
   String get librePodsHrmSetting;
 
-  /// No description provided for @librePodsHrmHint.
+  /// Requirements for AirPods heart-rate monitoring.
   ///
   /// In en, this message translates to:
   /// **'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end'**
   String get librePodsHrmHint;
 
-  /// No description provided for @librePodsHrmMissing.
+  /// Shown when LibrePods is not installed.
   ///
   /// In en, this message translates to:
   /// **'LibrePods isn\'t installed, so this does nothing yet'**
@@ -9005,7 +8960,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutWhat.
   ///
   /// In en, this message translates to:
-  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. GymMane is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
+  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. Jesselicious is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
   String get nutritionAboutWhat;
 
   /// No description provided for @nutritionAboutScanTitle.
@@ -9029,7 +8984,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutLocal.
   ///
   /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of GymMane.'**
+  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of Jesselicious.'**
   String get nutritionAboutLocal;
 
   /// No description provided for @nutritionAboutBetaTitle.
@@ -9191,7 +9146,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSuppTap.
   ///
   /// In en, this message translates to:
-  /// **'Tick it off in GymMane once you\'ve taken it.'**
+  /// **'Tick it off in Jesselicious once you\'ve taken it.'**
   String get notifSuppTap;
 
   /// No description provided for @suppNoneToday.
@@ -10823,7 +10778,7 @@ abstract class AppLocalizations {
   /// No description provided for @ladderHint.
   ///
   /// In en, this message translates to:
-  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), GymMane offers the next step.'**
+  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), Jesselicious offers the next step.'**
   String get ladderHint;
 
   /// No description provided for @ladderBuiltIn.
@@ -12557,7 +12512,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportThanksBody.
   ///
   /// In en, this message translates to:
-  /// **'GymMane is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
+  /// **'Jesselicious is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
   String get supportThanksBody;
 
   /// No description provided for @perfSetting.
@@ -12569,7 +12524,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfSheetHint.
   ///
   /// In en, this message translates to:
-  /// **'How much of your phone GymMane uses. You can change each part below.'**
+  /// **'How much of your phone Jesselicious uses. You can change each part below.'**
   String get perfSheetHint;
 
   /// No description provided for @perfLite.
@@ -13517,7 +13472,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoProgressHint.
   ///
   /// In en, this message translates to:
-  /// **'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
+  /// **'When you start a workout, Jesselicious fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
   String get autoProgressHint;
 
   /// No description provided for @noteFolders.
@@ -14351,7 +14306,7 @@ abstract class AppLocalizations {
   /// No description provided for @gfxRestartTitle.
   ///
   /// In en, this message translates to:
-  /// **'Restart GymMane?'**
+  /// **'Restart Jesselicious?'**
   String get gfxRestartTitle;
 
   /// No description provided for @gfxRestartBody.
@@ -14513,7 +14468,7 @@ abstract class AppLocalizations {
   /// No description provided for @wearSyncHow.
   ///
   /// In en, this message translates to:
-  /// **'On your phone, turn on Settings › Wear OS watch and open GymMane on both.'**
+  /// **'On your phone, turn on Settings › Wear OS watch and open Jesselicious on both.'**
   String get wearSyncHow;
 
   /// No description provided for @routinesOrder.
@@ -14651,13 +14606,13 @@ abstract class AppLocalizations {
   /// No description provided for @webPhoneFolderHow.
   ///
   /// In en, this message translates to:
-  /// **'Chosen when you install the server. To change it, set GYMMANE_SYNC in the server\'s .env file and restart it.'**
+  /// **'Chosen when you install the server. To change it, set JESSELICIOUS_SYNC in the server\'s .env file and restart it.'**
   String get webPhoneFolderHow;
 
   /// No description provided for @webPhoneOffHow.
   ///
   /// In en, this message translates to:
-  /// **'To turn it on, remove GYMMANE_SYNC=off from the server\'s .env file and restart it.'**
+  /// **'To turn it on, remove JESSELICIOUS_SYNC=off from the server\'s .env file and restart it.'**
   String get webPhoneOffHow;
 
   /// No description provided for @webPhoneDevices.
@@ -15179,7 +15134,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchPoint1.
   ///
   /// In en, this message translates to:
-  /// **'Install GymMane on the watch'**
+  /// **'Install Jesselicious on the watch'**
   String get watchPoint1;
 
   /// No description provided for @watchPoint1Body.
@@ -15191,7 +15146,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchPoint2.
   ///
   /// In en, this message translates to:
-  /// **'Open GymMane on both'**
+  /// **'Open Jesselicious on both'**
   String get watchPoint2;
 
   /// No description provided for @watchPoint2Body.
@@ -15245,7 +15200,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchSearchingHint.
   ///
   /// In en, this message translates to:
-  /// **'Open GymMane on the watch if it isn\'t open yet.'**
+  /// **'Open Jesselicious on the watch if it isn\'t open yet.'**
   String get watchSearchingHint;
 
   /// No description provided for @watchBluetoothOff.
@@ -15257,7 +15212,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t find the watch. Open GymMane on it and try again.'**
+  /// **'Couldn\'t find the watch. Open Jesselicious on it and try again.'**
   String get watchNotFound;
 
   /// No description provided for @watchNever.
@@ -15389,7 +15344,7 @@ abstract class AppLocalizations {
   /// No description provided for @qsManual.
   ///
   /// In en, this message translates to:
-  /// **'Pull down Quick Settings, tap the pencil and drag the GymMane tile into yours.'**
+  /// **'Pull down Quick Settings, tap the pencil and drag the Jesselicious tile into yours.'**
   String get qsManual;
 
   /// No description provided for @qsPassUse.
@@ -16769,19 +16724,19 @@ abstract class AppLocalizations {
   /// No description provided for @scanRowHint.
   ///
   /// In en, this message translates to:
-  /// **'With GymMane Scanner'**
+  /// **'With Jesselicious Scanner'**
   String get scanRowHint;
 
   /// No description provided for @scannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'GymMane Scanner'**
+  /// **'Jesselicious Scanner'**
   String get scannerTitle;
 
   /// No description provided for @scannerKicker.
   ///
   /// In en, this message translates to:
-  /// **'Community app · not part of GymMane'**
+  /// **'Community app · not part of Jesselicious'**
   String get scannerKicker;
 
   /// No description provided for @scannerBody.
@@ -16799,7 +16754,7 @@ abstract class AppLocalizations {
   /// No description provided for @scannerGet.
   ///
   /// In en, this message translates to:
-  /// **'Get GymMane Scanner'**
+  /// **'Get Jesselicious Scanner'**
   String get scannerGet;
 
   /// No description provided for @routeDistanceCaps.
@@ -16949,7 +16904,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteHintNoAi.
   ///
   /// In en, this message translates to:
-  /// **'Paste a routine here: one shared from GymMane, JSON or CSV.'**
+  /// **'Paste a routine here: one shared from Jesselicious, JSON or CSV.'**
   String get importPasteHintNoAi;
 
   /// No description provided for @momentAddNote.
@@ -17126,7 +17081,7 @@ abstract class AppLocalizations {
   /// **'Opacity'**
   String get widgetOpacity;
 
-  /// No description provided for @saveToMyFoods.
+  /// Action to save a quick food entry to the user's food library.
   ///
   /// In en, this message translates to:
   /// **'Save to My foods'**
@@ -19349,7 +19304,7 @@ abstract class AppLocalizations {
   /// No description provided for @pinIos.
   ///
   /// In en, this message translates to:
-  /// **'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets'**
+  /// **'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets'**
   String get pinIos;
 
   /// No description provided for @notifSoundTones.
@@ -19361,7 +19316,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSoundHintIos.
   ///
   /// In en, this message translates to:
-  /// **'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.'**
+  /// **'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.'**
   String get notifSoundHintIos;
 
   /// No description provided for @nfcIosStep1.
@@ -19391,13 +19346,13 @@ abstract class AppLocalizations {
   /// No description provided for @nfcIosStep3.
   ///
   /// In en, this message translates to:
-  /// **'Add the GymMane action'**
+  /// **'Add the Jesselicious action'**
   String get nfcIosStep3;
 
   /// No description provided for @nfcIosStep3Body.
   ///
   /// In en, this message translates to:
-  /// **'Look for GymMane and choose “Today\'s workout” or “Gym pass”.'**
+  /// **'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.'**
   String get nfcIosStep3Body;
 
   /// No description provided for @nfcIosOpen.
@@ -19411,6 +19366,2058 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.'**
   String get nfcIosTip;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @saveToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to device'**
+  String get saveToDevice;
+
+  /// No description provided for @fileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get fileSaved;
+
+  /// No description provided for @fileSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the file. Try again.'**
+  String get fileSaveFailed;
+
+  /// Exports a backup compatible with Jesselicious.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Jesselicious'**
+  String get exportJesselicious;
+
+  /// No description provided for @importJesselicious.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Jesselicious'**
+  String get importJesselicious;
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'GENDER'**
+  String get genderLabel;
+
+  /// No description provided for @aboutBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Built by lifters, for lifters.'**
+  String get aboutBlurb;
+
+  /// No description provided for @exerciseArtwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise artwork'**
+  String get exerciseArtwork;
+
+  /// No description provided for @exerciseArtworkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All artwork is bundled locally. Missing or unreviewed mappings fall back to Original. Reduced motion follows the performance setting.'**
+  String get exerciseArtworkHint;
+
+  /// No description provided for @imageMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Image missing'**
+  String get imageMissing;
+
+  /// No description provided for @importApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apps it reads'**
+  String get importApps;
+
+  /// No description provided for @stickerStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram Story'**
+  String get stickerStory;
+
+  /// No description provided for @foodOnlineLookupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online food lookup'**
+  String get foodOnlineLookupTitle;
+
+  /// No description provided for @foodOnlineLookupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.'**
+  String get foodOnlineLookupHint;
+
+  /// No description provided for @onboardingFoodPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional online food lookup'**
+  String get onboardingFoodPrivacyTitle;
+
+  /// No description provided for @onboardingFoodPrivacyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The barcode scanner works with local history and manual entry. Online product lookup is optional.'**
+  String get onboardingFoodPrivacyWhy;
+
+  /// No description provided for @foodProductImagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product images'**
+  String get foodProductImagesTitle;
+
+  /// No description provided for @foodProductImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the product image from Open Food Facts and keep it in app-private cache.'**
+  String get foodProductImagesHint;
+
+  /// No description provided for @foodLookupPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food lookup privacy'**
+  String get foodLookupPrivacyTitle;
+
+  /// No description provided for @foodLookupPrivacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what barcode and product-image lookups disclose.'**
+  String get foodLookupPrivacyHint;
+
+  /// No description provided for @foodPrivacySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food lookup and privacy'**
+  String get foodPrivacySheetTitle;
+
+  /// No description provided for @foodPrivacySheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose each online feature separately. Jesselicious stays usable offline.'**
+  String get foodPrivacySheetSubtitle;
+
+  /// No description provided for @foodPrivacyBarcodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode lookup'**
+  String get foodPrivacyBarcodeTitle;
+
+  /// No description provided for @foodPrivacyBarcodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, the barcode and your app language are sent to Open Food Facts to find public product nutrition data. Camera frames, health data, profile details, and the rest of your history are not sent.'**
+  String get foodPrivacyBarcodeBody;
+
+  /// No description provided for @foodPrivacyBarcodeFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Without this option, you can still use the camera and manual entry with locally stored history.'**
+  String get foodPrivacyBarcodeFooter;
+
+  /// No description provided for @foodPrivacyImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product images'**
+  String get foodPrivacyImageTitle;
+
+  /// No description provided for @foodPrivacyImageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When separately enabled, Jesselicious follows the product image address supplied by Open Food Facts and downloads a small front image. That image host can observe your IP address and that a product image was requested.'**
+  String get foodPrivacyImageBody;
+
+  /// No description provided for @foodPrivacyImageFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Images stay only in this app\'s private cache. They do not enter Photos and no storage permission is requested.'**
+  String get foodPrivacyImageFooter;
+
+  /// No description provided for @foodPrivacyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention and removal'**
+  String get foodPrivacyRetentionTitle;
+
+  /// No description provided for @foodPrivacyRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup history is kept locally. Clearing scanner history also deletes cached product images. Turning product images off prevents future downloads and clears the app-private image cache.'**
+  String get foodPrivacyRetentionBody;
+
+  /// No description provided for @foodPrivacyRetentionFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'The operating system may clear private cache files automatically to recover space.'**
+  String get foodPrivacyRetentionFooter;
+
+  /// No description provided for @foodPrivacyRevenueNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No revenue or affiliate link is involved. Online lookup can stay enabled while product images remain disabled.'**
+  String get foodPrivacyRevenueNote;
+
+  /// No description provided for @scannerLookupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look this product up online?'**
+  String get scannerLookupTitle;
+
+  /// No description provided for @scannerLookupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.'**
+  String get scannerLookupBody;
+
+  /// No description provided for @scannerLookupAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow lookup'**
+  String get scannerLookupAllow;
+
+  /// No description provided for @scannerLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Product lookup failed. Try again or enter it manually.'**
+  String get scannerLookupFailed;
+
+  /// No description provided for @scannerLookupTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The product service took too long to respond. Check your connection and try again.'**
+  String get scannerLookupTimeout;
+
+  /// No description provided for @scannerLookupNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection is available for product lookup. You can still use a locally cached product or enter one manually.'**
+  String get scannerLookupNetwork;
+
+  /// No description provided for @scannerCameraPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission is off'**
+  String get scannerCameraPermissionTitle;
+
+  /// No description provided for @scannerCameraPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access in app settings to scan a barcode. Manual entry and local history remain available.'**
+  String get scannerCameraPermissionBody;
+
+  /// No description provided for @scannerCameraOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get scannerCameraOpenSettings;
+
+  /// No description provided for @scannerCameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable'**
+  String get scannerCameraUnavailableTitle;
+
+  /// No description provided for @scannerCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not start. Close other camera apps and try again, or enter the product manually.'**
+  String get scannerCameraUnavailable;
+
+  /// No description provided for @scannerHistoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get scannerHistoryTooltip;
+
+  /// No description provided for @scannerFlashTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle flash'**
+  String get scannerFlashTooltip;
+
+  /// No description provided for @scannerAimBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim the barcode inside the frame'**
+  String get scannerAimBarcode;
+
+  /// No description provided for @scannerEnterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a product manually'**
+  String get scannerEnterManually;
+
+  /// No description provided for @scannerCameraLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera processing stays on this device. Online lookup is optional.'**
+  String get scannerCameraLocal;
+
+  /// No description provided for @scannerEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get scannerEnergy;
+
+  /// No description provided for @scannerProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get scannerProtein;
+
+  /// No description provided for @scannerCarbohydrates.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get scannerCarbohydrates;
+
+  /// No description provided for @scannerFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get scannerFat;
+
+  /// No description provided for @scannerFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get scannerFiber;
+
+  /// No description provided for @scannerSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get scannerSugar;
+
+  /// No description provided for @scannerSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium'**
+  String get scannerSodium;
+
+  /// No description provided for @scannerImageCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Product image cached on this device.'**
+  String get scannerImageCached;
+
+  /// No description provided for @scannerServing.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving: {serving}'**
+  String scannerServing(String serving);
+
+  /// No description provided for @scannerNoValues.
+  ///
+  /// In en, this message translates to:
+  /// **'No nutrition values were listed. You can enter them in the food editor.'**
+  String get scannerNoValues;
+
+  /// No description provided for @scannerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: Open Food Facts (ODbL). Values are per 100 g/ml; verify them against the package.'**
+  String get scannerSource;
+
+  /// No description provided for @scannerUseValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these values'**
+  String get scannerUseValues;
+
+  /// No description provided for @scannerClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear scan history?'**
+  String get scannerClearTitle;
+
+  /// No description provided for @scannerClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes locally saved scanner products from this device.'**
+  String get scannerClearBody;
+
+  /// No description provided for @scannerClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get scannerClearConfirm;
+
+  /// No description provided for @scannerHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get scannerHistoryTitle;
+
+  /// No description provided for @scannerHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored locally for offline reuse'**
+  String get scannerHistorySubtitle;
+
+  /// No description provided for @scannerHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No scanned products yet'**
+  String get scannerHistoryEmpty;
+
+  /// No description provided for @scannerManualInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid EAN/UPC barcode and product name.'**
+  String get scannerManualInvalid;
+
+  /// No description provided for @scannerManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a product manually'**
+  String get scannerManualTitle;
+
+  /// No description provided for @scannerManualSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera or online listing needed'**
+  String get scannerManualSubtitle;
+
+  /// No description provided for @scannerBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get scannerBarcode;
+
+  /// No description provided for @scannerProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get scannerProductName;
+
+  /// No description provided for @scannerServingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving'**
+  String get scannerServingLabel;
+
+  /// No description provided for @scannerServingExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 30 g or 250 ml'**
+  String get scannerServingExample;
+
+  /// No description provided for @healthDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Health history'**
+  String get healthDashboard;
+
+  /// No description provided for @healthDashboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health, at a glance'**
+  String get healthDashboardHint;
+
+  /// No description provided for @healthWeightSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious history · manual, scale and imported readings'**
+  String get healthWeightSource;
+
+  /// No description provided for @healthStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get healthStress;
+
+  /// No description provided for @healthStressSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood check-ins · self-reported, 1–5'**
+  String get healthStressSource;
+
+  /// No description provided for @healthWorkoutHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole workout average heart rate'**
+  String get healthWorkoutHeart;
+
+  /// No description provided for @healthVo2Max.
+  ///
+  /// In en, this message translates to:
+  /// **'VO₂ max'**
+  String get healthVo2Max;
+
+  /// No description provided for @healthSkinTemperatureDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin temperature change'**
+  String get healthSkinTemperatureDelta;
+
+  /// No description provided for @healthDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep sleep'**
+  String get healthDeepSleep;
+
+  /// No description provided for @healthRemSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'REM sleep'**
+  String get healthRemSleep;
+
+  /// No description provided for @healthTotalKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total calories'**
+  String get healthTotalKcal;
+
+  /// No description provided for @heartRateWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch heart rate'**
+  String get heartRateWatchTitle;
+
+  /// No description provided for @heartRateWatchWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a recent watch reading'**
+  String get heartRateWatchWaiting;
+
+  /// No description provided for @heartRateBelowZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Below estimated training zones'**
+  String get heartRateBelowZone;
+
+  /// No description provided for @heartRateZoneRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get heartRateZoneRecovery;
+
+  /// No description provided for @heartRateZoneEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get heartRateZoneEasy;
+
+  /// No description provided for @heartRateZoneAerobic.
+  ///
+  /// In en, this message translates to:
+  /// **'Aerobic'**
+  String get heartRateZoneAerobic;
+
+  /// No description provided for @heartRateZoneThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get heartRateZoneThreshold;
+
+  /// No description provided for @heartRateZoneMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get heartRateZoneMaximum;
+
+  /// No description provided for @heartRateZoneRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone} · {name} · {low}–{high} bpm'**
+  String heartRateZoneRange(int zone, String name, int low, int high);
+
+  /// No description provided for @heartRateAgeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}: estimated max {max} bpm. These zones are a general guide.'**
+  String heartRateAgeEstimate(int age, int max);
+
+  /// No description provided for @heartRateZoneDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a personalized target or medical advice. Stop, rest, and seek care if you feel unwell.'**
+  String get heartRateZoneDisclaimer;
+
+  /// No description provided for @heartRateWorkoutSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{avg} bpm avg · {max} bpm max'**
+  String heartRateWorkoutSummary(int avg, int max);
+
+  /// No description provided for @healthHeartPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow heart rate access'**
+  String get healthHeartPermission;
+
+  /// No description provided for @healthPeriodSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious log · Health Connect'**
+  String get healthPeriodSources;
+
+  /// No description provided for @healthLinkReadPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Read period records'**
+  String get healthLinkReadPeriods;
+
+  /// No description provided for @healthLinkReadPeriodsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import periods recorded by your other health apps.'**
+  String get healthLinkReadPeriodsHint;
+
+  /// No description provided for @healthLinkWritePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Share periods with Health Connect'**
+  String get healthLinkWritePeriods;
+
+  /// No description provided for @healthLinkWritePeriodsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send completed periods you log here to Health Connect.'**
+  String get healthLinkWritePeriodsHint;
+
+  /// No description provided for @reportSharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get reportSharePdf;
+
+  /// No description provided for @autoBackupSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.'**
+  String get autoBackupSyncHint;
+
+  /// No description provided for @backupPreflightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review backup before replacing data'**
+  String get backupPreflightTitle;
+
+  /// No description provided for @backupPreflightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changes until you confirm. Review the contents and any warnings below.'**
+  String get backupPreflightSubtitle;
+
+  /// No description provided for @backupPreflightInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup cannot be imported'**
+  String get backupPreflightInvalidTitle;
+
+  /// No description provided for @backupPreflightInvalidSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The archive was inspected without changing your current data.'**
+  String get backupPreflightInvalidSubtitle;
+
+  /// No description provided for @backupPreflightSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get backupPreflightSessions;
+
+  /// No description provided for @backupPreflightRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get backupPreflightRoutines;
+
+  /// No description provided for @backupPreflightNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get backupPreflightNotes;
+
+  /// No description provided for @backupPreflightMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Referenced media'**
+  String get backupPreflightMedia;
+
+  /// No description provided for @backupPreflightFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get backupPreflightFiles;
+
+  /// No description provided for @backupPreflightExpanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded size'**
+  String get backupPreflightExpanded;
+
+  /// No description provided for @backupPreflightUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get backupPreflightUnknown;
+
+  /// No description provided for @backupPreflightReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace current data'**
+  String get backupPreflightReplace;
+
+  /// No description provided for @aboutBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get aboutBasedOn;
+
+  /// No description provided for @homeSlowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it a little slower today'**
+  String get homeSlowDown;
+
+  /// No description provided for @moodWriteAboutIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Write about it?'**
+  String get moodWriteAboutIt;
+
+  /// No description provided for @moodSavedJournalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood is saved. Would you like to continue in your private journal?'**
+  String get moodSavedJournalPrompt;
+
+  /// No description provided for @openJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open journal'**
+  String get openJournal;
+
+  /// No description provided for @moodCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood check-in'**
+  String get moodCheckIn;
+
+  /// No description provided for @moodHowFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel?'**
+  String get moodHowFeel;
+
+  /// No description provided for @moodRememberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything useful to remember?'**
+  String get moodRememberHint;
+
+  /// No description provided for @moodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood tracking'**
+  String get moodTracking;
+
+  /// No description provided for @periodTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Period tracking'**
+  String get periodTracking;
+
+  /// No description provided for @periodLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period log'**
+  String get periodLogTitle;
+
+  /// No description provided for @periodEstimateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar estimates only. They are not contraception or medical advice.'**
+  String get periodEstimateDisclaimer;
+
+  /// No description provided for @periodMarkOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ongoing'**
+  String get periodMarkOngoing;
+
+  /// No description provided for @periodAverageCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle'**
+  String get periodAverageCycle;
+
+  /// No description provided for @periodSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get periodSymptoms;
+
+  /// No description provided for @periodOptionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get periodOptionalDetails;
+
+  /// No description provided for @periodOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get periodOngoing;
+
+  /// No description provided for @periodAddEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new entry'**
+  String get periodAddEntry;
+
+  /// No description provided for @draftRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft routine'**
+  String get draftRoutine;
+
+  /// No description provided for @routineNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a routine name.'**
+  String get routineNameRequired;
+
+  /// No description provided for @routineUnavailableExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or replace unavailable exercises.'**
+  String get routineUnavailableExercises;
+
+  /// No description provided for @weeklyDebriefEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a workout first, then review what changed.'**
+  String get weeklyDebriefEmpty;
+
+  /// No description provided for @weeklyDebriefSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Signals from your recorded week'**
+  String get weeklyDebriefSignals;
+
+  /// No description provided for @weeklyDebriefNoSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual signals this week. Keep using your recorded plan as a stable baseline.'**
+  String get weeklyDebriefNoSignals;
+
+  /// No description provided for @weeklyDebriefDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Review a routine draft'**
+  String get weeklyDebriefDraft;
+
+  /// No description provided for @weeklyDebriefDraftDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is a suggestion only. Nothing changes until you review and save it.'**
+  String get weeklyDebriefDraftDisclaimer;
+
+  /// No description provided for @foodPackageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them against the packaging before saving.'**
+  String get foodPackageWarning;
+
+  /// No description provided for @coachingEvidenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this signal?'**
+  String get coachingEvidenceTitle;
+
+  /// No description provided for @coachingEvidenceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed sources and important limitations'**
+  String get coachingEvidenceSubtitle;
+
+  /// No description provided for @coachingEvidenceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No current reviewed reference is available for this signal.'**
+  String get coachingEvidenceUnavailable;
+
+  /// No description provided for @coachingEvidenceStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence strength: {strength}'**
+  String coachingEvidenceStrength(String strength);
+
+  /// No description provided for @coachingEvidenceConsensus.
+  ///
+  /// In en, this message translates to:
+  /// **'Consensus'**
+  String get coachingEvidenceConsensus;
+
+  /// No description provided for @coachingEvidenceModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get coachingEvidenceModerate;
+
+  /// No description provided for @coachingEvidenceLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited'**
+  String get coachingEvidenceLimited;
+
+  /// No description provided for @coachingEvidenceLimitations.
+  ///
+  /// In en, this message translates to:
+  /// **'LIMITATIONS'**
+  String get coachingEvidenceLimitations;
+
+  /// No description provided for @coachingEvidenceReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed {date}'**
+  String coachingEvidenceReviewed(String date);
+
+  /// No description provided for @coachingEvidenceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open original source'**
+  String get coachingEvidenceOpen;
+
+  /// No description provided for @groceryListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery list'**
+  String get groceryListTitle;
+
+  /// No description provided for @groceryListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{plans, plural, one{1 scheduled plan} other{{plans} scheduled plans}} · {left, plural, one{1 item left} other{{left} items left}}'**
+  String groceryListSubtitle(int plans, int left);
+
+  /// No description provided for @groceryListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a meal plan to at least one day to build a grocery list.'**
+  String get groceryListEmpty;
+
+  /// No description provided for @groceryRawCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'{raw} raw · {cooked} cooked'**
+  String groceryRawCooked(String raw, String cooked);
+
+  /// No description provided for @groceryPortions.
+  ///
+  /// In en, this message translates to:
+  /// **'{portions} portions'**
+  String groceryPortions(num portions);
+
+  /// No description provided for @groceryClearChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset checked items'**
+  String get groceryClearChecked;
+
+  /// No description provided for @groceryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get groceryOther;
+
+  /// No description provided for @readinessExerciseGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} exercise has not been logged for {days} days} other{{count} exercises include one not logged for {days} days}}'**
+  String readinessExerciseGap(int count, int days);
+
+  /// No description provided for @readinessLowSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sleep check-ins average {value}.'**
+  String readinessLowSleep(String value);
+
+  /// No description provided for @readinessHealthSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect shows {duration} of recent sleep, which may affect today\'s training.'**
+  String readinessHealthSleep(String duration);
+
+  /// No description provided for @readinessLowEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent energy check-ins average {value}.'**
+  String readinessLowEnergy(String value);
+
+  /// No description provided for @readinessBeforeStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before starting'**
+  String get readinessBeforeStartTitle;
+
+  /// No description provided for @readinessBeforeStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A conservative start keeps the routine but halves the work sets, rounded up, and lowers external weight by 10%. Nothing is changed until you choose it, and the routine itself stays untouched.'**
+  String get readinessBeforeStartHint;
+
+  /// No description provided for @readinessStartPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Start as planned'**
+  String get readinessStartPlanned;
+
+  /// No description provided for @readinessStartConservative.
+  ///
+  /// In en, this message translates to:
+  /// **'Start conservatively'**
+  String get readinessStartConservative;
+
+  /// No description provided for @periodCalendarIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day to log your period and optional daily details.'**
+  String get periodCalendarIntro;
+
+  /// No description provided for @periodLegendLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged period'**
+  String get periodLegendLogged;
+
+  /// No description provided for @periodLegendProjected.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected period'**
+  String get periodLegendProjected;
+
+  /// No description provided for @periodLegendFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated fertile window'**
+  String get periodLegendFertile;
+
+  /// No description provided for @periodLegendDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Day details logged'**
+  String get periodLegendDetails;
+
+  /// No description provided for @periodShowPeriodForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Show projected period'**
+  String get periodShowPeriodForecast;
+
+  /// No description provided for @periodShowFertilityForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Show estimated fertile window'**
+  String get periodShowFertilityForecast;
+
+  /// No description provided for @periodForecastNeedsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal estimate yet. Log at least two cycle starts and two completed periods.'**
+  String get periodForecastNeedsHistory;
+
+  /// No description provided for @periodNextExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated next period'**
+  String get periodNextExpected;
+
+  /// No description provided for @periodEstimatedPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated phase for this day'**
+  String get periodEstimatedPhase;
+
+  /// No description provided for @periodLearnPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn about phases'**
+  String get periodLearnPhases;
+
+  /// No description provided for @periodPhasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle phases'**
+  String get periodPhasesTitle;
+
+  /// No description provided for @periodPhasesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A general guide only. Phase timing varies between people and cycles.'**
+  String get periodPhasesIntro;
+
+  /// No description provided for @periodPhaseMenstrual.
+  ///
+  /// In en, this message translates to:
+  /// **'Menstrual phase'**
+  String get periodPhaseMenstrual;
+
+  /// No description provided for @periodPhaseFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular phase'**
+  String get periodPhaseFollicular;
+
+  /// No description provided for @periodPhaseOvulatory.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulatory phase'**
+  String get periodPhaseOvulatory;
+
+  /// No description provided for @periodPhaseLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal phase'**
+  String get periodPhaseLuteal;
+
+  /// No description provided for @periodPhaseMenstrualInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The uterine lining is shed during menstrual bleeding.'**
+  String get periodPhaseMenstrualInfo;
+
+  /// No description provided for @periodPhaseFollicularInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicles develop and the uterine lining may build again.'**
+  String get periodPhaseFollicularInfo;
+
+  /// No description provided for @periodPhaseOvulatoryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation may occur around this phase; a calendar estimate cannot confirm it.'**
+  String get periodPhaseOvulatoryInfo;
+
+  /// No description provided for @periodPhaseLutealInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'This phase follows ovulation; its length and symptoms can vary.'**
+  String get periodPhaseLutealInfo;
+
+  /// No description provided for @periodPhaseCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'These descriptions are educational, not a diagnosis or a way to determine fertility. Ask a qualified clinician about health concerns.'**
+  String get periodPhaseCaveat;
+
+  /// No description provided for @periodSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected day'**
+  String get periodSelectedDay;
+
+  /// No description provided for @periodEndOnSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark period ended on this day'**
+  String get periodEndOnSelectedDay;
+
+  /// No description provided for @periodStartOnSelectedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark period started on this day'**
+  String get periodStartOnSelectedDay;
+
+  /// No description provided for @periodAlreadyStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'A period is already recorded as starting on this day.'**
+  String get periodAlreadyStarted;
+
+  /// No description provided for @periodAlreadyRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is already within a recorded period.'**
+  String get periodAlreadyRecorded;
+
+  /// No description provided for @periodDailyDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily details'**
+  String get periodDailyDetailsTitle;
+
+  /// No description provided for @periodFromHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'From Health Connect'**
+  String get periodFromHealthConnect;
+
+  /// No description provided for @periodFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow'**
+  String get periodFlow;
+
+  /// No description provided for @periodFlowIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow intensity'**
+  String get periodFlowIntensity;
+
+  /// No description provided for @periodFlowSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get periodFlowSpotting;
+
+  /// No description provided for @periodFlowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get periodFlowLight;
+
+  /// No description provided for @periodFlowMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get periodFlowMedium;
+
+  /// No description provided for @periodFlowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get periodFlowHeavy;
+
+  /// No description provided for @periodClots.
+  ///
+  /// In en, this message translates to:
+  /// **'Clots noticed'**
+  String get periodClots;
+
+  /// No description provided for @periodClotsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get periodClotsNone;
+
+  /// No description provided for @periodClotsSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get periodClotsSmall;
+
+  /// No description provided for @periodClotsMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get periodClotsMedium;
+
+  /// No description provided for @periodClotsLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get periodClotsLarge;
+
+  /// No description provided for @periodPainLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain or cramps (0–10)'**
+  String get periodPainLevel;
+
+  /// No description provided for @periodPainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pain'**
+  String get periodPainNone;
+
+  /// No description provided for @periodPainSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get periodPainSevere;
+
+  /// No description provided for @periodPainScaleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}/10'**
+  String periodPainScaleValue(int value);
+
+  /// No description provided for @periodNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get periodNone;
+
+  /// No description provided for @periodAdditionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional details'**
+  String get periodAdditionalDetails;
+
+  /// No description provided for @periodCervicalMucus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cervical mucus'**
+  String get periodCervicalMucus;
+
+  /// No description provided for @periodMucusDry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry'**
+  String get periodMucusDry;
+
+  /// No description provided for @periodMucusSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticky'**
+  String get periodMucusSticky;
+
+  /// No description provided for @periodMucusCreamy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creamy'**
+  String get periodMucusCreamy;
+
+  /// No description provided for @periodMucusWatery.
+  ///
+  /// In en, this message translates to:
+  /// **'Watery'**
+  String get periodMucusWatery;
+
+  /// No description provided for @periodMucusEggWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg-white-like'**
+  String get periodMucusEggWhite;
+
+  /// No description provided for @periodProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Period product'**
+  String get periodProduct;
+
+  /// No description provided for @periodProductPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Pad'**
+  String get periodProductPad;
+
+  /// No description provided for @periodProductTampon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tampon'**
+  String get periodProductTampon;
+
+  /// No description provided for @periodProductCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup'**
+  String get periodProductCup;
+
+  /// No description provided for @periodProductDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Disc'**
+  String get periodProductDisc;
+
+  /// No description provided for @periodProductOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get periodProductOther;
+
+  /// No description provided for @periodCheckProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Check product'**
+  String get periodCheckProduct;
+
+  /// No description provided for @periodProductEventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'When did this product action happen?'**
+  String get periodProductEventTime;
+
+  /// No description provided for @periodChangeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed / emptied'**
+  String get periodChangeProduct;
+
+  /// No description provided for @periodProductChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get periodProductChecked;
+
+  /// No description provided for @periodProductChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed or emptied'**
+  String get periodProductChanged;
+
+  /// No description provided for @periodPrivateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get periodPrivateNotes;
+
+  /// No description provided for @periodHealthConnectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If enabled, supported flow and cervical mucus records can sync to Health Connect. Notes and other details stay in Jesselicious.'**
+  String get periodHealthConnectHint;
+
+  /// No description provided for @periodOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get periodOptional;
+
+  /// No description provided for @periodNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get periodNotRecorded;
+
+  /// No description provided for @periodTrainingReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Training readiness (self-rated)'**
+  String get periodTrainingReadiness;
+
+  /// No description provided for @periodDaySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily details saved.'**
+  String get periodDaySaved;
+
+  /// No description provided for @periodCycleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle details'**
+  String get periodCycleDetails;
+
+  /// No description provided for @periodCycleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle notes'**
+  String get periodCycleNotes;
+
+  /// No description provided for @periodCycleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle length'**
+  String get periodCycleLength;
+
+  /// No description provided for @periodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String periodDays(int days);
+
+  /// No description provided for @periodCycleRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Period record'**
+  String get periodCycleRecord;
+
+  /// No description provided for @periodStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get periodStarted;
+
+  /// No description provided for @periodEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get periodEnded;
+
+  /// No description provided for @periodEditCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cycle details'**
+  String get periodEditCycle;
+
+  /// No description provided for @periodSymptomCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps'**
+  String get periodSymptomCramps;
+
+  /// No description provided for @periodSymptomBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get periodSymptomBloating;
+
+  /// No description provided for @periodSymptomHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get periodSymptomHeadache;
+
+  /// No description provided for @periodSymptomFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get periodSymptomFatigue;
+
+  /// No description provided for @periodSymptomLowMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood'**
+  String get periodSymptomLowMood;
+
+  /// No description provided for @periodSymptomNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get periodSymptomNausea;
+
+  /// No description provided for @periodSymptomBackPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back pain'**
+  String get periodSymptomBackPain;
+
+  /// No description provided for @periodSymptomBreastTenderness.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast tenderness'**
+  String get periodSymptomBreastTenderness;
+
+  /// No description provided for @periodSymptomDiarrhea.
+  ///
+  /// In en, this message translates to:
+  /// **'Diarrhea'**
+  String get periodSymptomDiarrhea;
+
+  /// No description provided for @periodSymptomCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings'**
+  String get periodSymptomCravings;
+
+  /// No description provided for @periodSymptomInsomnia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep difficulty'**
+  String get periodSymptomInsomnia;
+
+  /// No description provided for @periodSymptomDizziness.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizziness'**
+  String get periodSymptomDizziness;
+
+  /// No description provided for @periodDailyWellbeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily wellbeing'**
+  String get periodDailyWellbeing;
+
+  /// No description provided for @periodInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle insights'**
+  String get periodInsightsTitle;
+
+  /// No description provided for @periodInsightsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily ratings and workout-session check-ins are shown separately.'**
+  String get periodInsightsSubtitle;
+
+  /// No description provided for @periodInsightsDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily ratings · unique days'**
+  String get periodInsightsDailyTitle;
+
+  /// No description provided for @periodInsightsWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout-session ratings'**
+  String get periodInsightsWorkoutTitle;
+
+  /// No description provided for @periodInsightsNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No logged ratings or workout sessions have an estimated phase yet.'**
+  String get periodInsightsNoData;
+
+  /// No description provided for @periodInsightsNoPhaseData.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded data'**
+  String get periodInsightsNoPhaseData;
+
+  /// No description provided for @periodInsightsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric}: {value}/5 · n={count}'**
+  String periodInsightsMetric(String metric, String value, int count);
+
+  /// No description provided for @periodInsightsSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout sessions: {count}'**
+  String periodInsightsSessions(int count);
+
+  /// No description provided for @periodInsightsAverageDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Average session length: {value} min (n={count})'**
+  String periodInsightsAverageDuration(String value, int count);
+
+  /// No description provided for @periodInsightsSmallSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Small sample — interpret cautiously'**
+  String get periodInsightsSmallSample;
+
+  /// No description provided for @periodInsightsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle phases and cycle days are estimates. Patterns are associations, not causes; daily ratings count logged dates, and workout check-ins count sessions.'**
+  String get periodInsightsDisclaimer;
+
+  /// No description provided for @periodInsightsUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in phase summaries: {days} daily-rating days and {sessions} workout sessions without an estimated phase.'**
+  String periodInsightsUnassigned(int days, int sessions);
+
+  /// No description provided for @periodInsightsPhaseHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated phase: {phase}'**
+  String periodInsightsPhaseHeader(String phase);
+
+  /// No description provided for @periodProductProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Product profile'**
+  String get periodProductProfile;
+
+  /// No description provided for @periodProductAddProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add profile'**
+  String get periodProductAddProfile;
+
+  /// No description provided for @periodProductEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get periodProductEditProfile;
+
+  /// No description provided for @periodProductDeleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get periodProductDeleteProfile;
+
+  /// No description provided for @periodProductDeleteProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{name}”? Logged events keep their saved product details.'**
+  String periodProductDeleteProfileBody(String name);
+
+  /// No description provided for @periodProductProfileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile name'**
+  String get periodProductProfileName;
+
+  /// No description provided for @periodProductProfileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Everyday cup'**
+  String get periodProductProfileNameHint;
+
+  /// No description provided for @periodProductCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity (mL)'**
+  String get periodProductCapacity;
+
+  /// No description provided for @periodProductCapacityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the stated capacity'**
+  String get periodProductCapacityHint;
+
+  /// No description provided for @periodProductCapacityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number above 0.'**
+  String get periodProductCapacityInvalid;
+
+  /// No description provided for @periodProductAbsorbency.
+  ///
+  /// In en, this message translates to:
+  /// **'Absorbency'**
+  String get periodProductAbsorbency;
+
+  /// No description provided for @periodProductAbsorbencyLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get periodProductAbsorbencyLight;
+
+  /// No description provided for @periodProductAbsorbencyRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get periodProductAbsorbencyRegular;
+
+  /// No description provided for @periodProductAbsorbencyMaxi.
+  ///
+  /// In en, this message translates to:
+  /// **'Maxi'**
+  String get periodProductAbsorbencyMaxi;
+
+  /// No description provided for @periodProductAbsorbencySuperPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Plus'**
+  String get periodProductAbsorbencySuperPlus;
+
+  /// No description provided for @periodProductRecordFullness.
+  ///
+  /// In en, this message translates to:
+  /// **'Record fullness / saturation'**
+  String get periodProductRecordFullness;
+
+  /// No description provided for @periodProductMeasurementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional rough observation, not a safety measure.'**
+  String get periodProductMeasurementHint;
+
+  /// No description provided for @periodProductFullness.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed fullness / saturation: {percent}%'**
+  String periodProductFullness(int percent);
+
+  /// No description provided for @periodStopProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop use (no new product)'**
+  String get periodStopProduct;
+
+  /// No description provided for @periodProductStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped using'**
+  String get periodProductStopped;
+
+  /// No description provided for @periodProductCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get periodProductCancel;
+
+  /// No description provided for @periodProductTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product check estimate'**
+  String get periodProductTimerTitle;
+
+  /// No description provided for @periodProductTimerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active product interval'**
+  String get periodProductTimerNone;
+
+  /// No description provided for @periodProductTimerActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated check time'**
+  String get periodProductTimerActive;
+
+  /// No description provided for @periodProductTimerOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated check time has passed'**
+  String get periodProductTimerOverdue;
+
+  /// No description provided for @periodProductTimerStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Product use stopped'**
+  String get periodProductTimerStopped;
+
+  /// No description provided for @periodProductTimerNeedsReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough readings for an estimate'**
+  String get periodProductTimerNeedsReadings;
+
+  /// No description provided for @periodProductTimerDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated check: {date} at {time}'**
+  String periodProductTimerDueAt(String date, String time);
+
+  /// No description provided for @periodProductTimerMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from your saved readings'**
+  String get periodProductTimerMeasured;
+
+  /// No description provided for @periodProductTimerFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Using your manual interval'**
+  String get periodProductTimerFallback;
+
+  /// No description provided for @periodProductTimerCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'This is only an estimate, not a safety guarantee. Check or change products based on your needs.'**
+  String get periodProductTimerCaveat;
+
+  /// No description provided for @periodProductReminderEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Product check reminders'**
+  String get periodProductReminderEnabled;
+
+  /// No description provided for @periodProductReminderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional reminder before the estimated time, with one bounded follow-up.'**
+  String get periodProductReminderDescription;
+
+  /// No description provided for @periodProductReminderLeadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before the estimate'**
+  String get periodProductReminderLeadTime;
+
+  /// No description provided for @periodProductManualInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual fallback interval'**
+  String get periodProductManualInterval;
+
+  /// No description provided for @periodProductManualIntervalUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get periodProductManualIntervalUnset;
+
+  /// No description provided for @periodProductManualIntervalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only when there are not enough measured readings to estimate a time.'**
+  String get periodProductManualIntervalHint;
+
+  /// No description provided for @periodProductReminderLeadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product check reminder'**
+  String get periodProductReminderLeadTitle;
+
+  /// No description provided for @periodProductReminderLeadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimated product check time is approaching.'**
+  String get periodProductReminderLeadBody;
+
+  /// No description provided for @periodProductReminderOverdueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product check follow-up'**
+  String get periodProductReminderOverdueTitle;
+
+  /// No description provided for @periodProductReminderOverdueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimated product check time has passed. Check based on your needs.'**
+  String get periodProductReminderOverdueBody;
+
+  /// No description provided for @periodProductHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{1 hour} other{{hours} hours}}'**
+  String periodProductHours(int hours);
+
+  /// No description provided for @periodProductMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{1 minute} other{{minutes} minutes}}'**
+  String periodProductMinutes(int minutes);
+
+  /// No description provided for @periodInsightsByPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'By phase'**
+  String get periodInsightsByPhase;
+
+  /// No description provided for @periodInsightsByCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By cycle day'**
+  String get periodInsightsByCycleDay;
+
+  /// No description provided for @periodInsightsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Session length'**
+  String get periodInsightsDuration;
+
+  /// No description provided for @periodInsightsNoCycleDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No cycle-day estimates yet.'**
+  String get periodInsightsNoCycleDays;
+
+  /// No description provided for @periodInsightsNoMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations for this measure yet.'**
+  String get periodInsightsNoMetric;
+
+  /// No description provided for @periodInsightsPhasePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated {phase}: {value} from {count} observations'**
+  String periodInsightsPhasePoint(String phase, String value, int count);
+
+  /// No description provided for @periodInsightsPhasePointEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations for estimated {phase}'**
+  String periodInsightsPhasePointEmpty(String phase);
+
+  /// No description provided for @periodInsightsCycleDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String periodInsightsCycleDayLabel(int day);
+
+  /// No description provided for @periodInsightsCycleDayPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}: {value} from {count} observations'**
+  String periodInsightsCycleDayPoint(int day, String value, int count);
+
+  /// No description provided for @periodInsightsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'n={count}'**
+  String periodInsightsCount(int count);
+
+  /// No description provided for @periodInsightsObservationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Observations: {count}'**
+  String periodInsightsObservationCount(int count);
+
+  /// No description provided for @periodInsightsUnassignedCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in the cycle-day chart: {days} daily-rating days and {sessions} workout sessions without a cycle-day estimate.'**
+  String periodInsightsUnassignedCycleDay(int days, int sessions);
+
+  /// No description provided for @periodProductInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product-use observations'**
+  String get periodProductInsightsTitle;
+
+  /// No description provided for @periodProductInsightsEventCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Events: {count}'**
+  String periodProductInsightsEventCount(int count);
+
+  /// No description provided for @periodProductInsightsFullnessAtChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded fullness at change (%)'**
+  String get periodProductInsightsFullnessAtChange;
+
+  /// No description provided for @periodProductInsightsMissingChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes without a fullness reading: {count}'**
+  String periodProductInsightsMissingChanges(int count);
+
+  /// No description provided for @periodProductInsightsUnassignedPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in phase groups: {count} product events without an estimated phase.'**
+  String periodProductInsightsUnassignedPhase(int count);
+
+  /// No description provided for @periodProductInsightsUnassignedCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in cycle-day groups: {count} product events without an estimated cycle day.'**
+  String periodProductInsightsUnassignedCycleDay(int count);
+
+  /// No description provided for @periodProductInsightsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness entries are descriptive observations only; they do not represent blood volume or a product safety threshold.'**
+  String get periodProductInsightsDisclaimer;
+
+  /// No description provided for @periodProductInsightsMpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Menstrual Pictogram result is shown; the instrument’s exact requirements and permission for use in this app have not been confirmed.'**
+  String get periodProductInsightsMpUnavailable;
+
+  /// No description provided for @periodCycleComparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle-to-cycle comparison'**
+  String get periodCycleComparisonTitle;
+
+  /// No description provided for @periodCycleComparisonStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle starting {date}'**
+  String periodCycleComparisonStart(String date);
+
+  /// No description provided for @periodCycleComparisonLoggedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with pain or flow logged: {count}'**
+  String periodCycleComparisonLoggedDays(int count);
+
+  /// No description provided for @periodTrackingPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A note about period data'**
+  String get periodTrackingPrivacyTitle;
+
+  /// No description provided for @periodTrackingPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.'**
+  String get periodTrackingPrivacyBody;
+
+  /// No description provided for @periodHealthConnectWriteWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before enabling Health Connect writes'**
+  String get periodHealthConnectWriteWarningTitle;
+
+  /// No description provided for @periodHealthConnectWriteWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you continue, Jesselicious will request permission to write period entries and daily logs to Health Connect. It may also add existing local period records. Apps you authorize in Health Connect may be able to access this data.'**
+  String get periodHealthConnectWriteWarningBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10,7 +10,7 @@ import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
 
-const _kGuideUrl = 'https://github.com/InlitX/GymMane/blob/main/WEAR.md';
+const _kGuideUrl = 'https://github.com/squidjam/jesselicious-core/blob/main/WEAR.md';
 
 void showWatchSheet(BuildContext context) {
   showAppSheet<void>(

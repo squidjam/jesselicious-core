@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/l10n/catalog_ru.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/exercise.dart';
+import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/l10n/catalog_ru.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/exercise.dart';
 
 void main() {
   test('Russian covers the whole built-in catalog without changing other locales', () {

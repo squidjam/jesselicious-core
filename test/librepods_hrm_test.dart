@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/services/librepods_hrm.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/services/librepods_hrm.dart';
+import 'package:jesselicious/state/fit_state.dart';
 
-const _channel = MethodChannel('gymmane/librepods');
+const _channel = MethodChannel('jesselicious/librepods');
 
 void _reset() {
   fit.saveAndExit();
@@ -233,7 +233,7 @@ void main() {
     });
 
     test(
-      'with the option off GymMane never asks LibrePods for anything but the one defensive release',
+      'with the option off Jesselicious never asks LibrePods for anything but the one defensive release',
       () async {
         startWorkout();
         await LibrePodsHrm.sync(fit.librePodsHrm && fit.isWorkoutRunning);

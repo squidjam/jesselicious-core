@@ -2,7 +2,7 @@ import Flutter
 
 enum WidgetBridge {
   static func register(with messenger: FlutterBinaryMessenger) {
-    FlutterMethodChannel(name: "gymmane/widgets", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/widgets", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         guard call.method == "group" else {
           result(FlutterMethodNotImplemented)

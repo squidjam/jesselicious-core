@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_colors.dart';
-import 'package:gymmane/widgets/home_widget_views.dart';
-import 'package:gymmane/widgets/nutrition_art.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
+import 'package:jesselicious/widgets/home_widget_views.dart';
+import 'package:jesselicious/widgets/nutrition_art.dart';
 
 void main() {
   Future<void> draw(WidgetTester tester, Widget view) async {

@@ -8,8 +8,8 @@ import 'package:path_provider/path_provider.dart';
 class WidgetGroup {
   WidgetGroup._();
 
-  static const _channel = MethodChannel('gymmane/widgets');
-  static String id = 'group.com.gymmane.app';
+  static const _channel = MethodChannel('jesselicious/widgets');
+  static String id = 'group.com.jesselicious.app';
   static String? _path;
 
   static Future<Directory> frames() async {

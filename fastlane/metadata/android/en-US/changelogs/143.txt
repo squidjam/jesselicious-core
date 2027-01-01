@@ -1,4 +1,4 @@
-GymMane 2.3.0
+Jesselicious 2.3.0
 
 • NFC sticker: tap your phone and today's workout opens
 • Choose your app icon, with themed icons

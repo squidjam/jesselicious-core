@@ -7,7 +7,7 @@ enum LiveActions {
 
 @available(iOS 17.0, *)
 struct LiveActionIntent: LiveActivityIntent {
-  static let title: LocalizedStringResource = "GymMane"
+  static let title: LocalizedStringResource = "Jesselicious"
   static let isDiscoverable = false
 
   @Parameter(title: "kind")

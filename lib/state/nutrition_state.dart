@@ -1222,7 +1222,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
-  static const mealPlanTag = 'gymmane-meal-plans';
+  static const mealPlanTag = 'jesselicious-meal-plans';
 
   bool isMealPlanText(String text) => text.contains(mealPlanTag);
 
@@ -1810,7 +1810,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   static Map<String, Object> hcFoodRecord(FoodEntry e) {
     final m = e.total;
     return {
-      'id': 'gymmane-food-${e.id}',
+      'id': 'jesselicious-food-${e.id}',
       'at': e.at.millisecondsSinceEpoch,
       'name': e.name,
       'meal': e.meal.id,
@@ -1866,7 +1866,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
           sent[e.id] = _hcFoodSig(e);
         }
       }
-      if (gone.isNotEmpty && hcFood && await HealthMetrics.deleteFoods([for (final id in gone) 'gymmane-food-$id'])) {
+      if (gone.isNotEmpty && hcFood && await HealthMetrics.deleteFoods([for (final id in gone) 'jesselicious-food-$id'])) {
         gone.forEach(sent.remove);
       }
     } finally {

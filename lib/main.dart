@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
-import 'app/gymmane_app.dart';
+import 'app/jesselicious_app.dart';
 import 'app/launch_curtain.dart';
 import 'services/alarm_store.dart';
 import 'services/auto_backup.dart';
@@ -78,7 +78,7 @@ Future<void> main() async {
   unawaited(QuickTiles.init());
   unawaited(HeartStrap.init());
   LibrePodsHrm.init();
-  runApp(kIsWeb ? const GymManeApp() : LaunchCurtain(quick: fit.session != null, child: const GymManeApp()));
+  runApp(kIsWeb ? const JesseliciousApp() : LaunchCurtain(quick: fit.session != null, child: const JesseliciousApp()));
 
   GraphicsMode.watchFirstFrame();
   WidgetsBinding.instance.addPostFrameCallback((_) => Timer(const Duration(seconds: 4), HomeWidgetBridge.update));
@@ -95,7 +95,7 @@ void _sessionSideEffects() {
   final live = fit.trackingWorkout;
   ScreenAwake.keepOn(fit.screenStaysOn);
   if (_onWatch) {
-    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
+    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'Jesselicious') : null);
     _syncHeart();
   } else {
     _syncStrap();

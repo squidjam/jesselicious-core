@@ -1,4 +1,4 @@
-GymMane 1.9.0
+Jesselicious 1.9.0
 
 • Circuitos por tiempo
 • Notas en cada serie

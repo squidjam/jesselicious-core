@@ -8,7 +8,7 @@ The exercise art in `assets/art/` comes from
 [Everkinetic](https://github.com/everkinetic/data).
 
 Both are licensed under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and GymMane's
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and Jesselicious'
 copy stays under that same license — the rest of the app is GPLv3.
 
 **Changes made.** Each Workout Guide frame is a 512 × 512 SVG holding a single
@@ -46,5 +46,10 @@ Nunito, by the Nunito Project Authors, under the SIL Open Font License
 ## App icons on the import screen
 
 The icons in `assets/apps/` belong to their owners (Hevy, Strong, Lyfta, Fitbod, Liftosaur, JEFIT, StrongLifts,
-FitNotes, Flex, GymKeeper, openGym, Garmin and openScale). They only show which apps GymMane can import from. They are
-not covered by the licenses of this project, and none of those apps is affiliated with GymMane.
+FitNotes, Flex, GymKeeper, openGym, Garmin and openScale). They only show which apps Jesselicious can import from. They are
+not covered by the licenses of this project, and none of those apps is affiliated with Jesselicious.
+
+## Project origin
+
+Jesselicious is a hard fork of GymMane by InlitX. We thank the original authors
+and contributors; see [GymMane on GitHub](https://github.com/InlitX/GymMane).

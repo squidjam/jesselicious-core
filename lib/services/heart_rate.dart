@@ -9,8 +9,8 @@ class HeartRate {
     });
   }
 
-  static final HeartRate instance = HeartRate._('gymmane/heart');
-  static final HeartRate strap = HeartRate._('gymmane/strap');
+  static final HeartRate instance = HeartRate._('jesselicious/heart');
+  static final HeartRate strap = HeartRate._('jesselicious/strap');
 
   final MethodChannel _channel;
 
@@ -90,7 +90,7 @@ class HeartRate {
 class HeartStrap {
   HeartStrap._();
 
-  static const _channel = MethodChannel('gymmane/strap');
+  static const _channel = MethodChannel('jesselicious/strap');
   static bool _can = false;
 
   static bool get available => _can;

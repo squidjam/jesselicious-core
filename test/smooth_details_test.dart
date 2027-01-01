@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/entrance.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/entrance.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,7 +31,7 @@ void main() {
     final id = fit.createRoutine('Push');
     fit.toggleRoutineExercise(id, 'EIeI8Vf');
     fit.resetRoute('home');
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const JesseliciousApp());
     await frames(tester);
     fit.startRoutine(fit.routines.firstWhere((r) => r.id == id));
     await frames(tester);

@@ -4,7 +4,7 @@ import UIKit
 
 enum DeviceBridge {
   static func register(with messenger: FlutterBinaryMessenger) {
-    FlutterMethodChannel(name: "gymmane/device", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/device", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         switch call.method {
         case "isWatch":
@@ -24,7 +24,7 @@ enum DeviceBridge {
         }
       }
 
-    FlutterMethodChannel(name: "gymmane/haptics", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/haptics", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         guard call.method == "buzz" else {
           result(FlutterMethodNotImplemented)

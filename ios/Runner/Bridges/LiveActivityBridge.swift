@@ -13,7 +13,7 @@ enum LiveActivityBridge {
   @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
     for kind in ["live", "live_recovery"] {
-      let channel = FlutterMethodChannel(name: "gymmane/\(kind)", binaryMessenger: messenger)
+      let channel = FlutterMethodChannel(name: "jesselicious/\(kind)", binaryMessenger: messenger)
       channel.setMethodCallHandler { call, result in handle(kind, call, result) }
       channels[kind] = channel
     }
@@ -152,7 +152,7 @@ private enum LiveCards {
     let index = args["index"] as? Int ?? 0
     let resting = before?.index == index && (before?.restEnd).map { $0 > now } ?? false
     let state = LiveCard.ContentState(
-      title: args["title"] as? String ?? "GymMane",
+      title: args["title"] as? String ?? "Jesselicious",
       detail: args["detail"] as? String ?? "",
       chip: args["chip"] as? String ?? "",
       index: index,

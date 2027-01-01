@@ -23,7 +23,7 @@ import 'wear_weight_picker.dart';
 class WearRotary {
   WearRotary._();
 
-  static const _channel = MethodChannel('gymmane/rotary');
+  static const _channel = MethodChannel('jesselicious/rotary');
   static const _notch = 64.0;
   static final List<(ScrollController, double?)> _stack = [];
   static double _turned = 0;
@@ -105,7 +105,7 @@ class _WearShellState extends State<WearShell> with WidgetsBindingObserver {
     });
   }
 
-  static const _open = MethodChannel('gymmane/open');
+  static const _open = MethodChannel('jesselicious/open');
 
   void _openRoute(String? route) {
     if (!mounted || route != 'play') return;

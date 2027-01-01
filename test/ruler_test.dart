@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/rolling_text.dart';
-import 'package:gymmane/widgets/ruler_picker.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/rolling_text.dart';
+import 'package:jesselicious/widgets/ruler_picker.dart';
 
 void main() {
   testWidgets('la coma de un número grande se pinta entera', (tester) async {

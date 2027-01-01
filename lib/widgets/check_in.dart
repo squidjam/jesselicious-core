@@ -10,12 +10,12 @@ import '../theme/app_theme.dart';
 import 'ui_kit.dart';
 
 String checkInWord(int v) => switch (v) {
-      1 => t.checkInLevel1,
-      2 => t.checkInLevel2,
-      3 => t.checkInLevel3,
-      4 => t.checkInLevel4,
-      _ => t.checkInLevel5,
-    };
+  1 => t.checkInLevel1,
+  2 => t.checkInLevel2,
+  3 => t.checkInLevel3,
+  4 => t.checkInLevel4,
+  _ => t.checkInLevel5,
+};
 
 class CheckInCard extends StatelessWidget {
   const CheckInCard(this.session, {super.key, this.flat = false});
@@ -25,26 +25,31 @@ class CheckInCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.checkInTitle.toUpperCase(),
-          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-      const SizedBox(height: 12),
-      CheckInRow(
-        icon: PhosphorIconsRegular.moon,
-        label: t.checkInSleep,
-        value: session.sleep,
-        color: gc.sage,
-        onPick: (v) => fit.rateSession(session, sleep: true, value: v),
-      ),
-      const SizedBox(height: 12),
-      CheckInRow(
-        icon: PhosphorIconsRegular.lightning,
-        label: t.checkInEnergy,
-        value: session.energy,
-        color: gc.brass,
-        onPick: (v) => fit.rateSession(session, sleep: false, value: v),
-      ),
-    ]);
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          t.checkInTitle.toUpperCase(),
+          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+        ),
+        const SizedBox(height: 12),
+        CheckInRow(
+          icon: PhosphorIconsRegular.moon,
+          label: t.checkInSleep,
+          value: session.sleep,
+          color: gc.sage,
+          onPick: (v) => fit.rateSession(session, sleep: true, value: v),
+        ),
+        const SizedBox(height: 12),
+        CheckInRow(
+          icon: PhosphorIconsRegular.lightning,
+          label: t.checkInEnergy,
+          value: session.energy,
+          color: gc.brass,
+          onPick: (v) => fit.rateSession(session, sleep: false, value: v),
+        ),
+      ],
+    );
     if (flat) return body;
     return SoftCard(radius: 22, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
   }
@@ -59,8 +64,10 @@ class CheckInRow extends StatelessWidget {
     required this.color,
     required this.onPick,
     this.words = checkInWord,
+    this.optionKeyPrefix,
   });
   final String Function(int) words;
+  final String? optionKeyPrefix;
   final IconData icon;
   final String label;
   final int? value;
@@ -71,62 +78,77 @@ class CheckInRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final v = value;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        Icon(icon, size: 15, color: v == null ? gc.textSecondary : color),
-        const SizedBox(width: 7),
-        Expanded(child: FitText(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text))),
-        const SizedBox(width: 8),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 180),
-          child: Text(v == null ? t.checkInSkip : words(v),
-              key: ValueKey(v),
-              style: AppTheme.f(12, weight: FontWeight.w600, color: v == null ? gc.textTertiary : color)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(icon, size: 15, color: v == null ? gc.textSecondary : color),
+            const SizedBox(width: 7),
+            Expanded(
+              child: FitText(
+                label,
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+              ),
+            ),
+            const SizedBox(width: 8),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: Text(
+                v == null ? t.checkInSkip : words(v),
+                key: ValueKey(v),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: v == null ? gc.textTertiary : color),
+              ),
+            ),
+          ],
         ),
-      ]),
-      const SizedBox(height: 8),
-      Row(children: [
-        for (var i = 1; i <= 5; i++) ...[
-          if (i > 1) const SizedBox(width: 6),
-          Expanded(
-            child: Semantics(
-              button: true,
-              selected: v == i,
-              label: '$label ${words(i)}',
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  onPick(v == i ? null : i);
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOutCubic,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: v != null && i <= v ? color : gc.bgRaised2,
-                      borderRadius: BorderRadius.circular(5),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++) ...[
+              if (i > 1) const SizedBox(width: 6),
+              Expanded(
+                child: Semantics(
+                  key: optionKeyPrefix == null ? null : ValueKey('$optionKeyPrefix-$i'),
+                  button: true,
+                  selected: v == i,
+                  label: '$label ${words(i)}',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onPick(v == i ? null : i);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        curve: Curves.easeOutCubic,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: v != null && i <= v ? color : gc.bgRaised2,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ],
-      ]),
-    ]);
+            ],
+          ],
+        ),
+      ],
+    );
   }
 }
 
 String strainWord(int v) => switch (v) {
-      1 => t.strainLevel1,
-      2 => t.strainLevel2,
-      3 => t.strainLevel3,
-      4 => t.strainLevel4,
-      _ => t.strainLevel5,
-    };
+  1 => t.strainLevel1,
+  2 => t.strainLevel2,
+  3 => t.strainLevel3,
+  4 => t.strainLevel4,
+  _ => t.strainLevel5,
+};
 
 double starFill(double? stars, int i) {
   if (stars == null) return 0;
@@ -149,10 +171,15 @@ class StarIcon extends StatelessWidget {
     if (fill >= 1) return Icon(PhosphorIconsFill.star, size: size, color: on);
     if (fill <= 0) return Icon(PhosphorIconsRegular.star, size: size, color: off);
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    return Stack(children: [
-      Icon(PhosphorIconsRegular.star, size: size, color: on),
-      Transform.flip(flipX: rtl, child: Icon(PhosphorIconsFill.starHalf, size: size, color: on)),
-    ]);
+    return Stack(
+      children: [
+        Icon(PhosphorIconsRegular.star, size: size, color: on),
+        Transform.flip(
+          flipX: rtl,
+          child: Icon(PhosphorIconsFill.starHalf, size: size, color: on),
+        ),
+      ],
+    );
   }
 }
 
@@ -165,62 +192,78 @@ class SessionFeelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final stars = session.stars;
-    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.feelTitle.toUpperCase(),
-          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-      const SizedBox(height: 10),
-      Row(children: [
-        for (var i = 1; i <= 5; i++)
-          Semantics(
-            button: true,
-            selected: stars != null && stars >= i,
-            label: '${t.feelStars} $i/5',
-            onTap: () => fit.feelSession(session, stars: true, value: stars == i ? null : i),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6, top: 4, bottom: 4),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (d) {
-                  final rtl = Directionality.of(context) == TextDirection.rtl;
-                  final low = (d.localPosition.dx < 15) != rtl;
-                  final v = low ? i - 0.5 : i.toDouble();
-                  HapticFeedback.selectionClick();
-                  fit.feelSession(session, stars: true, value: stars == v ? null : v);
-                },
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 160),
-                  transitionBuilder: (child, a) => ScaleTransition(scale: Tween(begin: 0.8, end: 1.0).animate(a), child: child),
-                  child: StarIcon(
-                    starFill(stars, i),
-                    key: ValueKey(starFill(stars, i)),
-                    size: 30,
-                    on: gc.accent,
-                    off: gc.textTertiary,
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          t.feelTitle.toUpperCase(),
+          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++)
+              Semantics(
+                button: true,
+                selected: stars != null && stars >= i,
+                label: '${t.feelStars} $i/5',
+                onTap: () => fit.feelSession(session, stars: true, value: stars == i ? null : i),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6, top: 4, bottom: 4),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (d) {
+                      final rtl = Directionality.of(context) == TextDirection.rtl;
+                      final low = (d.localPosition.dx < 15) != rtl;
+                      final v = low ? i - 0.5 : i.toDouble();
+                      HapticFeedback.selectionClick();
+                      fit.feelSession(session, stars: true, value: stars == v ? null : v);
+                    },
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 160),
+                      transitionBuilder: (child, a) =>
+                          ScaleTransition(scale: Tween(begin: 0.8, end: 1.0).animate(a), child: child),
+                      child: StarIcon(
+                        starFill(stars, i),
+                        key: ValueKey(starFill(stars, i)),
+                        size: 30,
+                        on: gc.accent,
+                        off: gc.textTertiary,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  stars == null
+                      ? t.checkInSkip
+                      : '${starsText(stars)} · ${checkInWord(stars.floor().clamp(1, 5))}',
+                  maxLines: 1,
+                  style: AppTheme.f(
+                    12,
+                    weight: FontWeight.w600,
+                    color: stars == null ? gc.textTertiary : gc.accent,
                   ),
                 ),
               ),
             ),
-          ),
-        Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(stars == null ? t.checkInSkip : '${starsText(stars)} · ${checkInWord(stars.floor().clamp(1, 5))}',
-                maxLines: 1,
-                style: AppTheme.f(12, weight: FontWeight.w600, color: stars == null ? gc.textTertiary : gc.accent)),
-          ),
+          ],
         ),
-      ]),
-      const SizedBox(height: 12),
-      CheckInRow(
-        icon: PhosphorIconsRegular.heartbeat,
-        label: t.feelStrain,
-        value: session.strain,
-        color: gc.brass,
-        words: strainWord,
-        onPick: (v) => fit.feelSession(session, stars: false, value: v),
-      ),
-    ]);
+        const SizedBox(height: 12),
+        CheckInRow(
+          icon: PhosphorIconsRegular.heartbeat,
+          label: t.feelStrain,
+          value: session.strain,
+          color: gc.brass,
+          words: strainWord,
+          onPick: (v) => fit.feelSession(session, stars: false, value: v),
+        ),
+      ],
+    );
     if (flat) return body;
     return SoftCard(radius: 22, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
   }

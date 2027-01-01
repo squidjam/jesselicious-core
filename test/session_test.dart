@@ -1,13 +1,13 @@
-import 'package:gymmane/widgets/ui_kit.dart';
-import 'package:gymmane/l10n/l10n.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
+import 'package:jesselicious/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/screens/session_screen.dart';
-import 'package:gymmane/services/voice_coach.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/rolling_text.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/session_screen.dart';
+import 'package:jesselicious/services/voice_coach.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/rolling_text.dart';
 
 void _reset() {
   fit.saveAndExit();

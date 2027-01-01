@@ -1,4 +1,4 @@
-GymMane 2.10.0
+Jesselicious 2.10.0
 
 • Widget del mes, y vuelve el 1x1 de «hecho o no»
 • Desliza en Inicio para ver semanas pasadas

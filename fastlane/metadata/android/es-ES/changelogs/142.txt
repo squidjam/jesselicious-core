@@ -1,4 +1,4 @@
-GymMane 2.3.0
+Jesselicious 2.3.0
 
 • Pegatina NFC: acerca el móvil y se abre el entreno de hoy
 • Elige el icono de la app, con iconos temáticos

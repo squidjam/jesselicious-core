@@ -4,14 +4,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/screens/moments_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/media_store.dart';
-import 'package:gymmane/services/photo_date.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/file_thumb.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/screens/moments_screen.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/media_store.dart';
+import 'package:jesselicious/services/photo_date.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/file_thumb.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,7 +68,7 @@ void main() {
       fit.moments.add(Moment(now.subtract(Duration(days: i)), 'missing-$i.jpg'));
     }
     fit.goMoments();
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const JesseliciousApp());
     await tester.pumpAndSettle();
 
     final built = find.byType(FileThumb).evaluate().length;

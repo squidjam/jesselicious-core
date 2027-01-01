@@ -67,6 +67,20 @@ Future<bool> askConfirm(
   return ok ?? false;
 }
 
+Future<bool> askPeriodTrackingPrivacyWarning(BuildContext context) => askConfirm(
+      context,
+      title: t.periodTrackingPrivacyTitle,
+      body: t.periodTrackingPrivacyBody,
+      confirmLabel: t.continueBtn,
+    );
+
+Future<bool> askPeriodHealthConnectWriteWarning(BuildContext context) => askConfirm(
+      context,
+      title: t.periodHealthConnectWriteWarningTitle,
+      body: t.periodHealthConnectWriteWarningBody,
+      confirmLabel: t.continueBtn,
+    );
+
 Future<String?> askText(
   BuildContext context, {
   required String title,

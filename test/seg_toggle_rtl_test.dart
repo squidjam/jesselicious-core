@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

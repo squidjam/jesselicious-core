@@ -3,17 +3,17 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/nutrition.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/screens/nutrition_screen.dart';
-import 'package:gymmane/services/food_library.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/supplement_reminder.dart';
-import 'package:gymmane/services/sticker_cutout.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/ui_kit.dart' show PrimaryButton;
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/nutrition.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/nutrition_screen.dart';
+import 'package:jesselicious/services/food_library.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/supplement_reminder.dart';
+import 'package:jesselicious/services/sticker_cutout.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart' show PrimaryButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
 FoodItem lib(String es) => FoodLibrary.foods.firstWhere((f) => f.names['es'] == es).item('es');
@@ -925,7 +925,7 @@ void main() {
       final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: whey);
       final e = fit.logFood(food, servings: 2, meal: Meal.breakfast);
       final r = NutritionState.hcFoodRecord(e);
-      expect(r['id'], 'gymmane-food-${e.id}');
+      expect(r['id'], 'jesselicious-food-${e.id}');
       expect(r['meal'], 'breakfast');
       expect(r['name'], 'Whey');
       expect(r['kcal'], 240);

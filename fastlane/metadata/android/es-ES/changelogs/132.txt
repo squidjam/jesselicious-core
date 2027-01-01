@@ -1,6 +1,6 @@
-GymMane 2.2.0
+Jesselicious 2.2.0
 
-• Tu propio servidor, con GymMane en el navegador
+• Tu propio servidor, con Jesselicious en el navegador
 • Rangos de repeticiones en las rutinas
 • Descanso entre ejercicios y entre lados
 • Marca suplementos desde el aviso

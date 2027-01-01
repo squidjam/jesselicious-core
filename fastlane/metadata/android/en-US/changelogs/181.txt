@@ -1,4 +1,4 @@
-GymMane 2.7.0
+Jesselicious 2.7.0
 
 • Share cards for workouts and routes, still or animated, saved as video
 • Routes get their own page and a spot on Home

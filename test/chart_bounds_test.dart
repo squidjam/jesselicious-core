@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/charts.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/charts.dart';
 
 void main() {
   group('#549 chart axis labels', () {

@@ -1,4 +1,4 @@
-GymMane 2.1.0
+Jesselicious 2.1.0
 
 • Comidas con IA (beta)
 • Sesiones ligeras y reps por lado

@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/recovery.dart';
-import 'package:gymmane/services/progress_reminder.dart';
-import 'package:gymmane/services/rest_alarm.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/recovery.dart';
+import 'package:jesselicious/services/progress_reminder.dart';
+import 'package:jesselicious/services/rest_alarm.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

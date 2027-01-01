@@ -256,7 +256,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
     final boundary = _canvas.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) throw StateError('render');
     final dir = await getTemporaryDirectory();
-    final path = '${dir.path}/gymmane-${DateTime.now().millisecondsSinceEpoch}.mp4';
+    final path = '${dir.path}/jesselicious-${DateTime.now().millisecondsSinceEpoch}.mp4';
     final ratio = 1080 / boundary.size.width;
     final frames = (kShareVideoSeconds * _fps).round();
     _motion.stop();
@@ -394,7 +394,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
         final png = await _render();
         if (png != null) {
           final dir = await getTemporaryDirectory();
-          final file = File('${dir.path}/gymmane-story.png');
+          final file = File('${dir.path}/jesselicious-story.png');
           await file.writeAsBytes(png, flush: true);
           ok = await shareInstagramStory(null, background: file);
         }
@@ -414,17 +414,17 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
 
   Future<void> _share() => _video
       ? _runVideo((path) => SharePlus.instance.share(
-          ShareParams(files: [XFile(path, mimeType: 'video/mp4')], subject: 'GymMane')))
+          ShareParams(files: [XFile(path, mimeType: 'video/mp4')], subject: 'Jesselicious')))
       : _run((png) async {
         final dir = await getTemporaryDirectory();
-        final file = File('${dir.path}/gymmane-sticker.png');
+        final file = File('${dir.path}/jesselicious-sticker.png');
         await file.writeAsBytes(png, flush: true);
-        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'GymMane'));
+        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Jesselicious'));
       });
 
   Future<void> _save() => _video
       ? _runVideo((path) async {
-          final ok = await saveVideoToGallery(path, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.mp4');
+          final ok = await saveVideoToGallery(path, 'jesselicious-${DateTime.now().millisecondsSinceEpoch}.mp4');
           if (!ok) throw StateError('save');
           HapticFeedback.lightImpact();
           if (mounted) {
@@ -432,7 +432,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           }
         })
       : _run((png) async {
-          final ok = await saveImageToGallery(png, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.png');
+          final ok = await saveImageToGallery(png, 'jesselicious-${DateTime.now().millisecondsSinceEpoch}.png');
           if (!ok) throw StateError('save');
           HapticFeedback.lightImpact();
           if (mounted) {
@@ -1059,7 +1059,7 @@ class _Sticker extends StatelessWidget {
             colorBlendMode: BlendMode.srcIn,
           ),
           const SizedBox(width: 5),
-          Text('GymMane', style: _s(size, FontWeight.w900, spacing: 0.2).copyWith(color: brand)),
+          Text('Jesselicious', style: _s(size, FontWeight.w900, spacing: 0.2).copyWith(color: brand)),
         ]);
       });
 

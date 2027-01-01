@@ -16,7 +16,7 @@ final class StrapBridge: NSObject, CBCentralManagerDelegate, CBPeripheralDelegat
   private var wanted: CBPeripheral?
 
   static func register(with messenger: FlutterBinaryMessenger) {
-    let strap = FlutterMethodChannel(name: "gymmane/strap", binaryMessenger: messenger)
+    let strap = FlutterMethodChannel(name: "jesselicious/strap", binaryMessenger: messenger)
     strap.setMethodCallHandler { call, result in shared.handle(call, result) }
     shared.channel = strap
   }

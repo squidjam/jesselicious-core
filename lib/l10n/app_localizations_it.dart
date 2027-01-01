@@ -1421,7 +1421,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Scegli un backup .zip (o il vecchio .json) esportato da GymMane. Sostituirà i dati attuali, media inclusi.';
+      'Scegli un backup .zip (o il vecchio .json) esportato da Jesselicious. Sostituirà i dati attuali, media inclusi.';
 
   @override
   String get import => 'Importa';
@@ -1473,7 +1473,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Su GymMane';
+  String get aboutJesselicious => 'Su Jesselicious';
 
   @override
   String get yourProfile => 'IL TUO PROFILO';
@@ -1509,7 +1509,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ageLabel => 'ETÀ';
 
   @override
-  String get birthDate => 'Date of birth';
+  String get birthDate => 'Data di nascita';
 
   @override
   String get heightLabel => 'ALTEZZA';
@@ -2018,22 +2018,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get keepScreenOn => 'Tieni lo schermo acceso durante l\'allenamento';
 
   @override
-  String get hrStrapSetting => 'Heart rate monitor';
+  String get hrStrapSetting => 'Cardiofrequenzimetro';
 
   @override
-  String get hrStrapHint => 'A strap or watch that broadcasts your heart rate over Bluetooth';
+  String get hrStrapHint => 'Una fascia o un orologio che trasmette la frequenza cardiaca via Bluetooth';
 
   @override
-  String get hrStrapConnect => 'Connect';
+  String get hrStrapConnect => 'Connetti';
 
   @override
-  String get hrStrapForgetTitle => 'Forget this monitor?';
+  String get hrStrapForgetTitle => 'Dimenticare questo cardiofrequenzimetro?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Jesselicious non leggerà più questo dispositivo durante gli allenamenti.';
 
   @override
-  String get hrStrapForget => 'Forget';
+  String get hrStrapForget => 'Dimentica';
 
   @override
   String get lockWorkout => 'Blocca lo schermo';
@@ -2289,7 +2289,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell\'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.';
+      'Jesselicious non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell\'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.';
 
   @override
   String aiMissing(int n) {
@@ -2316,7 +2316,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get awardFirstStepName => 'Primo passo';
 
   @override
-  String get awardFirstStepLine => 'Benvenuto in GymMane. Questa te la regala la casa.';
+  String get awardFirstStepLine => 'Benvenuto in Jesselicious. Questa te la regala la casa.';
 
   @override
   String get awardFirstWorkoutName => 'Primo allenamento';
@@ -2672,27 +2672,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
-
-  @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
 
   @override
   String yearCardTitle(String year) {
@@ -3071,7 +3050,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: apri il file con GymMane per aggiungerlo.';
+    return '$name: apri il file con Jesselicious per aggiungerlo.';
   }
 
   @override
@@ -3079,7 +3058,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Incolla qui una routine: una condivisa da GymMane, la risposta di un\'IA, JSON o CSV.';
+      'Incolla qui una routine: una condivisa da Jesselicious, la risposta di un\'IA, JSON o CSV.';
 
   @override
   String get pasteAction => 'Incolla';
@@ -3112,11 +3091,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Qui non c\'è niente che GymMane possa importare';
+  String get nothingToImport => 'Qui non c\'è niente che Jesselicious possa importare';
 
   @override
   String get aiStepCopy =>
-      'Copia la richiesta. Contiene la tua lista di esercizi e il formato che GymMane legge.';
+      'Copia la richiesta. Contiene la tua lista di esercizi e il formato che Jesselicious legge.';
 
   @override
   String get aiStepAsk =>
@@ -3242,13 +3221,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stickerSaved => 'Salvata nella galleria';
 
   @override
-  String get stickerAnimated => 'Animated';
+  String get stickerAnimated => 'Video animato';
 
   @override
-  String get stickerMakingVideo => 'Making the video…';
+  String get stickerMakingVideo => 'Creazione del video…';
 
   @override
-  String get stickerVideoSaved => 'Video saved to your gallery';
+  String get stickerVideoSaved => 'Video salvato nella galleria';
 
   @override
   String get stickerMotionDraw => 'Trace';
@@ -3281,7 +3260,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Mandala al partner, a un amico o alla famiglia. Riceveranno un piccolo file che si apre con GymMane e la aggiunge con un tocco, con serie e pesi.';
+      'Mandala al partner, a un amico o alla famiglia. Riceveranno un piccolo file che si apre con Jesselicious e la aggiunge con un tocco, con serie e pesi.';
 
   @override
   String get removedFromRoutine => 'Tolto dalla scheda';
@@ -3341,7 +3320,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get weekStartSetting => 'La settimana inizia di';
 
   @override
-  String get streakByGoalSetting => 'Streak by weekly goal';
+  String get streakByGoalSetting => 'Serie in base all’obiettivo settimanale';
 
   @override
   String get stepOutOfWorkout => 'Metti in pausa ed esci';
@@ -3434,7 +3413,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Legge solo il numero di passi. Non legge nient’altro e non scrive mai in Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'I tuoi passi restano sul telefono. GymMane non si connette mai a internet.';
+  String get stepsInfoLocal =>
+      'I tuoi passi restano sul telefono. Jesselicious non si connette mai a internet.';
 
   @override
   String get stepsInfoOff => 'Puoi disattivarlo quando vuoi, nelle Impostazioni o in Health Connect.';
@@ -3799,7 +3779,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appIcon => 'Icona dell\'app';
 
   @override
-  String get appIconHint => 'Come appare GymMane nella schermata Home';
+  String get appIconHint => 'Come appare Jesselicious nella schermata Home';
 
   @override
   String get appIconColors => 'Colori';
@@ -4118,14 +4098,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get keepScreenOnHint => 'Lo schermo resta acceso mentre ti alleni';
 
   @override
-  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+  String get librePodsHrmSetting => 'Frequenza cardiaca AirPods con LibrePods';
 
   @override
-  String get librePodsHrmHint =>
-      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint => 'Richiede LibrePods e l’accesso alla frequenza cardiaca in Health Connect.';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+  String get librePodsHrmMissing => 'Installa LibrePods per misurare la frequenza cardiaca con gli AirPods.';
 
   @override
   String get demoSizeRowHint => 'Il disegno dell’esercizio durante l’allenamento';
@@ -5040,7 +5019,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Un modo semplice per segnare pasti, acqua, proteine e integratori accanto ai tuoi allenamenti. GymMane è prima di tutto un’app da palestra: la nutrizione c’è per avere tutto in un unico posto, non per sostituire un’app di diete.';
+      'Un modo semplice per segnare pasti, acqua, proteine e integratori accanto ai tuoi allenamenti. Jesselicious è prima di tutto un’app da palestra: la nutrizione c’è per avere tutto in un unico posto, non per sostituire un’app di diete.';
 
   @override
   String get nutritionAboutScanTitle => 'Niente scanner, mai';
@@ -5054,7 +5033,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'L’app include più di 500 alimenti con foto. Puoi aggiungere i tuoi, cambiarne le foto e modificarne i valori. Tutto resta sul tuo telefono, come il resto di GymMane.';
+      'L’app include più di 500 alimenti con foto. Puoi aggiungere i tuoi, cambiarne le foto e modificarne i valori. Tutto resta sul tuo telefono, come il resto di Jesselicious.';
 
   @override
   String get nutritionAboutBetaTitle => 'Ancora in beta';
@@ -5151,7 +5130,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Segnalo in GymMane quando l\'hai preso.';
+  String get notifSuppTap => 'Segnalo in Jesselicious quando l\'hai preso.';
 
   @override
   String get suppNoneToday => 'Niente da prendere oggi.';
@@ -6057,7 +6036,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Ordina i passi dal più facile al più difficile. Quando fai 3 serie da 8 per due sessioni di fila (5 nei lenti), GymMane ti propone il successivo.';
+      'Ordina i passi dal più facile al più difficile. Quando fai 3 serie da 8 per due sessioni di fila (5 nei lenti), Jesselicious ti propone il successivo.';
 
   @override
   String get ladderBuiltIn =>
@@ -7072,13 +7051,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐';
+      'Jesselicious è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐';
 
   @override
   String get perfSetting => 'Prestazioni';
 
   @override
-  String get perfSheetHint => 'Quanto del tuo telefono usa GymMane. Puoi cambiare ogni parte qui sotto.';
+  String get perfSheetHint => 'Quanto del tuo telefono usa Jesselicious. Puoi cambiare ogni parte qui sotto.';
 
   @override
   String get perfLite => 'Risparmio';
@@ -7685,7 +7664,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Quando inizi un allenamento, GymMane compila il passo successivo per ogni esercizio. Con Aggiungi ripetizioni aggiungi una ripetizione per serie fino a 12, poi il peso sale e riparti da 8. Puoi comunque regolare ogni esercizio nella sua pagina.';
+      'Quando inizi un allenamento, Jesselicious compila il passo successivo per ogni esercizio. Con Aggiungi ripetizioni aggiungi una ripetizione per serie fino a 12, poi il peso sale e riparti da 8. Puoi comunque regolare ogni esercizio nella sua pagina.';
 
   @override
   String get noteFolders => 'Cartelle';
@@ -8183,7 +8162,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per i telefoni in cui le lettere si vedono rotte. La sfocatura resta, qualche effetto diventa più semplice';
 
   @override
-  String get gfxRestartTitle => 'Riavviare GymMane?';
+  String get gfxRestartTitle => 'Riavviare Jesselicious?';
 
   @override
   String get gfxRestartBody =>
@@ -8279,7 +8258,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wearSyncNow => 'Sincronizza ora';
 
   @override
-  String get wearSyncHow => 'Sul telefono attiva Impostazioni › Orologio Wear OS e apri GymMane su entrambi.';
+  String get wearSyncHow =>
+      'Sul telefono attiva Impostazioni › Orologio Wear OS e apri Jesselicious su entrambi.';
 
   @override
   String get routinesOrder => 'Riordina le routine';
@@ -8352,10 +8332,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get webPhoneFolderHow =>
-      'Si sceglie quando installi il server. Per cambiarla, imposta GYMMANE_SYNC nel file .env del server e riavvialo.';
+      'Si sceglie quando installi il server. Per cambiarla, imposta JESSELICIOUS_SYNC nel file .env del server e riavvialo.';
 
   @override
-  String get webPhoneOffHow => 'Per attivarla, togli GYMMANE_SYNC=off dal file .env del server e riavvialo.';
+  String get webPhoneOffHow =>
+      'Per attivarla, togli JESSELICIOUS_SYNC=off dal file .env del server e riavvialo.';
 
   @override
   String webPhoneDevices(int n) {
@@ -8383,70 +8364,71 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'Compila con l\'IA';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => 'Da un\'etichetta, uno screenshot o un link';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'Alimento con l\'IA';
 
   @override
   String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+      'Copia la richiesta e incollala in un chatbot insieme a una foto dell\'etichetta nutrizionale, a uno screenshot del prodotto o a un link. Poi incolla qui la risposta.';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck =>
+      'Il modulo si compila da solo. Controlla i valori sull\'etichetta prima di salvare.';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => 'Compila i dati dell\'alimento';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => 'Dati dell\'alimento compilati';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => 'Controlla i valori prima di salvare';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => 'Aggiungi un digiuno precedente';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => 'Aggiungi un digiuno';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => 'Modifica il digiuno';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => 'Inizio';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => 'Fine';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => 'Quando hai terminato il digiuno?';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return 'Durata: $time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => 'La fine non può essere nel futuro';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => 'La fine deve essere successiva all\'inizio';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => 'Il digiuno deve durare almeno 10 minuti';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => 'Questo intervallo si sovrappone a un altro digiuno';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => 'Digiuno salvato';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => 'Modifica';
 
   @override
   String get keepCounting => 'Continua a contare';
@@ -8674,13 +8656,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchSubtitle => 'Le tue routine al polso, i tuoi allenamenti di nuovo sul telefono';
 
   @override
-  String get watchPoint1 => 'Installa GymMane sull’orologio';
+  String get watchPoint1 => 'Installa Jesselicious sull’orologio';
 
   @override
   String get watchPoint1Body => 'È la stessa app del telefono. Tocca per vedere la guida all’installazione.';
 
   @override
-  String get watchPoint2 => 'Apri GymMane su entrambi';
+  String get watchPoint2 => 'Apri Jesselicious su entrambi';
 
   @override
   String get watchPoint2Body =>
@@ -8709,13 +8691,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchSearching => 'Cerco l’orologio…';
 
   @override
-  String get watchSearchingHint => 'Apri GymMane sull’orologio se non è già aperta.';
+  String get watchSearchingHint => 'Apri Jesselicious sull’orologio se non è già aperta.';
 
   @override
   String get watchBluetoothOff => 'Il Bluetooth è spento.';
 
   @override
-  String get watchNotFound => 'Orologio non trovato. Apri GymMane sull’orologio e riprova.';
+  String get watchNotFound => 'Orologio non trovato. Apri Jesselicious sull’orologio e riprova.';
 
   @override
   String get watchNever => 'Non ancora sincronizzato.';
@@ -8734,22 +8716,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchTip => 'Beta: non ancora provato su tutti gli orologi. Se non funziona, dillo su GitHub.';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => 'Ferro e potassio';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => 'Ferro';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => 'Potassio';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return 'Oggi $known alimenti su $total riportano i valori di ferro e potassio';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      'Solo pochi alimenti dell\'elenco riportano i valori di ferro e potassio, quindi il totale include soltanto quelli disponibili. Aggiungi i valori ai tuoi alimenti o compilali con l\'IA.';
 
   @override
   String get qsRow => 'Riquadri nelle impostazioni rapide';
@@ -8791,7 +8773,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get qsManual =>
-      'Abbassa le impostazioni rapide, tocca la matita e trascina il riquadro di GymMane tra i tuoi.';
+      'Abbassa le impostazioni rapide, tocca la matita e trascina il riquadro di Jesselicious tra i tuoi.';
 
   @override
   String get qsPassUse => 'Apri dalle impostazioni rapide';
@@ -8971,17 +8953,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get breathDone => 'Fatto';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'L\'IA ha risposto a parole, senza fornire dati';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      'Incolla di nuovo la richiesta completa. Alcuni assistenti non rispondono se non vedono la foto o se il pasto non è chiaro: descrivilo in una frase.';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => 'La risposta è stata interrotta';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint => 'Chiedi di inviare il resto o di rispondere con meno alimenti.';
 
   @override
   String get recoveryGoal => 'Obiettivo';
@@ -9273,64 +9255,64 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ramadanIftar => 'Iftar';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'Modalità Ramadan';
 
   @override
   String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+      'Digiuna ogni giorno dal suhoor all\'iftar e tieni traccia dei digiuni completati e dei giorni da recuperare. Colazione e cena diventano suhoor e iftar.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'Usa gli orari della tua città e aggiornali ogni pochi giorni.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'Ramadan · giorno $n';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'Fino all\'iftar';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => 'Puoi mangiare';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'Iftar alle $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'Suhoor fino alle $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => 'Oggi non hai digiunato';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => 'Conta come un giorno da recuperare';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n digiuni', one: '1 digiuno');
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return '$n da recuperare';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => 'Non digiunare oggi';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => 'Digiunare oggi';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => 'Inizia un nuovo Ramadan';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => 'Il conteggio dei digiuni e dei giorni da recuperare verrà azzerato.';
 
   @override
   String get trendFullView => 'Vista completa';
@@ -9513,70 +9495,71 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'Serie di integratori';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'Tutti gli integratori';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => 'Serie attuale';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => 'Serie migliore';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => 'Questo mese';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n giorni', one: '1 giorno');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'Tutti assunti';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => 'Alcuni assunti';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => 'Nessuno assunto';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'Per integratore, ultimi 30 giorni';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => 'Lo assumi dal';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => 'Numero di assunzioni';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => 'Ultimi 30 giorni';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'Nessuna assunzione prevista per ora';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'Scansiona un codice a barre';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'Con Jesselicious Scanner';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'App della community · indipendente da Jesselicious';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'Scansiona un codice a barre e visualizza l\'alimento per controllarlo.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 =>
+      'La ricerca dei prodotti avviene online, quindi è disponibile in un\'app separata.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'Scarica Jesselicious Scanner';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';
@@ -9653,13 +9636,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
 
   @override
-  String get useRuler => 'Use the ruler';
+  String get useRuler => 'Usa il righello';
 
   @override
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Jesselicious, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -9759,7 +9742,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get widgetOpacity => 'Opacity';
 
   @override
-  String get saveToMyFoods => 'Save to My foods';
+  String get saveToMyFoods => 'Salva nei miei alimenti';
 
   @override
   String get savedToMyFoods => 'Saved to My foods';
@@ -10990,14 +10973,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -11013,10 +10996,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -11024,4 +11007,1184 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => 'Chiudi';
+
+  @override
+  String get saveToDevice => 'Salva sul dispositivo';
+
+  @override
+  String get fileSaved => 'File salvato';
+
+  @override
+  String get fileSaveFailed => 'Impossibile esportare il file. Riprova.';
+
+  @override
+  String get exportJesselicious => 'Esporta in Jesselicious';
+
+  @override
+  String get importJesselicious => 'Importa da Jesselicious';
+
+  @override
+  String get genderLabel => 'GENERE';
+
+  @override
+  String get aboutBlurb => 'Fatta da chi si allena, per chi si allena.';
+
+  @override
+  String get exerciseArtwork => 'Illustrazioni degli esercizi';
+
+  @override
+  String get exerciseArtworkHint =>
+      'Tutte le illustrazioni sono incluse nell\'app. Per le corrispondenze mancanti o non verificate viene usata l\'immagine originale. La riduzione delle animazioni segue l\'impostazione delle prestazioni.';
+
+  @override
+  String get imageMissing => 'Immagine mancante';
+
+  @override
+  String get importApps => 'Quali app legge';
+
+  @override
+  String get stickerStory => 'Storia Instagram';
+
+  @override
+  String get foodOnlineLookupTitle => 'Ricerca online degli alimenti';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'Se attiva, Jesselicious invia i codici a barre e la lingua dell\'app a Open Food Facts. L\'elaborazione della fotocamera e la cronologia delle scansioni restano su questo dispositivo.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'Ricerca online degli alimenti facoltativa';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'Lo scanner dei codici a barre funziona con la cronologia locale e l\'inserimento manuale. La ricerca online degli alimenti è facoltativa.';
+
+  @override
+  String get foodProductImagesTitle => 'Immagini degli alimenti';
+
+  @override
+  String get foodProductImagesHint =>
+      'Scarica l\'immagine dell\'alimento da Open Food Facts e conservala nella cache privata dell\'app.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'Privacy nella ricerca degli alimenti';
+
+  @override
+  String get foodLookupPrivacyHint =>
+      'Controlla quali dati vengono inviati durante le ricerche per codice a barre e per immagine dell\'alimento.';
+
+  @override
+  String get foodPrivacySheetTitle => 'Ricerca degli alimenti e privacy';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'Attiva separatamente ogni funzione online. Jesselicious funziona anche offline.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'Ricerca per codice a barre';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'Se attiva, il codice a barre e la lingua dell\'app vengono inviati a Open Food Facts per trovare dati nutrizionali pubblici sull\'alimento. Le immagini della fotocamera, i dati sulla salute, i dettagli del profilo e il resto della cronologia non vengono inviati.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'Anche senza questa impostazione puoi usare la fotocamera e l\'inserimento manuale, con la cronologia salvata sul dispositivo.';
+
+  @override
+  String get foodPrivacyImageTitle => 'Immagini degli alimenti';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'Se attivi questa funzione separatamente, Jesselicious segue l\'indirizzo dell\'immagine fornito da Open Food Facts e scarica una piccola immagine del fronte della confezione. Il server dell\'immagine può vedere il tuo indirizzo IP e che è stata richiesta un\'immagine dell\'alimento.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'Le immagini restano solo nella cache privata dell\'app. Non vengono aggiunte a Foto e non viene richiesta l\'autorizzazione di archiviazione.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'Conservazione ed eliminazione';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'La cronologia delle ricerche viene conservata in locale. Cancellando la cronologia delle scansioni elimini anche le immagini degli alimenti nella cache. Disattivando le immagini si bloccano i download futuri e si svuota la cache privata dell\'app.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'Il sistema operativo può eliminare automaticamente i file della cache privata per liberare spazio.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'Non ci sono ricavi pubblicitari né link affiliati. Puoi tenere attiva la ricerca online e lasciare disattivate le immagini degli alimenti.';
+
+  @override
+  String get scannerLookupTitle => 'Cercare questo alimento online?';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious invia il codice a barre e la lingua dell\'app a Open Food Facts. Le immagini della fotocamera, l\'attività e i dati del profilo restano su questo dispositivo.';
+
+  @override
+  String get scannerLookupAllow => 'Consenti la ricerca';
+
+  @override
+  String get scannerLookupFailed => 'Impossibile trovare l\'alimento. Riprova o inseriscilo manualmente.';
+
+  @override
+  String get scannerLookupTimeout =>
+      'Il servizio di ricerca ha impiegato troppo tempo a rispondere. Controlla la connessione e riprova.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'Nessuna connessione disponibile per cercare l\'alimento. Puoi usare un alimento salvato in locale o inserirlo manualmente.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'Accesso alla fotocamera disattivato';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'Consenti l\'accesso alla fotocamera nelle impostazioni dell\'app per scansionare i codici a barre. L\'inserimento manuale e la cronologia locale restano disponibili.';
+
+  @override
+  String get scannerCameraOpenSettings => 'Apri le impostazioni dell\'app';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'Fotocamera non disponibile';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'Impossibile avviare la fotocamera. Chiudi le altre app che la stanno usando e riprova, oppure inserisci l\'alimento manualmente.';
+
+  @override
+  String get scannerHistoryTooltip => 'Cronologia delle scansioni';
+
+  @override
+  String get scannerFlashTooltip => 'Attiva o disattiva il flash';
+
+  @override
+  String get scannerAimBarcode => 'Inquadra il codice a barre nel riquadro';
+
+  @override
+  String get scannerEnterManually => 'Inserisci un alimento manualmente';
+
+  @override
+  String get scannerCameraLocal =>
+      'L\'elaborazione della fotocamera avviene su questo dispositivo. La ricerca online è facoltativa.';
+
+  @override
+  String get scannerEnergy => 'Energia';
+
+  @override
+  String get scannerProtein => 'Proteine';
+
+  @override
+  String get scannerCarbohydrates => 'Carboidrati';
+
+  @override
+  String get scannerFat => 'Grassi';
+
+  @override
+  String get scannerFiber => 'Fibre';
+
+  @override
+  String get scannerSugar => 'Zuccheri';
+
+  @override
+  String get scannerSodium => 'Sodio';
+
+  @override
+  String get scannerImageCached => 'Immagine dell\'alimento salvata nella cache di questo dispositivo.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'Porzione: $serving';
+  }
+
+  @override
+  String get scannerNoValues =>
+      'Non sono indicati valori nutrizionali. Puoi inserirli nell\'editor degli alimenti.';
+
+  @override
+  String get scannerSource =>
+      'Fonte: Open Food Facts (ODbL). Valori per 100 g/ml; controllali sulla confezione.';
+
+  @override
+  String get scannerUseValues => 'Usa questi valori';
+
+  @override
+  String get scannerClearTitle => 'Cancellare la cronologia delle scansioni?';
+
+  @override
+  String get scannerClearBody =>
+      'Rimuove da questo dispositivo gli alimenti dello scanner salvati in locale.';
+
+  @override
+  String get scannerClearConfirm => 'Cancella la cronologia';
+
+  @override
+  String get scannerHistoryTitle => 'Cronologia delle scansioni';
+
+  @override
+  String get scannerHistorySubtitle => 'Salvata in locale per riutilizzarla offline';
+
+  @override
+  String get scannerHistoryEmpty => 'Non hai ancora scansionato alimenti';
+
+  @override
+  String get scannerManualInvalid => 'Inserisci un codice a barre EAN/UPC valido e il nome dell\'alimento.';
+
+  @override
+  String get scannerManualTitle => 'Inserisci un alimento manualmente';
+
+  @override
+  String get scannerManualSubtitle => 'Non servono fotocamera né catalogo online';
+
+  @override
+  String get scannerBarcode => 'Codice a barre';
+
+  @override
+  String get scannerProductName => 'Nome dell\'alimento';
+
+  @override
+  String get scannerServingLabel => 'Porzione';
+
+  @override
+  String get scannerServingExample => 'es. 30 g o 250 ml';
+
+  @override
+  String get healthDashboard => 'Cronologia della salute';
+
+  @override
+  String get healthDashboardHint => 'La tua salute a colpo d\'occhio';
+
+  @override
+  String get healthWeightSource =>
+      'Cronologia Jesselicious · misurazioni manuali, dati delle bilance e dati importati';
+
+  @override
+  String get healthStress => 'Stress';
+
+  @override
+  String get healthStressSource => 'Le tue registrazioni dell\'umore · autovalutazione da 1 a 5';
+
+  @override
+  String get healthWorkoutHeart => 'Frequenza cardiaca media dell\'intero allenamento';
+
+  @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
+  String get healthSkinTemperatureDelta => 'Variazione della temperatura cutanea';
+
+  @override
+  String get healthDeepSleep => 'Sonno profondo';
+
+  @override
+  String get healthRemSleep => 'Sonno REM';
+
+  @override
+  String get healthTotalKcal => 'Calorie totali';
+
+  @override
+  String get heartRateWatchTitle => 'Frequenza cardiaca dall\'orologio';
+
+  @override
+  String get heartRateWatchWaiting => 'In attesa di una lettura recente dall\'orologio';
+
+  @override
+  String get heartRateBelowZone => 'Sotto le zone di allenamento stimate';
+
+  @override
+  String get heartRateZoneRecovery => 'Recupero';
+
+  @override
+  String get heartRateZoneEasy => 'Leggera';
+
+  @override
+  String get heartRateZoneAerobic => 'Aerobica';
+
+  @override
+  String get heartRateZoneThreshold => 'Soglia';
+
+  @override
+  String get heartRateZoneMaximum => 'Massima';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'Zona $zone · $name · $low–$high bpm';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'Età $age: frequenza massima stimata $max bpm. Queste zone sono solo indicative.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'Non è un obiettivo personalizzato né un consiglio medico. Se non ti senti bene, fermati, riposa e chiedi assistenza sanitaria.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return 'Media $avg bpm · massimo $max bpm';
+  }
+
+  @override
+  String get healthHeartPermission => 'Consenti l\'accesso ai dati sulla frequenza cardiaca';
+
+  @override
+  String get healthPeriodSources => 'Registro Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Leggi i dati del ciclo';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Importa i cicli registrati dalle altre app per la salute.';
+
+  @override
+  String get healthLinkWritePeriods => 'Condividi i cicli con Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Invia i dati del ciclo di Jesselicious a Health Connect.';
+
+  @override
+  String get reportSharePdf => 'Condividi PDF';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Condividi questa cartella con Syncthing e ogni dispositivo prende quello che gli altri lasciano qui. Unire non cancella mai nulla.';
+
+  @override
+  String get backupPreflightTitle => 'Controlla il backup prima di sostituire i dati';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'Non cambia nulla finché non confermi. Controlla i contenuti e gli avvisi qui sotto.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'Impossibile importare il backup';
+
+  @override
+  String get backupPreflightInvalidSubtitle =>
+      'L\'archivio è stato esaminato senza modificare i dati attuali.';
+
+  @override
+  String get backupPreflightSessions => 'Allenamenti';
+
+  @override
+  String get backupPreflightRoutines => 'Routine';
+
+  @override
+  String get backupPreflightNotes => 'Note';
+
+  @override
+  String get backupPreflightMedia => 'File multimediali associati';
+
+  @override
+  String get backupPreflightFiles => 'File';
+
+  @override
+  String get backupPreflightExpanded => 'Dimensione dopo l\'estrazione';
+
+  @override
+  String get backupPreflightUnknown => 'Sconosciuta';
+
+  @override
+  String get backupPreflightReplace => 'Sostituisci i dati attuali';
+
+  @override
+  String get aboutBasedOn => 'Basato su GymMane di InlitX';
+
+  @override
+  String get homeSlowDown => 'Oggi rallenta un po\'';
+
+  @override
+  String get moodWriteAboutIt => 'Vuoi scriverne?';
+
+  @override
+  String get moodSavedJournalPrompt =>
+      'Il tuo umore è stato salvato. Vuoi continuare nel tuo diario privato?';
+
+  @override
+  String get openJournal => 'Apri il diario';
+
+  @override
+  String get moodCheckIn => 'Registrazione dell\'umore';
+
+  @override
+  String get moodHowFeel => 'Come ti senti?';
+
+  @override
+  String get moodRememberHint => 'Qualcosa da ricordare?';
+
+  @override
+  String get moodTracking => 'Monitoraggio dell\'umore';
+
+  @override
+  String get periodTracking => 'Monitoraggio del ciclo mestruale';
+
+  @override
+  String get periodLogTitle => 'Diario del ciclo mestruale';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Solo stime di calendario. Non sono un metodo contraccettivo né un consiglio medico.';
+
+  @override
+  String get periodMarkOngoing => 'Segna come in corso';
+
+  @override
+  String get periodAverageCycle => 'Durata media del ciclo';
+
+  @override
+  String get periodSymptoms => 'Sintomi';
+
+  @override
+  String get periodOptionalDetails => 'Dettagli facoltativi';
+
+  @override
+  String get periodOngoing => 'In corso';
+
+  @override
+  String get periodAddEntry => 'Aggiungi una voce';
+
+  @override
+  String get draftRoutine => 'Bozza della routine';
+
+  @override
+  String get routineNameRequired => 'Inserisci un nome per la routine.';
+
+  @override
+  String get routineUnavailableExercises => 'Rimuovi o sostituisci gli esercizi non disponibili.';
+
+  @override
+  String get weeklyDebriefEmpty => 'Registra prima un allenamento, poi controlla cosa è cambiato.';
+
+  @override
+  String get weeklyDebriefSignals => 'Segnali dalla settimana registrata';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'Questa settimana non ci sono segnali insoliti. Continua a usare il programma registrato come riferimento stabile.';
+
+  @override
+  String get weeklyDebriefDraft => 'Rivedi una bozza della routine';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'La bozza è solo un suggerimento. Nulla cambia finché non la esamini e la salvi.';
+
+  @override
+  String get foodPackageWarning => 'Controlla i valori sulla confezione prima di salvare.';
+
+  @override
+  String get coachingEvidenceTitle => 'Perché questo segnale?';
+
+  @override
+  String get coachingEvidenceSubtitle => 'Fonti verificate e limiti importanti';
+
+  @override
+  String get coachingEvidenceUnavailable =>
+      'Al momento non è disponibile una fonte verificata per questo segnale.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'Solidità delle prove: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'Consenso';
+
+  @override
+  String get coachingEvidenceModerate => 'Moderata';
+
+  @override
+  String get coachingEvidenceLimited => 'Limitata';
+
+  @override
+  String get coachingEvidenceLimitations => 'LIMITI';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'Verificata il $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'Apri la fonte originale';
+
+  @override
+  String get groceryListTitle => 'Lista della spesa';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans piani in programma',
+      one: '1 piano in programma',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'rimangono $left articoli',
+      one: 'rimane $left articolo',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty =>
+      'Assegna un piano alimentare ad almeno un giorno per creare una lista della spesa.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw crudo · $cooked cotto';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return '$portions porzioni';
+  }
+
+  @override
+  String get groceryClearChecked => 'Reimposta gli elementi selezionati';
+
+  @override
+  String get groceryOther => 'Altro';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tra $count esercizi, uno non viene registrato da $days giorni',
+      one: '$count esercizio non viene registrato da $days giorni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'La media delle registrazioni recenti del sonno è $value.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connect indica $duration di sonno recente, che potrebbe influire sull\'allenamento di oggi.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'La media delle registrazioni recenti dell\'energia è $value.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'Controlla prima di iniziare';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'Un avvio prudente mantiene la routine, ma dimezza le serie di lavoro (arrotondando per eccesso) e riduce del 10% il peso esterno. Nulla cambia finché non lo scegli e la routine stessa resta invariata.';
+
+  @override
+  String get readinessStartPlanned => 'Inizia come previsto';
+
+  @override
+  String get readinessStartConservative => 'Inizia con cautela';
+
+  @override
+  String get periodCalendarIntro =>
+      'Scegli un giorno per registrare il ciclo e i dettagli quotidiani facoltativi.';
+
+  @override
+  String get periodLegendLogged => 'Ciclo registrato';
+
+  @override
+  String get periodLegendProjected => 'Ciclo previsto';
+
+  @override
+  String get periodLegendFertile => 'Finestra fertile stimata';
+
+  @override
+  String get periodLegendDetails => 'Dettagli del giorno registrati';
+
+  @override
+  String get periodShowPeriodForecast => 'Mostra il ciclo previsto';
+
+  @override
+  String get periodShowFertilityForecast => 'Mostra la finestra fertile stimata';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Non c’è ancora una stima personale. Registra almeno due inizi di ciclo e due cicli completati.';
+
+  @override
+  String get periodNextExpected => 'Prossimo ciclo stimato';
+
+  @override
+  String get periodEstimatedPhase => 'Fase stimata per questo giorno';
+
+  @override
+  String get periodLearnPhases => 'Informazioni sulle fasi';
+
+  @override
+  String get periodPhasesTitle => 'Fasi del ciclo';
+
+  @override
+  String get periodPhasesIntro =>
+      'Solo una guida generale. I tempi delle fasi variano da persona a persona e tra i cicli.';
+
+  @override
+  String get periodPhaseMenstrual => 'Fase mestruale';
+
+  @override
+  String get periodPhaseFollicular => 'Fase follicolare';
+
+  @override
+  String get periodPhaseOvulatory => 'Fase ovulatoria';
+
+  @override
+  String get periodPhaseLuteal => 'Fase luteale';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Durante il sanguinamento mestruale viene espulso il rivestimento uterino.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'I follicoli si sviluppano e il rivestimento uterino può ricostituirsi.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'L’ovulazione può avvenire in questa fase; una stima del calendario non può confermarla.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Questa fase segue l’ovulazione; durata e sintomi possono variare.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Queste descrizioni sono informative, non una diagnosi né un modo per determinare la fertilità. Rivolgiti a un professionista sanitario per dubbi sulla salute.';
+
+  @override
+  String get periodSelectedDay => 'Giorno selezionato';
+
+  @override
+  String get periodEndOnSelectedDay => 'Segna la fine del ciclo in questo giorno';
+
+  @override
+  String get periodStartOnSelectedDay => 'Segna l’inizio del ciclo in questo giorno';
+
+  @override
+  String get periodAlreadyStarted => 'È già registrato l’inizio di un ciclo in questo giorno.';
+
+  @override
+  String get periodAlreadyRecorded => 'Questo giorno è già compreso in un ciclo registrato.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Dettagli giornalieri';
+
+  @override
+  String get periodFromHealthConnect => 'Da Health Connect';
+
+  @override
+  String get periodFlow => 'Flusso';
+
+  @override
+  String get periodFlowIntensity => 'Intensità del flusso';
+
+  @override
+  String get periodFlowSpotting => 'Perdite leggere';
+
+  @override
+  String get periodFlowLight => 'Leggero';
+
+  @override
+  String get periodFlowMedium => 'Medio';
+
+  @override
+  String get periodFlowHeavy => 'Abbondante';
+
+  @override
+  String get periodClots => 'Coaguli osservati';
+
+  @override
+  String get periodClotsNone => 'Nessuno';
+
+  @override
+  String get periodClotsSmall => 'Piccoli';
+
+  @override
+  String get periodClotsMedium => 'Medi';
+
+  @override
+  String get periodClotsLarge => 'Grandi';
+
+  @override
+  String get periodPainLevel => 'Dolore o crampi (0–10)';
+
+  @override
+  String get periodPainNone => 'Nessun dolore';
+
+  @override
+  String get periodPainSevere => 'Forte';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'nessuno';
+
+  @override
+  String get periodAdditionalDetails => 'Altri dettagli';
+
+  @override
+  String get periodCervicalMucus => 'Muco cervicale';
+
+  @override
+  String get periodMucusDry => 'Secco';
+
+  @override
+  String get periodMucusSticky => 'Appiccicoso';
+
+  @override
+  String get periodMucusCreamy => 'Cremoso';
+
+  @override
+  String get periodMucusWatery => 'Acquoso';
+
+  @override
+  String get periodMucusEggWhite => 'Simile all’albume';
+
+  @override
+  String get periodProduct => 'Prodotto mestruale';
+
+  @override
+  String get periodProductPad => 'Assorbente';
+
+  @override
+  String get periodProductTampon => 'Tampone';
+
+  @override
+  String get periodProductCup => 'Coppetta mestruale';
+
+  @override
+  String get periodProductDisc => 'Disco mestruale';
+
+  @override
+  String get periodProductOther => 'Altro';
+
+  @override
+  String get periodCheckProduct => 'Controlla il prodotto';
+
+  @override
+  String get periodProductEventTime => 'Quando è avvenuta questa azione sul prodotto?';
+
+  @override
+  String get periodChangeProduct => 'Cambia / svuota';
+
+  @override
+  String get periodProductChecked => 'Controllato';
+
+  @override
+  String get periodProductChanged => 'Cambiato o svuotato';
+
+  @override
+  String get periodPrivateNotes => 'Note';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Se attivata, la sincronizzazione con Health Connect include solo i dati supportati su flusso e muco cervicale. Note e altri dettagli restano in Jesselicious.';
+
+  @override
+  String get periodOptional => 'Facoltativo';
+
+  @override
+  String get periodNotRecorded => 'Non registrato';
+
+  @override
+  String get periodTrainingReadiness => 'Prontezza per l’allenamento (autovalutata)';
+
+  @override
+  String get periodDaySaved => 'Dettagli giornalieri salvati.';
+
+  @override
+  String get periodCycleDetails => 'Dettagli del ciclo';
+
+  @override
+  String get periodCycleNotes => 'Note sul ciclo';
+
+  @override
+  String get periodCycleLength => 'Durata del ciclo';
+
+  @override
+  String periodDays(int days) {
+    return '$days giorni';
+  }
+
+  @override
+  String get periodCycleRecord => 'Dati del ciclo';
+
+  @override
+  String get periodStarted => 'Iniziato';
+
+  @override
+  String get periodEnded => 'Terminato';
+
+  @override
+  String get periodEditCycle => 'Modifica i dettagli del ciclo';
+
+  @override
+  String get periodSymptomCramps => 'Crampi';
+
+  @override
+  String get periodSymptomBloating => 'Gonfiore';
+
+  @override
+  String get periodSymptomHeadache => 'Mal di testa';
+
+  @override
+  String get periodSymptomFatigue => 'Stanchezza';
+
+  @override
+  String get periodSymptomLowMood => 'Umore basso';
+
+  @override
+  String get periodSymptomNausea => 'Nausea';
+
+  @override
+  String get periodSymptomBackPain => 'Mal di schiena';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Sensibilità al seno';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diarrea';
+
+  @override
+  String get periodSymptomCravings => 'Voglie di cibo';
+
+  @override
+  String get periodSymptomInsomnia => 'Difficoltà a dormire';
+
+  @override
+  String get periodSymptomDizziness => 'Vertigini';
+
+  @override
+  String get periodDailyWellbeing => 'Benessere quotidiano';
+
+  @override
+  String get periodInsightsTitle => 'Approfondimenti sul ciclo';
+
+  @override
+  String get periodInsightsSubtitle =>
+      'Le valutazioni giornaliere e i check-in delle sessioni di allenamento sono mostrati separatamente.';
+
+  @override
+  String get periodInsightsDailyTitle => 'Valutazioni giornaliere · giorni distinti';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'Valutazioni delle sessioni di allenamento';
+
+  @override
+  String get periodInsightsNoData => 'Nessuna valutazione o sessione registrata ha ancora una fase stimata.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'Nessun dato registrato';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'Sessioni di allenamento: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'Durata media della sessione: $value min (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'Campione ridotto — interpreta con cautela';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'Le fasi e i giorni del ciclo sono stime. Gli schemi indicano associazioni, non cause; le valutazioni giornaliere contano i giorni registrati e i check-in di allenamento contano le sessioni.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'Esclusi dai riepiloghi per fase: $days giorni con valutazione quotidiana e $sessions sessioni di allenamento senza fase stimata.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'Fase stimata: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'Profilo del prodotto';
+
+  @override
+  String get periodProductAddProfile => 'Aggiungi profilo';
+
+  @override
+  String get periodProductEditProfile => 'Modifica profilo';
+
+  @override
+  String get periodProductDeleteProfile => 'Elimina profilo';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return 'Rimuovere “$name”? Gli eventi registrati manterranno i dettagli del prodotto salvati.';
+  }
+
+  @override
+  String get periodProductProfileName => 'Nome del profilo';
+
+  @override
+  String get periodProductProfileNameHint => 'es. coppetta quotidiana';
+
+  @override
+  String get periodProductCapacity => 'Capacità (ml)';
+
+  @override
+  String get periodProductCapacityHint => 'Inserisci la capacità indicata';
+
+  @override
+  String get periodProductCapacityInvalid => 'Inserisci un numero intero maggiore di 0.';
+
+  @override
+  String get periodProductAbsorbency => 'Assorbenza';
+
+  @override
+  String get periodProductAbsorbencyLight => 'Leggera';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'Regolare';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'Maxi';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'Super Plus';
+
+  @override
+  String get periodProductRecordFullness => 'Registra il riempimento / la saturazione';
+
+  @override
+  String get periodProductMeasurementHint =>
+      'Osservazione approssimativa facoltativa, non è una misura di sicurezza.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'Riempimento / saturazione osservati: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'Interrompi l’uso (nessun nuovo prodotto)';
+
+  @override
+  String get periodProductStopped => 'Uso interrotto';
+
+  @override
+  String get periodProductCancel => 'Annulla';
+
+  @override
+  String get periodProductTimerTitle => 'Stima per il controllo del prodotto';
+
+  @override
+  String get periodProductTimerNone => 'Nessun intervallo di utilizzo attivo';
+
+  @override
+  String get periodProductTimerActive => 'Ora stimata per il controllo';
+
+  @override
+  String get periodProductTimerOverdue => 'L’ora stimata per il controllo è passata';
+
+  @override
+  String get periodProductTimerStopped => 'Uso del prodotto interrotto';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'Letture insufficienti per una stima';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'Controllo stimato: $date alle $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'Stimato in base alle letture salvate';
+
+  @override
+  String get periodProductTimerFallback => 'Uso dell’intervallo manuale';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'È solo una stima, non una garanzia di sicurezza. Controlla o cambia i prodotti in base alle tue esigenze.';
+
+  @override
+  String get periodProductReminderEnabled => 'Promemoria per il controllo del prodotto';
+
+  @override
+  String get periodProductReminderDescription =>
+      'Promemoria facoltativo prima dell’ora stimata, con un solo richiamo limitato.';
+
+  @override
+  String get periodProductReminderLeadTime => 'Ricordamelo prima della stima';
+
+  @override
+  String get periodProductManualInterval => 'Intervallo manuale di riserva';
+
+  @override
+  String get periodProductManualIntervalUnset => 'Non impostato';
+
+  @override
+  String get periodProductManualIntervalHint =>
+      'Usato solo se non ci sono letture sufficienti per stimare un orario.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'Promemoria per il controllo del prodotto';
+
+  @override
+  String get periodProductReminderLeadBody => 'Si avvicina l’ora stimata per controllare il prodotto.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'Richiamo per il controllo del prodotto';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'L’ora stimata per controllare il prodotto è passata. Controllalo in base alle tue esigenze.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours ore', one: '1 ora');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'Per fase';
+
+  @override
+  String get periodInsightsByCycleDay => 'Per giorno del ciclo';
+
+  @override
+  String get periodInsightsDuration => 'Durata della sessione';
+
+  @override
+  String get periodInsightsNoCycleDays => 'Nessuna stima dei giorni del ciclo per ora.';
+
+  @override
+  String get periodInsightsNoMetric => 'Nessuna osservazione per questa misura per ora.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'Fase stimata $phase: $value su $count osservazioni';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'Nessuna osservazione per la fase stimata $phase';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'Giorno $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'Giorno $day del ciclo: $value su $count osservazioni';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'Osservazioni: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'Esclusi dal grafico per giorno del ciclo: $days giorni con valutazione giornaliera e $sessions sessioni senza una stima del giorno del ciclo.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'Osservazioni sull’uso dei prodotti';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'Eventi: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'Livello di riempimento registrato al cambio (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'Cambi senza rilevazione del livello di riempimento: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'Non inclusi nei gruppi per fase: $count eventi prodotto senza una fase stimata.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'Non inclusi nei gruppi per giorno del ciclo: $count eventi prodotto senza un giorno del ciclo stimato.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'Le registrazioni del livello di riempimento sono solo osservazioni descrittive; non rappresentano il volume di sangue né una soglia di sicurezza del prodotto.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'Non viene mostrato alcun risultato del pittogramma mestruale; i requisiti esatti dello strumento e l’autorizzazione a usarlo in questa app non sono stati confermati.';
+
+  @override
+  String get periodCycleComparisonTitle => 'Confronto tra cicli';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'Ciclo iniziato il $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'Giorni con dolore o flusso registrati: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'Nota sui dati mestruali';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'In alcune giurisdizioni, i dati sul ciclo mestruale sono stati richiesti o usati in procedimenti legali, incluse azioni penali legate agli esiti della gravidanza. Prima di registrarli, considera le leggi del luogo in cui vivi e chi può accedere al tuo dispositivo.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Prima di scrivere su Health Connect';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'Se continui, Jesselicious chiederà il permesso di scrivere su Health Connect le registrazioni del ciclo e i riepiloghi giornalieri. Potrebbero essere aggiunti anche i dati del ciclo già salvati localmente. Le app a cui concedi l’accesso in Health Connect potrebbero consultare questi dati.';
 }

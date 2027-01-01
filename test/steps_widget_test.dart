@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/health_steps.dart';
-import 'package:gymmane/services/host.dart';
-import 'package:gymmane/services/steps_widget.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_colors.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/services/health_steps.dart';
+import 'package:jesselicious/services/host.dart';
+import 'package:jesselicious/services/steps_widget.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -55,7 +55,7 @@ void main() {
   test('el permiso en segundo plano se pide una sola vez al tocar el widget', () async {
     if (!onAndroid) return;
     final asked = <bool>[];
-    const channel = MethodChannel('gymmane/health');
+    const channel = MethodChannel('jesselicious/health');
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method != 'stepsBackground') return null;

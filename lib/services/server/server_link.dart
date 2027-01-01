@@ -41,7 +41,7 @@ class ServerLink extends ChangeNotifier {
     final r = await send('GET', 'api/state');
     if (r.status == 204 || (r.ok && (r.headers['content-type'] ?? '').contains('json'))) {
       available = true;
-      rev = int.tryParse(r.headers['x-gymmane-rev'] ?? '') ?? 0;
+      rev = int.tryParse(r.headers['x-jesselicious-rev'] ?? '') ?? 0;
       remoteText = r.status == 204 ? null : utf8.decode(r.bytes ?? Uint8List(0));
       _seen = remoteText;
     }
@@ -82,7 +82,7 @@ class ServerLink extends ChangeNotifier {
         final body = _merged(text);
         final r = await send('PUT', 'api/state',
             body: Uint8List.fromList(utf8.encode(body)),
-            headers: {'content-type': 'application/json', 'x-gymmane-base-rev': '$rev'});
+            headers: {'content-type': 'application/json', 'x-jesselicious-base-rev': '$rev'});
         if (r.ok) {
           _setOnline(true);
           wait = 2;
@@ -152,10 +152,10 @@ class ServerLink extends ChangeNotifier {
   Future<bool> _fetch() async {
     final r = await send('GET', 'api/state');
     if (!r.ok || r.bytes == null) return false;
-    rev = int.tryParse(r.headers['x-gymmane-rev'] ?? '') ?? rev;
+    rev = int.tryParse(r.headers['x-jesselicious-rev'] ?? '') ?? rev;
     if (r.bytes!.isEmpty) return true;
     remoteText = utf8.decode(r.bytes!);
-    _fromPhone = r.headers['x-gymmane-source'] == 'phone';
+    _fromPhone = r.headers['x-jesselicious-source'] == 'phone';
     return true;
   }
 

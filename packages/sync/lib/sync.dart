@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'detailed_muscles.dart';
 
-const String syncPrefix = 'gymmane-auto-';
+const String syncPrefix = 'jesselicious-auto-';
 
 const Set<String> _localOnly = {
   'live',

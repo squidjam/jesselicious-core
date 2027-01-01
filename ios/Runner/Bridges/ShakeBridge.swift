@@ -12,7 +12,7 @@ enum ShakeBridge {
   private static var push = 0.0
 
   static func register(with messenger: FlutterBinaryMessenger) {
-    let shakes = FlutterMethodChannel(name: "gymmane/shake", binaryMessenger: messenger)
+    let shakes = FlutterMethodChannel(name: "jesselicious/shake", binaryMessenger: messenger)
     shakes.setMethodCallHandler { call, result in
       switch call.method {
       case "start":

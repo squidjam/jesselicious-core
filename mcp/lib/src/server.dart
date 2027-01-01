@@ -30,7 +30,7 @@ final tools = [
     'limit': _int('Most workouts to return. Default 20.'),
   }),
   _tool('exercise_history', 'Every logged session of one exercise, newest first, with sets, estimated 1RM and volume.', {
-    'exercise': {'type': 'string', 'description': 'Exercise name or part of it, as logged in GymMane.'},
+    'exercise': {'type': 'string', 'description': 'Exercise name or part of it, as logged in Jesselicious.'},
     'limit': _int('Most sessions to return. Default 20.'),
   }),
   _tool('personal_records', 'Heaviest set and best estimated 1RM for each exercise.', {
@@ -44,8 +44,8 @@ final tools = [
   }),
 ];
 
-class GymManeMcp {
-  GymManeMcp(this.source, {this.clock});
+class JesseliciousMcp {
+  JesseliciousMcp(this.source, {this.clock});
 
   final DataSource source;
   final DateTime Function()? clock;
@@ -81,8 +81,8 @@ class GymManeMcp {
     return {
       'protocolVersion': _versions.contains(asked) ? asked : _versions.first,
       'capabilities': {'tools': <String, Object?>{}},
-      'serverInfo': {'name': 'gymmane', 'version': '1.0.0'},
-      'instructions': 'Read-only access to the GymMane training log of this user. Weights are in the units the '
+      'serverInfo': {'name': 'jesselicious', 'version': '1.0.0'},
+      'instructions': 'Read-only access to the Jesselicious training log of this user. Weights are in the units the '
           'user picked in the app. Data is as fresh as the last backup the phone wrote.',
     };
   }

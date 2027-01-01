@@ -508,7 +508,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(height: 22),
                   _in(1, _label(gc, t.welcomeKicker)),
                   const SizedBox(height: 8),
-                  _in(2, Text('GymMane', style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1))),
+                  _in(2, Text('Jesselicious', style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1))),
                   const SizedBox(height: 12),
                   _in(3, Text(kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
                       style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5))),
@@ -570,7 +570,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(height: 8),
               _in(
                 2,
-                Text('GymMane',
+                Text('Jesselicious',
                       style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1)),
               ),
               const SizedBox(height: 12),

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
-const _channel = MethodChannel('gymmane/story');
+const _channel = MethodChannel('jesselicious/story');
 
 @visibleForTesting
 bool? instagramForTests;

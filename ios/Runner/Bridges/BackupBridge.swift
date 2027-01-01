@@ -2,14 +2,14 @@ import Flutter
 import UIKit
 
 enum BackupBridge {
-  private static let queue = DispatchQueue(label: "gymmane.backup", qos: .utility)
+  private static let queue = DispatchQueue(label: "jesselicious.backup", qos: .utility)
   private static let folderKey = "backup_folder"
   private static let tokenKey = "backup_token"
   @MainActor private static var hold = UIBackgroundTaskIdentifier.invalid
 
   @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
-    FlutterMethodChannel(name: "gymmane/backup", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/backup", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         let args = call.arguments as? [String: Any] ?? [:]
         let token = args["uri"] as? String ?? ""

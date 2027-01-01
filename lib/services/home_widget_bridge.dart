@@ -16,7 +16,7 @@ import 'widget_group.dart';
 class HomeWidgetBridge {
   HomeWidgetBridge._();
 
-  static const _pkg = 'com.gymmane.app';
+  static const _pkg = 'com.jesselicious.app';
   static String get appGroup => WidgetGroup.id;
   static const darkKey = 'widget_dark';
   static const themeKey = 'widget_theme';

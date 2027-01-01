@@ -20,7 +20,7 @@ class AutoBackup extends ChangeNotifier {
   AutoBackup._();
   static final AutoBackup instance = AutoBackup._();
 
-  static const _channel = MethodChannel('gymmane/backup');
+  static const _channel = MethodChannel('jesselicious/backup');
   static const _key = 'autoBackup';
   static const _ledgerKey = 'syncLedger';
   static const _settle = Duration(seconds: 15);

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/nfc_sheet.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/nfc_sheet.dart';
 
 void main() {
   for (final size in const [Size(320, 568), Size(390, 844)]) {

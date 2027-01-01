@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/note.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/server/server_link.dart';
-import 'package:gymmane/services/server/transport.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/models/note.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/server/server_link.dart';
+import 'package:jesselicious/services/server/transport.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -19,11 +19,11 @@ void main() {
     Reply json(int status, Object v) => Reply(status, Uint8List.fromList(utf8.encode(jsonEncode(v))), const {});
     if (path == 'api/rev') return json(200, {'rev': rev});
     if (method == 'PUT') {
-      if (headers['x-gymmane-base-rev'] != '$rev') return json(409, {'rev': rev});
+      if (headers['x-jesselicious-base-rev'] != '$rev') return json(409, {'rev': rev});
       stored = utf8.decode(body!);
       return json(200, {'rev': ++rev});
     }
-    return Reply(200, Uint8List.fromList(utf8.encode(stored)), {'x-gymmane-rev': '$rev'});
+    return Reply(200, Uint8List.fromList(utf8.encode(stored)), {'x-jesselicious-rev': '$rev'});
   }
 
   Set<String> onServer() => {for (final n in (jsonDecode(stored) as Map)['notes'] as List) (n as Map)['id'] as String};

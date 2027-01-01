@@ -1,4 +1,4 @@
-GymMane 2.10.0
+Jesselicious 2.10.0
 
 • Month widget, and the 1x1 "done or not" is back
 • Swipe back to past weeks on Home

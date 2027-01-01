@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/screens/sticker_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/screens/sticker_screen.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/heavy_seed.dart';
@@ -23,12 +23,12 @@ void main() {
     }
     await font.load();
     tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('gymmane/open'), (_) async => null);
+        .setMockMethodCallHandler(const MethodChannel('jesselicious/open'), (_) async => null);
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     seedHeavy(14);
     fit.resetRoute('home');
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const JesseliciousApp());
     await tester.pump(const Duration(seconds: 1));
     final s = fit.sessions.last;
     s.durationSec = 4680;

@@ -1422,7 +1422,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Обери резервну копію .zip (або старий .json), експортовану з GymMane. Поточні дані, включно з медіа, буде замінено.';
+      'Обери резервну копію .zip (або старий .json), експортовану з Jesselicious. Поточні дані, включно з медіа, буде замінено.';
 
   @override
   String get import => 'Імпортувати';
@@ -1474,7 +1474,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Про GymMane';
+  String get aboutJesselicious => 'Про Jesselicious';
 
   @override
   String get yourProfile => 'ТВІЙ ПРОФІЛЬ';
@@ -2033,7 +2033,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get hrStrapForgetTitle => 'Від’єднати цей пульсометр?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane більше не зчитуватиме його показники пульсу під час тренувань.';
+  String get hrStrapForgetBody =>
+      'Jesselicious більше не зчитуватиме його показники пульсу під час тренувань.';
 
   @override
   String get hrStrapForget => 'Від’єднати';
@@ -2130,7 +2131,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get planNothing => 'Жодна вправа з файлу не відповідає бібліотеці';
 
   @override
-  String get planFailed => 'Цей файл не є програмою, яку GymMane може прочитати';
+  String get planFailed => 'Цей файл не є програмою, яку Jesselicious може прочитати';
 
   @override
   String get routineGroup => 'Група';
@@ -2292,7 +2293,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane ніколи напряму не зв’язується зі ШІ. Ти експортуєш список вправ, вставляєш його в асистент, яким уже користуєшся, а потім імпортуєш відповідь. Нічого саме не залишає телефон.';
+      'Jesselicious ніколи напряму не зв’язується зі ШІ. Ти експортуєш список вправ, вставляєш його в асистент, яким уже користуєшся, а потім імпортуєш відповідь. Нічого саме не залишає телефон.';
 
   @override
   String aiMissing(int n) {
@@ -2319,7 +2320,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get awardFirstStepName => 'Перший крок';
 
   @override
-  String get awardFirstStepLine => 'Ласкаво просимо до GymMane. Ця нагорода, подарунок.';
+  String get awardFirstStepLine => 'Ласкаво просимо до Jesselicious. Ця нагорода, подарунок.';
 
   @override
   String get awardFirstWorkoutName => 'Перше тренування';
@@ -2674,27 +2675,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
-
-  @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
 
   @override
   String yearCardTitle(String year) {
@@ -3070,14 +3050,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name, відкрийте файл у GymMane, щоб додати.';
+    return '$name, відкрийте файл у Jesselicious, щоб додати.';
   }
 
   @override
   String get importRoutines => 'Імпортувати програми';
 
   @override
-  String get importPasteHint => 'Вставте програму сюди: поширену з GymMane, відповідь ШІ, JSON або CSV.';
+  String get importPasteHint => 'Вставте програму сюди: поширену з Jesselicious, відповідь ШІ, JSON або CSV.';
 
   @override
   String get pasteAction => 'Вставити';
@@ -3116,10 +3096,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Тут немає нічого, що GymMane може імпортувати';
+  String get nothingToImport => 'Тут немає нічого, що Jesselicious може імпортувати';
 
   @override
-  String get aiStepCopy => 'Скопіюйте запит. У ньому ваш список вправ і формат, який читає GymMane.';
+  String get aiStepCopy => 'Скопіюйте запит. У ньому ваш список вправ і формат, який читає Jesselicious.';
 
   @override
   String get aiStepAsk =>
@@ -3284,7 +3264,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Надішліть її партнеру, другу чи родині. Вони отримають невеликий файл, який відкривається в GymMane і додає програму одним дотиком, разом із підходами та вагами.';
+      'Надішліть її партнеру, другу чи родині. Вони отримають невеликий файл, який відкривається в Jesselicious і додає програму одним дотиком, разом із підходами та вагами.';
 
   @override
   String get removedFromRoutine => 'Прибрано з програми';
@@ -3444,7 +3424,8 @@ class AppLocalizationsUk extends AppLocalizations {
       'Читає лише кількість кроків. Більше нічого не читає і нічого не пише в Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Кроки залишаються на телефоні. GymMane ніколи не підключається до інтернету.';
+  String get stepsInfoLocal =>
+      'Кроки залишаються на телефоні. Jesselicious ніколи не підключається до інтернету.';
 
   @override
   String get stepsInfoOff => 'Можна вимкнути будь-коли в Налаштуваннях або в Health Connect.';
@@ -3813,7 +3794,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appIcon => 'Значок застосунку';
 
   @override
-  String get appIconHint => 'Як GymMane виглядає на головному екрані';
+  String get appIconHint => 'Як Jesselicious виглядає на головному екрані';
 
   @override
   String get appIconColors => 'Кольори';
@@ -5069,7 +5050,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. GymMane, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
+      'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. Jesselicious, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
 
   @override
   String get nutritionAboutScanTitle => 'Без сканера, ніколи';
@@ -5083,7 +5064,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'У застосунку вже є понад 500 продуктів із фото. Можна додавати свої, змінювати їм фото й редагувати значення. Усе залишається на твоєму телефоні, як і решта GymMane.';
+      'У застосунку вже є понад 500 продуктів із фото. Можна додавати свої, змінювати їм фото й редагувати значення. Усе залишається на твоєму телефоні, як і решта Jesselicious.';
 
   @override
   String get nutritionAboutBetaTitle => 'Поки що в беті';
@@ -5182,7 +5163,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Відміть у GymMane, коли приймеш.';
+  String get notifSuppTap => 'Відміть у Jesselicious, коли приймеш.';
 
   @override
   String get suppNoneToday => 'Сьогодні нічого приймати не треба.';
@@ -6115,7 +6096,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Розставте кроки від легкого до важкого. Коли зробите 3 підходи по 8 два тренування поспіль (5 у повільних), GymMane запропонує наступний.';
+      'Розставте кроки від легкого до важкого. Коли зробите 3 підходи по 8 два тренування поспіль (5 у повільних), Jesselicious запропонує наступний.';
 
   @override
   String get ladderBuiltIn =>
@@ -7161,14 +7142,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐';
+      'Jesselicious безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐';
 
   @override
   String get perfSetting => 'Продуктивність';
 
   @override
   String get perfSheetHint =>
-      'Скільки ресурсів телефона використовує GymMane. Кожну частину можна змінити нижче.';
+      'Скільки ресурсів телефона використовує Jesselicious. Кожну частину можна змінити нижче.';
 
   @override
   String get perfLite => 'Ощадний';
@@ -7801,7 +7782,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Коли ти починаєш тренування, GymMane заповнює наступний крок для кожної вправи. З «Додавати повторення» ти додаєш одне повторення на підхід до 12, потім вага зростає і ти знову починаєш з 8. Кожну вправу все одно можна налаштувати на її сторінці.';
+      'Коли ти починаєш тренування, Jesselicious заповнює наступний крок для кожної вправи. З «Додавати повторення» ти додаєш одне повторення на підхід до 12, потім вага зростає і ти знову починаєш з 8. Кожну вправу все одно можна налаштувати на її сторінці.';
 
   @override
   String get noteFolders => 'Папки';
@@ -8352,7 +8333,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Для телефонів, де літери виглядають зламаними. Розмиття залишається, кілька ефектів спрощуються';
 
   @override
-  String get gfxRestartTitle => 'Перезапустити GymMane?';
+  String get gfxRestartTitle => 'Перезапустити Jesselicious?';
 
   @override
   String get gfxRestartBody =>
@@ -8450,7 +8431,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get wearSyncNow => 'Синхронізувати';
 
   @override
-  String get wearSyncHow => 'На телефоні увімкни Налаштування › Годинник Wear OS і відкрий GymMane на обох.';
+  String get wearSyncHow =>
+      'На телефоні увімкни Налаштування › Годинник Wear OS і відкрий Jesselicious на обох.';
 
   @override
   String get routinesOrder => 'Змінити порядок програм';
@@ -8523,11 +8505,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get webPhoneFolderHow =>
-      'Обирається під час встановлення сервера. Щоб змінити, задай GYMMANE_SYNC у файлі .env сервера й перезапусти його.';
+      'Обирається під час встановлення сервера. Щоб змінити, задай JESSELICIOUS_SYNC у файлі .env сервера й перезапусти його.';
 
   @override
   String get webPhoneOffHow =>
-      'Щоб увімкнути, прибери GYMMANE_SYNC=off з файлу .env сервера й перезапусти його.';
+      'Щоб увімкнути, прибери JESSELICIOUS_SYNC=off з файлу .env сервера й перезапусти його.';
 
   @override
   String webPhoneDevices(int n) {
@@ -8847,14 +8829,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get watchSubtitle => 'Програми на зап’ясті, тренування назад на телефоні';
 
   @override
-  String get watchPoint1 => 'Встанови GymMane на годинник';
+  String get watchPoint1 => 'Встанови Jesselicious на годинник';
 
   @override
   String get watchPoint1Body =>
       'Це той самий застосунок, що й на телефоні. Натисни, щоб відкрити інструкцію зі встановлення.';
 
   @override
-  String get watchPoint2 => 'Відкрий GymMane на обох';
+  String get watchPoint2 => 'Відкрий Jesselicious на обох';
 
   @override
   String get watchPoint2Body =>
@@ -8883,13 +8865,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get watchSearching => 'Шукаю годинник…';
 
   @override
-  String get watchSearchingHint => 'Відкрий GymMane на годиннику, якщо ще не відкрито.';
+  String get watchSearchingHint => 'Відкрий Jesselicious на годиннику, якщо ще не відкрито.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth вимкнено.';
 
   @override
-  String get watchNotFound => 'Годинник не знайдено. Відкрий на ньому GymMane і спробуй ще раз.';
+  String get watchNotFound => 'Годинник не знайдено. Відкрий на ньому Jesselicious і спробуй ще раз.';
 
   @override
   String get watchNever => 'Ще не синхронізовано.';
@@ -8966,7 +8948,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get qsManual =>
-      'Опустіть панель швидких налаштувань, торкніться олівця й перетягніть плитку GymMane до своїх.';
+      'Опустіть панель швидких налаштувань, торкніться олівця й перетягніть плитку Jesselicious до своїх.';
 
   @override
   String get qsPassUse => 'Відкривати зі швидких налаштувань';
@@ -9753,23 +9735,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scanRow => 'Сканувати штрихкод';
 
   @override
-  String get scanRowHint => 'За допомогою GymMane Scanner';
+  String get scanRowHint => 'За допомогою Jesselicious Scanner';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Застосунок спільноти · не є частиною GymMane';
+  String get scannerKicker => 'Застосунок спільноти · не є частиною Jesselicious';
 
   @override
   String get scannerBody =>
       'Відскануй штрихкод — і дані про продукт надійдуть у застосунок, де їх можна буде перевірити.';
 
   @override
-  String get scannerBody2 => 'Застосунок шукає продукти в інтернеті, тому працює окремо від GymMane.';
+  String get scannerBody2 => 'Застосунок шукає продукти в інтернеті, тому працює окремо від Jesselicious.';
 
   @override
-  String get scannerGet => 'Завантажити GymMane Scanner';
+  String get scannerGet => 'Завантажити Jesselicious Scanner';
 
   @override
   String get routeDistanceCaps => 'ДИСТАНЦІЯ';
@@ -9855,7 +9837,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get importPasteHintNoAi =>
-      'Встав сюди програму тренувань: поширену з GymMane або у форматі JSON чи CSV.';
+      'Встав сюди програму тренувань: поширену з Jesselicious або у форматі JSON чи CSV.';
 
   @override
   String get momentAddNote => 'Додати примітку';
@@ -11211,14 +11193,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -11234,10 +11216,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -11245,4 +11227,1192 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => 'Закрити';
+
+  @override
+  String get saveToDevice => 'Зберегти на пристрої';
+
+  @override
+  String get fileSaved => 'Файл збережено';
+
+  @override
+  String get fileSaveFailed => 'Не вдалося експортувати файл. Спробуйте ще раз.';
+
+  @override
+  String get exportJesselicious => 'Експортувати до Jesselicious';
+
+  @override
+  String get importJesselicious => 'Імпортувати з Jesselicious';
+
+  @override
+  String get genderLabel => 'ГЕНДЕР';
+
+  @override
+  String get aboutBlurb => 'Створено тими, хто тренується, для тих, хто тренується.';
+
+  @override
+  String get exerciseArtwork => 'Ілюстрації вправ';
+
+  @override
+  String get exerciseArtworkHint =>
+      'Усі ілюстрації зберігаються в застосунку. Для відсутніх або неперевірених відповідностей використовується оригінальне зображення. Зменшення руху залежить від налаштування продуктивності.';
+
+  @override
+  String get imageMissing => 'Зображення відсутнє';
+
+  @override
+  String get importApps => 'Підтримувані застосунки';
+
+  @override
+  String get stickerStory => 'Історія Instagram';
+
+  @override
+  String get foodOnlineLookupTitle => 'Онлайн-пошук продуктів';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'Якщо ввімкнено, Jesselicious надсилає штрихкоди й мову застосунку до Open Food Facts. Обробка камери й історія сканувань залишаються на цьому пристрої.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'Необов’язковий онлайн-пошук продуктів';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'Сканер штрихкодів працює з локальною історією та ручним введенням. Онлайн-пошук продуктів необов’язковий.';
+
+  @override
+  String get foodProductImagesTitle => 'Зображення продуктів';
+
+  @override
+  String get foodProductImagesHint =>
+      'Завантажуй зображення продукту з Open Food Facts і зберігай його в приватному кеші застосунку.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'Конфіденційність під час пошуку продуктів';
+
+  @override
+  String get foodLookupPrivacyHint =>
+      'Переглянь, які дані передаються під час пошуку за штрихкодом і зображенням продукту.';
+
+  @override
+  String get foodPrivacySheetTitle => 'Пошук продуктів і конфіденційність';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'Вмикай кожну онлайн-функцію окремо. Jesselicious працює і без інтернету.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'Пошук за штрихкодом';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'Якщо ввімкнено, до Open Food Facts надсилаються штрихкод і мова застосунку, щоб знайти відкриті дані про поживну цінність продукту. Зображення з камери, дані про здоров’я, відомості профілю та решта історії не надсилаються.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'Навіть без цього параметра можна користуватися камерою та ручним введенням, а історія зберігатиметься на пристрої.';
+
+  @override
+  String get foodPrivacyImageTitle => 'Зображення продуктів';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'Якщо окремо ввімкнути цю функцію, Jesselicious завантажить невелике зображення переднього боку упаковки за адресою, наданою Open Food Facts. Сервер зображення може бачити твою IP-адресу й факт запиту цього зображення.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'Зображення зберігаються лише в приватному кеші застосунку. Вони не потрапляють у Фото, і дозвіл на сховище не запитується.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'Зберігання та видалення';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'Історія пошуку зберігається локально. Очищення історії сканувань також видаляє кешовані зображення продуктів. Вимкнення зображень зупиняє майбутні завантаження й очищує приватний кеш застосунку.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'Операційна система може автоматично видаляти файли приватного кешу, щоб звільнити місце.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'Рекламних доходів чи партнерських посилань немає. Онлайн-пошук можна залишити ввімкненим, а зображення продуктів — вимкненими.';
+
+  @override
+  String get scannerLookupTitle => 'Знайти цей продукт онлайн?';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious надсилає штрихкод і мову застосунку до Open Food Facts. Зображення з камери, дані про активність і профіль залишаються на цьому пристрої.';
+
+  @override
+  String get scannerLookupAllow => 'Дозволити пошук';
+
+  @override
+  String get scannerLookupFailed => 'Не вдалося знайти продукт. Спробуй ще раз або введи його дані вручну.';
+
+  @override
+  String get scannerLookupTimeout =>
+      'Служба пошуку продуктів надто довго не відповідає. Перевір з’єднання й спробуй ще раз.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'Немає з’єднання для пошуку продуктів. Можна скористатися продуктом із локального кешу або ввести його вручну.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'Доступ до камери вимкнено';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'Дозволь доступ до камери в налаштуваннях застосунку, щоб сканувати штрихкоди. Ручне введення й локальна історія залишаються доступними.';
+
+  @override
+  String get scannerCameraOpenSettings => 'Відкрити налаштування застосунку';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'Камера недоступна';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'Не вдалося запустити камеру. Закрий інші застосунки, що її використовують, і спробуй ще раз або введи продукт вручну.';
+
+  @override
+  String get scannerHistoryTooltip => 'Історія сканувань';
+
+  @override
+  String get scannerFlashTooltip => 'Увімкнути або вимкнути спалах';
+
+  @override
+  String get scannerAimBarcode => 'Розмісти штрихкод у рамці';
+
+  @override
+  String get scannerEnterManually => 'Ввести продукт вручну';
+
+  @override
+  String get scannerCameraLocal =>
+      'Обробка зображення з камери відбувається на цьому пристрої. Онлайн-пошук необов’язковий.';
+
+  @override
+  String get scannerEnergy => 'Енергетична цінність';
+
+  @override
+  String get scannerProtein => 'Білки';
+
+  @override
+  String get scannerCarbohydrates => 'Вуглеводи';
+
+  @override
+  String get scannerFat => 'Жири';
+
+  @override
+  String get scannerFiber => 'Клітковина';
+
+  @override
+  String get scannerSugar => 'Цукри';
+
+  @override
+  String get scannerSodium => 'Натрій';
+
+  @override
+  String get scannerImageCached => 'Зображення продукту збережено в кеші цього пристрою.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'Порція: $serving';
+  }
+
+  @override
+  String get scannerNoValues => 'Дані про поживну цінність не вказані. Їх можна додати в редакторі продукту.';
+
+  @override
+  String get scannerSource =>
+      'Джерело: Open Food Facts (ODbL). Значення наведено на 100 г/мл; звір їх з упаковкою.';
+
+  @override
+  String get scannerUseValues => 'Використати ці значення';
+
+  @override
+  String get scannerClearTitle => 'Очистити історію сканувань?';
+
+  @override
+  String get scannerClearBody => 'Це видалить з цього пристрою локально збережені продукти зі сканера.';
+
+  @override
+  String get scannerClearConfirm => 'Очистити історію';
+
+  @override
+  String get scannerHistoryTitle => 'Історія сканувань';
+
+  @override
+  String get scannerHistorySubtitle => 'Зберігається локально для повторного використання без інтернету';
+
+  @override
+  String get scannerHistoryEmpty => 'Ще немає відсканованих продуктів';
+
+  @override
+  String get scannerManualInvalid => 'Введи коректний штрихкод EAN/UPC і назву продукту.';
+
+  @override
+  String get scannerManualTitle => 'Ввести продукт вручну';
+
+  @override
+  String get scannerManualSubtitle => 'Камера та онлайн-каталог не потрібні';
+
+  @override
+  String get scannerBarcode => 'Штрихкод';
+
+  @override
+  String get scannerProductName => 'Назва продукту';
+
+  @override
+  String get scannerServingLabel => 'Порція';
+
+  @override
+  String get scannerServingExample => 'наприклад, 30 г або 250 мл';
+
+  @override
+  String get healthDashboard => 'Історія показників здоров’я';
+
+  @override
+  String get healthDashboardHint => 'Твої показники здоров’я — одним поглядом';
+
+  @override
+  String get healthWeightSource =>
+      'Історія Jesselicious · ручні вимірювання, дані з ваг та імпортовані показники';
+
+  @override
+  String get healthStress => 'Стрес';
+
+  @override
+  String get healthStressSource => 'Твої відмітки настрою · самооцінка від 1 до 5';
+
+  @override
+  String get healthWorkoutHeart => 'Середній пульс за все тренування';
+
+  @override
+  String get healthVo2Max => 'VO₂ max';
+
+  @override
+  String get healthSkinTemperatureDelta => 'Зміна температури шкіри';
+
+  @override
+  String get healthDeepSleep => 'Глибокий сон';
+
+  @override
+  String get healthRemSleep => 'Фаза швидкого сну (REM)';
+
+  @override
+  String get healthTotalKcal => 'Усього калорій';
+
+  @override
+  String get heartRateWatchTitle => 'Пульс із годинника';
+
+  @override
+  String get heartRateWatchWaiting => 'Очікування нещодавнього показника з годинника';
+
+  @override
+  String get heartRateBelowZone => 'Нижче розрахованих тренувальних зон';
+
+  @override
+  String get heartRateZoneRecovery => 'Відновлення';
+
+  @override
+  String get heartRateZoneEasy => 'Легка';
+
+  @override
+  String get heartRateZoneAerobic => 'Аеробна';
+
+  @override
+  String get heartRateZoneThreshold => 'Порогова';
+
+  @override
+  String get heartRateZoneMaximum => 'Максимальна';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'Зона $zone · $name · $low–$high уд/хв';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'Вік $age: розрахунковий максимальний пульс — $max уд/хв. Ці зони є лише загальним орієнтиром.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'Це не індивідуальна ціль і не медична порада. Якщо тобі зле, зупинись, відпочинь і звернись по медичну допомогу.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return 'У середньому $avg уд/хв · максимум $max уд/хв';
+  }
+
+  @override
+  String get healthHeartPermission => 'Дозволити доступ до даних про пульс';
+
+  @override
+  String get healthPeriodSources => 'Записи Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Читати дані про менструацію';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Імпортувати менструації, записані в інших медичних застосунках.';
+
+  @override
+  String get healthLinkWritePeriods => 'Ділитися менструаціями з Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Надсилати записи Jesselicious про менструацію до Health Connect.';
+
+  @override
+  String get reportSharePdf => 'Поділитися PDF';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Поділися цією папкою через Syncthing, і кожен пристрій забиратиме те, що тут залишають інші. Об\'єднання ніколи нічого не видаляє.';
+
+  @override
+  String get backupPreflightTitle => 'Перевір резервну копію перед заміною даних';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'Дані не зміняться, доки ти не підтвердиш дію. Перевір вміст і наведені нижче попередження.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'Не вдалося імпортувати резервну копію';
+
+  @override
+  String get backupPreflightInvalidSubtitle => 'Архів перевірено без змін твоїх поточних даних.';
+
+  @override
+  String get backupPreflightSessions => 'Тренування';
+
+  @override
+  String get backupPreflightRoutines => 'Програми';
+
+  @override
+  String get backupPreflightNotes => 'Нотатки';
+
+  @override
+  String get backupPreflightMedia => 'Пов’язані медіафайли';
+
+  @override
+  String get backupPreflightFiles => 'Файли';
+
+  @override
+  String get backupPreflightExpanded => 'Розмір після розпакування';
+
+  @override
+  String get backupPreflightUnknown => 'Невідомо';
+
+  @override
+  String get backupPreflightReplace => 'Замінити поточні дані';
+
+  @override
+  String get aboutBasedOn => 'На основі GymMane від InlitX';
+
+  @override
+  String get homeSlowDown => 'Сьогодні спробуй трохи зменшити темп';
+
+  @override
+  String get moodWriteAboutIt => 'Хочеш записати, що сталося?';
+
+  @override
+  String get moodSavedJournalPrompt => 'Твій настрій збережено. Хочеш продовжити в особистому щоденнику?';
+
+  @override
+  String get openJournal => 'Відкрити щоденник';
+
+  @override
+  String get moodCheckIn => 'Відмітка настрою';
+
+  @override
+  String get moodHowFeel => 'Що ти відчуваєш?';
+
+  @override
+  String get moodRememberHint => 'Що варто запам’ятати?';
+
+  @override
+  String get moodTracking => 'Відстеження настрою';
+
+  @override
+  String get periodTracking => 'Відстеження менструального циклу';
+
+  @override
+  String get periodLogTitle => 'Записи про менструальний цикл';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Це лише календарні оцінки. Вони не є засобом контрацепції чи медичною порадою.';
+
+  @override
+  String get periodMarkOngoing => 'Позначити як поточну менструацію';
+
+  @override
+  String get periodAverageCycle => 'Середня тривалість циклу';
+
+  @override
+  String get periodSymptoms => 'Симптоми';
+
+  @override
+  String get periodOptionalDetails => 'Необов’язкові подробиці';
+
+  @override
+  String get periodOngoing => 'Триває';
+
+  @override
+  String get periodAddEntry => 'Додати запис';
+
+  @override
+  String get draftRoutine => 'Чернетка програми';
+
+  @override
+  String get routineNameRequired => 'Введи назву програми.';
+
+  @override
+  String get routineUnavailableExercises => 'Видали або заміни недоступні вправи.';
+
+  @override
+  String get weeklyDebriefEmpty => 'Спочатку запиши тренування, а потім переглянь, що змінилося.';
+
+  @override
+  String get weeklyDebriefSignals => 'Сигнали за записами цього тижня';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'Цього тижня незвичних сигналів немає. Продовжуй користуватися записаним планом як стабільною основою.';
+
+  @override
+  String get weeklyDebriefDraft => 'Переглянути чернетку програми';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'Ця чернетка — лише пропозиція. Нічого не зміниться, доки ти її не переглянеш і не збережеш.';
+
+  @override
+  String get foodPackageWarning => 'Перед збереженням звір значення з упаковкою.';
+
+  @override
+  String get coachingEvidenceTitle => 'Чому з’явився цей сигнал?';
+
+  @override
+  String get coachingEvidenceSubtitle => 'Перевірені джерела та важливі обмеження';
+
+  @override
+  String get coachingEvidenceUnavailable => 'Наразі для цього сигналу немає перевіреного джерела.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'Надійність доказів: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'Консенсус';
+
+  @override
+  String get coachingEvidenceModerate => 'Помірна';
+
+  @override
+  String get coachingEvidenceLimited => 'Обмежена';
+
+  @override
+  String get coachingEvidenceLimitations => 'ОБМЕЖЕННЯ';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'Переглянуто $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'Відкрити першоджерело';
+
+  @override
+  String get groceryListTitle => 'Список покупок';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans плану в розкладі',
+      many: '$plans планів у розкладі',
+      few: '$plans плани в розкладі',
+      one: '$plans план у розкладі',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'залишилося $left товару',
+      many: 'залишилося $left товарів',
+      few: 'залишилося $left товари',
+      one: 'залишився $left товар',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty => 'Признач план харчування хоча б на один день, щоб створити список покупок.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw сирого · $cooked готового';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return 'Порцій: $portions';
+  }
+
+  @override
+  String get groceryClearChecked => 'Скинути позначки';
+
+  @override
+  String get groceryOther => 'Інше';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Серед $count вправ є вправа, яку не записували $days днів',
+      many: 'Серед $count вправ одну не записували $days днів',
+      few: 'Серед $count вправ одну не записували $days днів',
+      one: '$count вправа не записувалася $days днів',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'Середня оцінка нещодавніх відміток про сон: $value.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'За даними Health Connect, нещодавній сон тривав $duration; це може вплинути на сьогоднішнє тренування.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'Середня оцінка нещодавніх відміток про енергію: $value.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'Переглянь перед початком';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'Консервативний початок залишає програму без змін, але зменшує робочі підходи вдвічі (округлюючи вгору) і знижує зовнішню вагу на 10%. Нічого не зміниться, доки ти сам цього не вибереш, а сама програма залишиться незмінною.';
+
+  @override
+  String get readinessStartPlanned => 'Почати за планом';
+
+  @override
+  String get readinessStartConservative => 'Почати обережно';
+
+  @override
+  String get periodCalendarIntro =>
+      'Виберіть день, щоб записати менструацію та необов’язкові щоденні деталі.';
+
+  @override
+  String get periodLegendLogged => 'Записана менструація';
+
+  @override
+  String get periodLegendProjected => 'Очікувана менструація';
+
+  @override
+  String get periodLegendFertile => 'Орієнтовне фертильне вікно';
+
+  @override
+  String get periodLegendDetails => 'Деталі дня записано';
+
+  @override
+  String get periodShowPeriodForecast => 'Показувати очікувану менструацію';
+
+  @override
+  String get periodShowFertilityForecast => 'Показувати орієнтовне фертильне вікно';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Особистого прогнозу ще немає. Запишіть щонайменше два початки циклу та дві завершені менструації.';
+
+  @override
+  String get periodNextExpected => 'Орієнтовна наступна менструація';
+
+  @override
+  String get periodEstimatedPhase => 'Орієнтовна фаза цього дня';
+
+  @override
+  String get periodLearnPhases => 'Дізнатися про фази циклу';
+
+  @override
+  String get periodPhasesTitle => 'Фази циклу';
+
+  @override
+  String get periodPhasesIntro =>
+      'Це лише загальна інформація. Час фаз відрізняється у різних людей і циклах.';
+
+  @override
+  String get periodPhaseMenstrual => 'Менструальна фаза';
+
+  @override
+  String get periodPhaseFollicular => 'Фолікулярна фаза';
+
+  @override
+  String get periodPhaseOvulatory => 'Фаза овуляції';
+
+  @override
+  String get periodPhaseLuteal => 'Лютеїнова фаза';
+
+  @override
+  String get periodPhaseMenstrualInfo =>
+      'Під час менструальної кровотечі відшаровується слизова оболонка матки.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Фолікули розвиваються, а слизова оболонка матки може знову наростати.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Овуляція може відбуватися приблизно в цю фазу; календарний прогноз не може її підтвердити.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Ця фаза настає після овуляції; її тривалість і симптоми можуть відрізнятися.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Ці описи мають освітній характер, це не діагноз і не спосіб визначення фертильності. Зверніться до медичного фахівця з питаннями про здоров’я.';
+
+  @override
+  String get periodSelectedDay => 'Вибраний день';
+
+  @override
+  String get periodEndOnSelectedDay => 'Позначити завершення менструації цього дня';
+
+  @override
+  String get periodStartOnSelectedDay => 'Позначити початок менструації цього дня';
+
+  @override
+  String get periodAlreadyStarted => 'Початок менструації цього дня вже записано.';
+
+  @override
+  String get periodAlreadyRecorded => 'Цей день уже входить до записаної менструації.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Щоденні деталі';
+
+  @override
+  String get periodFromHealthConnect => 'З Health Connect';
+
+  @override
+  String get periodFlow => 'Виділення';
+
+  @override
+  String get periodFlowIntensity => 'Інтенсивність виділень';
+
+  @override
+  String get periodFlowSpotting => 'Мажучі виділення';
+
+  @override
+  String get periodFlowLight => 'Слабкі';
+
+  @override
+  String get periodFlowMedium => 'Помірні';
+
+  @override
+  String get periodFlowHeavy => 'Рясні';
+
+  @override
+  String get periodClots => 'Помічені згустки';
+
+  @override
+  String get periodClotsNone => 'Немає';
+
+  @override
+  String get periodClotsSmall => 'Малі';
+
+  @override
+  String get periodClotsMedium => 'Середні';
+
+  @override
+  String get periodClotsLarge => 'Великі';
+
+  @override
+  String get periodPainLevel => 'Біль або спазми (0–10)';
+
+  @override
+  String get periodPainNone => 'Болю немає';
+
+  @override
+  String get periodPainSevere => 'Сильний';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'немає';
+
+  @override
+  String get periodAdditionalDetails => 'Додаткові відомості';
+
+  @override
+  String get periodCervicalMucus => 'Цервікальний слиз';
+
+  @override
+  String get periodMucusDry => 'Сухий';
+
+  @override
+  String get periodMucusSticky => 'Липкий';
+
+  @override
+  String get periodMucusCreamy => 'Кремоподібний';
+
+  @override
+  String get periodMucusWatery => 'Водянистий';
+
+  @override
+  String get periodMucusEggWhite => 'Як яєчний білок';
+
+  @override
+  String get periodProduct => 'Засіб менструальної гігієни';
+
+  @override
+  String get periodProductPad => 'Прокладка';
+
+  @override
+  String get periodProductTampon => 'Тампон';
+
+  @override
+  String get periodProductCup => 'Менструальна чаша';
+
+  @override
+  String get periodProductDisc => 'Менструальний диск';
+
+  @override
+  String get periodProductOther => 'Інше';
+
+  @override
+  String get periodCheckProduct => 'Перевірити засіб';
+
+  @override
+  String get periodProductEventTime => 'Коли відбулася ця дія з виробом?';
+
+  @override
+  String get periodChangeProduct => 'Замінити / спорожнити';
+
+  @override
+  String get periodProductChecked => 'Перевірено';
+
+  @override
+  String get periodProductChanged => 'Замінено або спорожнено';
+
+  @override
+  String get periodPrivateNotes => 'Нотатки';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Якщо ввімкнено, підтримувані дані про виділення та цервікальний слиз можна синхронізувати з Health Connect. Нотатки й інші деталі залишаються в Jesselicious.';
+
+  @override
+  String get periodOptional => 'Необов’язково';
+
+  @override
+  String get periodNotRecorded => 'Не записано';
+
+  @override
+  String get periodTrainingReadiness => 'Готовність до тренування (самооцінка)';
+
+  @override
+  String get periodDaySaved => 'Щоденні деталі збережено.';
+
+  @override
+  String get periodCycleDetails => 'Деталі циклу';
+
+  @override
+  String get periodCycleNotes => 'Нотатки про цикл';
+
+  @override
+  String get periodCycleLength => 'Тривалість циклу';
+
+  @override
+  String periodDays(int days) {
+    return '$days дн.';
+  }
+
+  @override
+  String get periodCycleRecord => 'Запис менструації';
+
+  @override
+  String get periodStarted => 'Початок';
+
+  @override
+  String get periodEnded => 'Завершення';
+
+  @override
+  String get periodEditCycle => 'Редагувати деталі циклу';
+
+  @override
+  String get periodSymptomCramps => 'Спазми';
+
+  @override
+  String get periodSymptomBloating => 'Здуття';
+
+  @override
+  String get periodSymptomHeadache => 'Головний біль';
+
+  @override
+  String get periodSymptomFatigue => 'Втома';
+
+  @override
+  String get periodSymptomLowMood => 'Поганий настрій';
+
+  @override
+  String get periodSymptomNausea => 'Нудота';
+
+  @override
+  String get periodSymptomBackPain => 'Біль у спині';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Чутливість грудей';
+
+  @override
+  String get periodSymptomDiarrhea => 'Діарея';
+
+  @override
+  String get periodSymptomCravings => 'Потяг до їжі';
+
+  @override
+  String get periodSymptomInsomnia => 'Проблеми зі сном';
+
+  @override
+  String get periodSymptomDizziness => 'Запаморочення';
+
+  @override
+  String get periodDailyWellbeing => 'Щоденне самопочуття';
+
+  @override
+  String get periodInsightsTitle => 'Відомості про цикл';
+
+  @override
+  String get periodInsightsSubtitle => 'Щоденні оцінки та відмітки про тренування показано окремо.';
+
+  @override
+  String get periodInsightsDailyTitle => 'Щоденні оцінки · окремі дні';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'Оцінки тренувань';
+
+  @override
+  String get periodInsightsNoData => 'Ще немає записаних оцінок або тренувань із передбачуваною фазою.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'Немає записаних даних';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'Тренування: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'Середня тривалість тренування: $value хв (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'Мало даних — тлумач обережно';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'Фази й дні циклу є приблизними. Закономірності вказують на зв’язок, а не причину; щоденні оцінки рахують записані дні, а відмітки тренувань — заняття.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'Не включено до підсумків за фазами: $days днів із щоденною оцінкою та $sessions тренувань без передбачуваної фази.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'Передбачувана фаза: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'Профіль виробу';
+
+  @override
+  String get periodProductAddProfile => 'Додати профіль';
+
+  @override
+  String get periodProductEditProfile => 'Змінити профіль';
+
+  @override
+  String get periodProductDeleteProfile => 'Видалити профіль';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return 'Видалити «$name»? У записаних подіях залишаться збережені відомості про виріб.';
+  }
+
+  @override
+  String get periodProductProfileName => 'Назва профілю';
+
+  @override
+  String get periodProductProfileNameHint => 'наприклад, щоденна менструальна чаша';
+
+  @override
+  String get periodProductCapacity => 'Місткість (мл)';
+
+  @override
+  String get periodProductCapacityHint => 'Введи вказану місткість';
+
+  @override
+  String get periodProductCapacityInvalid => 'Введи ціле число більше за 0.';
+
+  @override
+  String get periodProductAbsorbency => 'Поглинання';
+
+  @override
+  String get periodProductAbsorbencyLight => 'Легке';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'Звичайне';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'Максі';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'Супер плюс';
+
+  @override
+  String get periodProductRecordFullness => 'Записати наповнення / насичення';
+
+  @override
+  String get periodProductMeasurementHint => 'Необов’язкове приблизне спостереження, не показник безпеки.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'Спостережене наповнення / насичення: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'Припинити використання (без нового виробу)';
+
+  @override
+  String get periodProductStopped => 'Використання припинено';
+
+  @override
+  String get periodProductCancel => 'Скасувати';
+
+  @override
+  String get periodProductTimerTitle => 'Орієнтовний час перевірки виробу';
+
+  @override
+  String get periodProductTimerNone => 'Немає активного інтервалу використання';
+
+  @override
+  String get periodProductTimerActive => 'Орієнтовний час перевірки';
+
+  @override
+  String get periodProductTimerOverdue => 'Орієнтовний час перевірки минув';
+
+  @override
+  String get periodProductTimerStopped => 'Використання виробу припинено';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'Недостатньо вимірювань для оцінки часу';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'Орієнтовна перевірка: $date о $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'Оцінено за збереженими вимірюваннями';
+
+  @override
+  String get periodProductTimerFallback => 'Використовується заданий вручну інтервал';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'Це лише оцінка, а не гарантія безпеки. Перевіряй або змінюй вироби відповідно до своїх потреб.';
+
+  @override
+  String get periodProductReminderEnabled => 'Нагадування про перевірку виробу';
+
+  @override
+  String get periodProductReminderDescription =>
+      'Необов’язкове нагадування перед орієнтовним часом і одне обмежене повторне сповіщення.';
+
+  @override
+  String get periodProductReminderLeadTime => 'Нагадати до орієнтовного часу';
+
+  @override
+  String get periodProductManualInterval => 'Резервний інтервал вручну';
+
+  @override
+  String get periodProductManualIntervalUnset => 'Не задано';
+
+  @override
+  String get periodProductManualIntervalHint =>
+      'Використовується лише за нестачі вимірювань для оцінки часу.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'Нагадування про перевірку виробу';
+
+  @override
+  String get periodProductReminderLeadBody => 'Наближається орієнтовний час перевірки виробу.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'Повторне нагадування про перевірку';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'Орієнтовний час перевірки виробу минув. Перевір його за потреби.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours години',
+      many: '$hours годин',
+      few: '$hours години',
+      one: '$hours година',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes хвилини',
+      many: '$minutes хвилин',
+      few: '$minutes хвилини',
+      one: '$minutes хвилина',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'За фазою';
+
+  @override
+  String get periodInsightsByCycleDay => 'За днем циклу';
+
+  @override
+  String get periodInsightsDuration => 'Тривалість тренування';
+
+  @override
+  String get periodInsightsNoCycleDays => 'Ще немає оцінок днів циклу.';
+
+  @override
+  String get periodInsightsNoMetric => 'Ще немає спостережень за цим показником.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'Передбачувана фаза $phase: $value за $count спостереженнями';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'Немає спостережень для передбачуваної фази $phase';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'День циклу $day: $value за $count спостереженнями';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'Спостережень: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'Не включено до графіка днів циклу: $days днів із щоденною оцінкою та $sessions тренувань без оцінки дня циклу.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'Спостереження за використанням засобів';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'Події: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'Зафіксована наповненість під час заміни (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'Заміни без вимірювання наповненості: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'Не включено до груп за фазами: подій із засобом без розрахованої фази — $count.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'Не включено до груп за днями циклу: подій із засобом без розрахованого дня циклу — $count.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'Записи про наповненість — це лише описові спостереження; вони не відображають об’єм крові й не є порогом безпеки засобу.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'Результат менструальної піктограми не відображається; точні вимоги інструмента та дозвіл на використання в цьому застосунку не підтверджені.';
+
+  @override
+  String get periodCycleComparisonTitle => 'Порівняння циклів';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'Цикл, що почався $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'Дні із зафіксованим болем або виділеннями: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'Важливо про дані менструального циклу';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'У деяких юрисдикціях дані про менструальний цикл запитували або використовували в судових провадженнях, зокрема під час кримінального переслідування, пов’язаного з перебігом вагітності. Перш ніж записувати ці дані, зважте на місцеві закони та на те, хто може отримати доступ до вашого пристрою.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Перш ніж записувати дані в Health Connect';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'Якщо продовжити, Jesselicious попросить дозвіл на запис даних про менструацію та щоденних журналів у Health Connect. Також можуть додатися наявні локальні записи циклу. Застосунки, яким ви надасте доступ у Health Connect, можуть переглядати ці дані.';
 }

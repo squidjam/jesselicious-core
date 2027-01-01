@@ -9,9 +9,14 @@ import '../theme/app_theme.dart';
 import 'ui_kit.dart';
 
 int? yearPillYear() {
-  final season = festiveSeasonOf(seasonNow());
-  if (season == null || !fit.festiveOn) return null;
-  return fit.yearRecap(season).workouts > 0 ? season : null;
+  final now = seasonNow();
+  final year = now.month == DateTime.december
+      ? now.year
+      : now.month == DateTime.january && now.day <= 6
+      ? now.year - 1
+      : null;
+  if (year == null) return null;
+  return fit.yearRecap(year).workouts > 0 ? year : null;
 }
 
 class YearPill extends StatelessWidget {
@@ -29,30 +34,21 @@ class YearPill extends StatelessWidget {
       child: Pressable(
         onTap: () => openRecap(context, year: year),
         scale: 0.94,
-        child: Stack(clipBehavior: Clip.none, children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(PhosphorIconsRegular.snowflake, size: 15, color: gc.text),
-                const SizedBox(width: 6),
-                Text('$year', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-              ],
-            ),
-          ),
-          PositionedDirectional(
-            end: -7,
-            top: -18,
-            child: IgnorePointer(
-              child: Transform.rotate(
-                angle: 0.58,
-                child: Image.asset('assets/seasonal/santa_hat.webp', width: 32, height: 32, filterQuality: FilterQuality.medium),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(PhosphorIconsRegular.calendarBlank, size: 15, color: gc.text),
+              const SizedBox(width: 6),
+              Text(
+                '$year',
+                style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text),
               ),
-            ),
+            ],
           ),
-        ]),
+        ),
       ),
     );
   }

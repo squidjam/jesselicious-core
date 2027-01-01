@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/widgets/entrance.dart';
-import 'package:gymmane/widgets/rolling_text.dart';
+import 'package:jesselicious/widgets/entrance.dart';
+import 'package:jesselicious/widgets/rolling_text.dart';
 
 void main() {
   Future<void> show(WidgetTester tester, String text, {bool still = false}) => tester.pumpWidget(MediaQuery(

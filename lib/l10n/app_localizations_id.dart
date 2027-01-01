@@ -1391,7 +1391,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Pilih cadangan .zip (atau .json lama) yang diekspor dari GymMane. Ini menggantikan datamu saat ini, termasuk media.';
+      'Pilih cadangan .zip (atau .json lama) yang diekspor dari Jesselicious. Ini menggantikan datamu saat ini, termasuk media.';
 
   @override
   String get import => 'Impor';
@@ -1433,7 +1433,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Tentang GymMane';
+  String get aboutJesselicious => 'Tentang Jesselicious';
 
   @override
   String get yourProfile => 'PROFILMU';
@@ -1469,7 +1469,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get ageLabel => 'USIA';
 
   @override
-  String get birthDate => 'Date of birth';
+  String get birthDate => 'Tanggal lahir';
 
   @override
   String get heightLabel => 'TINGGI';
@@ -1972,22 +1972,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get keepScreenOn => 'Biarkan layar menyala saat latihan';
 
   @override
-  String get hrStrapSetting => 'Heart rate monitor';
+  String get hrStrapSetting => 'Monitor detak jantung';
 
   @override
-  String get hrStrapHint => 'A strap or watch that broadcasts your heart rate over Bluetooth';
+  String get hrStrapHint => 'Tali atau jam yang mengirimkan detak jantung melalui Bluetooth';
 
   @override
-  String get hrStrapConnect => 'Connect';
+  String get hrStrapConnect => 'Hubungkan';
 
   @override
-  String get hrStrapForgetTitle => 'Forget this monitor?';
+  String get hrStrapForgetTitle => 'Lupakan monitor ini?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Jesselicious tidak akan lagi membaca monitor ini saat latihan.';
 
   @override
-  String get hrStrapForget => 'Forget';
+  String get hrStrapForget => 'Lupakan';
 
   @override
   String get lockWorkout => 'Kunci layar';
@@ -2239,7 +2239,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane tidak pernah berbicara dengan AI. Kamu mengambil daftar gerakanmu, menempelkannya ke asisten apa pun yang sudah kamu pakai, lalu membawa jawabannya kembali. Tidak ada yang keluar dari ponsel dengan sendirinya.';
+      'Jesselicious tidak pernah berbicara dengan AI. Kamu mengambil daftar gerakanmu, menempelkannya ke asisten apa pun yang sudah kamu pakai, lalu membawa jawabannya kembali. Tidak ada yang keluar dari ponsel dengan sendirinya.';
 
   @override
   String aiMissing(int n) {
@@ -2261,7 +2261,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get awardFirstStepName => 'Langkah pertama';
 
   @override
-  String get awardFirstStepLine => 'Selamat datang di GymMane. Yang ini gratis.';
+  String get awardFirstStepLine => 'Selamat datang di Jesselicious. Yang ini gratis.';
 
   @override
   String get awardFirstWorkoutName => 'Latihan pertama';
@@ -2617,27 +2617,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
-
-  @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
 
   @override
   String yearCardTitle(String year) {
@@ -3009,7 +2988,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: buka file ini dengan GymMane untuk menambahkannya.';
+    return '$name: buka file ini dengan Jesselicious untuk menambahkannya.';
   }
 
   @override
@@ -3017,7 +2996,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Tempel rutinitas di sini: yang dibagikan dari GymMane, jawaban AI, JSON, atau CSV.';
+      'Tempel rutinitas di sini: yang dibagikan dari Jesselicious, jawaban AI, JSON, atau CSV.';
 
   @override
   String get pasteAction => 'Tempel';
@@ -3044,10 +3023,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Tidak ada yang bisa diimpor GymMane di sini';
+  String get nothingToImport => 'Tidak ada yang bisa diimpor Jesselicious di sini';
 
   @override
-  String get aiStepCopy => 'Salin permintaannya. Isinya daftar gerakanmu dan format yang dibaca GymMane.';
+  String get aiStepCopy =>
+      'Salin permintaannya. Isinya daftar gerakanmu dan format yang dibaca Jesselicious.';
 
   @override
   String get aiStepAsk =>
@@ -3173,13 +3153,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get stickerSaved => 'Tersimpan di galerimu';
 
   @override
-  String get stickerAnimated => 'Animated';
+  String get stickerAnimated => 'Video animasi';
 
   @override
-  String get stickerMakingVideo => 'Making the video…';
+  String get stickerMakingVideo => 'Membuat video…';
 
   @override
-  String get stickerVideoSaved => 'Video saved to your gallery';
+  String get stickerVideoSaved => 'Video tersimpan di galerimu';
 
   @override
   String get stickerMotionDraw => 'Trace';
@@ -3212,7 +3192,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Kirim ke pasangan, teman, atau keluargamu. Mereka mendapat file kecil yang terbuka di GymMane dan menambahkannya dengan satu ketukan, lengkap dengan set dan bebannya.';
+      'Kirim ke pasangan, teman, atau keluargamu. Mereka mendapat file kecil yang terbuka di Jesselicious dan menambahkannya dengan satu ketukan, lengkap dengan set dan bebannya.';
 
   @override
   String get removedFromRoutine => 'Dihapus dari rutinitas';
@@ -3272,7 +3252,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get weekStartSetting => 'Minggu dimulai pada';
 
   @override
-  String get streakByGoalSetting => 'Streak by weekly goal';
+  String get streakByGoalSetting => 'Rangkaian mengikuti target mingguan';
 
   @override
   String get stepOutOfWorkout => 'Jeda dan keluar';
@@ -3365,7 +3345,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Hanya membaca jumlah langkahmu. Tidak pernah membaca yang lain atau menulis ke Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Langkahmu tetap di ponselmu. GymMane tidak pernah terhubung ke internet.';
+  String get stepsInfoLocal =>
+      'Langkahmu tetap di ponselmu. Jesselicious tidak pernah terhubung ke internet.';
 
   @override
   String get stepsInfoOff => 'Matikan kapan saja di Pengaturan atau di Health Connect.';
@@ -3723,7 +3704,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get appIcon => 'Ikon aplikasi';
 
   @override
-  String get appIconHint => 'Tampilan GymMane di layar utama';
+  String get appIconHint => 'Tampilan Jesselicious di layar utama';
 
   @override
   String get appIconColors => 'Warna';
@@ -4041,14 +4022,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get keepScreenOnHint => 'Layar tetap menyala selama latihan';
 
   @override
-  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+  String get librePodsHrmSetting => 'Detak jantung AirPods dengan LibrePods';
 
   @override
-  String get librePodsHrmHint =>
-      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint => 'Memerlukan LibrePods dan akses detak jantung di Health Connect.';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+  String get librePodsHrmMissing => 'Instal LibrePods untuk mengukur detak jantung dengan AirPods.';
 
   @override
   String get demoSizeRowHint => 'Gambar gerakan selama latihan';
@@ -4924,7 +4904,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Cara sederhana mencatat makanan, air, protein, dan suplemen tepat di samping latihanmu. GymMane adalah aplikasi gym lebih dulu: Nutrisi ada supaya semuanya bisa di satu tempat, bukan untuk menggantikan aplikasi diet khusus.';
+      'Cara sederhana mencatat makanan, air, protein, dan suplemen tepat di samping latihanmu. Jesselicious adalah aplikasi gym lebih dulu: Nutrisi ada supaya semuanya bisa di satu tempat, bukan untuk menggantikan aplikasi diet khusus.';
 
   @override
   String get nutritionAboutScanTitle => 'Tanpa pemindaian, selamanya';
@@ -4938,7 +4918,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Lebih dari 500 makanan berfoto sudah ada di dalam aplikasi. Kamu bisa menambahkan punyamu, mengganti fotonya, dan mengedit nilainya. Semuanya tetap di ponselmu, seperti bagian lain GymMane.';
+      'Lebih dari 500 makanan berfoto sudah ada di dalam aplikasi. Kamu bisa menambahkan punyamu, mengganti fotonya, dan mengedit nilainya. Semuanya tetap di ponselmu, seperti bagian lain Jesselicious.';
 
   @override
   String get nutritionAboutBetaTitle => 'Masih beta';
@@ -5030,7 +5010,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Centang di GymMane setelah kamu meminumnya.';
+  String get notifSuppTap => 'Centang di Jesselicious setelah kamu meminumnya.';
 
   @override
   String get suppNoneToday => 'Tidak ada yang perlu diminum hari ini.';
@@ -5930,7 +5910,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Urutkan langkah dari yang termudah ke tersulit. Saat kamu melakukan 3 set 8 repetisi dua sesi berturut-turut (5 untuk yang lambat), GymMane menawarkan langkah berikutnya.';
+      'Urutkan langkah dari yang termudah ke tersulit. Saat kamu melakukan 3 set 8 repetisi dua sesi berturut-turut (5 untuk yang lambat), Jesselicious menawarkan langkah berikutnya.';
 
   @override
   String get ladderBuiltIn =>
@@ -6925,14 +6905,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane gratis dan akan selalu begitu, tanpa iklan dan tanpa ada yang disembunyikan.\n\nKalau aplikasi ini membantumu latihan, mentraktirku kopi bikin hariku senang ☕\nKalau tidak bisa, tidak apa-apa: bintang di GitHub juga sangat berarti ⭐';
+      'Jesselicious gratis dan akan selalu begitu, tanpa iklan dan tanpa ada yang disembunyikan.\n\nKalau aplikasi ini membantumu latihan, mentraktirku kopi bikin hariku senang ☕\nKalau tidak bisa, tidak apa-apa: bintang di GitHub juga sangat berarti ⭐';
 
   @override
   String get perfSetting => 'Performa';
 
   @override
   String get perfSheetHint =>
-      'Seberapa banyak GymMane memakai ponselmu. Kamu bisa mengubah tiap bagian di bawah.';
+      'Seberapa banyak Jesselicious memakai ponselmu. Kamu bisa mengubah tiap bagian di bawah.';
 
   @override
   String get perfLite => 'Hemat';
@@ -7524,7 +7504,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Saat kamu memulai latihan, GymMane mengisi langkah berikutnya untuk tiap gerakan. Dengan Tambah repetisi kamu menambah satu repetisi per set sampai 12, lalu beban naik dan kamu mulai lagi dari 8. Kamu tetap bisa menyesuaikan tiap gerakan di halamannya.';
+      'Saat kamu memulai latihan, Jesselicious mengisi langkah berikutnya untuk tiap gerakan. Dengan Tambah repetisi kamu menambah satu repetisi per set sampai 12, lalu beban naik dan kamu mulai lagi dari 8. Kamu tetap bisa menyesuaikan tiap gerakan di halamannya.';
 
   @override
   String get noteFolders => 'Folder';
@@ -8007,7 +7987,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Untuk ponsel yang hurufnya tampak rusak. Blur tetap ada, beberapa efek jadi lebih sederhana';
 
   @override
-  String get gfxRestartTitle => 'Mulai ulang GymMane?';
+  String get gfxRestartTitle => 'Mulai ulang Jesselicious?';
 
   @override
   String get gfxRestartBody =>
@@ -8103,7 +8083,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wearSyncNow => 'Sinkronkan sekarang';
 
   @override
-  String get wearSyncHow => 'Di ponsel, aktifkan Pengaturan › Jam Wear OS dan buka GymMane di keduanya.';
+  String get wearSyncHow => 'Di ponsel, aktifkan Pengaturan › Jam Wear OS dan buka Jesselicious di keduanya.';
 
   @override
   String get routinesOrder => 'Urutkan rutinitas';
@@ -8176,11 +8156,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get webPhoneFolderHow =>
-      'Dipilih saat memasang server. Untuk mengubahnya, atur GYMMANE_SYNC di file .env server lalu mulai ulang.';
+      'Dipilih saat memasang server. Untuk mengubahnya, atur JESSELICIOUS_SYNC di file .env server lalu mulai ulang.';
 
   @override
   String get webPhoneOffHow =>
-      'Untuk menyalakannya, hapus GYMMANE_SYNC=off dari file .env server lalu mulai ulang.';
+      'Untuk menyalakannya, hapus JESSELICIOUS_SYNC=off dari file .env server lalu mulai ulang.';
 
   @override
   String webPhoneDevices(int n) {
@@ -8207,70 +8187,70 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'Lengkapi makanan dengan AI';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => 'Dari label, tangkapan layar, atau tautan';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'Makanan dengan AI';
 
   @override
   String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+      'Salin permintaan, lalu tempelkan di chatbot bersama foto label nutrisi, tangkapan layar produk, atau tautannya. Setelah itu, tempelkan jawabannya di sini.';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck => 'Formulir akan terisi otomatis. Periksa nilainya pada label sebelum menyimpan.';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => 'Lengkapi makanan';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => 'Makanan dilengkapi';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => 'Periksa nilai sebelum menyimpan';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => 'Tambahkan puasa yang lalu';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => 'Tambahkan puasa';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => 'Edit puasa';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => 'Mulai';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => 'Selesai';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => 'Kapan kamu mengakhiri puasa?';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return 'Durasi: $time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => 'Waktu selesai tidak boleh di masa depan';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => 'Waktu selesai harus setelah waktu mulai';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => 'Puasa harus berlangsung setidaknya 10 menit';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => 'Waktu ini bertumpang tindih dengan puasa lain';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => 'Puasa disimpan';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => 'Sesuaikan';
 
   @override
   String get keepCounting => 'Terus hitung';
@@ -8498,13 +8478,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get watchSubtitle => 'Rutinitas di pergelangan, latihan kembali ke ponsel';
 
   @override
-  String get watchPoint1 => 'Pasang GymMane di jam';
+  String get watchPoint1 => 'Pasang Jesselicious di jam';
 
   @override
   String get watchPoint1Body => 'Aplikasinya sama dengan di ponsel. Ketuk untuk melihat panduan pemasangan.';
 
   @override
-  String get watchPoint2 => 'Buka GymMane di keduanya';
+  String get watchPoint2 => 'Buka Jesselicious di keduanya';
 
   @override
   String get watchPoint2Body =>
@@ -8532,13 +8512,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get watchSearching => 'Mencari jam…';
 
   @override
-  String get watchSearchingHint => 'Buka GymMane di jam jika belum terbuka.';
+  String get watchSearchingHint => 'Buka Jesselicious di jam jika belum terbuka.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth mati.';
 
   @override
-  String get watchNotFound => 'Jam tidak ditemukan. Buka GymMane di jam lalu coba lagi.';
+  String get watchNotFound => 'Jam tidak ditemukan. Buka Jesselicious di jam lalu coba lagi.';
 
   @override
   String get watchNever => 'Belum disinkronkan.';
@@ -8557,22 +8537,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get watchTip => 'Beta: belum diuji di semua jam. Jika gagal, beri tahu kami di GitHub.';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => 'Zat besi dan kalium';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => 'Zat besi';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => 'Kalium';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return 'Hari ini, data zat besi dan kalium tersedia untuk $known dari $total makanan';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      'Hanya sedikit makanan dalam daftar yang memiliki data zat besi dan kalium, jadi total hanya menghitung makanan yang memiliki data tersebut. Tambahkan datanya atau lengkapi dengan AI.';
 
   @override
   String get qsRow => 'Ubin Setelan cepat';
@@ -8615,7 +8595,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get qsManual =>
-      'Tarik Setelan cepat ke bawah, ketuk pensil, lalu seret ubin GymMane ke ubin milikmu.';
+      'Tarik Setelan cepat ke bawah, ketuk pensil, lalu seret ubin Jesselicious ke ubin milikmu.';
 
   @override
   String get qsPassUse => 'Buka dari Setelan cepat';
@@ -8795,17 +8775,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get breathDone => 'Selesai';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'AI menjawab dengan teks, bukan data';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      'Tempelkan kembali permintaan lengkap. Beberapa asisten menolak menjawab jika tidak dapat melihat gambar atau makanannya kurang jelas; jelaskan dalam satu kalimat.';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => 'Jawaban terpotong';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint => 'Minta asisten mengirim sisanya atau menjawab dengan lebih sedikit makanan.';
 
   @override
   String get recoveryGoal => 'Target';
@@ -9085,70 +9065,70 @@ class AppLocalizationsId extends AppLocalizations {
       'Grup adalah folder untuk mengurutkan rutinitasmu. Latihannya tetap di rutinitas.';
 
   @override
-  String get ramadanSuhoor => 'Suhoor';
+  String get ramadanSuhoor => 'Sahur';
 
   @override
-  String get ramadanIftar => 'Iftar';
+  String get ramadanIftar => 'Buka puasa';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'Mode Ramadan';
 
   @override
   String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+      'Berpuasa setiap hari dari sahur hingga berbuka dan catat hari puasa serta hari yang perlu diganti. Sarapan dan makan malam akan menjadi sahur dan berbuka.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'Gunakan waktu di kotamu dan sesuaikan setiap beberapa hari.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'Ramadan · hari $n';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'Hingga berbuka';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => 'Kamu dapat makan';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'Berbuka pukul $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'Sahur hingga $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => 'Tidak berpuasa hari ini';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => 'Dihitung sebagai satu hari yang perlu diganti';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n hari puasa', one: '1 hari puasa');
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return '$n hari perlu diganti';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => 'Tidak berpuasa hari ini';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => 'Berpuasa hari ini';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => 'Mulai Ramadan baru';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => 'Jumlah hari puasa dan hari yang perlu diganti akan diatur ulang ke nol.';
 
   @override
   String get trendFullView => 'Tampilan penuh';
@@ -9329,70 +9309,70 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'Rangkaian konsumsi suplemen';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'Semua suplemen';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => 'Rangkaian saat ini';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => 'Rangkaian terbaik';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => 'Bulan ini';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n hari', one: '1 hari');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'Semua diminum';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => 'Sebagian diminum';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => 'Tidak ada yang diminum';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'Per suplemen, 30 hari terakhir';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => 'Diminum sejak';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => 'Total konsumsi';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => '30 hari terakhir';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'Belum ada suplemen yang perlu diminum';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'Pindai kode batang';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'Dengan Jesselicious Scanner';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'Aplikasi komunitas · bukan bagian dari Jesselicious';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'Pindai kode batang untuk menampilkan produk dan meninjaunya.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => 'Pencarian produk dilakukan online, jadi tersedia sebagai aplikasi terpisah.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'Unduh Jesselicious Scanner';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';
@@ -9469,13 +9449,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
 
   @override
-  String get useRuler => 'Use the ruler';
+  String get useRuler => 'Gunakan penggaris';
 
   @override
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Jesselicious, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -9575,7 +9555,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get widgetOpacity => 'Opacity';
 
   @override
-  String get saveToMyFoods => 'Save to My foods';
+  String get saveToMyFoods => 'Simpan ke Makananku';
 
   @override
   String get savedToMyFoods => 'Saved to My foods';
@@ -10806,14 +10786,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -10829,10 +10809,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -10840,4 +10820,1170 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String get saveToDevice => 'Simpan ke perangkat';
+
+  @override
+  String get fileSaved => 'File tersimpan';
+
+  @override
+  String get fileSaveFailed => 'File tidak dapat diekspor. Coba lagi.';
+
+  @override
+  String get exportJesselicious => 'Ekspor ke Jesselicious';
+
+  @override
+  String get importJesselicious => 'Impor dari Jesselicious';
+
+  @override
+  String get genderLabel => 'GENDER';
+
+  @override
+  String get aboutBlurb => 'Dibuat oleh orang yang angkat beban, untuk orang yang angkat beban.';
+
+  @override
+  String get exerciseArtwork => 'Ilustrasi latihan';
+
+  @override
+  String get exerciseArtworkHint =>
+      'Semua ilustrasi disertakan di aplikasi. Gambar asli digunakan jika ilustrasi tidak tersedia atau belum diverifikasi. Pengurangan gerakan mengikuti pengaturan performa.';
+
+  @override
+  String get imageMissing => 'Gambar tidak tersedia';
+
+  @override
+  String get importApps => 'Aplikasi yang bisa dibaca';
+
+  @override
+  String get stickerStory => 'Instagram Story';
+
+  @override
+  String get foodOnlineLookupTitle => 'Pencarian makanan online';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'Jika diaktifkan, Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Pemrosesan kamera dan riwayat pemindaian tetap di perangkat ini.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'Pencarian makanan online bersifat opsional';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'Pemindai kode batang tetap berfungsi dengan riwayat lokal dan input manual. Pencarian makanan online bersifat opsional.';
+
+  @override
+  String get foodProductImagesTitle => 'Gambar produk makanan';
+
+  @override
+  String get foodProductImagesHint =>
+      'Unduh gambar produk dari Open Food Facts dan simpan di cache pribadi aplikasi.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'Privasi pencarian makanan';
+
+  @override
+  String get foodLookupPrivacyHint =>
+      'Tinjau data yang dikirim saat mencari dengan kode batang dan gambar produk.';
+
+  @override
+  String get foodPrivacySheetTitle => 'Pencarian makanan dan privasi';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'Aktifkan setiap fitur online secara terpisah. Jesselicious tetap berfungsi offline.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'Pencarian kode batang';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'Jika diaktifkan, kode batang dan bahasa aplikasi dikirim ke Open Food Facts untuk mencari informasi nutrisi publik produk. Gambar kamera, data kesehatan, detail profil, dan riwayat lainnya tidak dikirim.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'Kamera dan input manual tetap dapat digunakan saat pengaturan ini mati, dan riwayat tetap disimpan secara lokal.';
+
+  @override
+  String get foodPrivacyImageTitle => 'Gambar produk makanan';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'Jika diaktifkan secara terpisah, Jesselicious mengikuti alamat gambar dari Open Food Facts dan mengunduh gambar kecil bagian depan produk. Server gambar dapat melihat alamat IP-mu dan permintaan gambar tersebut.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'Gambar hanya disimpan di cache pribadi aplikasi ini. Gambar tidak ditambahkan ke Photos dan izin penyimpanan tidak diminta.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'Penyimpanan dan penghapusan';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'Riwayat pencarian disimpan secara lokal. Menghapus riwayat pemindaian juga menghapus gambar produk yang tersimpan di cache. Menonaktifkan gambar menghentikan unduhan berikutnya dan mengosongkan cache pribadi aplikasi.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'Sistem operasi dapat menghapus file cache pribadi secara otomatis untuk mengosongkan ruang.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'Tidak ada pendapatan iklan atau tautan afiliasi. Pencarian online dapat tetap aktif sementara gambar produk dinonaktifkan.';
+
+  @override
+  String get scannerLookupTitle => 'Cari produk ini secara online?';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Gambar kamera, aktivitas, dan data profil tetap di perangkat ini.';
+
+  @override
+  String get scannerLookupAllow => 'Izinkan pencarian';
+
+  @override
+  String get scannerLookupFailed =>
+      'Produk tidak ditemukan. Coba lagi atau masukkan detailnya secara manual.';
+
+  @override
+  String get scannerLookupTimeout =>
+      'Layanan pencarian produk terlalu lama merespons. Periksa koneksi lalu coba lagi.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'Tidak ada koneksi untuk mencari produk. Kamu dapat memakai produk yang tersimpan lokal atau memasukkannya secara manual.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'Izin kamera dinonaktifkan';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'Izinkan akses kamera di pengaturan aplikasi untuk memindai kode batang. Input manual dan riwayat lokal tetap tersedia.';
+
+  @override
+  String get scannerCameraOpenSettings => 'Buka pengaturan aplikasi';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'Kamera tidak tersedia';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'Kamera tidak dapat dimulai. Tutup aplikasi lain yang sedang menggunakannya lalu coba lagi, atau masukkan produk secara manual.';
+
+  @override
+  String get scannerHistoryTooltip => 'Riwayat pemindaian';
+
+  @override
+  String get scannerFlashTooltip => 'Nyalakan atau matikan lampu kilat';
+
+  @override
+  String get scannerAimBarcode => 'Posisikan kode batang di dalam bingkai';
+
+  @override
+  String get scannerEnterManually => 'Masukkan produk secara manual';
+
+  @override
+  String get scannerCameraLocal =>
+      'Pemrosesan kamera berlangsung di perangkat ini. Pencarian online bersifat opsional.';
+
+  @override
+  String get scannerEnergy => 'Energi';
+
+  @override
+  String get scannerProtein => 'Protein';
+
+  @override
+  String get scannerCarbohydrates => 'Karbohidrat';
+
+  @override
+  String get scannerFat => 'Lemak';
+
+  @override
+  String get scannerFiber => 'Serat';
+
+  @override
+  String get scannerSugar => 'Gula';
+
+  @override
+  String get scannerSodium => 'Natrium';
+
+  @override
+  String get scannerImageCached => 'Gambar produk disimpan di cache perangkat ini.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'Takaran saji: $serving';
+  }
+
+  @override
+  String get scannerNoValues => 'Nilai nutrisi belum diberikan. Kamu dapat menambahkannya di editor makanan.';
+
+  @override
+  String get scannerSource => 'Sumber: Open Food Facts (ODbL). Nilai per 100 g/ml; cocokkan dengan kemasan.';
+
+  @override
+  String get scannerUseValues => 'Gunakan nilai ini';
+
+  @override
+  String get scannerClearTitle => 'Hapus riwayat pemindaian?';
+
+  @override
+  String get scannerClearBody =>
+      'Produk pemindai yang disimpan secara lokal akan dihapus dari perangkat ini.';
+
+  @override
+  String get scannerClearConfirm => 'Hapus riwayat';
+
+  @override
+  String get scannerHistoryTitle => 'Riwayat pemindaian';
+
+  @override
+  String get scannerHistorySubtitle => 'Disimpan secara lokal agar dapat digunakan kembali secara offline';
+
+  @override
+  String get scannerHistoryEmpty => 'Belum ada produk yang dipindai';
+
+  @override
+  String get scannerManualInvalid => 'Masukkan kode batang EAN/UPC yang valid dan nama produk.';
+
+  @override
+  String get scannerManualTitle => 'Masukkan produk secara manual';
+
+  @override
+  String get scannerManualSubtitle => 'Tidak memerlukan kamera atau katalog online';
+
+  @override
+  String get scannerBarcode => 'Kode batang';
+
+  @override
+  String get scannerProductName => 'Nama produk';
+
+  @override
+  String get scannerServingLabel => 'Takaran saji';
+
+  @override
+  String get scannerServingExample => 'mis. 30 g atau 250 ml';
+
+  @override
+  String get healthDashboard => 'Riwayat metrik kesehatan';
+
+  @override
+  String get healthDashboardHint => 'Kesehatanmu sekilas';
+
+  @override
+  String get healthWeightSource => 'Riwayat Jesselicious · pengukuran manual, data timbangan, dan data impor';
+
+  @override
+  String get healthStress => 'Stres';
+
+  @override
+  String get healthStressSource => 'Catatan suasana hati · penilaian diri dari 1 sampai 5';
+
+  @override
+  String get healthWorkoutHeart => 'Rata-rata detak jantung selama seluruh latihan';
+
+  @override
+  String get healthVo2Max => 'VO₂ maks';
+
+  @override
+  String get healthSkinTemperatureDelta => 'Perubahan suhu kulit';
+
+  @override
+  String get healthDeepSleep => 'Tidur nyenyak';
+
+  @override
+  String get healthRemSleep => 'Tidur REM';
+
+  @override
+  String get healthTotalKcal => 'Total kalori';
+
+  @override
+  String get heartRateWatchTitle => 'Detak jantung dari jam tangan';
+
+  @override
+  String get heartRateWatchWaiting => 'Menunggu pengukuran terbaru dari jam tangan';
+
+  @override
+  String get heartRateBelowZone => 'Di bawah zona latihan perkiraan';
+
+  @override
+  String get heartRateZoneRecovery => 'Pemulihan';
+
+  @override
+  String get heartRateZoneEasy => 'Ringan';
+
+  @override
+  String get heartRateZoneAerobic => 'Aerobik';
+
+  @override
+  String get heartRateZoneThreshold => 'Ambang batas';
+
+  @override
+  String get heartRateZoneMaximum => 'Maksimum';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'Zona $zone · $name · $low–$high bpm';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'Usia $age: perkiraan detak jantung maksimum $max bpm. Zona ini hanya panduan umum.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'Ini bukan target pribadi atau saran medis. Jika merasa tidak sehat, berhenti, beristirahat, dan cari bantuan medis.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return 'Rata-rata $avg bpm · maksimum $max bpm';
+  }
+
+  @override
+  String get healthHeartPermission => 'Izinkan akses ke data detak jantung';
+
+  @override
+  String get healthPeriodSources => 'Catatan Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Baca catatan menstruasi';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Impor menstruasi yang dicatat oleh aplikasi kesehatan lain.';
+
+  @override
+  String get healthLinkWritePeriods => 'Bagikan menstruasi ke Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Kirim catatan menstruasi Jesselicious ke Health Connect.';
+
+  @override
+  String get reportSharePdf => 'Bagikan PDF';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Bagikan folder ini dengan Syncthing dan tiap perangkat mengambil yang ditinggalkan perangkat lain di sini. Penggabungan tidak pernah menghapus apa pun.';
+
+  @override
+  String get backupPreflightTitle => 'Periksa cadangan sebelum mengganti data';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'Tidak ada yang berubah sebelum kamu mengonfirmasi. Periksa isi dan peringatan di bawah.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'Cadangan tidak dapat diimpor';
+
+  @override
+  String get backupPreflightInvalidSubtitle => 'Arsip telah diperiksa tanpa mengubah data saat ini.';
+
+  @override
+  String get backupPreflightSessions => 'Sesi';
+
+  @override
+  String get backupPreflightRoutines => 'Rutinitas';
+
+  @override
+  String get backupPreflightNotes => 'Catatan';
+
+  @override
+  String get backupPreflightMedia => 'Media terlampir';
+
+  @override
+  String get backupPreflightFiles => 'File';
+
+  @override
+  String get backupPreflightExpanded => 'Ukuran setelah diekstrak';
+
+  @override
+  String get backupPreflightUnknown => 'Tidak diketahui';
+
+  @override
+  String get backupPreflightReplace => 'Ganti data saat ini';
+
+  @override
+  String get aboutBasedOn => 'Berdasarkan GymMane dari InlitX';
+
+  @override
+  String get homeSlowDown => 'Coba sedikit lebih santai hari ini';
+
+  @override
+  String get moodWriteAboutIt => 'Ingin menulis tentang apa yang terjadi?';
+
+  @override
+  String get moodSavedJournalPrompt =>
+      'Suasana hatimu telah disimpan. Ingin melanjutkan di jurnal pribadimu?';
+
+  @override
+  String get openJournal => 'Buka jurnal';
+
+  @override
+  String get moodCheckIn => 'Catatan suasana hati';
+
+  @override
+  String get moodHowFeel => 'Apa yang kamu rasakan?';
+
+  @override
+  String get moodRememberHint => 'Ada hal yang ingin kamu ingat?';
+
+  @override
+  String get moodTracking => 'Pelacakan suasana hati';
+
+  @override
+  String get periodTracking => 'Pelacakan siklus menstruasi';
+
+  @override
+  String get periodLogTitle => 'Catatan menstruasi';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Ini hanya perkiraan kalender, bukan alat kontrasepsi atau saran medis.';
+
+  @override
+  String get periodMarkOngoing => 'Tandai sebagai menstruasi yang sedang berlangsung';
+
+  @override
+  String get periodAverageCycle => 'Rata-rata panjang siklus';
+
+  @override
+  String get periodSymptoms => 'Gejala';
+
+  @override
+  String get periodOptionalDetails => 'Detail opsional';
+
+  @override
+  String get periodOngoing => 'Berlangsung';
+
+  @override
+  String get periodAddEntry => 'Tambahkan catatan';
+
+  @override
+  String get draftRoutine => 'Draf rutinitas';
+
+  @override
+  String get routineNameRequired => 'Masukkan nama rutinitas.';
+
+  @override
+  String get routineUnavailableExercises => 'Hapus atau ganti latihan yang tidak tersedia.';
+
+  @override
+  String get weeklyDebriefEmpty => 'Catat latihan terlebih dahulu, lalu tinjau perubahannya.';
+
+  @override
+  String get weeklyDebriefSignals => 'Sinyal dari minggu yang tercatat';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'Tidak ada sinyal yang tidak biasa minggu ini. Terus gunakan rencana yang tercatat sebagai dasar yang stabil.';
+
+  @override
+  String get weeklyDebriefDraft => 'Tinjau draf rutinitas';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'Draf ini hanya saran. Tidak ada yang berubah sebelum kamu meninjau dan menyimpannya.';
+
+  @override
+  String get foodPackageWarning => 'Periksa nilainya pada kemasan sebelum menyimpan.';
+
+  @override
+  String get coachingEvidenceTitle => 'Mengapa sinyal ini muncul?';
+
+  @override
+  String get coachingEvidenceSubtitle => 'Sumber yang ditinjau dan batasan penting';
+
+  @override
+  String get coachingEvidenceUnavailable => 'Belum ada referensi yang ditinjau untuk sinyal ini.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'Kekuatan bukti: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'Konsensus';
+
+  @override
+  String get coachingEvidenceModerate => 'Sedang';
+
+  @override
+  String get coachingEvidenceLimited => 'Terbatas';
+
+  @override
+  String get coachingEvidenceLimitations => 'BATASAN';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'Ditinjau $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'Buka sumber asli';
+
+  @override
+  String get groceryListTitle => 'Daftar belanja';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans rencana terjadwal',
+      one: '1 rencana terjadwal',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left item tersisa',
+      one: '1 item tersisa',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty =>
+      'Tetapkan rencana makan setidaknya untuk satu hari untuk membuat daftar belanja.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw mentah · $cooked matang';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return '$portions porsi';
+  }
+
+  @override
+  String get groceryClearChecked => 'Atur ulang item yang dicentang';
+
+  @override
+  String get groceryOther => 'Lainnya';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ada latihan yang belum dicatat selama $days hari dari $count latihan',
+      one: '$count latihan belum dicatat selama $days hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'Rata-rata catatan tidur terbaru adalah $value.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connect menunjukkan tidur terbaru selama $duration; ini dapat memengaruhi latihan hari ini.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'Rata-rata catatan energi terbaru adalah $value.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'Tinjau sebelum mulai';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'Memulai dengan hati-hati mempertahankan rutinitas, tetapi mengurangi set kerja menjadi setengah (dibulatkan ke atas) dan menurunkan beban eksternal sebesar 10%. Tidak ada yang berubah sampai kamu memilihnya, dan rutinitas tetap utuh.';
+
+  @override
+  String get readinessStartPlanned => 'Mulai sesuai rencana';
+
+  @override
+  String get readinessStartConservative => 'Mulai dengan hati-hati';
+
+  @override
+  String get periodCalendarIntro => 'Pilih hari untuk mencatat menstruasi dan detail harian opsional.';
+
+  @override
+  String get periodLegendLogged => 'Menstruasi tercatat';
+
+  @override
+  String get periodLegendProjected => 'Perkiraan menstruasi';
+
+  @override
+  String get periodLegendFertile => 'Perkiraan masa subur';
+
+  @override
+  String get periodLegendDetails => 'Detail hari tercatat';
+
+  @override
+  String get periodShowPeriodForecast => 'Tampilkan perkiraan menstruasi';
+
+  @override
+  String get periodShowFertilityForecast => 'Tampilkan perkiraan masa subur';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Belum ada perkiraan pribadi. Catat setidaknya dua awal siklus dan dua menstruasi yang selesai.';
+
+  @override
+  String get periodNextExpected => 'Perkiraan menstruasi berikutnya';
+
+  @override
+  String get periodEstimatedPhase => 'Perkiraan fase untuk hari ini';
+
+  @override
+  String get periodLearnPhases => 'Pelajari fase siklus';
+
+  @override
+  String get periodPhasesTitle => 'Fase siklus';
+
+  @override
+  String get periodPhasesIntro => 'Ini hanya panduan umum. Waktu fase berbeda pada setiap orang dan siklus.';
+
+  @override
+  String get periodPhaseMenstrual => 'Fase menstruasi';
+
+  @override
+  String get periodPhaseFollicular => 'Fase folikular';
+
+  @override
+  String get periodPhaseOvulatory => 'Fase ovulasi';
+
+  @override
+  String get periodPhaseLuteal => 'Fase luteal';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'Lapisan rahim luruh selama perdarahan menstruasi.';
+
+  @override
+  String get periodPhaseFollicularInfo => 'Folikel berkembang dan lapisan rahim dapat terbentuk kembali.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Ovulasi mungkin terjadi di sekitar fase ini; perkiraan kalender tidak dapat memastikannya.';
+
+  @override
+  String get periodPhaseLutealInfo => 'Fase ini mengikuti ovulasi; durasi dan gejalanya dapat berbeda.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Deskripsi ini bersifat edukatif, bukan diagnosis atau cara menentukan kesuburan. Tanyakan kepada tenaga kesehatan jika ada kekhawatiran.';
+
+  @override
+  String get periodSelectedDay => 'Hari yang dipilih';
+
+  @override
+  String get periodEndOnSelectedDay => 'Tandai menstruasi berakhir pada hari ini';
+
+  @override
+  String get periodStartOnSelectedDay => 'Tandai menstruasi dimulai pada hari ini';
+
+  @override
+  String get periodAlreadyStarted => 'Menstruasi sudah tercatat dimulai pada hari ini.';
+
+  @override
+  String get periodAlreadyRecorded => 'Hari ini sudah termasuk dalam menstruasi yang tercatat.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Detail harian';
+
+  @override
+  String get periodFromHealthConnect => 'Dari Health Connect';
+
+  @override
+  String get periodFlow => 'Aliran';
+
+  @override
+  String get periodFlowIntensity => 'Intensitas aliran';
+
+  @override
+  String get periodFlowSpotting => 'Flek';
+
+  @override
+  String get periodFlowLight => 'Ringan';
+
+  @override
+  String get periodFlowMedium => 'Sedang';
+
+  @override
+  String get periodFlowHeavy => 'Banyak';
+
+  @override
+  String get periodClots => 'Gumpalan terlihat';
+
+  @override
+  String get periodClotsNone => 'Tidak ada';
+
+  @override
+  String get periodClotsSmall => 'Kecil';
+
+  @override
+  String get periodClotsMedium => 'Sedang';
+
+  @override
+  String get periodClotsLarge => 'Besar';
+
+  @override
+  String get periodPainLevel => 'Nyeri atau kram (0–10)';
+
+  @override
+  String get periodPainNone => 'Tidak nyeri';
+
+  @override
+  String get periodPainSevere => 'Parah';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'tidak ada';
+
+  @override
+  String get periodAdditionalDetails => 'Detail tambahan';
+
+  @override
+  String get periodCervicalMucus => 'Lendir serviks';
+
+  @override
+  String get periodMucusDry => 'Kering';
+
+  @override
+  String get periodMucusSticky => 'Lengket';
+
+  @override
+  String get periodMucusCreamy => 'Seperti krim';
+
+  @override
+  String get periodMucusWatery => 'Encer';
+
+  @override
+  String get periodMucusEggWhite => 'Seperti putih telur';
+
+  @override
+  String get periodProduct => 'Produk menstruasi';
+
+  @override
+  String get periodProductPad => 'Pembalut';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Cangkir menstruasi';
+
+  @override
+  String get periodProductDisc => 'Cakram menstruasi';
+
+  @override
+  String get periodProductOther => 'Lainnya';
+
+  @override
+  String get periodCheckProduct => 'Periksa produk';
+
+  @override
+  String get periodProductEventTime => 'Kapan tindakan produk ini terjadi?';
+
+  @override
+  String get periodChangeProduct => 'Ganti / kosongkan';
+
+  @override
+  String get periodProductChecked => 'Diperiksa';
+
+  @override
+  String get periodProductChanged => 'Diganti atau dikosongkan';
+
+  @override
+  String get periodPrivateNotes => 'Catatan';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Jika diaktifkan, catatan aliran dan lendir serviks yang didukung dapat disinkronkan ke Health Connect. Catatan pribadi dan detail lain tetap di Jesselicious.';
+
+  @override
+  String get periodOptional => 'Opsional';
+
+  @override
+  String get periodNotRecorded => 'Belum dicatat';
+
+  @override
+  String get periodTrainingReadiness => 'Kesiapan latihan (penilaian diri)';
+
+  @override
+  String get periodDaySaved => 'Detail harian disimpan.';
+
+  @override
+  String get periodCycleDetails => 'Detail siklus';
+
+  @override
+  String get periodCycleNotes => 'Catatan siklus';
+
+  @override
+  String get periodCycleLength => 'Panjang siklus';
+
+  @override
+  String periodDays(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get periodCycleRecord => 'Catatan menstruasi';
+
+  @override
+  String get periodStarted => 'Mulai';
+
+  @override
+  String get periodEnded => 'Berakhir';
+
+  @override
+  String get periodEditCycle => 'Edit detail siklus';
+
+  @override
+  String get periodSymptomCramps => 'Kram';
+
+  @override
+  String get periodSymptomBloating => 'Kembung';
+
+  @override
+  String get periodSymptomHeadache => 'Sakit kepala';
+
+  @override
+  String get periodSymptomFatigue => 'Kelelahan';
+
+  @override
+  String get periodSymptomLowMood => 'Suasana hati rendah';
+
+  @override
+  String get periodSymptomNausea => 'Mual';
+
+  @override
+  String get periodSymptomBackPain => 'Sakit punggung';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Payudara terasa nyeri';
+
+  @override
+  String get periodSymptomDiarrhea => 'Diare';
+
+  @override
+  String get periodSymptomCravings => 'Mengidam';
+
+  @override
+  String get periodSymptomInsomnia => 'Sulit tidur';
+
+  @override
+  String get periodSymptomDizziness => 'Pusing';
+
+  @override
+  String get periodDailyWellbeing => 'Kesejahteraan harian';
+
+  @override
+  String get periodInsightsTitle => 'Wawasan siklus';
+
+  @override
+  String get periodInsightsSubtitle =>
+      'Penilaian harian dan check-in sesi latihan ditampilkan secara terpisah.';
+
+  @override
+  String get periodInsightsDailyTitle => 'Penilaian harian · hari unik';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'Penilaian sesi latihan';
+
+  @override
+  String get periodInsightsNoData => 'Belum ada penilaian atau sesi latihan tercatat dengan fase perkiraan.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'Belum ada data tercatat';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'Sesi latihan: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'Rata-rata durasi sesi: $value menit (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'Sampel kecil — tafsirkan dengan hati-hati';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'Fase dan hari siklus adalah perkiraan. Pola menunjukkan keterkaitan, bukan sebab; penilaian harian menghitung hari yang dicatat dan check-in latihan menghitung sesi.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'Tidak disertakan dalam ringkasan fase: $days hari penilaian harian dan $sessions sesi latihan tanpa fase perkiraan.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'Fase perkiraan: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'Profil produk';
+
+  @override
+  String get periodProductAddProfile => 'Tambah profil';
+
+  @override
+  String get periodProductEditProfile => 'Edit profil';
+
+  @override
+  String get periodProductDeleteProfile => 'Hapus profil';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return 'Hapus “$name”? Detail produk yang tersimpan di aktivitas tercatat akan tetap ada.';
+  }
+
+  @override
+  String get periodProductProfileName => 'Nama profil';
+
+  @override
+  String get periodProductProfileNameHint => 'misalnya, menstrual cup harian';
+
+  @override
+  String get periodProductCapacity => 'Kapasitas (mL)';
+
+  @override
+  String get periodProductCapacityHint => 'Masukkan kapasitas yang tertera';
+
+  @override
+  String get periodProductCapacityInvalid => 'Masukkan bilangan bulat lebih dari 0.';
+
+  @override
+  String get periodProductAbsorbency => 'Daya serap';
+
+  @override
+  String get periodProductAbsorbencyLight => 'Ringan';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'Reguler';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'Maxi';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'Super Plus';
+
+  @override
+  String get periodProductRecordFullness => 'Catat tingkat penuh / kejenuhan';
+
+  @override
+  String get periodProductMeasurementHint => 'Pengamatan kasar opsional, bukan ukuran keamanan.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'Tingkat penuh / kejenuhan yang diamati: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'Hentikan penggunaan (tanpa produk baru)';
+
+  @override
+  String get periodProductStopped => 'Penggunaan dihentikan';
+
+  @override
+  String get periodProductCancel => 'Batal';
+
+  @override
+  String get periodProductTimerTitle => 'Perkiraan waktu pemeriksaan produk';
+
+  @override
+  String get periodProductTimerNone => 'Tidak ada interval produk yang aktif';
+
+  @override
+  String get periodProductTimerActive => 'Perkiraan waktu pemeriksaan';
+
+  @override
+  String get periodProductTimerOverdue => 'Perkiraan waktu pemeriksaan sudah lewat';
+
+  @override
+  String get periodProductTimerStopped => 'Penggunaan produk dihentikan';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'Belum cukup pembacaan untuk membuat perkiraan';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'Perkiraan pemeriksaan: $date pukul $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'Diperkirakan dari pembacaan yang tersimpan';
+
+  @override
+  String get periodProductTimerFallback => 'Menggunakan interval manual';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'Ini hanya perkiraan, bukan jaminan keamanan. Periksa atau ganti produk sesuai kebutuhanmu.';
+
+  @override
+  String get periodProductReminderEnabled => 'Pengingat pemeriksaan produk';
+
+  @override
+  String get periodProductReminderDescription =>
+      'Pengingat opsional sebelum waktu perkiraan, dengan satu tindak lanjut terbatas.';
+
+  @override
+  String get periodProductReminderLeadTime => 'Ingatkan sebelum perkiraan';
+
+  @override
+  String get periodProductManualInterval => 'Interval cadangan manual';
+
+  @override
+  String get periodProductManualIntervalUnset => 'Belum diatur';
+
+  @override
+  String get periodProductManualIntervalHint =>
+      'Hanya digunakan jika pembacaan belum cukup untuk memperkirakan waktu.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'Pengingat pemeriksaan produk';
+
+  @override
+  String get periodProductReminderLeadBody => 'Perkiraan waktu pemeriksaan produk sudah dekat.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'Tindak lanjut pemeriksaan produk';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'Perkiraan waktu pemeriksaan produk sudah lewat. Periksa sesuai kebutuhanmu.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours jam');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes menit');
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'Menurut fase';
+
+  @override
+  String get periodInsightsByCycleDay => 'Menurut hari siklus';
+
+  @override
+  String get periodInsightsDuration => 'Durasi sesi';
+
+  @override
+  String get periodInsightsNoCycleDays => 'Belum ada perkiraan hari siklus.';
+
+  @override
+  String get periodInsightsNoMetric => 'Belum ada pengamatan untuk ukuran ini.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'Perkiraan $phase: $value dari $count pengamatan';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'Belum ada pengamatan untuk perkiraan fase $phase';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'Hari siklus $day: $value dari $count pengamatan';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'Pengamatan: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'Tidak disertakan di grafik hari siklus: $days hari penilaian harian dan $sessions sesi latihan tanpa perkiraan hari siklus.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'Pengamatan penggunaan produk';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'Peristiwa: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'Tingkat penuh yang tercatat saat mengganti (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'Penggantian tanpa catatan tingkat penuh: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'Tidak disertakan dalam kelompok fase: $count peristiwa produk tanpa fase perkiraan.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'Tidak disertakan dalam kelompok hari siklus: $count peristiwa produk tanpa perkiraan hari siklus.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'Catatan tingkat penuh hanya berupa pengamatan deskriptif; bukan volume darah atau ambang batas keamanan produk.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'Hasil piktogram menstruasi tidak ditampilkan; persyaratan tepat instrumen dan izin untuk menggunakannya di aplikasi ini belum dikonfirmasi.';
+
+  @override
+  String get periodCycleComparisonTitle => 'Perbandingan antar siklus';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'Siklus dimulai $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'Hari dengan nyeri atau aliran yang dicatat: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'Catatan tentang data menstruasi';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'Di beberapa yurisdiksi, data siklus menstruasi pernah diminta atau digunakan dalam proses hukum, termasuk penuntutan terkait hasil kehamilan. Sebelum mencatatnya, pertimbangkan hukum di tempat tinggalmu dan siapa saja yang dapat mengakses perangkatmu.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Sebelum menulis ke Health Connect';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'Jika kamu melanjutkan, Jesselicious akan meminta izin untuk menulis catatan menstruasi dan log harian ke Health Connect. Catatan siklus yang sudah tersimpan secara lokal juga dapat ditambahkan. Aplikasi yang kamu izinkan di Health Connect mungkin dapat mengakses data ini.';
 }

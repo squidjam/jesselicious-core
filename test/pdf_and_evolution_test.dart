@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/report_doc.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/plan_pdf.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/body_map.dart';
-import 'package:gymmane/widgets/pdf_preview.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/report_doc.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/plan_pdf.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/body_map.dart';
+import 'package:jesselicious/widgets/pdf_preview.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -79,7 +79,7 @@ void main() {
     train(3);
     Future<void> open() async {
       fit.resetRoute('progress');
-      await tester.pumpWidget(const GymManeApp());
+      await tester.pumpWidget(const JesseliciousApp());
       await frames(tester, 20);
     }
 

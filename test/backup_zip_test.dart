@@ -4,15 +4,15 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/models/exercise.dart';
-import 'package:gymmane/models/note.dart';
-import 'package:gymmane/services/auto_backup.dart';
-import 'package:gymmane/services/backup_zip.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/media_store.dart';
-import 'package:gymmane/services/progress_reminder.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/models/exercise.dart';
+import 'package:jesselicious/models/note.dart';
+import 'package:jesselicious/services/auto_backup.dart';
+import 'package:jesselicious/services/backup_zip.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/media_store.dart';
+import 'package:jesselicious/services/progress_reminder.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sync/sync.dart';
 
@@ -29,7 +29,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
-    tmp = await Directory.systemTemp.createTemp('gymmane_media');
+    tmp = await Directory.systemTemp.createTemp('jesselicious_media');
     MediaStore.directory = tmp.path;
     ProgressReminder.instance.enabled = false;
     fit.resetAllData();
@@ -107,7 +107,7 @@ void main() {
   test('a zip that only carries another json is refused and nothing is lost', () async {
     fit.updateProfile(name: 'Alex');
     await fit.attachExerciseMedia(pushUp.id, await source('IMG_1.png', png));
-    final other = Archive()..addFile(ArchiveFile.string('rutina.json', '{"gymmane":"plan","v":1,"routines":[]}'));
+    final other = Archive()..addFile(ArchiveFile.string('rutina.json', '{"jesselicious":"plan","v":1,"routines":[]}'));
     expect(await restoreBackupZip(ZipEncoder().encodeBytes(other)), false);
     expect(fit.profile.name, 'Alex');
     expect(await MediaStore.readBytes(fit.mediaFor(pushUp.id)), png);
@@ -308,7 +308,7 @@ void main() {
 
     test('una foto llega con el mismo nombre y no se copia otra vez al volver', () async {
       final phoneDir = tmp.path;
-      final tabletDir = (await Directory.systemTemp.createTemp('gymmane_tablet')).path;
+      final tabletDir = (await Directory.systemTemp.createTemp('jesselicious_tablet')).path;
       addTearDown(() => Directory(tabletDir).delete(recursive: true));
 
       fit.saveNote(

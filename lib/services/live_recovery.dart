@@ -13,7 +13,7 @@ import 'progress_reminder.dart';
 class LiveRecovery {
   LiveRecovery._();
 
-  static final _live = LiveChannel('gymmane/live_recovery');
+  static final _live = LiveChannel('jesselicious/live_recovery');
 
   static Future<void> sync() async {
     if (kIsWeb) return;

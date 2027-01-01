@@ -20,7 +20,7 @@ permissions:
 
 env:
   FLUTTER_VERSION: '3.41.9'
-  IPA: GymMane-iOS-beta-unsigned.ipa
+  IPA: Jesselicious-iOS-beta-unsigned.ipa
 
 jobs:
   build:
@@ -63,10 +63,10 @@ jobs:
       - name: Package IPA
         run: |
           APP=build/ios/iphoneos/Runner.app
-          WIDGETS=$APP/PlugIns/GymManeWidgets.appex
+          WIDGETS=$APP/PlugIns/JesseliciousWidgets.appex
           test -d "$WIDGETS"
           find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -print0 | xargs -0 -n1 codesign --force --sign -
-          codesign --force --sign - --entitlements ios/GymManeWidgets/GymManeWidgets.entitlements "$WIDGETS"
+          codesign --force --sign - --entitlements ios/JesseliciousWidgets/JesseliciousWidgets.entitlements "$WIDGETS"
           codesign --force --sign - --entitlements ios/Runner/Runner.entitlements "$APP"
           codesign --verify --deep --strict "$APP"
           mkdir -p build/ipa/Payload
@@ -78,7 +78,7 @@ jobs:
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gymmane-ios-beta
+          name: jesselicious-ios-beta
           path: build/ipa/${{ env.IPA }}
           if-no-files-found: error
 

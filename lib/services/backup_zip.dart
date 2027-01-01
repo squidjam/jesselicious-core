@@ -15,7 +15,7 @@ import 'alarm_store.dart';
 import 'local_store.dart';
 import 'media_store.dart';
 
-const String kBackupJsonEntry = 'gymmane.json';
+const String kBackupJsonEntry = 'jesselicious.json';
 const String _imagesDir = 'media/images';
 const String _videosDir = 'media/videos';
 const String _notesDir = 'media/notes';

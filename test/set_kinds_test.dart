@@ -1,14 +1,14 @@
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
-import 'package:gymmane/screens/routine_edit_screen.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
+import 'package:jesselicious/screens/routine_edit_screen.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/live_session.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/models/live_session.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

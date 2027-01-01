@@ -1,4 +1,4 @@
-GymMane 2.6.0
+Jesselicious 2.6.0
 
 • Rutas (beta): importa carreras y salidas en bici desde GPX o FIT, con mapa, parciales y marcas
 • Apunta la recuperación en un día anterior y edítala

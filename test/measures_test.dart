@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/screens/measures_screen.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/screens/progress_screen.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
-import 'package:gymmane/screens/pressure_screen.dart';
-import 'package:gymmane/services/health_metrics.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/screens/measures_screen.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/screens/progress_screen.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
+import 'package:jesselicious/screens/pressure_screen.dart';
+import 'package:jesselicious/services/health_metrics.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -263,7 +263,7 @@ void main() {
       fit.addMeasure('bodyfat', 14.6, date: DateTime.now().subtract(Duration(days: d * 5)));
     }
     fit.resetRoute('home');
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const JesseliciousApp());
     await tester.pump(const Duration(seconds: 1));
     showMeasureSheet(tester.element(find.byType(Navigator).first), 'bodyfat');
     await tester.pump();

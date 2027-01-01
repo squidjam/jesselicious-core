@@ -9,7 +9,7 @@ import 'host.dart';
 class NfcTags {
   NfcTags._();
 
-  static const _channel = MethodChannel('gymmane/nfc');
+  static const _channel = MethodChannel('jesselicious/nfc');
   static final _written = StreamController<String>.broadcast();
 
   static bool available = false;
@@ -36,7 +36,7 @@ class NfcTags {
 
   static Future<bool> _shortcuts() async {
     try {
-      return await const MethodChannel('gymmane/device').invokeMethod<bool>('hasShortcuts') ?? false;
+      return await const MethodChannel('jesselicious/device').invokeMethod<bool>('hasShortcuts') ?? false;
     } catch (_) {
       return false;
     }

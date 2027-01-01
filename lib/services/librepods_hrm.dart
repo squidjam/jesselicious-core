@@ -9,7 +9,7 @@ import 'host.dart';
 class LibrePodsHrm {
   LibrePodsHrm._();
 
-  static const _channel = MethodChannel('gymmane/librepods');
+  static const _channel = MethodChannel('jesselicious/librepods');
 
   static const retryAfter = Duration(seconds: 60);
 

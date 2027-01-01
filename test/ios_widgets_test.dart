@@ -2,14 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/services/home_widget_bridge.dart';
-import 'package:gymmane/services/widget_group.dart';
+import 'package:jesselicious/services/home_widget_bridge.dart';
+import 'package:jesselicious/services/widget_group.dart';
 
 String _read(String path) => File(path).readAsStringSync();
 
 void main() {
   final swift = [
-    for (final f in Directory('ios/GymManeWidgets').listSync(recursive: true).whereType<File>())
+    for (final f in Directory('ios/JesseliciousWidgets').listSync(recursive: true).whereType<File>())
       if (f.path.endsWith('.swift')) f.readAsStringSync(),
   ].join('\n');
   final dart = [
@@ -39,7 +39,7 @@ void main() {
 
   test('every Swift file of the iPhone app is in the Xcode project', () {
     final project = _read('ios/Runner.xcodeproj/project.pbxproj');
-    for (final root in ['Runner', 'Shared', 'GymManeWidgets']) {
+    for (final root in ['Runner', 'Shared', 'JesseliciousWidgets']) {
       for (final f in Directory('ios/$root').listSync(recursive: true).whereType<File>()) {
         final name = f.uri.pathSegments.last;
         if (!name.endsWith('.swift') || name == 'GeneratedPluginRegistrant.swift') continue;
@@ -54,7 +54,7 @@ void main() {
       for (final f in Directory('ios/Runner/Bridges').listSync().whereType<File>()) f.readAsStringSync(),
     ].join('\n');
     for (final name in ['backup', 'sounds', 'device', 'widgets', 'open', 'incoming']) {
-      expect(native, contains('"gymmane/$name"'));
+      expect(native, contains('"jesselicious/$name"'));
     }
     expect(native, contains('["live", "live_recovery"]'));
     for (final m in RegExp(r"_channel\.invoke\w*(?:<[^(]*>)?\('(\w+)'").allMatches(
@@ -72,7 +72,7 @@ void main() {
       for (final m in RegExp(r'"(widget_\w+_(?:name|desc)|widget_open_app|intent_\w+)"').allMatches(swift)) m[1]!,
       for (final m in RegExp(r'"(widget_\w+)_name"').allMatches(swift)) '${m[1]}_desc',
     };
-    final folders = Directory('ios/GymManeWidgets').listSync().where((d) => d.path.endsWith('.lproj')).toList();
+    final folders = Directory('ios/JesseliciousWidgets').listSync().where((d) => d.path.endsWith('.lproj')).toList();
     expect(folders, hasLength(22));
     for (final folder in folders) {
       final strings = _read('${folder.path}/Localizable.strings');
@@ -86,16 +86,16 @@ void main() {
     final calls = <String>[];
     Object? group;
     final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(const MethodChannel('gymmane/widgets'), (_) async => group);
+    messenger.setMockMethodCallHandler(const MethodChannel('jesselicious/widgets'), (_) async => group);
     messenger.setMockMethodCallHandler(const MethodChannel('home_widget'), (call) async {
       calls.add('${call.method} ${call.arguments}');
       return true;
     });
     expect(await WidgetGroup.open(), isNull);
     expect(calls, isEmpty);
-    group = {'id': 'group.com.gymmane.app.TEAM', 'path': '/shared'};
+    group = {'id': 'group.com.jesselicious.app.TEAM', 'path': '/shared'};
     expect(await WidgetGroup.open(), '/shared');
-    expect(WidgetGroup.id, 'group.com.gymmane.app.TEAM');
-    expect(calls.single, contains('group.com.gymmane.app.TEAM'));
+    expect(WidgetGroup.id, 'group.com.jesselicious.app.TEAM');
+    expect(calls.single, contains('group.com.jesselicious.app.TEAM'));
   });
 }

@@ -1372,7 +1372,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importBackup => 'バックアップを読み込む';
 
   @override
-  String get importHint => 'GymManeから書き出した.zip（または旧.json）バックアップを選択してください。メディアを含む現在のデータが置き換わります。';
+  String get importHint => 'Jesseliciousから書き出した.zip（または旧.json）バックアップを選択してください。メディアを含む現在のデータが置き換わります。';
 
   @override
   String get import => '読み込む';
@@ -1424,7 +1424,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'GymManeについて';
+  String get aboutJesselicious => 'Jesseliciousについて';
 
   @override
   String get yourProfile => 'プロフィール';
@@ -1460,7 +1460,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ageLabel => '年齢';
 
   @override
-  String get birthDate => 'Date of birth';
+  String get birthDate => '生年月日';
 
   @override
   String get heightLabel => '身長';
@@ -1961,22 +1961,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get keepScreenOn => 'トレーニング中は画面をつけたままにする';
 
   @override
-  String get hrStrapSetting => 'Heart rate monitor';
+  String get hrStrapSetting => '心拍計';
 
   @override
-  String get hrStrapHint => 'A strap or watch that broadcasts your heart rate over Bluetooth';
+  String get hrStrapHint => 'Bluetoothで心拍数を送信するストラップまたは時計';
 
   @override
-  String get hrStrapConnect => 'Connect';
+  String get hrStrapConnect => '接続';
 
   @override
-  String get hrStrapForgetTitle => 'Forget this monitor?';
+  String get hrStrapForgetTitle => 'この心拍計の登録を解除しますか？';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Jesseliciousはワークアウト中にこの心拍計の読み取りを停止します。';
 
   @override
-  String get hrStrapForget => 'Forget';
+  String get hrStrapForget => '登録解除';
 
   @override
   String get lockWorkout => '画面をロック';
@@ -2070,7 +2070,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planNothing => 'このファイルの種目はライブラリに一致しません';
 
   @override
-  String get planFailed => 'このファイルはGymManeが読み込めるルーティンではありません';
+  String get planFailed => 'このファイルはJesseliciousが読み込めるルーティンではありません';
 
   @override
   String get routineGroup => 'グループ';
@@ -2225,7 +2225,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymManeがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。';
+      'JesseliciousがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。';
 
   @override
   String aiMissing(int n) {
@@ -2252,7 +2252,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get awardFirstStepName => '最初の一歩';
 
   @override
-  String get awardFirstStepLine => 'GymManeへようこそ。これはプレゼントです。';
+  String get awardFirstStepLine => 'Jesseliciousへようこそ。これはプレゼントです。';
 
   @override
   String get awardFirstWorkoutName => '最初のワークアウト';
@@ -2607,27 +2607,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
-
-  @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
 
   @override
   String yearCardTitle(String year) {
@@ -2994,14 +2973,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name、GymMane でファイルを開いて追加してください。';
+    return '$name、Jesselicious でファイルを開いて追加してください。';
   }
 
   @override
   String get importRoutines => 'ルーティンを読み込む';
 
   @override
-  String get importPasteHint => 'ここにルーティンを貼り付け：GymMane から共有されたもの、AIの回答、JSON、CSV。';
+  String get importPasteHint => 'ここにルーティンを貼り付け：Jesselicious から共有されたもの、AIの回答、JSON、CSV。';
 
   @override
   String get pasteAction => '貼り付け';
@@ -3028,10 +3007,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'GymMane が読み込めるものがありません';
+  String get nothingToImport => 'Jesselicious が読み込めるものがありません';
 
   @override
-  String get aiStepCopy => '依頼文をコピーします。あなたの種目リストと GymMane が読む形式が入っています。';
+  String get aiStepCopy => '依頼文をコピーします。あなたの種目リストと Jesselicious が読む形式が入っています。';
 
   @override
   String get aiStepAsk => '好きなAIに貼り付けて、希望を伝えましょう：週の日数、目標、何週間か。';
@@ -3155,13 +3134,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stickerSaved => 'ギャラリーに保存しました';
 
   @override
-  String get stickerAnimated => 'Animated';
+  String get stickerAnimated => 'アニメーション動画';
 
   @override
-  String get stickerMakingVideo => 'Making the video…';
+  String get stickerMakingVideo => '動画を作成中…';
 
   @override
-  String get stickerVideoSaved => 'Video saved to your gallery';
+  String get stickerVideoSaved => '動画をギャラリーに保存しました';
 
   @override
   String get stickerMotionDraw => 'Trace';
@@ -3193,7 +3172,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareIntroTitle => 'このルーティンを共有';
 
   @override
-  String get shareIntroBody => 'パートナーや友だち、家族に送りましょう。GymMane で開ける小さなファイルが届き、セットや重量ごとワンタップで追加できます。';
+  String get shareIntroBody => 'パートナーや友だち、家族に送りましょう。Jesselicious で開ける小さなファイルが届き、セットや重量ごとワンタップで追加できます。';
 
   @override
   String get removedFromRoutine => 'ルーティンから外しました';
@@ -3252,7 +3231,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weekStartSetting => '週の始まり';
 
   @override
-  String get streakByGoalSetting => 'Streak by weekly goal';
+  String get streakByGoalSetting => '週間目標に基づく連続記録';
 
   @override
   String get stepOutOfWorkout => '一時停止して離れる';
@@ -3344,7 +3323,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stepsInfoRead => '歩数だけを読み取ります。それ以外は読まず、Health Connect に書き込むこともありません。';
 
   @override
-  String get stepsInfoLocal => '歩数は端末内に残ります。GymMane はインターネットに接続しません。';
+  String get stepsInfoLocal => '歩数は端末内に残ります。Jesselicious はインターネットに接続しません。';
 
   @override
   String get stepsInfoOff => '設定または Health Connect でいつでもオフにできます。';
@@ -3693,7 +3672,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appIcon => 'アプリアイコン';
 
   @override
-  String get appIconHint => 'ホーム画面での GymMane の見た目';
+  String get appIconHint => 'ホーム画面での Jesselicious の見た目';
 
   @override
   String get appIconColors => 'カラー';
@@ -4005,14 +3984,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get keepScreenOnHint => 'トレーニング中は画面を消さない';
 
   @override
-  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+  String get librePodsHrmSetting => 'LibrePodsでAirPodsの心拍数を測定';
 
   @override
-  String get librePodsHrmHint =>
-      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint => 'LibrePodsとHealth Connectの心拍数へのアクセスが必要です。';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+  String get librePodsHrmMissing => 'AirPodsで心拍数を測定するにはLibrePodsをインストールしてください。';
 
   @override
   String get demoSizeRowHint => 'トレーニング中の種目のイラスト';
@@ -4882,7 +4860,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      '食事、水、プロテイン、サプリをトレーニングのすぐ隣で記録できるシンプルな機能です。GymMane はまずジムのアプリです。食事はすべてを一か所にまとめるためのもので、本格的なダイエットアプリの代わりではありません。';
+      '食事、水、プロテイン、サプリをトレーニングのすぐ隣で記録できるシンプルな機能です。Jesselicious はまずジムのアプリです。食事はすべてを一か所にまとめるためのもので、本格的なダイエットアプリの代わりではありません。';
 
   @override
   String get nutritionAboutScanTitle => 'スキャンは今後もなし';
@@ -4896,7 +4874,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。GymMane の他の部分と同じく、すべてあなたのスマホに残ります。';
+      'アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。Jesselicious の他の部分と同じく、すべてあなたのスマホに残ります。';
 
   @override
   String get nutritionAboutBetaTitle => 'まだベータ版';
@@ -4987,7 +4965,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => '飲んだら GymMane でチェックしてください。';
+  String get notifSuppTap => '飲んだら Jesselicious でチェックしてください。';
 
   @override
   String get suppNoneToday => '今日飲むものはありません。';
@@ -5876,7 +5854,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ladderTitle => 'プログレッション';
 
   @override
-  String get ladderHint => 'ステップを易しい順に並べます。8回×3セットを2回続けて達成すると（スロー種目は5回）、GymMane が次のステップを提案します。';
+  String get ladderHint => 'ステップを易しい順に並べます。8回×3セットを2回続けて達成すると（スロー種目は5回）、Jesselicious が次のステップを提案します。';
 
   @override
   String get ladderBuiltIn => 'アプリのプログレッションが元になっています。ステップを追加・削除・並べ替えると、このルーティン専用になります。';
@@ -6848,13 +6826,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane はずっと無料です。広告も隠れた課金もありません。\n\nトレーニングの役に立っていたら、コーヒーをおごってもらえるとうれしいです ☕\n難しければ大丈夫。GitHub のスターでも十分うれしいです ⭐';
+      'Jesselicious はずっと無料です。広告も隠れた課金もありません。\n\nトレーニングの役に立っていたら、コーヒーをおごってもらえるとうれしいです ☕\n難しければ大丈夫。GitHub のスターでも十分うれしいです ⭐';
 
   @override
   String get perfSetting => 'パフォーマンス';
 
   @override
-  String get perfSheetHint => 'GymMane がスマホの性能をどれだけ使うか。下でそれぞれ変更できます。';
+  String get perfSheetHint => 'Jesselicious がスマホの性能をどれだけ使うか。下でそれぞれ変更できます。';
 
   @override
   String get perfLite => '省エネ';
@@ -7427,7 +7405,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'トレーニングを始めると、GymMane が各種目の次のステップを入力します。「回数を増やす」では 12 回までセットごとに 1 回ずつ増やし、その後重量を上げて 8 回から再スタートします。各種目はそれぞれのページで調整できます。';
+      'トレーニングを始めると、Jesselicious が各種目の次のステップを入力します。「回数を増やす」では 12 回までセットごとに 1 回ずつ増やし、その後重量を上げて 8 回から再スタートします。各種目はそれぞれのページで調整できます。';
 
   @override
   String get noteFolders => 'フォルダー';
@@ -7903,7 +7881,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gfxCompatHint => '文字が崩れて見えるスマホ向け。ぼかしはそのまま、一部の効果がシンプルになります';
 
   @override
-  String get gfxRestartTitle => 'GymMane を再起動しますか？';
+  String get gfxRestartTitle => 'Jesselicious を再起動しますか？';
 
   @override
   String get gfxRestartBody => '画面の描き方を変えるため、いったん閉じてまた開きます。保存した内容は失われません。';
@@ -7992,7 +7970,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wearSyncNow => '今すぐ同期';
 
   @override
-  String get wearSyncHow => 'スマホで 設定 › Wear OS ウォッチ をオンにして、両方で GymMane を開いてください。';
+  String get wearSyncHow => 'スマホで 設定 › Wear OS ウォッチ をオンにして、両方で Jesselicious を開いてください。';
 
   @override
   String get routinesOrder => 'ルーティンの並べ替え';
@@ -8062,10 +8040,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get webPhoneFolder => '共有フォルダー';
 
   @override
-  String get webPhoneFolderHow => 'サーバーのインストール時に決まります。変更するには、サーバーの .env ファイルで GYMMANE_SYNC を設定して再起動してください。';
+  String get webPhoneFolderHow =>
+      'サーバーのインストール時に決まります。変更するには、サーバーの .env ファイルで JESSELICIOUS_SYNC を設定して再起動してください。';
 
   @override
-  String get webPhoneOffHow => 'オンにするには、サーバーの .env ファイルから GYMMANE_SYNC=off を消して再起動してください。';
+  String get webPhoneOffHow => 'オンにするには、サーバーの .env ファイルから JESSELICIOUS_SYNC=off を消して再起動してください。';
 
   @override
   String webPhoneDevices(int n) {
@@ -8092,70 +8071,69 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'AIで食品情報を補完';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => 'ラベル、スクリーンショット、リンクから';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'AIで食品情報を入力';
 
   @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+  String get foodAiHow => 'リクエストをコピーし、栄養表示の写真、商品のスクリーンショット、またはリンクと一緒にチャットボットへ貼り付けてください。回答をここに貼り付けます。';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck => 'フォームは自動入力されます。保存前にラベルの値と照合してください。';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => '食品情報を入力';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => '食品情報を入力しました';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => '保存前に値を確認してください';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => '過去の断食を追加';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => '断食を追加';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => '断食を編集';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => '開始';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => '終了';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => '断食を終えた時刻は？';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return '時間：$time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => '終了時刻を未来には設定できません';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => '終了時刻は開始時刻より後にしてください';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => '断食は10分以上続ける必要があります';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => 'この時間は別の断食と重なっています';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => '断食を保存しました';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => '調整';
 
   @override
   String get keepCounting => 'カウントを続ける';
@@ -8381,13 +8359,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchSubtitle => 'ルーティンは手首に、トレーニングはスマホに戻る';
 
   @override
-  String get watchPoint1 => 'ウォッチに GymMane をインストール';
+  String get watchPoint1 => 'ウォッチに Jesselicious をインストール';
 
   @override
   String get watchPoint1Body => 'スマホと同じアプリです。タップしてインストール方法を見る。';
 
   @override
-  String get watchPoint2 => '両方で GymMane を開く';
+  String get watchPoint2 => '両方で Jesselicious を開く';
 
   @override
   String get watchPoint2Body => 'スマホとウォッチをつないでいる Bluetooth で自動的に同期します。インターネットは不要です。';
@@ -8414,13 +8392,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchSearching => 'ウォッチを探しています…';
 
   @override
-  String get watchSearchingHint => 'まだならウォッチで GymMane を開いてください。';
+  String get watchSearchingHint => 'まだならウォッチで Jesselicious を開いてください。';
 
   @override
   String get watchBluetoothOff => 'Bluetooth がオフです。';
 
   @override
-  String get watchNotFound => 'ウォッチが見つかりません。ウォッチで GymMane を開いてもう一度試してください。';
+  String get watchNotFound => 'ウォッチが見つかりません。ウォッチで Jesselicious を開いてもう一度試してください。';
 
   @override
   String get watchNever => 'まだ同期していません。';
@@ -8439,22 +8417,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchTip => 'ベータ版：まだすべてのウォッチで試していません。うまくいかなければ GitHub で教えてください。';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => '鉄分とカリウム';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => '鉄分';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => 'カリウム';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return '今日の$total品目のうち、$known品目に鉄分とカリウムのデータがあります';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      'リスト内で鉄分とカリウムのデータがある食品は一部だけです。そのため、合計にはデータのある食品のみが含まれます。食品にデータを追加するか、AIで補完してください。';
 
   @override
   String get qsRow => 'クイック設定のタイル';
@@ -8495,7 +8473,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get qsAdded => '追加済み';
 
   @override
-  String get qsManual => 'クイック設定を引き下ろし、鉛筆をタップして GymMane のタイルを自分のタイルにドラッグします。';
+  String get qsManual => 'クイック設定を引き下ろし、鉛筆をタップして Jesselicious のタイルを自分のタイルにドラッグします。';
 
   @override
   String get qsPassUse => 'クイック設定から開く';
@@ -8674,17 +8652,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get breathDone => '完了';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'AIの回答にデータがなく、文章だけでした';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      'リクエスト全体をもう一度貼り付けてください。画像を確認できない場合や食事が不明確な場合、回答しないアシスタントもあります。食事を一文で説明してください。';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => '回答が途中で切れています';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint => '続きを送るか、食品の数を減らして回答するよう依頼してください。';
 
   @override
   String get recoveryGoal => '目標';
@@ -8960,70 +8938,69 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineGroupHint => 'グループはルーティンを整理するフォルダです。種目はルーティンに残ります。';
 
   @override
-  String get ramadanSuhoor => 'Suhoor';
+  String get ramadanSuhoor => 'スフール';
 
   @override
-  String get ramadanIftar => 'Iftar';
+  String get ramadanIftar => 'イフタール';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'ラマダンモード';
 
   @override
-  String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+  String get ramadanModeHint => '毎日スフールからイフタールまで断食し、断食日と振替が必要な日を記録します。朝食と夕食はスフールとイフタールになります。';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'お住まいの地域の時刻を使い、数日ごとに調整してください。';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'ラマダン · $n日目';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'イフタールまで';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => '食事ができます';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'イフタール $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'スフールは$timeまで';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => '今日は断食しない';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => '振替が必要な1日として数えます';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '断食$n日', one: '断食1日');
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return '振替が必要な日：$n日';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => '今日は断食しない';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => '今日は断食する';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => '新しいラマダンを開始';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => '断食日数と振替日数がゼロに戻ります。';
 
   @override
   String get trendFullView => '全体表示';
@@ -9202,70 +9179,70 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'サプリメントの継続記録';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'すべてのサプリメント';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => '現在の継続日数';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => '最長の継続日数';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => '今月';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n日', one: '1日');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'すべて摂取';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => '一部を摂取';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => '摂取なし';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'サプリメントごと、過去30日間';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => '摂取開始';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => '摂取回数の合計';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => '過去30日間';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'まだ摂取するサプリメントはありません';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'バーコードをスキャン';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'Jesselicious Scannerを使用';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'コミュニティアプリ · Jesseliciousの一部ではありません';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'バーコードをスキャンすると、確認用に商品が表示されます。';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => 'オンラインで商品を検索するため、別アプリとして提供されています。';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'Jesselicious Scannerをダウンロード';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';
@@ -9342,13 +9319,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
 
   @override
-  String get useRuler => 'Use the ruler';
+  String get useRuler => 'ルーラーを使う';
 
   @override
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Jesselicious, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -9448,7 +9425,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get widgetOpacity => 'Opacity';
 
   @override
-  String get saveToMyFoods => 'Save to My foods';
+  String get saveToMyFoods => 'マイ食品に保存';
 
   @override
   String get savedToMyFoods => 'Saved to My foods';
@@ -10679,14 +10656,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -10702,10 +10679,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -10713,4 +10690,1133 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => '閉じる';
+
+  @override
+  String get saveToDevice => '端末に保存';
+
+  @override
+  String get fileSaved => 'ファイルを保存しました';
+
+  @override
+  String get fileSaveFailed => 'ファイルをエクスポートできませんでした。もう一度お試しください。';
+
+  @override
+  String get exportJesselicious => 'Jesseliciousにエクスポート';
+
+  @override
+  String get importJesselicious => 'Jesseliciousからインポート';
+
+  @override
+  String get genderLabel => 'ジェンダー';
+
+  @override
+  String get aboutBlurb => 'トレーニングする人が、トレーニングする人のために作りました。';
+
+  @override
+  String get exerciseArtwork => 'エクササイズのイラスト';
+
+  @override
+  String get exerciseArtworkHint =>
+      'すべてのイラストはアプリに含まれています。一致する画像がない場合や未確認の場合は、元の画像を使用します。動きを減らす設定はパフォーマンス設定に従います。';
+
+  @override
+  String get imageMissing => '画像がありません';
+
+  @override
+  String get importApps => '対応アプリ';
+
+  @override
+  String get stickerStory => 'Instagramストーリーズ';
+
+  @override
+  String get foodOnlineLookupTitle => 'オンラインで食品を検索';
+
+  @override
+  String get foodOnlineLookupHint =>
+      '有効にすると、Jesseliciousはバーコードとアプリの言語をOpen Food Factsに送信します。カメラの処理とスキャン履歴はこのデバイス内に残ります。';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'オンライン食品検索は任意です';
+
+  @override
+  String get onboardingFoodPrivacyWhy => 'バーコードスキャナーはローカル履歴と手動入力でも使えます。オンライン食品検索は任意です。';
+
+  @override
+  String get foodProductImagesTitle => '食品の画像';
+
+  @override
+  String get foodProductImagesHint => 'Open Food Factsから食品画像をダウンロードし、アプリのプライベートキャッシュに保存します。';
+
+  @override
+  String get foodLookupPrivacyTitle => '食品検索のプライバシー';
+
+  @override
+  String get foodLookupPrivacyHint => 'バーコードや食品画像で検索するときに送信されるデータを確認できます。';
+
+  @override
+  String get foodPrivacySheetTitle => '食品検索とプライバシー';
+
+  @override
+  String get foodPrivacySheetSubtitle => 'オンライン機能はそれぞれ個別に有効にしてください。Jesseliciousはオフラインでも使えます。';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'バーコード検索';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      '有効にすると、食品の公開栄養情報を検索するため、バーコードとアプリの言語がOpen Food Factsに送信されます。カメラ画像、健康データ、プロフィール情報、その他の履歴は送信されません。';
+
+  @override
+  String get foodPrivacyBarcodeFooter => 'この設定がオフでも、カメラと手動入力を使え、履歴はローカルに保存されます。';
+
+  @override
+  String get foodPrivacyImageTitle => '食品の画像';
+
+  @override
+  String get foodPrivacyImageBody =>
+      '個別に有効にすると、JesseliciousはOpen Food Factsが提供する画像URLをたどり、商品の正面画像を小さくダウンロードします。画像サーバーにはIPアドレスと画像のリクエストが記録される場合があります。';
+
+  @override
+  String get foodPrivacyImageFooter => '画像はこのアプリのプライベートキャッシュにのみ保存されます。Photosには追加されず、ストレージ権限も求めません。';
+
+  @override
+  String get foodPrivacyRetentionTitle => '保存と削除';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      '検索履歴はローカルに保存されます。スキャン履歴を消去すると、キャッシュされた食品画像も削除されます。画像を無効にすると、今後のダウンロードが止まり、アプリのプライベートキャッシュが消去されます。';
+
+  @override
+  String get foodPrivacyRetentionFooter => '空き容量を確保するため、OSがプライベートキャッシュ内のファイルを自動削除することがあります。';
+
+  @override
+  String get foodPrivacyRevenueNote => '広告収入やアフィリエイトリンクはありません。オンライン検索を有効にしたまま、食品画像を無効にできます。';
+
+  @override
+  String get scannerLookupTitle => 'この商品をオンラインで検索しますか？';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesseliciousはバーコードとアプリの言語をOpen Food Factsに送信します。カメラ画像、アクティビティ、プロフィールデータはこのデバイス内に残ります。';
+
+  @override
+  String get scannerLookupAllow => '検索を許可';
+
+  @override
+  String get scannerLookupFailed => '商品が見つかりませんでした。もう一度試すか、手動で入力してください。';
+
+  @override
+  String get scannerLookupTimeout => '商品検索サービスの応答に時間がかかりすぎています。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get scannerLookupNetwork => '商品を検索するための接続がありません。ローカルに保存した商品を使うか、手動で入力できます。';
+
+  @override
+  String get scannerCameraPermissionTitle => 'カメラの権限がオフです';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'バーコードをスキャンするには、アプリの設定でカメラへのアクセスを許可してください。手動入力とローカル履歴は引き続き利用できます。';
+
+  @override
+  String get scannerCameraOpenSettings => 'アプリの設定を開く';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'カメラを利用できません';
+
+  @override
+  String get scannerCameraUnavailable => 'カメラを起動できませんでした。カメラを使用中の他のアプリを閉じて再試行するか、商品を手動で入力してください。';
+
+  @override
+  String get scannerHistoryTooltip => 'スキャン履歴';
+
+  @override
+  String get scannerFlashTooltip => 'フラッシュのオン／オフ';
+
+  @override
+  String get scannerAimBarcode => 'バーコードを枠内に合わせてください';
+
+  @override
+  String get scannerEnterManually => '商品を手動で入力';
+
+  @override
+  String get scannerCameraLocal => 'カメラ画像の処理はこのデバイス上で行われます。オンライン検索は任意です。';
+
+  @override
+  String get scannerEnergy => 'エネルギー';
+
+  @override
+  String get scannerProtein => 'たんぱく質';
+
+  @override
+  String get scannerCarbohydrates => '炭水化物';
+
+  @override
+  String get scannerFat => '脂質';
+
+  @override
+  String get scannerFiber => '食物繊維';
+
+  @override
+  String get scannerSugar => '糖類';
+
+  @override
+  String get scannerSodium => 'ナトリウム';
+
+  @override
+  String get scannerImageCached => '商品画像をこのデバイスのキャッシュに保存しました。';
+
+  @override
+  String scannerServing(String serving) {
+    return '1食分：$serving';
+  }
+
+  @override
+  String get scannerNoValues => '栄養価が登録されていません。食品エディターで追加できます。';
+
+  @override
+  String get scannerSource => '出典：Open Food Facts（ODbL）。100g/mlあたりの値です。パッケージと照合してください。';
+
+  @override
+  String get scannerUseValues => 'この値を使用';
+
+  @override
+  String get scannerClearTitle => 'スキャン履歴を消去しますか？';
+
+  @override
+  String get scannerClearBody => 'このデバイスにローカル保存されたスキャナーの商品が削除されます。';
+
+  @override
+  String get scannerClearConfirm => '履歴を消去';
+
+  @override
+  String get scannerHistoryTitle => 'スキャン履歴';
+
+  @override
+  String get scannerHistorySubtitle => 'オフラインで再利用できるようローカルに保存されています';
+
+  @override
+  String get scannerHistoryEmpty => 'スキャンした商品はまだありません';
+
+  @override
+  String get scannerManualInvalid => '有効なEAN/UPCバーコードと商品名を入力してください。';
+
+  @override
+  String get scannerManualTitle => '商品を手動で入力';
+
+  @override
+  String get scannerManualSubtitle => 'カメラやオンラインカタログは不要です';
+
+  @override
+  String get scannerBarcode => 'バーコード';
+
+  @override
+  String get scannerProductName => '商品名';
+
+  @override
+  String get scannerServingLabel => '1食分';
+
+  @override
+  String get scannerServingExample => '例：30gまたは250ml';
+
+  @override
+  String get healthDashboard => '健康指標の履歴';
+
+  @override
+  String get healthDashboardHint => '健康状態をひと目で確認';
+
+  @override
+  String get healthWeightSource => 'Jesseliciousの履歴 · 手動測定、体重計の測定、インポートしたデータ';
+
+  @override
+  String get healthStress => 'ストレス';
+
+  @override
+  String get healthStressSource => '気分の記録 · 1〜5の自己評価';
+
+  @override
+  String get healthWorkoutHeart => 'ワークアウト全体の平均心拍数';
+
+  @override
+  String get healthVo2Max => '最大酸素摂取量（VO₂ max）';
+
+  @override
+  String get healthSkinTemperatureDelta => '皮膚温の変化';
+
+  @override
+  String get healthDeepSleep => '深い睡眠';
+
+  @override
+  String get healthRemSleep => 'レム睡眠';
+
+  @override
+  String get healthTotalKcal => '総消費カロリー';
+
+  @override
+  String get heartRateWatchTitle => 'ウォッチの心拍数';
+
+  @override
+  String get heartRateWatchWaiting => 'ウォッチからの最新の測定を待っています';
+
+  @override
+  String get heartRateBelowZone => '推定トレーニングゾーン未満';
+
+  @override
+  String get heartRateZoneRecovery => '回復';
+
+  @override
+  String get heartRateZoneEasy => '軽め';
+
+  @override
+  String get heartRateZoneAerobic => '有酸素';
+
+  @override
+  String get heartRateZoneThreshold => '閾値';
+
+  @override
+  String get heartRateZoneMaximum => '最大';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'ゾーン$zone · $name · $low〜$high bpm';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return '年齢$age：推定最大心拍数は$max bpmです。これらのゾーンは一般的な目安です。';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer => '個人向けの目標や医療上の助言ではありません。気分が悪い場合は運動をやめて休み、医療機関に相談してください。';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return '平均$avg bpm · 最大$max bpm';
+  }
+
+  @override
+  String get healthHeartPermission => '心拍数データへのアクセスを許可';
+
+  @override
+  String get healthPeriodSources => 'Jesselicious の記録 · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => '月経記録を読み込む';
+
+  @override
+  String get healthLinkReadPeriodsHint => '他の健康アプリで記録された月経を取り込みます。';
+
+  @override
+  String get healthLinkWritePeriods => '月経記録を Health Connect と共有';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Jesselicious の月経記録を Health Connect に送信します。';
+
+  @override
+  String get reportSharePdf => 'PDFを共有';
+
+  @override
+  String get autoBackupSyncHint => 'このフォルダーを Syncthing で共有すると、各デバイスがほかのデバイスの置いたものを取り込みます。統合で何かが消えることはありません。';
+
+  @override
+  String get backupPreflightTitle => 'データを置き換える前にバックアップを確認';
+
+  @override
+  String get backupPreflightSubtitle => '確定するまでデータは変更されません。内容と以下の警告を確認してください。';
+
+  @override
+  String get backupPreflightInvalidTitle => 'バックアップをインポートできません';
+
+  @override
+  String get backupPreflightInvalidSubtitle => 'アーカイブを確認しましたが、現在のデータは変更されていません。';
+
+  @override
+  String get backupPreflightSessions => 'セッション';
+
+  @override
+  String get backupPreflightRoutines => 'ルーティン';
+
+  @override
+  String get backupPreflightNotes => 'メモ';
+
+  @override
+  String get backupPreflightMedia => '添付メディア';
+
+  @override
+  String get backupPreflightFiles => 'ファイル';
+
+  @override
+  String get backupPreflightExpanded => '展開後のサイズ';
+
+  @override
+  String get backupPreflightUnknown => '不明';
+
+  @override
+  String get backupPreflightReplace => '現在のデータを置き換える';
+
+  @override
+  String get aboutBasedOn => 'InlitXのGymManeをベースにしています';
+
+  @override
+  String get homeSlowDown => '今日は少しペースを落としてみましょう';
+
+  @override
+  String get moodWriteAboutIt => '起きたことを書き留めますか？';
+
+  @override
+  String get moodSavedJournalPrompt => '気分を保存しました。プライベートな日記に続きを書きますか？';
+
+  @override
+  String get openJournal => '日記を開く';
+
+  @override
+  String get moodCheckIn => '気分を記録';
+
+  @override
+  String get moodHowFeel => '今どんな気分ですか？';
+
+  @override
+  String get moodRememberHint => '覚えておきたいことはありますか？';
+
+  @override
+  String get moodTracking => '気分の記録';
+
+  @override
+  String get periodTracking => '月経周期の記録';
+
+  @override
+  String get periodLogTitle => '月経の記録';
+
+  @override
+  String get periodEstimateDisclaimer => 'カレンダー上の推定であり、避妊方法や医療上の助言ではありません。';
+
+  @override
+  String get periodMarkOngoing => '月経中として記録';
+
+  @override
+  String get periodAverageCycle => '平均周期';
+
+  @override
+  String get periodSymptoms => '症状';
+
+  @override
+  String get periodOptionalDetails => '任意の詳細';
+
+  @override
+  String get periodOngoing => '継続中';
+
+  @override
+  String get periodAddEntry => '記録を追加';
+
+  @override
+  String get draftRoutine => 'ルーティンの下書き';
+
+  @override
+  String get routineNameRequired => 'ルーティン名を入力してください。';
+
+  @override
+  String get routineUnavailableExercises => '利用できない種目を削除するか置き換えてください。';
+
+  @override
+  String get weeklyDebriefEmpty => 'まずワークアウトを記録してから、変化を確認してください。';
+
+  @override
+  String get weeklyDebriefSignals => '記録された今週のシグナル';
+
+  @override
+  String get weeklyDebriefNoSignals => '今週は通常と異なるシグナルはありません。記録したプランを安定した基準として使い続けてください。';
+
+  @override
+  String get weeklyDebriefDraft => 'ルーティンの下書きを確認';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer => 'この下書きは提案にすぎません。確認して保存するまで何も変更されません。';
+
+  @override
+  String get foodPackageWarning => '保存する前にパッケージの表示と照合してください。';
+
+  @override
+  String get coachingEvidenceTitle => 'このシグナルが表示された理由';
+
+  @override
+  String get coachingEvidenceSubtitle => '確認済みの情報源と重要な制限';
+
+  @override
+  String get coachingEvidenceUnavailable => 'このシグナルについて、確認済みの参考資料はありません。';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'エビデンスの強さ：$strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'コンセンサス';
+
+  @override
+  String get coachingEvidenceModerate => '中程度';
+
+  @override
+  String get coachingEvidenceLimited => '限定的';
+
+  @override
+  String get coachingEvidenceLimitations => '制限事項';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return '確認日：$date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => '元の情報源を開く';
+
+  @override
+  String get groceryListTitle => '買い物リスト';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '予定されたプラン$plans件',
+      one: '予定されたプラン1件',
+    );
+    String _temp1 = intl.Intl.pluralLogic(left, locale: localeName, other: '残り$left品', one: '残り1品');
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty => '買い物リストを作成するには、少なくとも1日分の食事プランを設定してください。';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw 生 · $cooked 調理済み';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return '$portions人分';
+  }
+
+  @override
+  String get groceryClearChecked => 'チェック済みをリセット';
+
+  @override
+  String get groceryOther => 'その他';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count種目のうち1つが$days日間記録されていません',
+      one: '$days日間記録されていない種目が$count件あります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return '最近の睡眠チェックインの平均は$valueです。';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connectによると、最近の睡眠時間は$durationです。今日のトレーニングに影響する可能性があります。';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return '最近のエネルギーチェックインの平均は$valueです。';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => '開始前に確認';
+
+  @override
+  String get readinessBeforeStartHint =>
+      '慎重に開始してもルーティンは変わりませんが、ワークセットを半分（切り上げ）にし、外部重量を10%減らします。選択するまで何も変わらず、ルーティン自体も変更されません。';
+
+  @override
+  String get readinessStartPlanned => 'プランどおりに開始';
+
+  @override
+  String get readinessStartConservative => '慎重に開始';
+
+  @override
+  String get periodCalendarIntro => '日付を選んで月経と任意の日ごとの詳細を記録します。';
+
+  @override
+  String get periodLegendLogged => '記録済みの月経';
+
+  @override
+  String get periodLegendProjected => '予測される月経';
+
+  @override
+  String get periodLegendFertile => '推定される妊娠しやすい期間';
+
+  @override
+  String get periodLegendDetails => '日ごとの詳細を記録済み';
+
+  @override
+  String get periodShowPeriodForecast => '月経予測を表示';
+
+  @override
+  String get periodShowFertilityForecast => '妊娠しやすい期間の推定を表示';
+
+  @override
+  String get periodForecastNeedsHistory => '個人向けの推定はまだありません。少なくとも2回の周期開始日と、終了した月経を2回記録してください。';
+
+  @override
+  String get periodNextExpected => '次回月経の推定';
+
+  @override
+  String get periodEstimatedPhase => 'この日の推定周期段階';
+
+  @override
+  String get periodLearnPhases => '周期の段階について';
+
+  @override
+  String get periodPhasesTitle => '月経周期の段階';
+
+  @override
+  String get periodPhasesIntro => '一般的な目安です。段階の時期は人や周期によって異なります。';
+
+  @override
+  String get periodPhaseMenstrual => '月経期';
+
+  @override
+  String get periodPhaseFollicular => '卵胞期';
+
+  @override
+  String get periodPhaseOvulatory => '排卵期';
+
+  @override
+  String get periodPhaseLuteal => '黄体期';
+
+  @override
+  String get periodPhaseMenstrualInfo => '月経出血中に子宮内膜が剥がれます。';
+
+  @override
+  String get periodPhaseFollicularInfo => '卵胞が発達し、子宮内膜が再び厚くなることがあります。';
+
+  @override
+  String get periodPhaseOvulatoryInfo => 'この段階の前後に排卵することがありますが、カレンダーの推定では確認できません。';
+
+  @override
+  String get periodPhaseLutealInfo => '排卵後の段階です。期間や症状には個人差があります。';
+
+  @override
+  String get periodPhaseCaveat => 'これらは教育目的の説明であり、診断や妊娠可能性の判定には使えません。健康上の懸念は医療専門家に相談してください。';
+
+  @override
+  String get periodSelectedDay => '選択した日';
+
+  @override
+  String get periodEndOnSelectedDay => 'この日に月経が終了したと記録';
+
+  @override
+  String get periodStartOnSelectedDay => 'この日に月経が始まったと記録';
+
+  @override
+  String get periodAlreadyStarted => 'この日はすでに月経開始日として記録されています。';
+
+  @override
+  String get periodAlreadyRecorded => 'この日は記録済みの月経期間に含まれています。';
+
+  @override
+  String get periodDailyDetailsTitle => '日ごとの詳細';
+
+  @override
+  String get periodFromHealthConnect => 'Health Connect から';
+
+  @override
+  String get periodFlow => '経血量';
+
+  @override
+  String get periodFlowIntensity => '経血量の強さ';
+
+  @override
+  String get periodFlowSpotting => '少量の出血';
+
+  @override
+  String get periodFlowLight => '少ない';
+
+  @override
+  String get periodFlowMedium => '普通';
+
+  @override
+  String get periodFlowHeavy => '多い';
+
+  @override
+  String get periodClots => '血の塊';
+
+  @override
+  String get periodClotsNone => 'なし';
+
+  @override
+  String get periodClotsSmall => '小さい';
+
+  @override
+  String get periodClotsMedium => '中くらい';
+
+  @override
+  String get periodClotsLarge => '大きい';
+
+  @override
+  String get periodPainLevel => '痛み・けいれん (0～10)';
+
+  @override
+  String get periodPainNone => '痛みなし';
+
+  @override
+  String get periodPainSevere => '強い痛み';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'なし';
+
+  @override
+  String get periodAdditionalDetails => '追加の詳細';
+
+  @override
+  String get periodCervicalMucus => '子宮頸管粘液';
+
+  @override
+  String get periodMucusDry => '乾燥';
+
+  @override
+  String get periodMucusSticky => '粘り気がある';
+
+  @override
+  String get periodMucusCreamy => 'クリーム状';
+
+  @override
+  String get periodMucusWatery => '水っぽい';
+
+  @override
+  String get periodMucusEggWhite => '卵白のよう';
+
+  @override
+  String get periodProduct => '生理用品';
+
+  @override
+  String get periodProductPad => 'ナプキン';
+
+  @override
+  String get periodProductTampon => 'タンポン';
+
+  @override
+  String get periodProductCup => '月経カップ';
+
+  @override
+  String get periodProductDisc => '月経ディスク';
+
+  @override
+  String get periodProductOther => 'その他';
+
+  @override
+  String get periodCheckProduct => '用品を確認';
+
+  @override
+  String get periodProductEventTime => 'この製品の操作はいつ行われましたか？';
+
+  @override
+  String get periodChangeProduct => '交換・空にする';
+
+  @override
+  String get periodProductChecked => '確認済み';
+
+  @override
+  String get periodProductChanged => '交換または空にした';
+
+  @override
+  String get periodPrivateNotes => 'メモ';
+
+  @override
+  String get periodHealthConnectHint =>
+      '有効にすると、対応する経血量と子宮頸管粘液の記録を Health Connect と同期できます。メモなどの詳細は Jesselicious 内に保存されます。';
+
+  @override
+  String get periodOptional => '任意';
+
+  @override
+  String get periodNotRecorded => '未記録';
+
+  @override
+  String get periodTrainingReadiness => 'トレーニングへの準備度（自己評価）';
+
+  @override
+  String get periodDaySaved => '日ごとの詳細を保存しました。';
+
+  @override
+  String get periodCycleDetails => '周期の詳細';
+
+  @override
+  String get periodCycleNotes => '周期のメモ';
+
+  @override
+  String get periodCycleLength => '周期の長さ';
+
+  @override
+  String periodDays(int days) {
+    return '$days 日';
+  }
+
+  @override
+  String get periodCycleRecord => '月経の記録';
+
+  @override
+  String get periodStarted => '開始';
+
+  @override
+  String get periodEnded => '終了';
+
+  @override
+  String get periodEditCycle => '周期の詳細を編集';
+
+  @override
+  String get periodSymptomCramps => 'けいれん';
+
+  @override
+  String get periodSymptomBloating => '膨満感';
+
+  @override
+  String get periodSymptomHeadache => '頭痛';
+
+  @override
+  String get periodSymptomFatigue => '疲労';
+
+  @override
+  String get periodSymptomLowMood => '気分の落ち込み';
+
+  @override
+  String get periodSymptomNausea => '吐き気';
+
+  @override
+  String get periodSymptomBackPain => '腰痛';
+
+  @override
+  String get periodSymptomBreastTenderness => '胸の張り';
+
+  @override
+  String get periodSymptomDiarrhea => '下痢';
+
+  @override
+  String get periodSymptomCravings => '食べ物への強い欲求';
+
+  @override
+  String get periodSymptomInsomnia => '寝つきにくさ';
+
+  @override
+  String get periodSymptomDizziness => 'めまい';
+
+  @override
+  String get periodDailyWellbeing => '毎日の体調';
+
+  @override
+  String get periodInsightsTitle => '周期の傾向';
+
+  @override
+  String get periodInsightsSubtitle => '毎日の評価とワークアウトごとのチェックインを分けて表示します。';
+
+  @override
+  String get periodInsightsDailyTitle => '毎日の評価 · 日ごと';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'ワークアウトごとの評価';
+
+  @override
+  String get periodInsightsNoData => '推定フェーズが設定された記録済みの評価やワークアウトはまだありません。';
+
+  @override
+  String get periodInsightsNoPhaseData => '記録されたデータはありません';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'ワークアウト回数: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return '平均ワークアウト時間: $value分 (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'データが少ないため、慎重に解釈してください';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      '周期のフェーズと周期日は推定です。パターンは関連性を示すもので、原因ではありません。毎日の評価は記録した日数、ワークアウトのチェックインは回数を数えます。';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'フェーズ別の集計対象外: フェーズを推定できない評価記録日 $days日、ワークアウト $sessions回。';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return '推定フェーズ: $phase';
+  }
+
+  @override
+  String get periodProductProfile => '製品プロフィール';
+
+  @override
+  String get periodProductAddProfile => 'プロフィールを追加';
+
+  @override
+  String get periodProductEditProfile => 'プロフィールを編集';
+
+  @override
+  String get periodProductDeleteProfile => 'プロフィールを削除';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return '「$name」を削除しますか？記録済みのイベントには保存済みの製品情報が残ります。';
+  }
+
+  @override
+  String get periodProductProfileName => 'プロフィール名';
+
+  @override
+  String get periodProductProfileNameHint => '例: 普段使いのカップ';
+
+  @override
+  String get periodProductCapacity => '容量 (mL)';
+
+  @override
+  String get periodProductCapacityHint => '表示されている容量を入力';
+
+  @override
+  String get periodProductCapacityInvalid => '0より大きい整数を入力してください。';
+
+  @override
+  String get periodProductAbsorbency => '吸収量';
+
+  @override
+  String get periodProductAbsorbencyLight => 'ライト';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'レギュラー';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'マキシ';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'スーパープラス';
+
+  @override
+  String get periodProductRecordFullness => '満杯度 / 飽和度を記録';
+
+  @override
+  String get periodProductMeasurementHint => '任意の大まかな記録です。安全性を示すものではありません。';
+
+  @override
+  String periodProductFullness(int percent) {
+    return '観察した満杯度 / 飽和度: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => '使用を終了 (新しい製品はなし)';
+
+  @override
+  String get periodProductStopped => '使用を終了しました';
+
+  @override
+  String get periodProductCancel => 'キャンセル';
+
+  @override
+  String get periodProductTimerTitle => '製品を確認する目安';
+
+  @override
+  String get periodProductTimerNone => '使用中の製品の時間設定はありません';
+
+  @override
+  String get periodProductTimerActive => '確認の目安時刻';
+
+  @override
+  String get periodProductTimerOverdue => '確認の目安時刻を過ぎています';
+
+  @override
+  String get periodProductTimerStopped => '製品の使用を終了しました';
+
+  @override
+  String get periodProductTimerNeedsReadings => '目安の算出に十分な記録がありません';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return '確認の目安: $date $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => '保存済みの記録から算出';
+
+  @override
+  String get periodProductTimerFallback => '手動の間隔を使用';
+
+  @override
+  String get periodProductTimerCaveat => 'これは目安であり、安全を保証するものではありません。必要に応じて製品を確認・交換してください。';
+
+  @override
+  String get periodProductReminderEnabled => '製品確認のリマインダー';
+
+  @override
+  String get periodProductReminderDescription => '目安時刻の前に通知し、回数を限定した追加通知を1回行います。';
+
+  @override
+  String get periodProductReminderLeadTime => '目安時刻の前に通知';
+
+  @override
+  String get periodProductManualInterval => '手動の代替間隔';
+
+  @override
+  String get periodProductManualIntervalUnset => '未設定';
+
+  @override
+  String get periodProductManualIntervalHint => '目安を算出するのに十分な記録がない場合にのみ使用します。';
+
+  @override
+  String get periodProductReminderLeadTitle => '製品確認のリマインダー';
+
+  @override
+  String get periodProductReminderLeadBody => '製品を確認する目安時刻が近づいています。';
+
+  @override
+  String get periodProductReminderOverdueTitle => '製品確認の追加通知';
+
+  @override
+  String get periodProductReminderOverdueBody => '製品を確認する目安時刻を過ぎています。必要に応じて確認してください。';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours時間');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes分');
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'フェーズ別';
+
+  @override
+  String get periodInsightsByCycleDay => '周期日別';
+
+  @override
+  String get periodInsightsDuration => 'ワークアウト時間';
+
+  @override
+  String get periodInsightsNoCycleDays => '周期日の推定データはまだありません。';
+
+  @override
+  String get periodInsightsNoMetric => 'この項目の記録はまだありません。';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return '推定フェーズ $phase: $count件の記録で$value';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return '推定フェーズ $phase の記録はありません';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return '$day日目';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return '周期$day日目: $count件の記録で$value';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return '記録数: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return '周期日別グラフの対象外: 周期日を推定できない評価記録日 $days日、ワークアウト $sessions回。';
+  }
+
+  @override
+  String get periodProductInsightsTitle => '製品使用の記録';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'イベント数：$count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => '交換時に記録された満杯度（%）';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return '満杯度の記録がない交換：$count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'フェーズ別グループに未集計：推定フェーズのない製品イベント $count 件。';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return '周期日別グループに未集計：推定周期日のない製品イベント $count 件。';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer => '満杯度の記録は説明的な観察にすぎず、経血量や製品の安全基準を示すものではありません。';
+
+  @override
+  String get periodProductInsightsMpUnavailable => '月経ピクトグラムの結果は表示されません。ツールの正確な要件と、このアプリで使用する許可が確認されていません。';
+
+  @override
+  String get periodCycleComparisonTitle => '周期ごとの比較';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return '$dateに始まる周期';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return '痛みまたは経血量を記録した日数：$count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => '月経データに関する注意';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      '一部の法域では、妊娠の結果に関する刑事訴追を含む法的手続きで、月経周期のデータが求められたり使用されたりしたことがあります。記録する前に、お住まいの地域の法律と、端末にアクセスできる人を考慮してください。';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Health Connectへの書き込み前に';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      '続行すると、Jesseliciousは月経の記録や日々のログをHealth Connectに書き込む許可を求めます。端末に保存済みの周期記録も追加される場合があります。Health Connectで許可したアプリがこれらのデータにアクセスできることがあります。';
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppGroup {
-  private static let base = "group.com.gymmane.app"
+  private static let base = "group.com.jesselicious.app"
 
   static let id: String = candidates().first { url($0) != nil } ?? base
 
@@ -17,7 +17,7 @@ enum AppGroup {
 
   private static func candidates() -> [String] {
     let altStore = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String] ?? []
-    return [base] + (altStore + profileGroups()).filter { $0.contains("com.gymmane.app") }
+    return [base] + (altStore + profileGroups()).filter { $0.contains("com.jesselicious.app") }
   }
 
   private static func profileGroups() -> [String] {

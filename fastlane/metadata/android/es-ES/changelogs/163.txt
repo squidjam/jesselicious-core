@@ -1,4 +1,4 @@
-GymMane 2.5.0
+Jesselicious 2.5.0
 
 • Tendencia a pantalla completa en cada ejercicio y métrica de salud
 • Tus propias series por músculo, y un widget de la semana

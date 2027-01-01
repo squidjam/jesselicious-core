@@ -14,7 +14,7 @@ import '../widgets/ui_kit.dart';
 const kAppVersion = '2.11.0';
 const _kAuthor = 'InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
+const _kRepoUrl = 'https://github.com/squidjam/jesselicious-core';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
 const _kMail = 'InlitX@proton.me';
 
@@ -87,7 +87,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.envelopeSimple, t.writeToMe, _kMail, 'mailto:$_kMail'),
         const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl),
+        _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, 'squidjam/jesselicious-core', _kRepoUrl),
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl),
       ];
@@ -149,7 +149,7 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('GymMane',
+                Text('Jesselicious',
                     style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 10),
                 Container(

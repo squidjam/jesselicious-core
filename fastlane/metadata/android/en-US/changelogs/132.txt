@@ -1,6 +1,6 @@
-GymMane 2.2.0
+Jesselicious 2.2.0
 
-• Your own server, with GymMane in the browser
+• Your own server, with Jesselicious in the browser
 • Rep ranges in routines
 • Rest between exercises and between sides
 • Tick supplements from the notification

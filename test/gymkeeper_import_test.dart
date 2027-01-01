@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/services/gymkeeper_backup.dart';
-import 'package:gymmane/services/realm_reader.dart';
-import 'package:gymmane/services/workout_import.dart';
+import 'package:jesselicious/services/gymkeeper_backup.dart';
+import 'package:jesselicious/services/realm_reader.dart';
+import 'package:jesselicious/services/workout_import.dart';
 
 void main() {
   final file = File('test/fixtures/import/gymkeeper_diary.dbi');

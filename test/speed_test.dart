@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/heavy_seed.dart';
@@ -22,7 +22,7 @@ const _always = 12.0;
 Future<Map<String, double>> _measure(WidgetTester tester, int days) async {
   seedHeavy(days);
   fit.resetRoute('home');
-  await tester.pumpWidget(const GymManeApp());
+  await tester.pumpWidget(const JesseliciousApp());
   await tester.pump(const Duration(seconds: 1));
   final out = <String, double>{};
   for (final screen in _screens) {
@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('con dos años de datos ninguna pantalla va mucho más lenta que recién instalada', (tester) async {
     tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('gymmane/open'), (_) async => null);
+        .setMockMethodCallHandler(const MethodChannel('jesselicious/open'), (_) async => null);
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);

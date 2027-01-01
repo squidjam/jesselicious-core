@@ -4,15 +4,15 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/route_track.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/fit_file.dart';
-import 'package:gymmane/services/gpx_file.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/workout_import.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/route_view.dart' show routeBestOver;
-import 'package:gymmane/widgets/share_looks.dart';
+import 'package:jesselicious/models/route_track.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/fit_file.dart';
+import 'package:jesselicious/services/gpx_file.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/workout_import.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/route_view.dart' show routeBestOver;
+import 'package:jesselicious/widgets/share_looks.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _epoch = 631065600;

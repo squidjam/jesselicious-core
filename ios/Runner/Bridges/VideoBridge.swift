@@ -4,11 +4,11 @@ import Flutter
 import Photos
 
 enum VideoBridge {
-  private static let worker = DispatchQueue(label: "com.gymmane.app.video")
+  private static let worker = DispatchQueue(label: "com.jesselicious.app.video")
   private static var writer: Mp4Writer?
 
   static func register(with messenger: FlutterBinaryMessenger) {
-    FlutterMethodChannel(name: "gymmane/video", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/video", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         let args = call.arguments as? [String: Any] ?? [:]
         switch call.method {

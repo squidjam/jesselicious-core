@@ -13,7 +13,7 @@ labels: bug
 **Your phone** (model + Android version):
 
 
-**GymMane version** (Settings › About GymMane):
+**Jesselicious version** (Settings › About Jesselicious):
 
 
 **Photo or video** (if you can, drag it here):

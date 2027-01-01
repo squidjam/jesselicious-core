@@ -1,4 +1,4 @@
-GymMane 2.6.0
+Jesselicious 2.6.0
 
 • Routes (beta): import runs and rides from GPX or FIT, with map, splits and bests
 • Log recovery for an earlier day and edit it

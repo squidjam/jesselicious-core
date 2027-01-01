@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/phase_clock.dart';
+import 'package:jesselicious/models/phase_clock.dart';
 
 void main() {
   final t0 = DateTime(2026, 3, 1, 10);

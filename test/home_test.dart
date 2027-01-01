@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/widgets/day_off_sheet.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_colors.dart';
-import 'package:gymmane/widgets/home_widget_views.dart';
-import 'package:gymmane/widgets/scroll_away.dart';
+import 'package:jesselicious/widgets/day_off_sheet.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
+import 'package:jesselicious/widgets/home_widget_views.dart';
+import 'package:jesselicious/widgets/scroll_away.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -63,7 +63,7 @@ void main() {
         final mine = done(r, 0);
         fit.sessions.addAll([mine, other]);
         fit.resetRoute('home');
-        await tester.pumpWidget(const GymManeApp());
+        await tester.pumpWidget(const JesseliciousApp());
         await tester.pump();
 
         await tester.tap(find.text(t.routineDoneToday));
@@ -621,7 +621,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     fit.resetRoute('home');
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const JesseliciousApp());
     await tester.pump(const Duration(seconds: 1));
     final week = find.byKey(const ValueKey('home-weeks'));
     expect(find.text(t.nutritionToday), findsNothing);

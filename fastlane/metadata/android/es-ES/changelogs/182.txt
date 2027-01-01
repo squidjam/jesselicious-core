@@ -1,4 +1,4 @@
-GymMane 2.7.0
+Jesselicious 2.7.0
 
 • Comparte entrenos y rutas con tarjetas fijas o animadas, en vídeo
 • Las rutas tienen su página y su sitio en Inicio

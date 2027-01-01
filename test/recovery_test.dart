@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/recovery.dart';
-import 'package:gymmane/screens/recovery_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/progress_reminder.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/wear/wear_sync.dart';
-import 'package:gymmane/widgets/ruler_picker.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:jesselicious/app/jesselicious_app.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/recovery.dart';
+import 'package:jesselicious/screens/recovery_screen.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/services/progress_reminder.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/wear/wear_sync.dart';
+import 'package:jesselicious/widgets/ruler_picker.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -485,7 +485,7 @@ void main() {
     testWidgets('al abrir la app vuelve sola al temporizador', (tester) async {
       liveAgo('cold', recoveryPlan('cold', heat: 120), 30);
       fit.resetRoute('home');
-      await tester.pumpWidget(const GymManeApp());
+      await tester.pumpWidget(const JesseliciousApp());
       await settle(tester, 20);
       expect(fit.route, 'recovery');
       expect(find.text(t.recoveryFinish), findsOneWidget);

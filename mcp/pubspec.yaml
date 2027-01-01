@@ -1,5 +1,5 @@
-name: gymmane_mcp
-description: "Read-only MCP server for a GymMane training log."
+name: jesselicious_mcp
+description: "Read-only MCP server for a Jesselicious training log."
 publish_to: 'none'
 version: 1.0.0
 

@@ -18,7 +18,7 @@ Map<String, dynamic>? stateFromZip(Uint8List bytes) {
   try {
     final archive = ZipDecoder().decodeBytes(bytes);
     for (final f in archive.files) {
-      if (!f.isFile || f.name.split('/').last != 'gymmane.json') continue;
+      if (!f.isFile || !f.name.toLowerCase().endsWith('.json')) continue;
       final decoded = jsonDecode(utf8.decode(f.readBytes() ?? const []));
       return decoded is Map<String, dynamic> ? decoded : null;
     }
@@ -46,12 +46,12 @@ class DataSource {
         final file = File(path);
         if (!await file.exists()) throw DataError('No file at $path');
         final decoded = jsonDecode(await file.readAsString());
-        if (decoded is! Map<String, dynamic>) throw DataError('$path is not a GymMane state');
+        if (decoded is! Map<String, dynamic>) throw DataError('$path is not a Jesselicious state');
         return decoded;
       case SourceKind.backup:
         final file = File(path);
         if (!await file.exists()) throw DataError('No file at $path');
-        return stateFromZip(await file.readAsBytes()) ?? (throw DataError('$path is not a GymMane backup'));
+        return stateFromZip(await file.readAsBytes()) ?? (throw DataError('$path is not a Jesselicious backup'));
       case SourceKind.sync:
         return _folder();
     }
@@ -85,6 +85,6 @@ class DataSource {
       final state = stateFromZip(await latest.readAsBytes());
       if (state != null) return state;
     }
-    throw DataError('No GymMane backups in $path. Turn on automatic backup to this folder in the app.');
+    throw DataError('No Jesselicious backups in $path. Turn on automatic backup to this folder in the app.');
   }
 }

@@ -26,7 +26,7 @@ class PhoneSync {
     'foodMedia': ['nutrition'],
     'passMedia': ['passes'],
   };
-  static final _legacy = RegExp(r'^gymmane-auto--?\d{4}-\d{2}-\d{2}.*\.zip$');
+  static final _legacy = RegExp(r'^jesselicious-auto--?\d{4}-\d{2}-\d{2}.*\.zip$');
 
   File get _meta => File('$dataDir/sync.meta.json');
   File get _ledgerFile => File('$dataDir/sync.ledger.json');
@@ -204,7 +204,7 @@ class PhoneSync {
     }
     ArchiveFile? json;
     for (final f in archive.files) {
-      if (f.isFile && f.name.split('/').last == 'gymmane.json') json = f;
+      if (f.isFile && f.name.toLowerCase().endsWith('.json')) json = f;
     }
     if (json == null) return null;
     final Map<String, dynamic> incoming;
@@ -324,7 +324,7 @@ class PhoneSync {
       }
 
       archive
-        ..addFile(ArchiveFile.string('gymmane.json', const JsonEncoder.withIndent('  ').convert(data)))
+        ..addFile(ArchiveFile.string('jesselicious.json', const JsonEncoder.withIndent('  ').convert(data)))
         ..addFile(ArchiveFile.string(syncLedgerEntry, stamps));
       final zip = ZipEncoder().encodeBytes(archive);
       final now = DateTime.now().toUtc();

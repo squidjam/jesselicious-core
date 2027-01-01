@@ -23,7 +23,7 @@ class NutritionWidgets {
   static const levels = 48;
   static const kcalSize = Size(320, 150);
   static const _pendingKey = 'nutri_pending';
-  static const _route = MethodChannel('gymmane/open');
+  static const _route = MethodChannel('jesselicious/open');
   static String _signature = '';
 
   static String signature() {

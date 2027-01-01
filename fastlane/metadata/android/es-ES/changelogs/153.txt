@@ -1,4 +1,4 @@
-GymMane 2.4.0
+Jesselicious 2.4.0
 
 • App para relojes Wear OS (beta), sincronizada por Bluetooth
 • Accesos en el panel: el entreno de hoy y tu pase del gimnasio

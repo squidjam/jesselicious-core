@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:jesselicious/widgets/ui_kit.dart';
 
 void main() {
   testWidgets('el contenido que encoge a media inercia no repinta durante el layout', (tester) async {

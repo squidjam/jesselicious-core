@@ -1386,7 +1386,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Chọn bản sao lưu .zip (hoặc .json cũ hơn) đã xuất từ GymMane. Thao tác này thay thế dữ liệu hiện tại, kể cả ảnh và video.';
+      'Chọn bản sao lưu .zip (hoặc .json cũ hơn) đã xuất từ Jesselicious. Thao tác này thay thế dữ liệu hiện tại, kể cả ảnh và video.';
 
   @override
   String get import => 'Nhập';
@@ -1428,7 +1428,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Giới thiệu GymMane';
+  String get aboutJesselicious => 'Giới thiệu Jesselicious';
 
   @override
   String get yourProfile => 'HỒ SƠ CỦA BẠN';
@@ -1465,7 +1465,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ageLabel => 'TUỔI';
 
   @override
-  String get birthDate => 'Date of birth';
+  String get birthDate => 'Ngày sinh';
 
   @override
   String get heightLabel => 'CHIỀU CAO';
@@ -1973,22 +1973,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keepScreenOn => 'Giữ màn hình sáng khi tập';
 
   @override
-  String get hrStrapSetting => 'Heart rate monitor';
+  String get hrStrapSetting => 'Thiết bị đo nhịp tim';
 
   @override
-  String get hrStrapHint => 'A strap or watch that broadcasts your heart rate over Bluetooth';
+  String get hrStrapHint => 'Dây đeo hoặc đồng hồ phát nhịp tim qua Bluetooth';
 
   @override
-  String get hrStrapConnect => 'Connect';
+  String get hrStrapConnect => 'Kết nối';
 
   @override
-  String get hrStrapForgetTitle => 'Forget this monitor?';
+  String get hrStrapForgetTitle => 'Quên thiết bị này?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Jesselicious sẽ ngừng đọc thiết bị này trong khi tập luyện.';
 
   @override
-  String get hrStrapForget => 'Forget';
+  String get hrStrapForget => 'Quên';
 
   @override
   String get lockWorkout => 'Khóa màn hình';
@@ -2240,7 +2240,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane không bao giờ kết nối với AI. Bạn lấy danh sách bài tập ra, dán vào trợ lý mà bạn vẫn dùng, rồi mang câu trả lời của nó trở lại. Không gì tự rời khỏi điện thoại.';
+      'Jesselicious không bao giờ kết nối với AI. Bạn lấy danh sách bài tập ra, dán vào trợ lý mà bạn vẫn dùng, rồi mang câu trả lời của nó trở lại. Không gì tự rời khỏi điện thoại.';
 
   @override
   String aiMissing(int n) {
@@ -2266,7 +2266,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get awardFirstStepName => 'Bước đầu tiên';
 
   @override
-  String get awardFirstStepLine => 'Chào mừng đến với GymMane. Huy chương này là quà tặng.';
+  String get awardFirstStepLine => 'Chào mừng đến với Jesselicious. Huy chương này là quà tặng.';
 
   @override
   String get awardFirstWorkoutName => 'Buổi tập đầu tiên';
@@ -2621,27 +2621,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
-
-  @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
 
   @override
   String yearCardTitle(String year) {
@@ -3012,7 +2991,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: mở tệp bằng GymMane để thêm vào.';
+    return '$name: mở tệp bằng Jesselicious để thêm vào.';
   }
 
   @override
@@ -3020,7 +2999,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Dán giáo án tập vào đây: giáo án được chia sẻ từ GymMane, câu trả lời của AI, JSON hoặc CSV.';
+      'Dán giáo án tập vào đây: giáo án được chia sẻ từ Jesselicious, câu trả lời của AI, JSON hoặc CSV.';
 
   @override
   String get pasteAction => 'Dán';
@@ -3048,11 +3027,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Không có gì ở đây mà GymMane có thể nhập';
+  String get nothingToImport => 'Không có gì ở đây mà Jesselicious có thể nhập';
 
   @override
   String get aiStepCopy =>
-      'Sao chép yêu cầu. Nó chứa danh sách bài tập của bạn và định dạng mà GymMane đọc được.';
+      'Sao chép yêu cầu. Nó chứa danh sách bài tập của bạn và định dạng mà Jesselicious đọc được.';
 
   @override
   String get aiStepAsk =>
@@ -3178,13 +3157,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stickerSaved => 'Đã lưu vào thư viện ảnh';
 
   @override
-  String get stickerAnimated => 'Animated';
+  String get stickerAnimated => 'Video hoạt ảnh';
 
   @override
-  String get stickerMakingVideo => 'Making the video…';
+  String get stickerMakingVideo => 'Đang tạo video…';
 
   @override
-  String get stickerVideoSaved => 'Video saved to your gallery';
+  String get stickerVideoSaved => 'Đã lưu video vào thư viện ảnh';
 
   @override
   String get stickerMotionDraw => 'Trace';
@@ -3217,7 +3196,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Gửi cho bạn tập, bạn bè hoặc gia đình. Họ sẽ nhận một tệp nhỏ mở được bằng GymMane và thêm vào chỉ với một lần chạm, kèm các hiệp và mức tạ.';
+      'Gửi cho bạn tập, bạn bè hoặc gia đình. Họ sẽ nhận một tệp nhỏ mở được bằng Jesselicious và thêm vào chỉ với một lần chạm, kèm các hiệp và mức tạ.';
 
   @override
   String get removedFromRoutine => 'Đã gỡ khỏi giáo án tập';
@@ -3277,7 +3256,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get weekStartSetting => 'Tuần bắt đầu vào';
 
   @override
-  String get streakByGoalSetting => 'Streak by weekly goal';
+  String get streakByGoalSetting => 'Chuỗi theo mục tiêu hàng tuần';
 
   @override
   String get stepOutOfWorkout => 'Tạm dừng và thoát';
@@ -3371,7 +3350,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'Số bước chỉ nằm trên điện thoại của bạn. GymMane không bao giờ kết nối internet.';
+      'Số bước chỉ nằm trên điện thoại của bạn. Jesselicious không bao giờ kết nối internet.';
 
   @override
   String get stepsInfoOff => 'Tắt bất cứ lúc nào trong Cài đặt hoặc trong Health Connect.';
@@ -3729,7 +3708,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appIcon => 'Biểu tượng ứng dụng';
 
   @override
-  String get appIconHint => 'GymMane trông thế nào trên màn hình chính';
+  String get appIconHint => 'Jesselicious trông thế nào trên màn hình chính';
 
   @override
   String get appIconColors => 'Màu sắc';
@@ -4045,14 +4024,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keepScreenOnHint => 'Màn hình luôn sáng khi bạn tập';
 
   @override
-  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+  String get librePodsHrmSetting => 'Nhịp tim AirPods qua LibrePods';
 
   @override
-  String get librePodsHrmHint =>
-      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint => 'Cần LibrePods và quyền truy cập nhịp tim trong Health Connect.';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+  String get librePodsHrmMissing => 'Cài đặt LibrePods để đo nhịp tim bằng AirPods.';
 
   @override
   String get demoSizeRowHint => 'Hình minh họa bài tập trong buổi tập';
@@ -4929,7 +4907,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. GymMane trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
+      'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. Jesselicious trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
 
   @override
   String get nutritionAboutScanTitle => 'Không bao giờ quét mã';
@@ -4943,7 +4921,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của GymMane.';
+      'Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của Jesselicious.';
 
   @override
   String get nutritionAboutBetaTitle => 'Vẫn đang beta';
@@ -5035,7 +5013,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Đánh dấu trong GymMane sau khi bạn đã dùng.';
+  String get notifSuppTap => 'Đánh dấu trong Jesselicious sau khi bạn đã dùng.';
 
   @override
   String get suppNoneToday => 'Hôm nay không cần dùng gì.';
@@ -5933,7 +5911,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Sắp xếp các bậc từ dễ nhất đến khó nhất. Khi bạn tập 3 hiệp 8 lần lặp hai buổi liên tiếp (5 với các bài chậm), GymMane sẽ đề xuất bậc tiếp theo.';
+      'Sắp xếp các bậc từ dễ nhất đến khó nhất. Khi bạn tập 3 hiệp 8 lần lặp hai buổi liên tiếp (5 với các bài chậm), Jesselicious sẽ đề xuất bậc tiếp theo.';
 
   @override
   String get ladderBuiltIn =>
@@ -6928,14 +6906,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane miễn phí và sẽ luôn như vậy, không quảng cáo và không có gì bị giấu.\n\nNếu ứng dụng giúp ích cho việc tập luyện của bạn, mời tôi một ly cà phê sẽ làm tôi vui cả ngày ☕\nCòn nếu không thể, đừng lo: một ngôi sao trên GitHub cũng vậy ⭐';
+      'Jesselicious miễn phí và sẽ luôn như vậy, không quảng cáo và không có gì bị giấu.\n\nNếu ứng dụng giúp ích cho việc tập luyện của bạn, mời tôi một ly cà phê sẽ làm tôi vui cả ngày ☕\nCòn nếu không thể, đừng lo: một ngôi sao trên GitHub cũng vậy ⭐';
 
   @override
   String get perfSetting => 'Hiệu năng';
 
   @override
   String get perfSheetHint =>
-      'GymMane dùng bao nhiêu tài nguyên điện thoại. Bạn có thể thay đổi từng phần bên dưới.';
+      'Jesselicious dùng bao nhiêu tài nguyên điện thoại. Bạn có thể thay đổi từng phần bên dưới.';
 
   @override
   String get perfLite => 'Tiết kiệm';
@@ -7532,7 +7510,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Khi bạn bắt đầu buổi tập, GymMane sẽ điền bước tiếp theo cho từng bài tập. Với Thêm lần lặp, bạn thêm một lần lặp mỗi hiệp cho đến 12, sau đó mức tạ tăng lên và bạn bắt đầu lại từ 8. Bạn vẫn có thể điều chỉnh từng bài tập trong trang của nó.';
+      'Khi bạn bắt đầu buổi tập, Jesselicious sẽ điền bước tiếp theo cho từng bài tập. Với Thêm lần lặp, bạn thêm một lần lặp mỗi hiệp cho đến 12, sau đó mức tạ tăng lên và bạn bắt đầu lại từ 8. Bạn vẫn có thể điều chỉnh từng bài tập trong trang của nó.';
 
   @override
   String get noteFolders => 'Thư mục';
@@ -8016,7 +7994,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cho những máy hiển thị chữ bị lỗi. Hiệu ứng mờ vẫn giữ, vài hiệu ứng sẽ đơn giản hơn';
 
   @override
-  String get gfxRestartTitle => 'Khởi động lại GymMane?';
+  String get gfxRestartTitle => 'Khởi động lại Jesselicious?';
 
   @override
   String get gfxRestartBody =>
@@ -8111,7 +8089,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wearSyncNow => 'Đồng bộ ngay';
 
   @override
-  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở GymMane trên cả hai.';
+  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở Jesselicious trên cả hai.';
 
   @override
   String get routinesOrder => 'Sắp xếp giáo án';
@@ -8184,10 +8162,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get webPhoneFolderHow =>
-      'Được chọn khi cài máy chủ. Để đổi, đặt GYMMANE_SYNC trong tệp .env của máy chủ rồi khởi động lại.';
+      'Được chọn khi cài máy chủ. Để đổi, đặt JESSELICIOUS_SYNC trong tệp .env của máy chủ rồi khởi động lại.';
 
   @override
-  String get webPhoneOffHow => 'Để bật, xóa GYMMANE_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.';
+  String get webPhoneOffHow =>
+      'Để bật, xóa JESSELICIOUS_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.';
 
   @override
   String webPhoneDevices(int n) {
@@ -8505,13 +8484,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchSubtitle => 'Giáo án trên cổ tay, buổi tập quay về điện thoại';
 
   @override
-  String get watchPoint1 => 'Cài GymMane lên đồng hồ';
+  String get watchPoint1 => 'Cài Jesselicious lên đồng hồ';
 
   @override
   String get watchPoint1Body => 'Cùng một ứng dụng như trên điện thoại. Chạm để xem hướng dẫn cài.';
 
   @override
-  String get watchPoint2 => 'Mở GymMane trên cả hai';
+  String get watchPoint2 => 'Mở Jesselicious trên cả hai';
 
   @override
   String get watchPoint2Body =>
@@ -8539,13 +8518,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchSearching => 'Đang tìm đồng hồ…';
 
   @override
-  String get watchSearchingHint => 'Mở GymMane trên đồng hồ nếu chưa mở.';
+  String get watchSearchingHint => 'Mở Jesselicious trên đồng hồ nếu chưa mở.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth đang tắt.';
 
   @override
-  String get watchNotFound => 'Không thấy đồng hồ. Mở GymMane trên đồng hồ rồi thử lại.';
+  String get watchNotFound => 'Không thấy đồng hồ. Mở Jesselicious trên đồng hồ rồi thử lại.';
 
   @override
   String get watchNever => 'Chưa đồng bộ.';
@@ -8620,7 +8599,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get qsAdded => 'Đã thêm';
 
   @override
-  String get qsManual => 'Kéo Cài đặt nhanh xuống, chạm vào bút chì và kéo ô GymMane vào các ô của bạn.';
+  String get qsManual => 'Kéo Cài đặt nhanh xuống, chạm vào bút chì và kéo ô Jesselicious vào các ô của bạn.';
 
   @override
   String get qsPassUse => 'Mở từ Cài đặt nhanh';
@@ -9096,64 +9075,69 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ramadanIftar => 'Iftar';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'Chế độ Ramadan';
 
   @override
   String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+      'Nhịn ăn mỗi ngày từ suhoor đến iftar, đồng thời theo dõi ngày đã nhịn và ngày cần nhịn bù. Bữa sáng và bữa tối sẽ trở thành suhoor và iftar.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'Dùng giờ của thành phố bạn và điều chỉnh vài ngày một lần.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'Ramadan · ngày $n';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'Đến iftar';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => 'Bạn có thể ăn';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'Iftar lúc $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'Suhoor đến $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => 'Hôm nay không nhịn ăn';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => 'Được tính là một ngày cần nhịn bù';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Đã nhịn $n ngày',
+      one: 'Đã nhịn 1 ngày',
+    );
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return 'Còn $n ngày cần nhịn bù';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => 'Không nhịn ăn hôm nay';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => 'Nhịn ăn hôm nay';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => 'Bắt đầu Ramadan mới';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => 'Số ngày đã nhịn và ngày cần nhịn bù sẽ được đặt lại về không.';
 
   @override
   String get trendFullView => 'Xem đầy đủ';
@@ -9333,70 +9317,70 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'Chuỗi uống thực phẩm bổ sung';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'Tất cả thực phẩm bổ sung';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => 'Chuỗi hiện tại';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => 'Chuỗi dài nhất';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => 'Tháng này';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ngày', one: '1 ngày');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'Đã dùng tất cả';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => 'Đã dùng một phần';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => 'Chưa dùng';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'Từng loại, trong 30 ngày gần nhất';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => 'Đã dùng từ';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => 'Tổng số lần dùng';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => '30 ngày gần nhất';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'Chưa đến lúc dùng';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'Quét mã vạch';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'Bằng Jesselicious Scanner';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'Ứng dụng cộng đồng · không thuộc Jesselicious';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'Quét mã vạch để hiện sản phẩm cho bạn kiểm tra.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => 'Tính năng tìm sản phẩm trực tuyến nằm trong một ứng dụng riêng.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'Tải Jesselicious Scanner';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';
@@ -9473,13 +9457,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
 
   @override
-  String get useRuler => 'Use the ruler';
+  String get useRuler => 'Dùng thước';
 
   @override
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Jesselicious, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -9579,7 +9563,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get widgetOpacity => 'Opacity';
 
   @override
-  String get saveToMyFoods => 'Save to My foods';
+  String get saveToMyFoods => 'Lưu vào Thực phẩm của tôi';
 
   @override
   String get savedToMyFoods => 'Saved to My foods';
@@ -10810,14 +10794,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -10833,10 +10817,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -10844,4 +10828,1166 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get saveToDevice => 'Lưu vào thiết bị';
+
+  @override
+  String get fileSaved => 'Đã lưu tệp';
+
+  @override
+  String get fileSaveFailed => 'Không thể xuất tệp. Hãy thử lại.';
+
+  @override
+  String get exportJesselicious => 'Xuất sang Jesselicious';
+
+  @override
+  String get importJesselicious => 'Nhập từ Jesselicious';
+
+  @override
+  String get genderLabel => 'GIỚI';
+
+  @override
+  String get aboutBlurb => 'Do người tập tạ làm ra, cho người tập tạ.';
+
+  @override
+  String get exerciseArtwork => 'Hình minh họa bài tập';
+
+  @override
+  String get exerciseArtworkHint =>
+      'Tất cả hình minh họa đều có sẵn trong ứng dụng. Nếu chưa có hình phù hợp hoặc chưa được xác minh, ứng dụng sẽ dùng hình gốc. Tùy chọn giảm chuyển động tuân theo cài đặt hiệu năng.';
+
+  @override
+  String get imageMissing => 'Không có hình ảnh';
+
+  @override
+  String get importApps => 'Đọc được từ những ứng dụng nào';
+
+  @override
+  String get stickerStory => 'Tin Instagram';
+
+  @override
+  String get foodOnlineLookupTitle => 'Tra cứu thực phẩm trực tuyến';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'Khi bật, Jesselicious gửi mã vạch và ngôn ngữ ứng dụng đến Open Food Facts. Hình ảnh camera và lịch sử quét vẫn ở trên thiết bị này.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'Tra cứu thực phẩm trực tuyến là tùy chọn';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'Trình quét mã vạch vẫn hoạt động với lịch sử trên thiết bị và nhập liệu thủ công. Tra cứu thực phẩm trực tuyến là tùy chọn.';
+
+  @override
+  String get foodProductImagesTitle => 'Hình ảnh sản phẩm';
+
+  @override
+  String get foodProductImagesHint =>
+      'Tải hình ảnh sản phẩm từ Open Food Facts và lưu trong bộ nhớ đệm riêng của ứng dụng.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'Quyền riêng tư khi tra cứu thực phẩm';
+
+  @override
+  String get foodLookupPrivacyHint =>
+      'Xem dữ liệu nào được gửi khi tra cứu bằng mã vạch và hình ảnh sản phẩm.';
+
+  @override
+  String get foodPrivacySheetTitle => 'Tra cứu thực phẩm và quyền riêng tư';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'Bật riêng từng tính năng trực tuyến. Jesselicious vẫn dùng được khi ngoại tuyến.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'Tra cứu bằng mã vạch';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'Khi bật, mã vạch và ngôn ngữ ứng dụng được gửi đến Open Food Facts để tìm thông tin dinh dưỡng công khai của sản phẩm. Hình ảnh camera, dữ liệu sức khỏe, thông tin hồ sơ và phần còn lại của lịch sử không được gửi.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'Ngay cả khi tắt tùy chọn này, bạn vẫn có thể dùng camera và nhập thủ công; lịch sử được lưu trên thiết bị.';
+
+  @override
+  String get foodPrivacyImageTitle => 'Hình ảnh sản phẩm';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'Nếu bật riêng tính năng này, Jesselicious sẽ truy cập địa chỉ hình ảnh do Open Food Facts cung cấp và tải một ảnh nhỏ mặt trước sản phẩm. Máy chủ hình ảnh có thể thấy địa chỉ IP của bạn và yêu cầu tải ảnh sản phẩm.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'Hình ảnh chỉ được lưu trong bộ nhớ đệm riêng của ứng dụng này. Chúng không được thêm vào Photos và ứng dụng không yêu cầu quyền truy cập bộ nhớ.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'Lưu giữ và xóa dữ liệu';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'Lịch sử tra cứu được lưu trên thiết bị. Xóa lịch sử quét cũng xóa hình ảnh sản phẩm đã lưu trong bộ nhớ đệm. Tắt hình ảnh sẽ ngừng các lượt tải sau này và xóa bộ nhớ đệm riêng của ứng dụng.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'Hệ điều hành có thể tự xóa các tệp trong bộ nhớ đệm riêng để giải phóng dung lượng.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'Không có quảng cáo hay liên kết tiếp thị. Bạn có thể bật tra cứu trực tuyến nhưng vẫn tắt hình ảnh sản phẩm.';
+
+  @override
+  String get scannerLookupTitle => 'Tra cứu sản phẩm này trực tuyến?';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious gửi mã vạch và ngôn ngữ ứng dụng đến Open Food Facts. Hình ảnh camera, hoạt động và thông tin hồ sơ vẫn ở trên thiết bị này.';
+
+  @override
+  String get scannerLookupAllow => 'Cho phép tra cứu';
+
+  @override
+  String get scannerLookupFailed => 'Không tìm thấy sản phẩm. Hãy thử lại hoặc nhập thông tin thủ công.';
+
+  @override
+  String get scannerLookupTimeout => 'Dịch vụ tra cứu phản hồi quá lâu. Hãy kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'Không có kết nối để tra cứu sản phẩm. Bạn có thể dùng sản phẩm đã lưu trên thiết bị hoặc nhập thủ công.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'Quyền camera đang tắt';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'Hãy cho phép camera trong cài đặt ứng dụng để quét mã vạch. Bạn vẫn có thể nhập thủ công và dùng lịch sử trên thiết bị.';
+
+  @override
+  String get scannerCameraOpenSettings => 'Mở cài đặt ứng dụng';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'Camera không khả dụng';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'Không thể khởi động camera. Hãy đóng các ứng dụng khác đang dùng camera rồi thử lại, hoặc nhập sản phẩm thủ công.';
+
+  @override
+  String get scannerHistoryTooltip => 'Lịch sử quét';
+
+  @override
+  String get scannerFlashTooltip => 'Bật hoặc tắt đèn flash';
+
+  @override
+  String get scannerAimBarcode => 'Đặt mã vạch vào khung';
+
+  @override
+  String get scannerEnterManually => 'Nhập sản phẩm thủ công';
+
+  @override
+  String get scannerCameraLocal =>
+      'Hình ảnh camera được xử lý trên thiết bị này. Tra cứu trực tuyến là tùy chọn.';
+
+  @override
+  String get scannerEnergy => 'Năng lượng';
+
+  @override
+  String get scannerProtein => 'Chất đạm';
+
+  @override
+  String get scannerCarbohydrates => 'Carbohydrate';
+
+  @override
+  String get scannerFat => 'Chất béo';
+
+  @override
+  String get scannerFiber => 'Chất xơ';
+
+  @override
+  String get scannerSugar => 'Đường';
+
+  @override
+  String get scannerSodium => 'Natri';
+
+  @override
+  String get scannerImageCached => 'Hình ảnh sản phẩm đã được lưu vào bộ nhớ đệm trên thiết bị này.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'Khẩu phần: $serving';
+  }
+
+  @override
+  String get scannerNoValues =>
+      'Chưa có thông tin dinh dưỡng. Bạn có thể thêm thông tin trong trình chỉnh sửa thực phẩm.';
+
+  @override
+  String get scannerSource =>
+      'Nguồn: Open Food Facts (ODbL). Giá trị trên 100 g/ml; hãy đối chiếu với bao bì.';
+
+  @override
+  String get scannerUseValues => 'Dùng các giá trị này';
+
+  @override
+  String get scannerClearTitle => 'Xóa lịch sử quét?';
+
+  @override
+  String get scannerClearBody =>
+      'Thao tác này sẽ xóa các sản phẩm được lưu cục bộ từ trình quét trên thiết bị này.';
+
+  @override
+  String get scannerClearConfirm => 'Xóa lịch sử';
+
+  @override
+  String get scannerHistoryTitle => 'Lịch sử quét';
+
+  @override
+  String get scannerHistorySubtitle => 'Được lưu trên thiết bị để dùng lại khi ngoại tuyến';
+
+  @override
+  String get scannerHistoryEmpty => 'Chưa quét sản phẩm nào';
+
+  @override
+  String get scannerManualInvalid => 'Nhập mã vạch EAN/UPC hợp lệ và tên sản phẩm.';
+
+  @override
+  String get scannerManualTitle => 'Nhập sản phẩm thủ công';
+
+  @override
+  String get scannerManualSubtitle => 'Không cần camera hay danh mục trực tuyến';
+
+  @override
+  String get scannerBarcode => 'Mã vạch';
+
+  @override
+  String get scannerProductName => 'Tên sản phẩm';
+
+  @override
+  String get scannerServingLabel => 'Khẩu phần';
+
+  @override
+  String get scannerServingExample => 'ví dụ: 30 g hoặc 250 ml';
+
+  @override
+  String get healthDashboard => 'Lịch sử chỉ số sức khỏe';
+
+  @override
+  String get healthDashboardHint => 'Sức khỏe của bạn trong nháy mắt';
+
+  @override
+  String get healthWeightSource => 'Lịch sử Jesselicious · số đo thủ công, cân và dữ liệu đã nhập';
+
+  @override
+  String get healthStress => 'Căng thẳng';
+
+  @override
+  String get healthStressSource => 'Nhật ký tâm trạng · tự đánh giá từ 1 đến 5';
+
+  @override
+  String get healthWorkoutHeart => 'Nhịp tim trung bình trong cả buổi tập';
+
+  @override
+  String get healthVo2Max => 'VO₂ tối đa';
+
+  @override
+  String get healthSkinTemperatureDelta => 'Thay đổi nhiệt độ da';
+
+  @override
+  String get healthDeepSleep => 'Giấc ngủ sâu';
+
+  @override
+  String get healthRemSleep => 'Giấc ngủ REM';
+
+  @override
+  String get healthTotalKcal => 'Tổng calo';
+
+  @override
+  String get heartRateWatchTitle => 'Nhịp tim từ đồng hồ';
+
+  @override
+  String get heartRateWatchWaiting => 'Đang chờ số đo gần đây từ đồng hồ';
+
+  @override
+  String get heartRateBelowZone => 'Thấp hơn các vùng luyện tập ước tính';
+
+  @override
+  String get heartRateZoneRecovery => 'Phục hồi';
+
+  @override
+  String get heartRateZoneEasy => 'Nhẹ';
+
+  @override
+  String get heartRateZoneAerobic => 'Aerobic';
+
+  @override
+  String get heartRateZoneThreshold => 'Ngưỡng';
+
+  @override
+  String get heartRateZoneMaximum => 'Tối đa';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'Vùng $zone · $name · $low–$high nhịp/phút';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'Ở tuổi $age: nhịp tim tối đa ước tính là $max nhịp/phút. Các vùng này chỉ mang tính tham khảo chung.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'Đây không phải mục tiêu cá nhân hay lời khuyên y tế. Nếu cảm thấy không khỏe, hãy dừng lại, nghỉ ngơi và tìm hỗ trợ y tế.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return 'Trung bình $avg nhịp/phút · tối đa $max nhịp/phút';
+  }
+
+  @override
+  String get healthHeartPermission => 'Cho phép truy cập dữ liệu nhịp tim';
+
+  @override
+  String get healthPeriodSources => 'Nhật ký Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'Đọc dữ liệu kỳ kinh';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'Nhập kỳ kinh được ghi lại trong các ứng dụng sức khỏe khác.';
+
+  @override
+  String get healthLinkWritePeriods => 'Chia sẻ kỳ kinh với Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'Gửi dữ liệu kỳ kinh của Jesselicious đến Health Connect.';
+
+  @override
+  String get reportSharePdf => 'Chia sẻ PDF';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.';
+
+  @override
+  String get backupPreflightTitle => 'Kiểm tra bản sao lưu trước khi thay dữ liệu';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'Dữ liệu sẽ không đổi cho đến khi bạn xác nhận. Hãy kiểm tra nội dung và các cảnh báo bên dưới.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'Không thể nhập bản sao lưu';
+
+  @override
+  String get backupPreflightInvalidSubtitle =>
+      'Kho lưu trữ đã được kiểm tra mà không thay đổi dữ liệu hiện tại.';
+
+  @override
+  String get backupPreflightSessions => 'Buổi tập';
+
+  @override
+  String get backupPreflightRoutines => 'Giáo án';
+
+  @override
+  String get backupPreflightNotes => 'Ghi chú';
+
+  @override
+  String get backupPreflightMedia => 'Tệp phương tiện liên quan';
+
+  @override
+  String get backupPreflightFiles => 'Tệp';
+
+  @override
+  String get backupPreflightExpanded => 'Kích thước sau khi giải nén';
+
+  @override
+  String get backupPreflightUnknown => 'Không rõ';
+
+  @override
+  String get backupPreflightReplace => 'Thay thế dữ liệu hiện tại';
+
+  @override
+  String get aboutBasedOn => 'Dựa trên GymMane của InlitX';
+
+  @override
+  String get homeSlowDown => 'Hôm nay hãy thử giảm tốc độ một chút';
+
+  @override
+  String get moodWriteAboutIt => 'Bạn có muốn viết về chuyện đã xảy ra không?';
+
+  @override
+  String get moodSavedJournalPrompt => 'Đã lưu tâm trạng. Bạn có muốn viết tiếp trong nhật ký riêng không?';
+
+  @override
+  String get openJournal => 'Mở nhật ký';
+
+  @override
+  String get moodCheckIn => 'Ghi nhận tâm trạng';
+
+  @override
+  String get moodHowFeel => 'Bạn cảm thấy thế nào?';
+
+  @override
+  String get moodRememberHint => 'Có điều gì bạn muốn ghi nhớ không?';
+
+  @override
+  String get moodTracking => 'Theo dõi tâm trạng';
+
+  @override
+  String get periodTracking => 'Theo dõi chu kỳ kinh nguyệt';
+
+  @override
+  String get periodLogTitle => 'Nhật ký kinh nguyệt';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'Đây chỉ là ước tính theo lịch, không phải biện pháp tránh thai hay lời khuyên y tế.';
+
+  @override
+  String get periodMarkOngoing => 'Đánh dấu là kỳ kinh hiện tại';
+
+  @override
+  String get periodAverageCycle => 'Độ dài chu kỳ trung bình';
+
+  @override
+  String get periodSymptoms => 'Triệu chứng';
+
+  @override
+  String get periodOptionalDetails => 'Chi tiết tùy chọn';
+
+  @override
+  String get periodOngoing => 'Đang diễn ra';
+
+  @override
+  String get periodAddEntry => 'Thêm mục ghi nhận';
+
+  @override
+  String get draftRoutine => 'Bản nháp giáo án';
+
+  @override
+  String get routineNameRequired => 'Hãy nhập tên giáo án.';
+
+  @override
+  String get routineUnavailableExercises => 'Hãy xóa hoặc thay thế các bài tập không khả dụng.';
+
+  @override
+  String get weeklyDebriefEmpty => 'Hãy ghi lại một buổi tập trước, sau đó xem điều gì đã thay đổi.';
+
+  @override
+  String get weeklyDebriefSignals => 'Tín hiệu từ dữ liệu tuần này';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'Tuần này không có tín hiệu bất thường. Hãy tiếp tục dùng kế hoạch đã ghi làm nền tảng ổn định.';
+
+  @override
+  String get weeklyDebriefDraft => 'Xem lại bản nháp giáo án';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'Bản nháp này chỉ là đề xuất. Không có gì thay đổi cho đến khi bạn xem lại và lưu.';
+
+  @override
+  String get foodPackageWarning => 'Hãy đối chiếu các giá trị với bao bì trước khi lưu.';
+
+  @override
+  String get coachingEvidenceTitle => 'Vì sao có tín hiệu này?';
+
+  @override
+  String get coachingEvidenceSubtitle => 'Nguồn đã xem xét và những giới hạn quan trọng';
+
+  @override
+  String get coachingEvidenceUnavailable => 'Hiện chưa có nguồn tham khảo đã được xem xét cho tín hiệu này.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'Mức độ bằng chứng: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'Đồng thuận';
+
+  @override
+  String get coachingEvidenceModerate => 'Trung bình';
+
+  @override
+  String get coachingEvidenceLimited => 'Hạn chế';
+
+  @override
+  String get coachingEvidenceLimitations => 'GIỚI HẠN';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'Đã xem xét ngày $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'Mở nguồn gốc';
+
+  @override
+  String get groceryListTitle => 'Danh sách mua sắm';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans kế hoạch đã lên lịch',
+      one: '1 kế hoạch đã lên lịch',
+    );
+    String _temp1 = intl.Intl.pluralLogic(left, locale: localeName, other: 'Còn $left món', one: 'Còn 1 món');
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty => 'Hãy lên kế hoạch bữa ăn cho ít nhất một ngày để tạo danh sách mua sắm.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw sống · $cooked đã nấu';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return 'Khẩu phần: $portions';
+  }
+
+  @override
+  String get groceryClearChecked => 'Bỏ đánh dấu các món đã chọn';
+
+  @override
+  String get groceryOther => 'Khác';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Có bài tập trong số $count bài chưa được ghi nhận trong $days ngày',
+      one: 'Bài tập này chưa được ghi nhận trong $days ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'Điểm trung bình từ các lần ghi nhận giấc ngủ gần đây là $value.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connect ghi nhận giấc ngủ gần đây kéo dài $duration; điều này có thể ảnh hưởng đến buổi tập hôm nay.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'Điểm trung bình từ các lần ghi nhận năng lượng gần đây là $value.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'Xem lại trước khi bắt đầu';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'Bắt đầu thận trọng giữ nguyên giáo án nhưng giảm một nửa số hiệp làm việc (làm tròn lên) và giảm mức tạ bên ngoài 10%. Không có gì thay đổi cho đến khi bạn chọn, và giáo án vẫn được giữ nguyên.';
+
+  @override
+  String get readinessStartPlanned => 'Bắt đầu theo kế hoạch';
+
+  @override
+  String get readinessStartConservative => 'Bắt đầu thận trọng';
+
+  @override
+  String get periodCalendarIntro => 'Chọn một ngày để ghi kỳ kinh và các chi tiết hằng ngày tùy chọn.';
+
+  @override
+  String get periodLegendLogged => 'Kỳ kinh đã ghi';
+
+  @override
+  String get periodLegendProjected => 'Kỳ kinh dự kiến';
+
+  @override
+  String get periodLegendFertile => 'Khoảng dễ thụ thai ước tính';
+
+  @override
+  String get periodLegendDetails => 'Đã ghi chi tiết ngày';
+
+  @override
+  String get periodShowPeriodForecast => 'Hiện kỳ kinh dự kiến';
+
+  @override
+  String get periodShowFertilityForecast => 'Hiện khoảng dễ thụ thai ước tính';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'Chưa có ước tính cá nhân. Hãy ghi ít nhất hai lần bắt đầu chu kỳ và hai kỳ kinh đã kết thúc.';
+
+  @override
+  String get periodNextExpected => 'Kỳ kinh tiếp theo ước tính';
+
+  @override
+  String get periodEstimatedPhase => 'Giai đoạn ước tính trong ngày này';
+
+  @override
+  String get periodLearnPhases => 'Tìm hiểu các giai đoạn';
+
+  @override
+  String get periodPhasesTitle => 'Các giai đoạn chu kỳ';
+
+  @override
+  String get periodPhasesIntro =>
+      'Đây chỉ là hướng dẫn chung. Thời điểm các giai đoạn khác nhau giữa mỗi người và mỗi chu kỳ.';
+
+  @override
+  String get periodPhaseMenstrual => 'Giai đoạn hành kinh';
+
+  @override
+  String get periodPhaseFollicular => 'Giai đoạn nang trứng';
+
+  @override
+  String get periodPhaseOvulatory => 'Giai đoạn rụng trứng';
+
+  @override
+  String get periodPhaseLuteal => 'Giai đoạn hoàng thể';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'Niêm mạc tử cung bong ra trong thời gian hành kinh.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'Các nang trứng phát triển và niêm mạc tử cung có thể dày lên trở lại.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'Sự rụng trứng có thể xảy ra gần giai đoạn này; ước tính theo lịch không thể xác nhận điều đó.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'Giai đoạn này theo sau sự rụng trứng; thời lượng và triệu chứng có thể khác nhau.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'Các mô tả này mang tính giáo dục, không phải chẩn đoán hay cách xác định khả năng sinh sản. Hãy hỏi chuyên gia y tế nếu có lo ngại về sức khỏe.';
+
+  @override
+  String get periodSelectedDay => 'Ngày đã chọn';
+
+  @override
+  String get periodEndOnSelectedDay => 'Đánh dấu kỳ kinh kết thúc vào ngày này';
+
+  @override
+  String get periodStartOnSelectedDay => 'Đánh dấu kỳ kinh bắt đầu vào ngày này';
+
+  @override
+  String get periodAlreadyStarted => 'Đã có ghi nhận kỳ kinh bắt đầu vào ngày này.';
+
+  @override
+  String get periodAlreadyRecorded => 'Ngày này đã thuộc một kỳ kinh được ghi nhận.';
+
+  @override
+  String get periodDailyDetailsTitle => 'Chi tiết hằng ngày';
+
+  @override
+  String get periodFromHealthConnect => 'Từ Health Connect';
+
+  @override
+  String get periodFlow => 'Lượng kinh';
+
+  @override
+  String get periodFlowIntensity => 'Mức độ ra kinh';
+
+  @override
+  String get periodFlowSpotting => 'Ra máu lấm tấm';
+
+  @override
+  String get periodFlowLight => 'Ít';
+
+  @override
+  String get periodFlowMedium => 'Vừa';
+
+  @override
+  String get periodFlowHeavy => 'Nhiều';
+
+  @override
+  String get periodClots => 'Có cục máu đông';
+
+  @override
+  String get periodClotsNone => 'Không có';
+
+  @override
+  String get periodClotsSmall => 'Nhỏ';
+
+  @override
+  String get periodClotsMedium => 'Vừa';
+
+  @override
+  String get periodClotsLarge => 'Lớn';
+
+  @override
+  String get periodPainLevel => 'Đau hoặc co thắt (0–10)';
+
+  @override
+  String get periodPainNone => 'Không đau';
+
+  @override
+  String get periodPainSevere => 'Đau dữ dội';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'không có';
+
+  @override
+  String get periodAdditionalDetails => 'Chi tiết khác';
+
+  @override
+  String get periodCervicalMucus => 'Dịch nhầy cổ tử cung';
+
+  @override
+  String get periodMucusDry => 'Khô';
+
+  @override
+  String get periodMucusSticky => 'Dính';
+
+  @override
+  String get periodMucusCreamy => 'Dạng kem';
+
+  @override
+  String get periodMucusWatery => 'Loãng như nước';
+
+  @override
+  String get periodMucusEggWhite => 'Như lòng trắng trứng';
+
+  @override
+  String get periodProduct => 'Sản phẩm dùng trong kỳ kinh';
+
+  @override
+  String get periodProductPad => 'Băng vệ sinh';
+
+  @override
+  String get periodProductTampon => 'Tampon';
+
+  @override
+  String get periodProductCup => 'Cốc nguyệt san';
+
+  @override
+  String get periodProductDisc => 'Đĩa nguyệt san';
+
+  @override
+  String get periodProductOther => 'Khác';
+
+  @override
+  String get periodCheckProduct => 'Kiểm tra sản phẩm';
+
+  @override
+  String get periodProductEventTime => 'Hành động này diễn ra lúc nào?';
+
+  @override
+  String get periodChangeProduct => 'Thay / đổ';
+
+  @override
+  String get periodProductChecked => 'Đã kiểm tra';
+
+  @override
+  String get periodProductChanged => 'Đã thay hoặc đổ';
+
+  @override
+  String get periodPrivateNotes => 'Ghi chú';
+
+  @override
+  String get periodHealthConnectHint =>
+      'Khi bật, dữ liệu được hỗ trợ về lượng kinh và dịch nhầy cổ tử cung có thể đồng bộ với Health Connect. Ghi chú và chi tiết khác vẫn ở Jesselicious.';
+
+  @override
+  String get periodOptional => 'Không bắt buộc';
+
+  @override
+  String get periodNotRecorded => 'Chưa ghi';
+
+  @override
+  String get periodTrainingReadiness => 'Mức độ sẵn sàng tập luyện (tự đánh giá)';
+
+  @override
+  String get periodDaySaved => 'Đã lưu chi tiết hằng ngày.';
+
+  @override
+  String get periodCycleDetails => 'Chi tiết chu kỳ';
+
+  @override
+  String get periodCycleNotes => 'Ghi chú chu kỳ';
+
+  @override
+  String get periodCycleLength => 'Độ dài chu kỳ';
+
+  @override
+  String periodDays(int days) {
+    return '$days ngày';
+  }
+
+  @override
+  String get periodCycleRecord => 'Bản ghi kỳ kinh';
+
+  @override
+  String get periodStarted => 'Bắt đầu';
+
+  @override
+  String get periodEnded => 'Kết thúc';
+
+  @override
+  String get periodEditCycle => 'Chỉnh sửa chi tiết chu kỳ';
+
+  @override
+  String get periodSymptomCramps => 'Co thắt';
+
+  @override
+  String get periodSymptomBloating => 'Đầy hơi';
+
+  @override
+  String get periodSymptomHeadache => 'Đau đầu';
+
+  @override
+  String get periodSymptomFatigue => 'Mệt mỏi';
+
+  @override
+  String get periodSymptomLowMood => 'Tâm trạng thấp';
+
+  @override
+  String get periodSymptomNausea => 'Buồn nôn';
+
+  @override
+  String get periodSymptomBackPain => 'Đau lưng';
+
+  @override
+  String get periodSymptomBreastTenderness => 'Căng tức ngực';
+
+  @override
+  String get periodSymptomDiarrhea => 'Tiêu chảy';
+
+  @override
+  String get periodSymptomCravings => 'Thèm ăn';
+
+  @override
+  String get periodSymptomInsomnia => 'Khó ngủ';
+
+  @override
+  String get periodSymptomDizziness => 'Chóng mặt';
+
+  @override
+  String get periodDailyWellbeing => 'Sức khỏe hằng ngày';
+
+  @override
+  String get periodInsightsTitle => 'Thông tin chu kỳ';
+
+  @override
+  String get periodInsightsSubtitle => 'Đánh giá hằng ngày và ghi nhận sau buổi tập được hiển thị riêng.';
+
+  @override
+  String get periodInsightsDailyTitle => 'Đánh giá hằng ngày · số ngày riêng biệt';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'Đánh giá trong buổi tập';
+
+  @override
+  String get periodInsightsNoData =>
+      'Chưa có đánh giá hoặc buổi tập nào được ghi nhận có giai đoạn ước tính.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'Chưa có dữ liệu được ghi nhận';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'Buổi tập: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'Thời lượng buổi tập trung bình: $value phút (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'Mẫu nhỏ — hãy diễn giải thận trọng';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'Giai đoạn và ngày chu kỳ chỉ là ước tính. Các mẫu dữ liệu cho thấy mối liên hệ, không chứng minh nguyên nhân; đánh giá hằng ngày tính theo ngày đã ghi và đánh giá tập luyện tính theo buổi.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'Không đưa vào tổng hợp theo giai đoạn: $days ngày đánh giá và $sessions buổi tập không có giai đoạn ước tính.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'Giai đoạn ước tính: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'Hồ sơ sản phẩm';
+
+  @override
+  String get periodProductAddProfile => 'Thêm hồ sơ';
+
+  @override
+  String get periodProductEditProfile => 'Sửa hồ sơ';
+
+  @override
+  String get periodProductDeleteProfile => 'Xóa hồ sơ';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return 'Xóa “$name”? Các sự kiện đã ghi vẫn giữ thông tin sản phẩm đã lưu.';
+  }
+
+  @override
+  String get periodProductProfileName => 'Tên hồ sơ';
+
+  @override
+  String get periodProductProfileNameHint => 'Ví dụ: cốc dùng hằng ngày';
+
+  @override
+  String get periodProductCapacity => 'Dung tích (mL)';
+
+  @override
+  String get periodProductCapacityHint => 'Nhập dung tích ghi trên sản phẩm';
+
+  @override
+  String get periodProductCapacityInvalid => 'Hãy nhập số nguyên lớn hơn 0.';
+
+  @override
+  String get periodProductAbsorbency => 'Độ thấm hút';
+
+  @override
+  String get periodProductAbsorbencyLight => 'Ít';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'Vừa';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'Nhiều';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'Siêu thấm';
+
+  @override
+  String get periodProductRecordFullness => 'Ghi nhận độ đầy / độ thấm';
+
+  @override
+  String get periodProductMeasurementHint => 'Quan sát ước lượng, không phải chỉ số an toàn.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'Độ đầy / độ thấm quan sát được: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'Ngừng sử dụng (không có sản phẩm mới)';
+
+  @override
+  String get periodProductStopped => 'Đã ngừng sử dụng';
+
+  @override
+  String get periodProductCancel => 'Hủy';
+
+  @override
+  String get periodProductTimerTitle => 'Ước tính thời điểm kiểm tra sản phẩm';
+
+  @override
+  String get periodProductTimerNone => 'Không có khoảng sử dụng sản phẩm đang hoạt động';
+
+  @override
+  String get periodProductTimerActive => 'Thời điểm kiểm tra ước tính';
+
+  @override
+  String get periodProductTimerOverdue => 'Đã qua thời điểm kiểm tra ước tính';
+
+  @override
+  String get periodProductTimerStopped => 'Đã ngừng sử dụng sản phẩm';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'Chưa đủ dữ liệu để ước tính';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'Thời điểm kiểm tra ước tính: $date lúc $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'Ước tính từ các số liệu đã lưu';
+
+  @override
+  String get periodProductTimerFallback => 'Đang dùng khoảng thời gian thủ công';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'Đây chỉ là ước tính, không đảm bảo an toàn. Hãy kiểm tra hoặc thay sản phẩm theo nhu cầu của bạn.';
+
+  @override
+  String get periodProductReminderEnabled => 'Nhắc kiểm tra sản phẩm';
+
+  @override
+  String get periodProductReminderDescription =>
+      'Nhắc tùy chọn trước thời điểm ước tính, kèm một lần nhắc lại có giới hạn.';
+
+  @override
+  String get periodProductReminderLeadTime => 'Nhắc tôi trước thời điểm ước tính';
+
+  @override
+  String get periodProductManualInterval => 'Khoảng thời gian dự phòng thủ công';
+
+  @override
+  String get periodProductManualIntervalUnset => 'Chưa đặt';
+
+  @override
+  String get periodProductManualIntervalHint => 'Chỉ dùng khi chưa đủ số liệu đo để ước tính thời điểm.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'Nhắc kiểm tra sản phẩm';
+
+  @override
+  String get periodProductReminderLeadBody => 'Sắp đến thời điểm kiểm tra sản phẩm ước tính.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'Nhắc kiểm tra sản phẩm lần nữa';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'Đã qua thời điểm kiểm tra sản phẩm ước tính. Hãy kiểm tra theo nhu cầu của bạn.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours giờ');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes phút');
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'Theo giai đoạn';
+
+  @override
+  String get periodInsightsByCycleDay => 'Theo ngày chu kỳ';
+
+  @override
+  String get periodInsightsDuration => 'Thời lượng buổi tập';
+
+  @override
+  String get periodInsightsNoCycleDays => 'Chưa có ước tính ngày chu kỳ.';
+
+  @override
+  String get periodInsightsNoMetric => 'Chưa có dữ liệu cho chỉ số này.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'Giai đoạn ước tính $phase: $value từ $count lượt ghi nhận';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'Không có dữ liệu cho giai đoạn ước tính $phase';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'Ngày $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'Ngày chu kỳ $day: $value từ $count lượt ghi nhận';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'Lượt ghi nhận: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'Không đưa vào biểu đồ ngày chu kỳ: $days ngày đánh giá và $sessions buổi tập chưa có ước tính ngày chu kỳ.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'Quan sát về việc sử dụng sản phẩm';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'Sự kiện: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'Mức độ đầy được ghi nhận khi thay (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'Lần thay không có số đo mức độ đầy: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'Không đưa vào nhóm theo giai đoạn: $count sự kiện sản phẩm không có giai đoạn ước tính.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'Không đưa vào nhóm theo ngày chu kỳ: $count sự kiện sản phẩm không có ngày chu kỳ ước tính.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'Các ghi nhận về mức độ đầy chỉ là quan sát mô tả; không thể hiện lượng máu hay ngưỡng an toàn của sản phẩm.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'Không hiển thị kết quả từ hình tượng kinh nguyệt; chưa xác nhận các yêu cầu chính xác của công cụ và quyền sử dụng trong ứng dụng này.';
+
+  @override
+  String get periodCycleComparisonTitle => 'So sánh giữa các chu kỳ';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'Chu kỳ bắt đầu vào $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'Số ngày có ghi nhận đau hoặc lượng kinh: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'Lưu ý về dữ liệu kinh nguyệt';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'Ở một số khu vực pháp lý, dữ liệu chu kỳ kinh nguyệt đã bị yêu cầu hoặc sử dụng trong các thủ tục pháp lý, bao gồm cả việc truy tố liên quan đến kết quả thai kỳ. Trước khi ghi lại dữ liệu này, hãy cân nhắc luật nơi bạn sống và những ai có thể truy cập thiết bị của bạn.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'Trước khi ghi vào Health Connect';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'Nếu tiếp tục, Jesselicious sẽ yêu cầu quyền ghi các mục kinh nguyệt và nhật ký hằng ngày vào Health Connect. Dữ liệu chu kỳ hiện có được lưu cục bộ cũng có thể được thêm vào. Các ứng dụng bạn cho phép trong Health Connect có thể truy cập dữ liệu này.';
 }

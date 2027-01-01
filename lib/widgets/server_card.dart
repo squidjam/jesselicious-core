@@ -10,7 +10,7 @@ import '../theme/app_theme.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
 
-const _guideUrl = 'https://github.com/InlitX/GymMane/blob/main/SELFHOST.md';
+const _guideUrl = 'https://github.com/squidjam/jesselicious-core/blob/main/SELFHOST.md';
 
 class ServerCard extends StatefulWidget {
   const ServerCard({super.key});

@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/health_metrics.dart';
-import 'package:gymmane/services/heart_rate.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/health_cards.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/services/health_metrics.dart';
+import 'package:jesselicious/services/heart_rate.dart';
+import 'package:jesselicious/services/local_store.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/widgets/health_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -308,7 +308,7 @@ void main() {
       expect(fit.healthWorkoutType(run), 'running');
       expect(fit.healthWorkoutType(walk), 'treadmill');
       expect(fit.healthWorkoutType(LoggedSession(end, 60, const [])), 'strength');
-      expect(HealthState.healthWorkoutId(lift), 'gymmane-${end.millisecondsSinceEpoch}');
+      expect(HealthState.healthWorkoutId(lift), 'jesselicious-${end.millisecondsSinceEpoch}');
       expect(HealthState.healthWorkoutId(lift), HealthState.healthWorkoutId(run),
           reason: 'mismo final, mismo registro: al reanudarlo se actualiza en vez de duplicarse');
       expect(fit.healthWorkoutNotes(lift), contains(' · '));
@@ -372,7 +372,7 @@ void main() {
 
     test('se conecta al pulsómetro guardado, pide permiso una vez por entreno y limpia el pulso si se pierde',
         () async {
-      const channel = MethodChannel('gymmane/strap');
+      const channel = MethodChannel('jesselicious/strap');
       final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final calls = <MethodCall>[];
       var allow = false;
@@ -403,7 +403,7 @@ void main() {
       heart.add(128);
       expect(heart.bpm.value, 128);
       await messenger.handlePlatformMessage(
-          'gymmane/strap', const StandardMethodCodec().encodeMethodCall(const MethodCall('lost')), (_) {});
+          'jesselicious/strap', const StandardMethodCodec().encodeMethodCall(const MethodCall('lost')), (_) {});
       expect(heart.bpm.value, isNull);
 
       await heart.sync(owner: next, live: false, allowed: true);

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/models/nutrition.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:jesselicious/catalog/exercise_catalog.dart';
+import 'package:jesselicious/models/nutrition.dart';
+import 'package:jesselicious/models/workout.dart';
+import 'package:jesselicious/state/fit_state.dart';
 
 void seedHeavy(int days, {int perWeek = 5}) {
   final rnd = math.Random(7);

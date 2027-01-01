@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
-import 'package:gymmane_mcp/gymmane_mcp.dart';
+import 'package:jesselicious_mcp/jesselicious_mcp.dart';
 import 'package:test/test.dart';
 
 final _now = DateTime(2026, 12, 4, 20);
@@ -43,18 +43,18 @@ Map<String, dynamic> _state({List<Map<String, dynamic>>? sessions, String units 
           ],
     };
 
-List<int> _zip(Map<String, dynamic> state) =>
-    ZipEncoder().encode(Archive()..addFile(ArchiveFile.string('gymmane.json', jsonEncode(state))));
+List<int> _zip(Map<String, dynamic> state, {String entryName = 'jesselicious.json'}) =>
+    ZipEncoder().encode(Archive()..addFile(ArchiveFile.string(entryName, jsonEncode(state))));
 
 void main() {
   late Directory dir;
 
-  setUp(() => dir = Directory.systemTemp.createTempSync('gymmane_mcp'));
+  setUp(() => dir = Directory.systemTemp.createTempSync('jesselicious_mcp'));
   tearDown(() => dir.deleteSync(recursive: true));
 
-  GymManeMcp server(DataSource source) => GymManeMcp(source, clock: () => _now);
+  JesseliciousMcp server(DataSource source) => JesseliciousMcp(source, clock: () => _now);
 
-  Future<String> call(GymManeMcp mcp, String tool, [Map<String, Object?> args = const {}]) async {
+  Future<String> call(JesseliciousMcp mcp, String tool, [Map<String, Object?> args = const {}]) async {
     final reply = await mcp.handle({
       'jsonrpc': '2.0',
       'id': 1,
@@ -123,9 +123,9 @@ void main() {
         {'r': 5, 'w': 100},
       ], muscle: 'quads'),
     ]);
-    File('${dir.path}/gymmane-auto-abcdef-2026-12-01-100000.zip').writeAsBytesSync(_zip(_state(sessions: [])));
-    File('${dir.path}/gymmane-auto-abcdef-2026-12-03-200000.zip').writeAsBytesSync(_zip(phone));
-    File('${dir.path}/gymmane-auto-ghijkl-2026-12-02-100000.zip').writeAsBytesSync(_zip(tablet));
+    File('${dir.path}/jesselicious-auto-abcdef-2026-12-01-100000.zip').writeAsBytesSync(_zip(_state(sessions: [])));
+    File('${dir.path}/jesselicious-auto-abcdef-2026-12-03-200000.zip').writeAsBytesSync(_zip(phone));
+    File('${dir.path}/jesselicious-auto-ghijkl-2026-12-02-100000.zip').writeAsBytesSync(_zip(tablet));
     final mcp = server(DataSource(SourceKind.sync, dir.path));
     final text = await call(mcp, 'list_workouts');
     expect(text, contains('Bench Press'));
@@ -152,6 +152,12 @@ void main() {
     expect(lines, hasLength(2));
     expect(jsonDecode(lines.first), {'jsonrpc': '2.0', 'id': 7, 'result': {}});
     expect((jsonDecode(lines.last) as Map)['error'], containsPair('code', -32700));
+    expect(await call(mcp, 'personal_records'), contains('Bench Press'));
+  });
+
+  test('a backup zip imports state from a nonstandard JSON filename', () async {
+    final file = File('${dir.path}/legacy-backup.zip')..writeAsBytesSync(_zip(_state(), entryName: 'legacy-state.json'));
+    final mcp = server(DataSource(SourceKind.backup, file.path));
     expect(await call(mcp, 'personal_records'), contains('Bench Press'));
   });
 

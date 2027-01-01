@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.gymmane.app"
+    namespace = "com.jesselicious.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.gymmane.app"
+        applicationId = "com.jesselicious.app"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

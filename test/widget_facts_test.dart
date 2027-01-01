@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/nutrition_widgets.dart';
-import 'package:gymmane/services/widget_facts.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_colors.dart';
+import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/services/nutrition_widgets.dart';
+import 'package:jesselicious/services/widget_facts.dart';
+import 'package:jesselicious/state/fit_state.dart';
+import 'package:jesselicious/theme/app_colors.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -21,7 +21,7 @@ class LaunchCurtain extends StatefulWidget {
 
 class _LaunchCurtainState extends State<LaunchCurtain> with SingleTickerProviderStateMixin {
   static const _runner = AssetImage('assets/img/splash-runner.webp');
-  static const _channel = MethodChannel('gymmane/splash');
+  static const _channel = MethodChannel('jesselicious/splash');
   static const _leave = Interval(0.66, 1, curve: Curves.easeInOutCubic);
 
   late final AnimationController _c;

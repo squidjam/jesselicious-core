@@ -1,6 +1,6 @@
 # Additional Terms
 
-GymMane
+Jesselicious
 Copyright (C) 2026 InlitX
 
 SPDX-License-Identifier: GPL-3.0-only
@@ -18,7 +18,7 @@ FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 ## Attribution
 
 In accordance with Section 7(b) of the GNU General Public License version 3,
-any covered work that contains GymMane, in whole or in part, or is based on
+any covered work that contains Jesselicious, in whole or in part, or is based on
 it, must retain the following author attribution in its Appropriate Legal
 Notices:
 
@@ -33,9 +33,9 @@ or a link.
 ## Scope
 
 This term applies to material whose copyright is held by InlitX, in versions
-of GymMane that include this file. Earlier versions remain under the GNU
+of Jesselicious that include this file. Earlier versions remain under the GNU
 General Public License version 3 alone.
 
 No other restriction is added. You may use, study, modify, share and sell
-GymMane or any work based on it, under any name and with any logo, as long as
+Jesselicious or any work based on it, under any name and with any logo, as long as
 you comply with the License and with the attribution above.

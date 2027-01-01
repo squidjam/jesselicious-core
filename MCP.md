@@ -1,12 +1,12 @@
-# GymMane MCP server
+# Jesselicious MCP server
 
-Let an AI app on your computer read your GymMane training log, so you can ask
+Let an AI app on your computer read your Jesselicious training log, so you can ask
 things like *"how did my bench press go this month?"* or *"am I training legs
 enough?"*.
 
 It is a small program that speaks the [Model Context Protocol](https://modelcontextprotocol.io)
 over stdio. Any app that supports MCP servers can use it. It is **read-only**:
-it never changes your data, and the GymMane app itself stays offline as always.
+it never changes your data, and the Jesselicious app itself stays offline as always.
 
 ## Where it reads from
 
@@ -28,8 +28,8 @@ The answers are as fresh as the last backup the phone wrote.
 For now it runs with the [Dart SDK](https://dart.dev/get-dart) (3.11 or newer):
 
 ```sh
-git clone https://github.com/InlitX/GymMane.git
-cd GymMane/mcp
+git clone https://github.com/squidjam/jesselicious-core.git
+cd Jesselicious/mcp
 dart pub get
 ```
 
@@ -39,20 +39,20 @@ this one (use your own paths):
 ```json
 {
   "mcpServers": {
-    "gymmane": {
+    "jesselicious": {
       "command": "dart",
       "args": [
         "run",
-        "/path/to/GymMane/mcp/bin/gymmane_mcp.dart",
+        "/path/to/Jesselicious/mcp/bin/jesselicious_mcp.dart",
         "--sync",
-        "/path/to/your/GymMane/sync/folder"
+        "/path/to/your/Jesselicious/sync/folder"
       ]
     }
   }
 }
 ```
 
-On Windows, write paths with forward slashes, like `C:/Users/you/Sync/GymMane`.
+On Windows, write paths with forward slashes, like `C:/Users/you/Sync/Jesselicious`.
 
 ## What it can answer
 

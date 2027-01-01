@@ -11,7 +11,7 @@ import 'live_channel.dart';
 class LiveWorkout {
   LiveWorkout._();
 
-  static final _live = LiveChannel('gymmane/live');
+  static final _live = LiveChannel('jesselicious/live');
 
   static int _flashes = 0;
   static DateTime? _flashAt;
@@ -37,7 +37,7 @@ class LiveWorkout {
     final restEnd = paused ? null : s.restEndsAt;
     final resting = restEnd != null && s.restRemaining != null;
 
-    final name = ex == null ? 'GymMane' : t.catalogName(ex.id, ex.name);
+    final name = ex == null ? 'Jesselicious' : t.catalogName(ex.id, ex.name);
     String detail;
     if (paused) {
       detail = titleCase(t.paused);

@@ -1467,7 +1467,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'درباره Gymo';
+  String get aboutJesselicious => 'درباره Gymo';
 
   @override
   String get yourProfile => 'پروفایل تو';
@@ -1503,7 +1503,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ageLabel => 'سن';
 
   @override
-  String get birthDate => 'Date of birth';
+  String get birthDate => 'تاریخ تولد';
 
   @override
   String get heightLabel => 'قد';
@@ -2010,22 +2010,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get keepScreenOn => 'صفحه هنگام تمرین روشن بماند';
 
   @override
-  String get hrStrapSetting => 'Heart rate monitor';
+  String get hrStrapSetting => 'دستگاه سنجش ضربان قلب';
 
   @override
-  String get hrStrapHint => 'A strap or watch that broadcasts your heart rate over Bluetooth';
+  String get hrStrapHint => 'بند یا ساعتی که ضربان قلب را از طریق بلوتوث ارسال می‌کند';
 
   @override
-  String get hrStrapConnect => 'Connect';
+  String get hrStrapConnect => 'اتصال';
 
   @override
-  String get hrStrapForgetTitle => 'Forget this monitor?';
+  String get hrStrapForgetTitle => 'این دستگاه فراموش شود؟';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Jesselicious دیگر هنگام تمرین از این دستگاه اطلاعات نمی‌خواند.';
 
   @override
-  String get hrStrapForget => 'Forget';
+  String get hrStrapForget => 'فراموش کردن';
 
   @override
   String get lockWorkout => 'قفل صفحه';
@@ -2664,27 +2664,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
 
   @override
-  String get festiveSetting => 'Christmas';
-
-  @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
-
-  @override
-  String get festiveEve => 'Christmas Eve';
-
-  @override
-  String get festiveChristmas => 'Christmas Day';
-
-  @override
-  String get festiveNewYearsEve => 'New Year\'s Eve';
-
-  @override
-  String get festiveNewYear => 'New Year\'s Day';
-
-  @override
-  String get festiveKings => 'Epiphany';
-
-  @override
   String yearCardTitle(String year) {
     return 'Your $year';
   }
@@ -3225,13 +3204,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get stickerSaved => 'در گالری ذخیره شد';
 
   @override
-  String get stickerAnimated => 'Animated';
+  String get stickerAnimated => 'ویدیوی متحرک';
 
   @override
-  String get stickerMakingVideo => 'Making the video…';
+  String get stickerMakingVideo => 'در حال ساخت ویدئو…';
 
   @override
-  String get stickerVideoSaved => 'Video saved to your gallery';
+  String get stickerVideoSaved => 'ویدئو در گالری ذخیره شد';
 
   @override
   String get stickerMotionDraw => 'Trace';
@@ -3324,7 +3303,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get weekStartSetting => 'شروع هفته';
 
   @override
-  String get streakByGoalSetting => 'Streak by weekly goal';
+  String get streakByGoalSetting => 'توالی بر اساس هدف هفتگی';
 
   @override
   String get stepOutOfWorkout => 'مکث و خروج';
@@ -3417,7 +3396,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'فقط تعداد قدم‌هایت را می‌خواند. هرگز چیز دیگری نمی‌خواند و در Health Connect نمی‌نویسد.';
 
   @override
-  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. GymMane هرگز به اینترنت وصل نمی‌شود.';
+  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. Jesselicious هرگز به اینترنت وصل نمی‌شود.';
 
   @override
   String get stepsInfoOff => 'هر وقت خواستی از تنظیمات یا Health Connect خاموشش کن.';
@@ -3776,7 +3755,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appIcon => 'آیکون برنامه';
 
   @override
-  String get appIconHint => 'ظاهر GymMane در صفحهٔ اصلی';
+  String get appIconHint => 'ظاهر Jesselicious در صفحهٔ اصلی';
 
   @override
   String get appIconColors => 'رنگ‌ها';
@@ -4093,14 +4072,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get keepScreenOnHint => 'صفحه هنگام تمرین خاموش نمی‌شود';
 
   @override
-  String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
+  String get librePodsHrmSetting => 'ضربان قلب AirPods با LibrePods';
 
   @override
-  String get librePodsHrmHint =>
-      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint => 'به LibrePods و دسترسی ضربان قلب در Health Connect نیاز دارد.';
 
   @override
-  String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
+  String get librePodsHrmMissing => 'برای سنجش ضربان قلب با AirPods، LibrePods را نصب کنید.';
 
   @override
   String get demoSizeRowHint => 'تصویر حرکت هنگام تمرین';
@@ -4991,7 +4969,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. GymMane پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
+      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. Jesselicious پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
 
   @override
   String get nutritionAboutScanTitle => 'بدون اسکنر، هرگز';
@@ -5005,7 +4983,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه GymMane.';
+      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه Jesselicious.';
 
   @override
   String get nutritionAboutBetaTitle => 'هنوز آزمایشی';
@@ -5097,7 +5075,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'وقتی خوردی، در GymMane تیکش را بزن.';
+  String get notifSuppTap => 'وقتی خوردی، در Jesselicious تیکش را بزن.';
 
   @override
   String get suppNoneToday => 'امروز چیزی برای خوردن نیست.';
@@ -5992,7 +5970,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، GymMane مرحله بعد را پیشنهاد می‌دهد.';
+      'مراحل را از آسان به سخت مرتب کن. وقتی دو جلسه پشت سر هم ۳ ست ۸تایی بزنی (در حرکات آهسته ۵)، Jesselicious مرحله بعد را پیشنهاد می‌دهد.';
 
   @override
   String get ladderBuiltIn =>
@@ -6993,13 +6971,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
+      'Jesselicious رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
 
   @override
   String get perfSetting => 'کارایی';
 
   @override
-  String get perfSheetHint => 'GymMane چقدر از توان گوشی‌ات استفاده کند. هر بخش را می‌توانی پایین تغییر دهی.';
+  String get perfSheetHint =>
+      'Jesselicious چقدر از توان گوشی‌ات استفاده کند. هر بخش را می‌توانی پایین تغییر دهی.';
 
   @override
   String get perfLite => 'صرفه‌جویی';
@@ -7581,7 +7560,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'وقتی تمرین را شروع می‌کنی، GymMane قدم بعدی هر حرکت را پر می‌کند. با «افزودن تکرار» هر ست یک تکرار اضافه می‌کنی تا ۱۲، بعد وزن بالا می‌رود و دوباره از ۸ شروع می‌کنی. هر حرکت را باز هم می‌توانی در صفحه خودش تنظیم کنی.';
+      'وقتی تمرین را شروع می‌کنی، Jesselicious قدم بعدی هر حرکت را پر می‌کند. با «افزودن تکرار» هر ست یک تکرار اضافه می‌کنی تا ۱۲، بعد وزن بالا می‌رود و دوباره از ۸ شروع می‌کنی. هر حرکت را باز هم می‌توانی در صفحه خودش تنظیم کنی.';
 
   @override
   String get noteFolders => 'پوشه‌ها';
@@ -8060,7 +8039,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'برای گوشی‌هایی که حروف در آن‌ها خراب دیده می‌شوند. تاری می‌ماند، چند جلوه ساده‌تر می‌شوند';
 
   @override
-  String get gfxRestartTitle => 'GymMane دوباره راه‌اندازی شود؟';
+  String get gfxRestartTitle => 'Jesselicious دوباره راه‌اندازی شود؟';
 
   @override
   String get gfxRestartBody =>
@@ -8155,7 +8134,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get wearSyncNow => 'همگام‌سازی کن';
 
   @override
-  String get wearSyncHow => 'در گوشی، تنظیمات › ساعت Wear OS را روشن کن و GymMane را در هر دو باز کن.';
+  String get wearSyncHow => 'در گوشی، تنظیمات › ساعت Wear OS را روشن کن و Jesselicious را در هر دو باز کن.';
 
   @override
   String get routinesOrder => 'مرتب‌کردن روتین‌ها';
@@ -8228,11 +8207,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get webPhoneFolderHow =>
-      'هنگام نصب سرور انتخاب می‌شود. برای تغییرش، GYMMANE_SYNC را در فایل ‎.env سرور تنظیم کن و دوباره راه‌اندازی‌اش کن.';
+      'هنگام نصب سرور انتخاب می‌شود. برای تغییرش، JESSELICIOUS_SYNC را در فایل ‎.env سرور تنظیم کن و دوباره راه‌اندازی‌اش کن.';
 
   @override
   String get webPhoneOffHow =>
-      'برای روشن کردنش، GYMMANE_SYNC=off را از فایل ‎.env سرور حذف کن و دوباره راه‌اندازی‌اش کن.';
+      'برای روشن کردنش، JESSELICIOUS_SYNC=off را از فایل ‎.env سرور حذف کن و دوباره راه‌اندازی‌اش کن.';
 
   @override
   String webPhoneDevices(int n) {
@@ -8259,70 +8238,70 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get foodAiRow => 'Fill in with an AI';
+  String get foodAiRow => 'تکمیل غذا با هوش مصنوعی';
 
   @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
+  String get foodAiRowHint => 'از روی برچسب، تصویر صفحه یا پیوند';
 
   @override
-  String get foodAiTitle => 'Food with AI';
+  String get foodAiTitle => 'غذا با هوش مصنوعی';
 
   @override
   String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+      'درخواست را کپی کن و همراه عکس برچسب تغذیه‌ای، تصویر صفحهٔ محصول یا پیوند آن در یک چت‌بات بچسبان. سپس پاسخ را اینجا وارد کن.';
 
   @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+  String get foodAiCheck => 'فرم به‌طور خودکار پر می‌شود. پیش از ذخیره، مقادیر را با برچسب محصول بررسی کن.';
 
   @override
-  String get foodAiFill => 'Fill in the food';
+  String get foodAiFill => 'تکمیل اطلاعات غذا';
 
   @override
-  String get foodAiFilled => 'Food filled in';
+  String get foodAiFilled => 'اطلاعات غذا تکمیل شد';
 
   @override
-  String get foodAiFilledHint => 'Check the values before saving';
+  String get foodAiFilledHint => 'پیش از ذخیره، مقادیر را بررسی کن';
 
   @override
-  String get fastAdd => 'Add a past fast';
+  String get fastAdd => 'افزودن روزهٔ گذشته';
 
   @override
-  String get fastAddTitle => 'Add a fast';
+  String get fastAddTitle => 'افزودن روزه';
 
   @override
-  String get fastEditTitle => 'Edit fast';
+  String get fastEditTitle => 'ویرایش روزه';
 
   @override
-  String get fastStartRow => 'Start';
+  String get fastStartRow => 'شروع';
 
   @override
-  String get fastEndRow => 'End';
+  String get fastEndRow => 'پایان';
 
   @override
-  String get fastEndedAt => 'When did you end it?';
+  String get fastEndedAt => 'روزه را چه زمانی تمام کردی؟';
 
   @override
   String fastLasted(String time) {
-    return 'Lasted $time';
+    return 'مدت: $time';
   }
 
   @override
-  String get fastErrFuture => 'The end can\'t be later than now';
+  String get fastErrFuture => 'پایان نمی‌تواند در آینده باشد';
 
   @override
-  String get fastErrOrder => 'The end has to come after the start';
+  String get fastErrOrder => 'پایان باید پس از شروع باشد';
 
   @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
+  String get fastErrShort => 'مدت روزه باید دست‌کم ۱۰ دقیقه باشد';
 
   @override
-  String get fastErrOverlap => 'It overlaps another fast';
+  String get fastErrOverlap => 'این بازه با روزهٔ دیگری هم‌پوشانی دارد';
 
   @override
-  String get fastSaved => 'Fast saved';
+  String get fastSaved => 'روزه ذخیره شد';
 
   @override
-  String get fastAdjust => 'Adjust';
+  String get fastAdjust => 'تنظیم';
 
   @override
   String get keepCounting => 'ادامهٔ شمارش';
@@ -8549,13 +8528,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get watchSubtitle => 'روتین‌ها روی مچ، تمرین‌ها برگشته به گوشی';
 
   @override
-  String get watchPoint1 => 'GymMane را روی ساعت نصب کن';
+  String get watchPoint1 => 'Jesselicious را روی ساعت نصب کن';
 
   @override
   String get watchPoint1Body => 'همان برنامهٔ گوشی است. بزن تا راهنمای نصب را ببینی.';
 
   @override
-  String get watchPoint2 => 'GymMane را در هر دو باز کن';
+  String get watchPoint2 => 'Jesselicious را در هر دو باز کن';
 
   @override
   String get watchPoint2Body =>
@@ -8583,13 +8562,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get watchSearching => 'در جست‌وجوی ساعت…';
 
   @override
-  String get watchSearchingHint => 'اگر هنوز باز نیست، GymMane را روی ساعت باز کن.';
+  String get watchSearchingHint => 'اگر هنوز باز نیست، Jesselicious را روی ساعت باز کن.';
 
   @override
   String get watchBluetoothOff => 'بلوتوث خاموش است.';
 
   @override
-  String get watchNotFound => 'ساعت پیدا نشد. GymMane را رویش باز کن و دوباره امتحان کن.';
+  String get watchNotFound => 'ساعت پیدا نشد. Jesselicious را رویش باز کن و دوباره امتحان کن.';
 
   @override
   String get watchNever => 'هنوز همگام نشده.';
@@ -8608,22 +8587,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get watchTip => 'بتا: هنوز روی همهٔ ساعت‌ها آزمایش نشده. اگر کار نکرد، در GitHub بگو.';
 
   @override
-  String get mineralsTracker => 'Iron and potassium';
+  String get mineralsTracker => 'آهن و پتاسیم';
 
   @override
-  String get ironLabel => 'Iron';
+  String get ironLabel => 'آهن';
 
   @override
-  String get potassiumLabel => 'Potassium';
+  String get potassiumLabel => 'پتاسیم';
 
   @override
   String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
+    return 'امروز برای $known مورد از $total خوراکی، دادهٔ آهن و پتاسیم موجود است';
   }
 
   @override
   String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+      'اطلاعات آهن و پتاسیم برای تعداد کمی از خوراکی‌های فهرست موجود است؛ بنابراین مجموع فقط موارد دارای داده را در نظر می‌گیرد. این اطلاعات را به خوراکی‌ها اضافه کن یا با هوش مصنوعی تکمیلشان کن.';
 
   @override
   String get qsRow => 'کاشی‌های تنظیمات سریع';
@@ -8665,7 +8644,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get qsManual =>
-      'تنظیمات سریع را پایین بکشید، روی مداد بزنید و کاشی GymMane را به کاشی‌های خود بکشید.';
+      'تنظیمات سریع را پایین بکشید، روی مداد بزنید و کاشی Jesselicious را به کاشی‌های خود بکشید.';
 
   @override
   String get qsPassUse => 'باز کردن از تنظیمات سریع';
@@ -8845,17 +8824,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get breathDone => 'تمام';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
+  String get mealAiNoData => 'هوش مصنوعی به‌جای داده، فقط متن پاسخ داد';
 
   @override
   String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+      'درخواست کامل را دوباره بچسبان. بعضی دستیارها اگر تصویر را نبینند یا غذا روشن نباشد پاسخ نمی‌دهند؛ آن را در یک جمله توصیف کن.';
 
   @override
-  String get mealAiCutOff => 'The answer got cut off';
+  String get mealAiCutOff => 'پاسخ نیمه‌کاره است';
 
   @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+  String get mealAiCutOffHint =>
+      'از او بخواه ادامهٔ پاسخ را بفرستد یا دربارهٔ تعداد کمتری از خوراکی‌ها پاسخ دهد.';
 
   @override
   String get recoveryGoal => 'هدف';
@@ -9139,70 +9119,70 @@ class AppLocalizationsFa extends AppLocalizations {
   String get routineGroupHint => 'گروه یک پوشه برای مرتب کردن برنامه‌هایت است. حرکات در برنامه می‌مانند.';
 
   @override
-  String get ramadanSuhoor => 'Suhoor';
+  String get ramadanSuhoor => 'سحری';
 
   @override
-  String get ramadanIftar => 'Iftar';
+  String get ramadanIftar => 'افطار';
 
   @override
-  String get ramadanMode => 'Ramadan mode';
+  String get ramadanMode => 'حالت رمضان';
 
   @override
   String get ramadanModeHint =>
-      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+      'هر روز از سحری تا افطار روزه بگیر و روزهای روزه و روزهای قضاشده را ثبت کن. صبحانه و شام به سحری و افطار تبدیل می‌شوند.';
 
   @override
-  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+  String get ramadanTimesHint => 'از زمان‌های شهر خودت استفاده کن و هر چند روز یک‌بار آن‌ها را تنظیم کن.';
 
   @override
   String ramadanDay(int n) {
-    return 'Ramadan · day $n';
+    return 'رمضان · روز $n';
   }
 
   @override
-  String get ramadanUntilIftar => 'Until iftar';
+  String get ramadanUntilIftar => 'تا افطار';
 
   @override
-  String get ramadanEatWindow => 'You can eat';
+  String get ramadanEatWindow => 'می‌توانی غذا بخوری';
 
   @override
   String ramadanIftarAt(String time) {
-    return 'Iftar at $time';
+    return 'افطار در ساعت $time';
   }
 
   @override
   String ramadanSuhoorUntil(String time) {
-    return 'Suhoor until $time';
+    return 'سحری تا ساعت $time';
   }
 
   @override
-  String get ramadanSkippedToday => 'Not fasting today';
+  String get ramadanSkippedToday => 'امروز روزه نیست';
 
   @override
-  String get ramadanSkippedHint => 'It counts as a day to make up';
+  String get ramadanSkippedHint => 'به‌عنوان یک روزِ نیازمند قضا حساب می‌شود';
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n روز روزه', one: '۱ روز روزه');
     return '$_temp0';
   }
 
   @override
   String ramadanOwed(int n) {
-    return '$n to make up';
+    return '$n روز برای قضا';
   }
 
   @override
-  String get ramadanSkip => 'Not fasting today';
+  String get ramadanSkip => 'امروز روزه نمی‌گیرم';
 
   @override
-  String get ramadanSkipUndo => 'Fasting today';
+  String get ramadanSkipUndo => 'امروز روزه می‌گیرم';
 
   @override
-  String get ramadanRestart => 'Start a new Ramadan';
+  String get ramadanRestart => 'شروع رمضان جدید';
 
   @override
-  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+  String get ramadanRestartBody => 'تعداد روزهای روزه و روزهای قضا به صفر برمی‌گردد.';
 
   @override
   String get trendFullView => 'نمای کامل';
@@ -9382,70 +9362,70 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get suppProgressTitle => 'Supplement streak';
+  String get suppProgressTitle => 'زنجیرهٔ مصرف مکمل';
 
   @override
-  String get suppProgressAll => 'All supplements';
+  String get suppProgressAll => 'همهٔ مکمل‌ها';
 
   @override
-  String get suppStreakNow => 'Streak';
+  String get suppStreakNow => 'زنجیرهٔ فعلی';
 
   @override
-  String get suppStreakBest => 'Best streak';
+  String get suppStreakBest => 'بهترین زنجیره';
 
   @override
-  String get suppThisMonth => 'This month';
+  String get suppThisMonth => 'این ماه';
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n روز', one: '۱ روز');
     return '$_temp0';
   }
 
   @override
-  String get suppLegendAll => 'All taken';
+  String get suppLegendAll => 'همه مصرف شدند';
 
   @override
-  String get suppLegendSome => 'Some';
+  String get suppLegendSome => 'بعضی مصرف شدند';
 
   @override
-  String get suppLegendNone => 'Missed';
+  String get suppLegendNone => 'هیچ‌کدام مصرف نشدند';
 
   @override
-  String get suppEachOne => 'Each one, last 30 days';
+  String get suppEachOne => 'برای هر مکمل، ۳۰ روز گذشته';
 
   @override
-  String get suppSince => 'Taking it since';
+  String get suppSince => 'مصرف از';
 
   @override
-  String get suppTotalTakes => 'Times taken';
+  String get suppTotalTakes => 'مجموع دفعات مصرف';
 
   @override
-  String get suppLast30 => 'Last 30 days';
+  String get suppLast30 => '۳۰ روز گذشته';
 
   @override
-  String get suppNotDueYet => 'Nothing due yet';
+  String get suppNotDueYet => 'هنوز مکملی موعد مصرفش نرسیده است';
 
   @override
-  String get scanRow => 'Scan a barcode';
+  String get scanRow => 'اسکن بارکد';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'با Jesselicious Scanner';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Jesselicious Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'برنامهٔ انجمن · بخشی از Jesselicious نیست';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scannerBody => 'بارکد را اسکن کن تا محصول برای بررسی نمایش داده شود.';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scannerBody2 => 'جست‌وجوی محصولات آنلاین است و در برنامه‌ای جداگانه انجام می‌شود.';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scannerGet => 'دریافت Jesselicious Scanner';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';
@@ -9522,13 +9502,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
 
   @override
-  String get useRuler => 'Use the ruler';
+  String get useRuler => 'استفاده از خط‌کش';
 
   @override
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Jesselicious, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -9628,7 +9608,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get widgetOpacity => 'Opacity';
 
   @override
-  String get saveToMyFoods => 'Save to My foods';
+  String get saveToMyFoods => 'ذخیره در غذاهای من';
 
   @override
   String get savedToMyFoods => 'Saved to My foods';
@@ -10859,14 +10839,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pinByHand => 'Add it by hand';
 
   @override
-  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for GymMane in the widgets';
+  String get pinIos => 'Touch and hold the Home Screen, tap Edit and look for Jesselicious in the widgets';
 
   @override
   String get notifSoundTones => 'Tones';
 
   @override
   String get notifSoundHintIos =>
-      'Pick a sound for each kind of reminder: a GymMane tone or your own audio. Long audio plays its first 29 seconds.';
+      'Pick a sound for each kind of reminder: a Jesselicious tone or your own audio. Long audio plays its first 29 seconds.';
 
   @override
   String get nfcIosStep1 => 'Create an automation';
@@ -10882,10 +10862,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nfcIosStep2Body => 'Choose “Run Immediately” so it does not ask every time.';
 
   @override
-  String get nfcIosStep3 => 'Add the GymMane action';
+  String get nfcIosStep3 => 'Add the Jesselicious action';
 
   @override
-  String get nfcIosStep3Body => 'Look for GymMane and choose “Today\'s workout” or “Gym pass”.';
+  String get nfcIosStep3Body => 'Look for Jesselicious and choose “Today\'s workout” or “Gym pass”.';
 
   @override
   String get nfcIosOpen => 'Open Shortcuts';
@@ -10893,4 +10873,1175 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nfcIosTip =>
       'Any NFC sticker works and you do not need to write it. You need an iPhone XS, XR or later.';
+
+  @override
+  String get close => 'بستن';
+
+  @override
+  String get saveToDevice => 'ذخیره در دستگاه';
+
+  @override
+  String get fileSaved => 'فایل ذخیره شد';
+
+  @override
+  String get fileSaveFailed => 'صادر کردن فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get exportJesselicious => 'صدور به Jesselicious';
+
+  @override
+  String get importJesselicious => 'درون‌ریزی از Jesselicious';
+
+  @override
+  String get genderLabel => 'هویت جنسیتی';
+
+  @override
+  String get aboutBlurb => 'ساخته توسط وزنه‌زن‌ها، برای وزنه‌زن‌ها.';
+
+  @override
+  String get exerciseArtwork => 'تصاویر حرکات ورزشی';
+
+  @override
+  String get exerciseArtworkHint =>
+      'همهٔ تصاویر همراه برنامه هستند. برای تطبیق‌های ناموجود یا تأییدنشده از تصویر اصلی استفاده می‌شود. کاهش حرکت از تنظیم عملکرد پیروی می‌کند.';
+
+  @override
+  String get imageMissing => 'تصویر موجود نیست';
+
+  @override
+  String get importApps => 'کدام اپ‌ها را می‌خواند';
+
+  @override
+  String get stickerStory => 'استوری اینستاگرام';
+
+  @override
+  String get foodOnlineLookupTitle => 'جست‌وجوی آنلاین مواد غذایی';
+
+  @override
+  String get foodOnlineLookupHint =>
+      'اگر فعال باشد، Jesselicious بارکد و زبان برنامه را به Open Food Facts می‌فرستد. پردازش دوربین و تاریخچهٔ اسکن روی همین دستگاه می‌ماند.';
+
+  @override
+  String get onboardingFoodPrivacyTitle => 'جست‌وجوی آنلاین غذا اختیاری است';
+
+  @override
+  String get onboardingFoodPrivacyWhy =>
+      'اسکنر بارکد با تاریخچهٔ محلی و ورود دستی هم کار می‌کند. جست‌وجوی آنلاین غذا اختیاری است.';
+
+  @override
+  String get foodProductImagesTitle => 'تصاویر محصولات غذایی';
+
+  @override
+  String get foodProductImagesHint =>
+      'تصویر محصول را از Open Food Facts دریافت و در حافظهٔ پنهان خصوصی برنامه نگه‌داری کن.';
+
+  @override
+  String get foodLookupPrivacyTitle => 'حریم خصوصی جست‌وجوی غذا';
+
+  @override
+  String get foodLookupPrivacyHint =>
+      'بررسی کن هنگام جست‌وجو با بارکد و تصویر محصول چه داده‌هایی ارسال می‌شود.';
+
+  @override
+  String get foodPrivacySheetTitle => 'جست‌وجوی غذا و حریم خصوصی';
+
+  @override
+  String get foodPrivacySheetSubtitle =>
+      'هر قابلیت آنلاین را جداگانه فعال کن. Jesselicious بدون اینترنت هم کار می‌کند.';
+
+  @override
+  String get foodPrivacyBarcodeTitle => 'جست‌وجو با بارکد';
+
+  @override
+  String get foodPrivacyBarcodeBody =>
+      'اگر فعال باشد، بارکد و زبان برنامه برای یافتن اطلاعات تغذیه‌ای عمومی محصول به Open Food Facts فرستاده می‌شود. تصاویر دوربین، داده‌های سلامت، اطلاعات نمایه و بقیهٔ تاریخچهٔ تو ارسال نمی‌شود.';
+
+  @override
+  String get foodPrivacyBarcodeFooter =>
+      'حتی با خاموش بودن این گزینه می‌توانی از دوربین و ورود دستی استفاده کنی و تاریخچه محلی می‌ماند.';
+
+  @override
+  String get foodPrivacyImageTitle => 'تصاویر محصولات غذایی';
+
+  @override
+  String get foodPrivacyImageBody =>
+      'اگر جداگانه فعالش کنی، Jesselicious نشانی تصویر ارائه‌شده توسط Open Food Facts را دنبال می‌کند و تصویر کوچکی از نمای جلوی محصول می‌گیرد. سرور تصویر می‌تواند نشانی IP تو و درخواست تصویر را ببیند.';
+
+  @override
+  String get foodPrivacyImageFooter =>
+      'تصاویر فقط در حافظهٔ پنهان خصوصی برنامه می‌مانند. به Photos اضافه نمی‌شوند و مجوز فضای ذخیره‌سازی درخواست نمی‌شود.';
+
+  @override
+  String get foodPrivacyRetentionTitle => 'نگه‌داری و حذف';
+
+  @override
+  String get foodPrivacyRetentionBody =>
+      'تاریخچهٔ جست‌وجو به‌صورت محلی نگه‌داری می‌شود. پاک‌کردن تاریخچهٔ اسکن، تصاویر ذخیره‌شده در حافظهٔ پنهان را هم حذف می‌کند. با خاموش‌کردن تصاویر، دریافت‌های بعدی متوقف و حافظهٔ پنهان خصوصی برنامه پاک می‌شود.';
+
+  @override
+  String get foodPrivacyRetentionFooter =>
+      'سیستم‌عامل ممکن است برای آزادکردن فضا، فایل‌های حافظهٔ پنهان خصوصی را خودکار حذف کند.';
+
+  @override
+  String get foodPrivacyRevenueNote =>
+      'هیچ درآمد تبلیغاتی یا پیوند وابسته‌ای در کار نیست. می‌توانی جست‌وجوی آنلاین را روشن و تصاویر محصولات را خاموش نگه داری.';
+
+  @override
+  String get scannerLookupTitle => 'این محصول را آنلاین جست‌وجو کنم؟';
+
+  @override
+  String get scannerLookupBody =>
+      'Jesselicious بارکد و زبان برنامه را به Open Food Facts می‌فرستد. تصاویر دوربین، فعالیت و اطلاعات نمایه روی همین دستگاه می‌مانند.';
+
+  @override
+  String get scannerLookupAllow => 'اجازهٔ جست‌وجو';
+
+  @override
+  String get scannerLookupFailed => 'جست‌وجوی محصول ناموفق بود. دوباره تلاش کن یا اطلاعاتش را دستی وارد کن.';
+
+  @override
+  String get scannerLookupTimeout =>
+      'سرویس جست‌وجوی محصول بیش از حد منتظر ماند. اتصال را بررسی و دوباره تلاش کن.';
+
+  @override
+  String get scannerLookupNetwork =>
+      'برای جست‌وجوی محصول اتصالی وجود ندارد. می‌توانی از محصول ذخیره‌شدهٔ محلی استفاده کنی یا اطلاعات را دستی وارد کنی.';
+
+  @override
+  String get scannerCameraPermissionTitle => 'دسترسی دوربین خاموش است';
+
+  @override
+  String get scannerCameraPermissionBody =>
+      'برای اسکن بارکد، دسترسی دوربین را در تنظیمات برنامه فعال کن. ورود دستی و تاریخچهٔ محلی همچنان در دسترس‌اند.';
+
+  @override
+  String get scannerCameraOpenSettings => 'بازکردن تنظیمات برنامه';
+
+  @override
+  String get scannerCameraUnavailableTitle => 'دوربین در دسترس نیست';
+
+  @override
+  String get scannerCameraUnavailable =>
+      'راه‌اندازی دوربین ممکن نشد. برنامه‌های دیگری را که از دوربین استفاده می‌کنند ببند و دوباره تلاش کن، یا محصول را دستی وارد کن.';
+
+  @override
+  String get scannerHistoryTooltip => 'تاریخچهٔ اسکن';
+
+  @override
+  String get scannerFlashTooltip => 'روشن یا خاموش‌کردن فلاش';
+
+  @override
+  String get scannerAimBarcode => 'بارکد را در قاب قرار بده';
+
+  @override
+  String get scannerEnterManually => 'ورود دستی محصول';
+
+  @override
+  String get scannerCameraLocal =>
+      'پردازش تصویر دوربین روی همین دستگاه انجام می‌شود. جست‌وجوی آنلاین اختیاری است.';
+
+  @override
+  String get scannerEnergy => 'انرژی';
+
+  @override
+  String get scannerProtein => 'پروتئین';
+
+  @override
+  String get scannerCarbohydrates => 'کربوهیدرات';
+
+  @override
+  String get scannerFat => 'چربی';
+
+  @override
+  String get scannerFiber => 'فیبر';
+
+  @override
+  String get scannerSugar => 'قند';
+
+  @override
+  String get scannerSodium => 'سدیم';
+
+  @override
+  String get scannerImageCached => 'تصویر محصول در حافظهٔ پنهان همین دستگاه ذخیره شد.';
+
+  @override
+  String scannerServing(String serving) {
+    return 'هر وعده: $serving';
+  }
+
+  @override
+  String get scannerNoValues => 'مقادیر تغذیه‌ای ارائه نشده‌اند. می‌توانی آن‌ها را در ویرایشگر غذا وارد کنی.';
+
+  @override
+  String get scannerSource =>
+      'منبع: Open Food Facts (ODbL). مقادیر برای هر ۱۰۰ گرم/میلی‌لیتر هستند؛ آن‌ها را با بسته‌بندی تطبیق بده.';
+
+  @override
+  String get scannerUseValues => 'استفاده از این مقادیر';
+
+  @override
+  String get scannerClearTitle => 'تاریخچهٔ اسکن پاک شود؟';
+
+  @override
+  String get scannerClearBody => 'با این کار محصولات ذخیره‌شدهٔ محلی در اسکنر از این دستگاه حذف می‌شوند.';
+
+  @override
+  String get scannerClearConfirm => 'پاک‌کردن تاریخچه';
+
+  @override
+  String get scannerHistoryTitle => 'تاریخچهٔ اسکن';
+
+  @override
+  String get scannerHistorySubtitle => 'برای استفادهٔ دوباره بدون اینترنت، محلی ذخیره شده است';
+
+  @override
+  String get scannerHistoryEmpty => 'هنوز محصولی اسکن نشده است';
+
+  @override
+  String get scannerManualInvalid => 'یک بارکد معتبر EAN/UPC و نام محصول وارد کن.';
+
+  @override
+  String get scannerManualTitle => 'ورود دستی محصول';
+
+  @override
+  String get scannerManualSubtitle => 'نیازی به دوربین یا فهرست آنلاین نیست';
+
+  @override
+  String get scannerBarcode => 'بارکد';
+
+  @override
+  String get scannerProductName => 'نام محصول';
+
+  @override
+  String get scannerServingLabel => 'وعده';
+
+  @override
+  String get scannerServingExample => 'مثلاً ۳۰ گرم یا ۲۵۰ میلی‌لیتر';
+
+  @override
+  String get healthDashboard => 'تاریخچهٔ سنجه‌های سلامت';
+
+  @override
+  String get healthDashboardHint => 'نگاهی یک‌جا به سلامتت';
+
+  @override
+  String get healthWeightSource => 'تاریخچهٔ Jesselicious · اندازه‌گیری دستی، دادهٔ ترازو و داده‌های واردشده';
+
+  @override
+  String get healthStress => 'استرس';
+
+  @override
+  String get healthStressSource => 'ثبت‌های خلق‌وخو · ارزیابی شخصی از ۱ تا ۵';
+
+  @override
+  String get healthWorkoutHeart => 'میانگین ضربان قلب در کل تمرین';
+
+  @override
+  String get healthVo2Max => 'حداکثر VO₂';
+
+  @override
+  String get healthSkinTemperatureDelta => 'تغییر دمای پوست';
+
+  @override
+  String get healthDeepSleep => 'خواب عمیق';
+
+  @override
+  String get healthRemSleep => 'خواب REM';
+
+  @override
+  String get healthTotalKcal => 'مجموع کالری';
+
+  @override
+  String get heartRateWatchTitle => 'ضربان قلب از ساعت';
+
+  @override
+  String get heartRateWatchWaiting => 'در انتظار اندازه‌گیری تازه از ساعت';
+
+  @override
+  String get heartRateBelowZone => 'پایین‌تر از محدوده‌های تمرینی تخمینی';
+
+  @override
+  String get heartRateZoneRecovery => 'ریکاوری';
+
+  @override
+  String get heartRateZoneEasy => 'سبک';
+
+  @override
+  String get heartRateZoneAerobic => 'هوازی';
+
+  @override
+  String get heartRateZoneThreshold => 'آستانه';
+
+  @override
+  String get heartRateZoneMaximum => 'حداکثر';
+
+  @override
+  String heartRateZoneRange(int zone, String name, int low, int high) {
+    return 'محدودهٔ $zone · $name · $low تا $high ضربه در دقیقه';
+  }
+
+  @override
+  String heartRateAgeEstimate(int age, int max) {
+    return 'سن $age: حداکثر ضربان قلب تخمینی $max ضربه در دقیقه است. این محدوده‌ها فقط راهنمای عمومی‌اند.';
+  }
+
+  @override
+  String get heartRateZoneDisclaimer =>
+      'این یک هدف شخصی یا توصیهٔ پزشکی نیست. اگر حالت خوب نیست، توقف کن، استراحت کن و کمک پزشکی بگیر.';
+
+  @override
+  String heartRateWorkoutSummary(int avg, int max) {
+    return 'میانگین $avg ضربه در دقیقه · حداکثر $max ضربه در دقیقه';
+  }
+
+  @override
+  String get healthHeartPermission => 'اجازهٔ دسترسی به داده‌های ضربان قلب';
+
+  @override
+  String get healthPeriodSources => 'ثبت Jesselicious · Health Connect';
+
+  @override
+  String get healthLinkReadPeriods => 'خواندن سوابق قاعدگی';
+
+  @override
+  String get healthLinkReadPeriodsHint => 'دوره‌های ثبت‌شده در برنامه‌های سلامت دیگر را وارد کنید.';
+
+  @override
+  String get healthLinkWritePeriods => 'هم‌رسانی دوره‌ها با Health Connect';
+
+  @override
+  String get healthLinkWritePeriodsHint => 'سوابق قاعدگی Jesselicious را به Health Connect بفرستید.';
+
+  @override
+  String get reportSharePdf => 'اشتراک PDF';
+
+  @override
+  String get autoBackupSyncHint =>
+      'این پوشه را با Syncthing به اشتراک بگذار تا هر دستگاه آنچه دیگران اینجا می‌گذارند را بیاورد. ادغام هرگز چیزی را پاک نمی‌کند.';
+
+  @override
+  String get backupPreflightTitle => 'پیش از جایگزینی داده‌ها، پشتیبان را بررسی کن';
+
+  @override
+  String get backupPreflightSubtitle =>
+      'تا وقتی تأیید نکنی چیزی تغییر نمی‌کند. محتوا و هشدارهای زیر را بررسی کن.';
+
+  @override
+  String get backupPreflightInvalidTitle => 'پشتیبان قابل درون‌ریزی نیست';
+
+  @override
+  String get backupPreflightInvalidSubtitle => 'بایگانی بررسی شد و داده‌های فعلی تو تغییری نکردند.';
+
+  @override
+  String get backupPreflightSessions => 'جلسه‌ها';
+
+  @override
+  String get backupPreflightRoutines => 'برنامه‌ها';
+
+  @override
+  String get backupPreflightNotes => 'یادداشت‌ها';
+
+  @override
+  String get backupPreflightMedia => 'رسانه‌های پیوست‌شده';
+
+  @override
+  String get backupPreflightFiles => 'فایل‌ها';
+
+  @override
+  String get backupPreflightExpanded => 'اندازه پس از استخراج';
+
+  @override
+  String get backupPreflightUnknown => 'نامشخص';
+
+  @override
+  String get backupPreflightReplace => 'جایگزینی داده‌های فعلی';
+
+  @override
+  String get aboutBasedOn => 'بر پایهٔ GymMane از InlitX';
+
+  @override
+  String get homeSlowDown => 'امروز کمی آرام‌تر پیش برو';
+
+  @override
+  String get moodWriteAboutIt => 'می‌خواهی درباره‌اش بنویسی؟';
+
+  @override
+  String get moodSavedJournalPrompt =>
+      'حال‌وهوایت ذخیره شد. می‌خواهی نوشتن را در دفترچهٔ خصوصی‌ات ادامه بدهی؟';
+
+  @override
+  String get openJournal => 'بازکردن دفترچه';
+
+  @override
+  String get moodCheckIn => 'ثبت حال‌و‌هوا';
+
+  @override
+  String get moodHowFeel => 'چه احساسی داری؟';
+
+  @override
+  String get moodRememberHint => 'چیزی هست که بخواهی به خاطر بسپاری؟';
+
+  @override
+  String get moodTracking => 'پیگیری حال‌و‌هوا';
+
+  @override
+  String get periodTracking => 'پیگیری چرخهٔ قاعدگی';
+
+  @override
+  String get periodLogTitle => 'ثبت‌های قاعدگی';
+
+  @override
+  String get periodEstimateDisclaimer =>
+      'این‌ها فقط برآوردهای تقویمی‌اند و روش پیشگیری از بارداری یا توصیهٔ پزشکی نیستند.';
+
+  @override
+  String get periodMarkOngoing => 'علامت‌گذاری به‌عنوان قاعدگی جاری';
+
+  @override
+  String get periodAverageCycle => 'میانگین طول چرخه';
+
+  @override
+  String get periodSymptoms => 'علائم';
+
+  @override
+  String get periodOptionalDetails => 'جزئیات اختیاری';
+
+  @override
+  String get periodOngoing => 'در حال انجام';
+
+  @override
+  String get periodAddEntry => 'افزودن ثبت جدید';
+
+  @override
+  String get draftRoutine => 'پیش‌نویس برنامه';
+
+  @override
+  String get routineNameRequired => 'نامی برای برنامه وارد کن.';
+
+  @override
+  String get routineUnavailableExercises => 'حرکت‌های در دسترس‌نبوده را حذف یا جایگزین کن.';
+
+  @override
+  String get weeklyDebriefEmpty => 'ابتدا تمرینی ثبت کن و بعد تغییرات را مرور کن.';
+
+  @override
+  String get weeklyDebriefSignals => 'نشانه‌هایی از هفتهٔ ثبت‌شدهٔ تو';
+
+  @override
+  String get weeklyDebriefNoSignals =>
+      'این هفته نشانهٔ غیرمعمولی نیست. از برنامهٔ ثبت‌شده‌ات به‌عنوان مبنایی ثابت استفاده کن.';
+
+  @override
+  String get weeklyDebriefDraft => 'مرور پیش‌نویس برنامه';
+
+  @override
+  String get weeklyDebriefDraftDisclaimer =>
+      'این پیش‌نویس فقط یک پیشنهاد است. تا وقتی آن را مرور و ذخیره نکنی چیزی تغییر نمی‌کند.';
+
+  @override
+  String get foodPackageWarning => 'پیش از ذخیره، مقادیر را با بسته‌بندی بررسی کن.';
+
+  @override
+  String get coachingEvidenceTitle => 'چرا این نشانه نمایش داده شد؟';
+
+  @override
+  String get coachingEvidenceSubtitle => 'منابع بررسی‌شده و محدودیت‌های مهم';
+
+  @override
+  String get coachingEvidenceUnavailable => 'در حال حاضر منبع بررسی‌شده‌ای برای این نشانه موجود نیست.';
+
+  @override
+  String coachingEvidenceStrength(String strength) {
+    return 'قدرت شواهد: $strength';
+  }
+
+  @override
+  String get coachingEvidenceConsensus => 'اجماع';
+
+  @override
+  String get coachingEvidenceModerate => 'متوسط';
+
+  @override
+  String get coachingEvidenceLimited => 'محدود';
+
+  @override
+  String get coachingEvidenceLimitations => 'محدودیت‌ها';
+
+  @override
+  String coachingEvidenceReviewed(String date) {
+    return 'بررسی‌شده در $date';
+  }
+
+  @override
+  String get coachingEvidenceOpen => 'بازکردن منبع اصلی';
+
+  @override
+  String get groceryListTitle => 'فهرست خرید';
+
+  @override
+  String groceryListSubtitle(int plans, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plans,
+      locale: localeName,
+      other: '$plans برنامهٔ زمان‌بندی‌شده',
+      one: '۱ برنامهٔ زمان‌بندی‌شده',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left مورد باقی‌مانده',
+      one: '۱ مورد باقی‌مانده',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get groceryListEmpty => 'برای ساخت فهرست خرید، برنامهٔ غذایی را دست‌کم برای یک روز تعیین کن.';
+
+  @override
+  String groceryRawCooked(String raw, String cooked) {
+    return '$raw خام · $cooked پخته';
+  }
+
+  @override
+  String groceryPortions(num portions) {
+    return '$portions وعده';
+  }
+
+  @override
+  String get groceryClearChecked => 'بازنشانی موارد علامت‌خورده';
+
+  @override
+  String get groceryOther => 'موارد دیگر';
+
+  @override
+  String readinessExerciseGap(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'در میان $count حرکت، یکی $days روز است ثبت نشده',
+      one: '$count حرکت $days روز است ثبت نشده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readinessLowSleep(String value) {
+    return 'میانگین ثبت‌های اخیر خواب $value است.';
+  }
+
+  @override
+  String readinessHealthSleep(String duration) {
+    return 'Health Connect مدت خواب اخیر را $duration نشان می‌دهد و این ممکن است بر تمرین امروز اثر بگذارد.';
+  }
+
+  @override
+  String readinessLowEnergy(String value) {
+    return 'میانگین ثبت‌های اخیر انرژی $value است.';
+  }
+
+  @override
+  String get readinessBeforeStartTitle => 'پیش از شروع بررسی کن';
+
+  @override
+  String get readinessBeforeStartHint =>
+      'شروع محتاطانه برنامه را نگه می‌دارد، اما تعداد ست‌های کاری را نصف (با گردکردن به بالا) و وزنهٔ خارجی را ۱۰٪ کمتر می‌کند. تا وقتی خودت انتخاب نکنی چیزی تغییر نمی‌کند و خود برنامه دست‌نخورده می‌ماند.';
+
+  @override
+  String get readinessStartPlanned => 'شروع طبق برنامه';
+
+  @override
+  String get readinessStartConservative => 'شروع محتاطانه';
+
+  @override
+  String get periodCalendarIntro => 'برای ثبت دوره و جزئیات روزانه اختیاری، یک روز را انتخاب کنید.';
+
+  @override
+  String get periodLegendLogged => 'دوره ثبت‌شده';
+
+  @override
+  String get periodLegendProjected => 'دوره پیش‌بینی‌شده';
+
+  @override
+  String get periodLegendFertile => 'بازه باروری تخمینی';
+
+  @override
+  String get periodLegendDetails => 'جزئیات روز ثبت شده';
+
+  @override
+  String get periodShowPeriodForecast => 'نمایش دوره پیش‌بینی‌شده';
+
+  @override
+  String get periodShowFertilityForecast => 'نمایش بازه باروری تخمینی';
+
+  @override
+  String get periodForecastNeedsHistory =>
+      'هنوز تخمین شخصی ندارید. دست‌کم دو شروع چرخه و دو دوره کامل را ثبت کنید.';
+
+  @override
+  String get periodNextExpected => 'دوره بعدی تخمینی';
+
+  @override
+  String get periodEstimatedPhase => 'مرحله تخمینی برای این روز';
+
+  @override
+  String get periodLearnPhases => 'آشنایی با مرحله‌ها';
+
+  @override
+  String get periodPhasesTitle => 'مرحله‌های چرخه';
+
+  @override
+  String get periodPhasesIntro =>
+      'این فقط یک راهنمای کلی است. زمان‌بندی مرحله‌ها در افراد و چرخه‌ها متفاوت است.';
+
+  @override
+  String get periodPhaseMenstrual => 'مرحله قاعدگی';
+
+  @override
+  String get periodPhaseFollicular => 'مرحله فولیکولی';
+
+  @override
+  String get periodPhaseOvulatory => 'مرحله تخمک‌گذاری';
+
+  @override
+  String get periodPhaseLuteal => 'مرحله لوتئال';
+
+  @override
+  String get periodPhaseMenstrualInfo => 'در خون‌ریزی قاعدگی، پوشش داخلی رحم ریزش می‌کند.';
+
+  @override
+  String get periodPhaseFollicularInfo =>
+      'فولیکول‌ها رشد می‌کنند و پوشش داخلی رحم ممکن است دوباره شکل بگیرد.';
+
+  @override
+  String get periodPhaseOvulatoryInfo =>
+      'تخمک‌گذاری ممکن است نزدیک این مرحله رخ دهد؛ تخمین تقویمی آن را تأیید نمی‌کند.';
+
+  @override
+  String get periodPhaseLutealInfo =>
+      'این مرحله پس از تخمک‌گذاری می‌آید؛ طول و نشانه‌های آن می‌تواند متفاوت باشد.';
+
+  @override
+  String get periodPhaseCaveat =>
+      'این توضیحات آموزشی هستند، نه تشخیص یا راهی برای تعیین باروری. درباره نگرانی‌های سلامت با متخصص مشورت کنید.';
+
+  @override
+  String get periodSelectedDay => 'روز انتخاب‌شده';
+
+  @override
+  String get periodEndOnSelectedDay => 'پایان دوره را برای این روز ثبت کنید';
+
+  @override
+  String get periodStartOnSelectedDay => 'شروع دوره را برای این روز ثبت کنید';
+
+  @override
+  String get periodAlreadyStarted => 'شروع یک دوره برای این روز از قبل ثبت شده است.';
+
+  @override
+  String get periodAlreadyRecorded => 'این روز در یک دوره ثبت‌شده قرار دارد.';
+
+  @override
+  String get periodDailyDetailsTitle => 'جزئیات روزانه';
+
+  @override
+  String get periodFromHealthConnect => 'از Health Connect';
+
+  @override
+  String get periodFlow => 'جریان خون‌ریزی';
+
+  @override
+  String get periodFlowIntensity => 'شدت جریان خون‌ریزی';
+
+  @override
+  String get periodFlowSpotting => 'لکه‌بینی';
+
+  @override
+  String get periodFlowLight => 'کم';
+
+  @override
+  String get periodFlowMedium => 'متوسط';
+
+  @override
+  String get periodFlowHeavy => 'زیاد';
+
+  @override
+  String get periodClots => 'مشاهده لخته خون';
+
+  @override
+  String get periodClotsNone => 'هیچ‌کدام';
+
+  @override
+  String get periodClotsSmall => 'کوچک';
+
+  @override
+  String get periodClotsMedium => 'متوسط';
+
+  @override
+  String get periodClotsLarge => 'بزرگ';
+
+  @override
+  String get periodPainLevel => 'درد یا گرفتگی (۰–۱۰)';
+
+  @override
+  String get periodPainNone => 'بدون درد';
+
+  @override
+  String get periodPainSevere => 'شدید';
+
+  @override
+  String periodPainScaleValue(int value) {
+    return '$value/10';
+  }
+
+  @override
+  String get periodNone => 'هیچ‌کدام';
+
+  @override
+  String get periodAdditionalDetails => 'جزئیات بیشتر';
+
+  @override
+  String get periodCervicalMucus => 'مخاط دهانه رحم';
+
+  @override
+  String get periodMucusDry => 'خشک';
+
+  @override
+  String get periodMucusSticky => 'چسبناک';
+
+  @override
+  String get periodMucusCreamy => 'کِرِمی';
+
+  @override
+  String get periodMucusWatery => 'آبکی';
+
+  @override
+  String get periodMucusEggWhite => 'مانند سفیده تخم‌مرغ';
+
+  @override
+  String get periodProduct => 'محصول قاعدگی';
+
+  @override
+  String get periodProductPad => 'نوار بهداشتی';
+
+  @override
+  String get periodProductTampon => 'تامپون';
+
+  @override
+  String get periodProductCup => 'کاپ قاعدگی';
+
+  @override
+  String get periodProductDisc => 'دیسک قاعدگی';
+
+  @override
+  String get periodProductOther => 'سایر';
+
+  @override
+  String get periodCheckProduct => 'بررسی محصول';
+
+  @override
+  String get periodProductEventTime => 'این اقدام مربوط به محصول چه زمانی انجام شد؟';
+
+  @override
+  String get periodChangeProduct => 'تعویض / خالی‌کردن';
+
+  @override
+  String get periodProductChecked => 'بررسی شد';
+
+  @override
+  String get periodProductChanged => 'تعویض یا خالی شد';
+
+  @override
+  String get periodPrivateNotes => 'یادداشت‌ها';
+
+  @override
+  String get periodHealthConnectHint =>
+      'در صورت فعال‌بودن، سوابق پشتیبانی‌شده جریان خون‌ریزی و مخاط دهانه رحم با Health Connect همگام می‌شوند. یادداشت‌ها و جزئیات دیگر در Jesselicious می‌مانند.';
+
+  @override
+  String get periodOptional => 'اختیاری';
+
+  @override
+  String get periodNotRecorded => 'ثبت‌نشده';
+
+  @override
+  String get periodTrainingReadiness => 'آمادگی تمرین (ارزیابی شخصی)';
+
+  @override
+  String get periodDaySaved => 'جزئیات روزانه ذخیره شد.';
+
+  @override
+  String get periodCycleDetails => 'جزئیات چرخه';
+
+  @override
+  String get periodCycleNotes => 'یادداشت‌های چرخه';
+
+  @override
+  String get periodCycleLength => 'طول چرخه';
+
+  @override
+  String periodDays(int days) {
+    return '$days روز';
+  }
+
+  @override
+  String get periodCycleRecord => 'سابقه دوره';
+
+  @override
+  String get periodStarted => 'شروع';
+
+  @override
+  String get periodEnded => 'پایان';
+
+  @override
+  String get periodEditCycle => 'ویرایش جزئیات چرخه';
+
+  @override
+  String get periodSymptomCramps => 'گرفتگی عضلانی';
+
+  @override
+  String get periodSymptomBloating => 'نفخ';
+
+  @override
+  String get periodSymptomHeadache => 'سردرد';
+
+  @override
+  String get periodSymptomFatigue => 'خستگی';
+
+  @override
+  String get periodSymptomLowMood => 'خلق پایین';
+
+  @override
+  String get periodSymptomNausea => 'حالت تهوع';
+
+  @override
+  String get periodSymptomBackPain => 'کمردرد';
+
+  @override
+  String get periodSymptomBreastTenderness => 'حساسیت سینه';
+
+  @override
+  String get periodSymptomDiarrhea => 'اسهال';
+
+  @override
+  String get periodSymptomCravings => 'میل شدید به غذا';
+
+  @override
+  String get periodSymptomInsomnia => 'اختلال خواب';
+
+  @override
+  String get periodSymptomDizziness => 'سرگیجه';
+
+  @override
+  String get periodDailyWellbeing => 'حال روزانه';
+
+  @override
+  String get periodInsightsTitle => 'بینش‌های چرخه';
+
+  @override
+  String get periodInsightsSubtitle =>
+      'ارزیابی‌های روزانه و بررسی‌های هر جلسه تمرین جداگانه نمایش داده می‌شوند.';
+
+  @override
+  String get periodInsightsDailyTitle => 'ارزیابی‌های روزانه · روزهای منحصربه‌فرد';
+
+  @override
+  String get periodInsightsWorkoutTitle => 'ارزیابی‌های جلسه تمرین';
+
+  @override
+  String get periodInsightsNoData => 'هنوز هیچ ارزیابی یا جلسه تمرینی با مرحله تخمینی ثبت نشده است.';
+
+  @override
+  String get periodInsightsNoPhaseData => 'داده‌ای ثبت نشده است';
+
+  @override
+  String periodInsightsMetric(String metric, String value, int count) {
+    return '$metric: $value/5 · n=$count';
+  }
+
+  @override
+  String periodInsightsSessions(int count) {
+    return 'جلسه‌های تمرین: $count';
+  }
+
+  @override
+  String periodInsightsAverageDuration(String value, int count) {
+    return 'میانگین مدت جلسه: $value دقیقه (n=$count)';
+  }
+
+  @override
+  String get periodInsightsSmallSample => 'نمونه کم است — با احتیاط تفسیر کنید';
+
+  @override
+  String get periodInsightsDisclaimer =>
+      'مرحله‌های چرخه و روزهای چرخه تخمینی هستند. الگوها نشان‌دهنده ارتباط‌اند، نه علت؛ ارزیابی روزانه بر اساس روزهای ثبت‌شده و بررسی تمرین بر اساس جلسه‌ها شمرده می‌شود.';
+
+  @override
+  String periodInsightsUnassigned(int days, int sessions) {
+    return 'در خلاصه مرحله‌ها حساب نشده‌اند: $days روز ارزیابی روزانه و $sessions جلسه تمرین بدون مرحله تخمینی.';
+  }
+
+  @override
+  String periodInsightsPhaseHeader(String phase) {
+    return 'مرحله تخمینی: $phase';
+  }
+
+  @override
+  String get periodProductProfile => 'مشخصات محصول';
+
+  @override
+  String get periodProductAddProfile => 'افزودن مشخصات';
+
+  @override
+  String get periodProductEditProfile => 'ویرایش مشخصات';
+
+  @override
+  String get periodProductDeleteProfile => 'حذف مشخصات';
+
+  @override
+  String periodProductDeleteProfileBody(String name) {
+    return '«$name» حذف شود؟ جزئیات ذخیره‌شده محصول در رویدادهای ثبت‌شده باقی می‌ماند.';
+  }
+
+  @override
+  String get periodProductProfileName => 'نام مشخصات';
+
+  @override
+  String get periodProductProfileNameHint => 'مثلاً کاپ روزمره';
+
+  @override
+  String get periodProductCapacity => 'ظرفیت (میلی‌لیتر)';
+
+  @override
+  String get periodProductCapacityHint => 'ظرفیت درج‌شده را وارد کنید';
+
+  @override
+  String get periodProductCapacityInvalid => 'یک عدد صحیح بزرگ‌تر از ۰ وارد کنید.';
+
+  @override
+  String get periodProductAbsorbency => 'میزان جذب';
+
+  @override
+  String get periodProductAbsorbencyLight => 'کم';
+
+  @override
+  String get periodProductAbsorbencyRegular => 'معمولی';
+
+  @override
+  String get periodProductAbsorbencyMaxi => 'ماکسی';
+
+  @override
+  String get periodProductAbsorbencySuperPlus => 'سوپر پلاس';
+
+  @override
+  String get periodProductRecordFullness => 'ثبت میزان پرشدگی / اشباع';
+
+  @override
+  String get periodProductMeasurementHint => 'مشاهده تقریبی و اختیاری؛ معیار ایمنی نیست.';
+
+  @override
+  String periodProductFullness(int percent) {
+    return 'میزان پرشدگی / اشباع مشاهده‌شده: $percent%';
+  }
+
+  @override
+  String get periodStopProduct => 'پایان استفاده (بدون محصول جدید)';
+
+  @override
+  String get periodProductStopped => 'استفاده متوقف شد';
+
+  @override
+  String get periodProductCancel => 'لغو';
+
+  @override
+  String get periodProductTimerTitle => 'زمان تخمینی بررسی محصول';
+
+  @override
+  String get periodProductTimerNone => 'بازه استفاده فعالی وجود ندارد';
+
+  @override
+  String get periodProductTimerActive => 'زمان تخمینی بررسی';
+
+  @override
+  String get periodProductTimerOverdue => 'زمان تخمینی بررسی گذشته است';
+
+  @override
+  String get periodProductTimerStopped => 'استفاده از محصول متوقف شد';
+
+  @override
+  String get periodProductTimerNeedsReadings => 'برای تخمین، اندازه‌گیری کافی نیست';
+
+  @override
+  String periodProductTimerDueAt(String date, String time) {
+    return 'زمان تخمینی بررسی: $date ساعت $time';
+  }
+
+  @override
+  String get periodProductTimerMeasured => 'برآوردشده از اندازه‌گیری‌های ذخیره‌شده شما';
+
+  @override
+  String get periodProductTimerFallback => 'استفاده از بازه زمانی دستی';
+
+  @override
+  String get periodProductTimerCaveat =>
+      'این فقط یک تخمین است و تضمین ایمنی نیست. محصول را بر اساس نیاز خود بررسی یا تعویض کنید.';
+
+  @override
+  String get periodProductReminderEnabled => 'یادآوری بررسی محصول';
+
+  @override
+  String get periodProductReminderDescription => 'یادآوری اختیاری پیش از زمان تخمینی، با یک پیگیری محدود.';
+
+  @override
+  String get periodProductReminderLeadTime => 'پیش از زمان تخمینی یادآوری کن';
+
+  @override
+  String get periodProductManualInterval => 'بازه زمانی جایگزین دستی';
+
+  @override
+  String get periodProductManualIntervalUnset => 'تنظیم نشده';
+
+  @override
+  String get periodProductManualIntervalHint =>
+      'فقط وقتی استفاده می‌شود که اندازه‌گیری کافی برای تخمین زمان وجود نداشته باشد.';
+
+  @override
+  String get periodProductReminderLeadTitle => 'یادآوری بررسی محصول';
+
+  @override
+  String get periodProductReminderLeadBody => 'زمان تخمینی بررسی محصول نزدیک است.';
+
+  @override
+  String get periodProductReminderOverdueTitle => 'پیگیری بررسی محصول';
+
+  @override
+  String get periodProductReminderOverdueBody =>
+      'زمان تخمینی بررسی محصول گذشته است. محصول را بر اساس نیاز خود بررسی کنید.';
+
+  @override
+  String periodProductHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours ساعت', one: '۱ ساعت');
+    return '$_temp0';
+  }
+
+  @override
+  String periodProductMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes دقیقه',
+      one: '۱ دقیقه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodInsightsByPhase => 'بر اساس مرحله';
+
+  @override
+  String get periodInsightsByCycleDay => 'بر اساس روز چرخه';
+
+  @override
+  String get periodInsightsDuration => 'مدت جلسه';
+
+  @override
+  String get periodInsightsNoCycleDays => 'هنوز تخمینی برای روز چرخه وجود ندارد.';
+
+  @override
+  String get periodInsightsNoMetric => 'هنوز مشاهده‌ای برای این معیار وجود ندارد.';
+
+  @override
+  String periodInsightsPhasePoint(String phase, String value, int count) {
+    return 'مرحله تخمینی $phase: $value از $count مشاهده';
+  }
+
+  @override
+  String periodInsightsPhasePointEmpty(String phase) {
+    return 'برای مرحله تخمینی $phase مشاهده‌ای وجود ندارد';
+  }
+
+  @override
+  String periodInsightsCycleDayLabel(int day) {
+    return 'روز $day';
+  }
+
+  @override
+  String periodInsightsCycleDayPoint(int day, String value, int count) {
+    return 'روز $day چرخه: $value از $count مشاهده';
+  }
+
+  @override
+  String periodInsightsCount(int count) {
+    return 'n=$count';
+  }
+
+  @override
+  String periodInsightsObservationCount(int count) {
+    return 'مشاهده‌ها: $count';
+  }
+
+  @override
+  String periodInsightsUnassignedCycleDay(int days, int sessions) {
+    return 'در نمودار روز چرخه حساب نشده‌اند: $days روز ارزیابی روزانه و $sessions جلسه تمرین بدون تخمین روز چرخه.';
+  }
+
+  @override
+  String get periodProductInsightsTitle => 'مشاهدات استفاده از محصولات';
+
+  @override
+  String periodProductInsightsEventCount(int count) {
+    return 'رویدادها: $count';
+  }
+
+  @override
+  String get periodProductInsightsFullnessAtChange => 'میزان پُری ثبت‌شده هنگام تعویض (%)';
+
+  @override
+  String periodProductInsightsMissingChanges(int count) {
+    return 'تعویض‌های بدون ثبت میزان پُری: $count';
+  }
+
+  @override
+  String periodProductInsightsUnassignedPhase(int count) {
+    return 'در گروه‌های فاز لحاظ نشده: $count رویداد محصول بدون فاز تخمینی.';
+  }
+
+  @override
+  String periodProductInsightsUnassignedCycleDay(int count) {
+    return 'در گروه‌های روز چرخه لحاظ نشده: $count رویداد محصول بدون روز چرخهٔ تخمینی.';
+  }
+
+  @override
+  String get periodProductInsightsDisclaimer =>
+      'ثبت‌های میزان پُری فقط مشاهدات توصیفی هستند؛ آن‌ها نشان‌دهندهٔ حجم خون یا حد ایمنی محصول نیستند.';
+
+  @override
+  String get periodProductInsightsMpUnavailable =>
+      'نتیجه‌ای از نمودار تصویری قاعدگی نمایش داده نمی‌شود؛ الزامات دقیق ابزار و مجوز استفاده از آن در این برنامه تأیید نشده است.';
+
+  @override
+  String get periodCycleComparisonTitle => 'مقایسهٔ چرخه‌به‌چرخه';
+
+  @override
+  String periodCycleComparisonStart(String date) {
+    return 'چرخهٔ شروع‌شده در $date';
+  }
+
+  @override
+  String periodCycleComparisonLoggedDays(int count) {
+    return 'روزهای ثبت‌شدهٔ درد یا جریان: $count';
+  }
+
+  @override
+  String get periodTrackingPrivacyTitle => 'نکته‌ای درباره داده‌های قاعدگی';
+
+  @override
+  String get periodTrackingPrivacyBody =>
+      'در برخی حوزه‌های قضایی، داده‌های چرخهٔ قاعدگی در روندهای قانونی درخواست یا استفاده شده‌اند، از جمله پیگردهای مرتبط با پیامدهای بارداری. پیش از ثبت این داده‌ها، قوانین محل زندگی و افرادی را که می‌توانند به دستگاهت دسترسی داشته باشند در نظر بگیر.';
+
+  @override
+  String get periodHealthConnectWriteWarningTitle => 'پیش از نوشتن در Health Connect';
+
+  @override
+  String get periodHealthConnectWriteWarningBody =>
+      'اگر ادامه دهی، Jesselicious برای نوشتن ورودی‌های قاعدگی و ثبت‌های روزانه در Health Connect اجازه می‌خواهد. ممکن است ثبت‌های محلیِ موجود چرخه را هم اضافه کند. برنامه‌هایی که در Health Connect به آن‌ها اجازه می‌دهی ممکن است به این داده‌ها دسترسی داشته باشند.';
 }

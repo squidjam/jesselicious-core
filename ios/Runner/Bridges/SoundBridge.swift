@@ -2,14 +2,14 @@ import AVFoundation
 import Flutter
 
 enum SoundBridge {
-  private static let queue = DispatchQueue(label: "gymmane.sounds", qos: .userInitiated)
+  private static let queue = DispatchQueue(label: "jesselicious.sounds", qos: .userInitiated)
   private static let own = ["Alba", "Coral", "Eco", "Luna", "Nova", "Zen"]
   private static let longest: TimeInterval = 29
   private static var player: AVAudioPlayer?
 
   @MainActor
   static func register(with messenger: FlutterBinaryMessenger) {
-    FlutterMethodChannel(name: "gymmane/sounds", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "jesselicious/sounds", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
         let args = call.arguments as? [String: Any] ?? [:]
         switch call.method {

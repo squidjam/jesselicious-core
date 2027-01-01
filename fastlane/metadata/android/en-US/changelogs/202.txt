@@ -1,4 +1,4 @@
-GymMane 2.9.0
+Jesselicious 2.9.0
 
 • Share your workout to Instagram stories, photo or video
 • Keep your devices in sync through a shared folder

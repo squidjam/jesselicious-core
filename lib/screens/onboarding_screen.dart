@@ -15,6 +15,7 @@ import '../services/device_kind.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/dialogs.dart';
 import '../widgets/app_background.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
@@ -1203,7 +1204,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           title: t.periodTracking,
           detail: 'Keep cycle dates and symptoms on this device only, ready for future training context.',
           on: fit.periodTrackingEnabled,
-          onTap: () => _up(() => fit.setPeriodTrackingEnabled(!fit.periodTrackingEnabled)),
+          onTap: () async {
+            if (fit.periodTrackingEnabled) {
+              _up(() => fit.setPeriodTrackingEnabled(false));
+              return;
+            }
+            if (await askPeriodTrackingPrivacyWarning(context) && mounted) {
+              _up(() => fit.setPeriodTrackingEnabled(true));
+            }
+          },
         ),
       ]),
     );

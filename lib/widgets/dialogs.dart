@@ -243,3 +243,17 @@ Future<void> openNoteLink(BuildContext context, NoteLink link) async {
     showNotchToast(context, t.cantOpenLink, icon: PhosphorIconsFill.warningCircle, accent: context.gc.danger);
   }
 }
+
+Future<bool> askPeriodTrackingPrivacyWarning(BuildContext context) => askConfirm(
+  context,
+  title: t.periodTrackingPrivacyTitle,
+  body: t.periodTrackingPrivacyBody,
+  confirmLabel: t.done,
+);
+
+Future<bool> askPeriodHealthConnectWriteWarning(BuildContext context) => askConfirm(
+  context,
+  title: t.periodHealthConnectWriteWarningTitle,
+  body: t.periodHealthConnectWriteWarningBody,
+  confirmLabel: t.done,
+);

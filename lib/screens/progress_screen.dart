@@ -732,7 +732,7 @@ class ProgressScreen extends StatelessWidget {
       onTap: fit.goTimeline,
       child: SoftCard(
         radius: 22,
-        borderColor: Colors.transparent,
+        borderColor: gc.teal,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -998,7 +998,7 @@ class ProgressScreen extends StatelessWidget {
       onTap: fit.goMeasures,
       child: SoftCard(
         radius: 22,
-        borderColor: Colors.transparent,
+        borderColor: gc.lavender,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1595,7 +1595,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
 
     return SoftCard(
       radius: 22,
-      borderColor: Colors.transparent,
+      borderColor: gc.teal,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1849,7 +1849,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final waiting = fit.untrainedLongest();
     return SoftCard(
       radius: 22,
-      borderColor: Colors.transparent,
+      borderColor: gc.lavender,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

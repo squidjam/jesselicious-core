@@ -4242,10 +4242,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      decoration: neoCardDecoration(gc, radius: 22),
       child: Column(
         children: [
           for (var i = 0; i < rows.length; i++) ...[

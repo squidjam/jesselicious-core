@@ -117,7 +117,8 @@ void clipMuscles(Canvas canvas, BodyArt art) {
   }));
 }
 
-Color idleMuscle(GymColors gc) => Color.lerp(gc.bgRaised2, gc.textSecondary, 0.32)!;
+Color idleMuscle(GymColors gc) =>
+    Color.lerp(gc.bgRaised2, gc.textSecondary, gc.isLight ? 0.42 : 0.28)!;
 
 const Map<String, List<Color>> kHeatRampsDark = {
   'ember': [Color(0xFF7A4028), Color(0xFFB4632C), Color(0xFFE38B3A), Color(0xFFFFC168)],
@@ -136,6 +137,14 @@ const Map<String, List<Color>> kHeatRampsLight = {
 const List<String> kHeatTones = ['ember', 'green', 'blue', 'mono'];
 
 List<Color> heatRamp(GymColors gc, String tone) {
+  if (tone == 'ember') {
+    return [
+      Color.lerp(gc.bgRaised, gc.lavender, 0.42)!,
+      Color.lerp(gc.lavender, gc.magenta, 0.34)!,
+      gc.magenta,
+      gc.teal,
+    ];
+  }
   final table = gc.bg.computeLuminance() < 0.5 ? kHeatRampsDark : kHeatRampsLight;
   return table[tone] ?? table['ember']!;
 }

@@ -2014,6 +2014,10 @@ class SessionScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: st.done ? gc.lavenderSoft : Colors.transparent,
         borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: st.done ? gc.lavender : gc.border.withValues(alpha: gc.isLight ? 0.24 : 0.12),
+          width: gc.denseBorderWidth,
+        ),
       ),
       child: Row(
         children: [
@@ -2179,13 +2183,18 @@ class SessionScreen extends StatelessWidget {
     onTap: onTap,
     child: Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
+      ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
           label,
           maxLines: 1,
-          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4),
+          style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4),
         ),
       ),
     ),

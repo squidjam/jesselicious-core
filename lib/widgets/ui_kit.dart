@@ -821,8 +821,15 @@ class _OptionRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 50),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
-        child: Row(
-          children: [
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: o.danger ? gc.danger.withValues(alpha: gc.isLight ? 0.08 : 0.12) : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              children: [
             if (o.leading != null) ...[
               o.leading!,
               const SizedBox(width: 12),
@@ -858,7 +865,9 @@ class _OptionRow extends StatelessWidget {
               Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.teal),
             ],
             if (o.trailing != null) ...[const SizedBox(width: 6), o.trailing!],
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );

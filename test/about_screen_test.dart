@@ -40,11 +40,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Jesselicious'), findsOneWidget);
-    expect(find.text(t.aboutBlurb), findsOneWidget);
+    expect(find.text(t.aboutBlurb), findsNothing);
+    expect(find.text('made with love by squidjam'), findsOneWidget);
+    expect(find.text('source code'), findsOneWidget);
+    expect(find.text('based on GymMane by InlitX'), findsOneWidget);
     expect(find.text(t.aboutMedicalDevice), findsOneWidget);
     expect(find.text(t.aboutMedicalDeviceWhy), findsOneWidget);
     expect(find.text(t.whatsInside), findsOneWidget);
-    expect(find.text('squidjam/jesselicious-core'), findsOneWidget);
     expect(find.text('ko-fi.com/inlitx'), findsNothing);
   });
 }

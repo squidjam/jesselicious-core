@@ -4402,8 +4402,8 @@ class _ProfileSheetState extends State<_ProfileSheet> {
     final active = fit.profile.activity == v;
     return Pill(
       label: label,
-      bg: active ? gc.text : gc.bgRaised,
-      fg: active ? gc.bg : gc.textSecondary,
+      bg: active ? gc.teal : gc.bgRaised,
+      fg: active ? gc.onTeal : gc.textSecondary,
       onTap: () => _up(() => fit.updateProfile(activity: v)),
       hPad: 12,
       vPad: 8,

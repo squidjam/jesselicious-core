@@ -538,6 +538,8 @@
   "fullyOfflineWhy": "Sin cuenta, sin servidores. Tu entreno no sale de este móvil.",
   "yoursToTake": "Tus datos son tuyos",
   "yoursToTakeWhy": "Expórtalos a CSV cuando quieras, y bórralos todos de un toque.",
+  "aboutMedicalDevice": "Esto no es un dispositivo médico.",
+  "aboutMedicalDeviceWhy": "El seguimiento, las estimaciones y las evidencias son informativos y no diagnostican, tratan ni previenen ninguna condición.",
   "whatsInside": "QUÉ LLEVA DENTRO",
   "exercisesInside": "{n} ejercicios",
   "exercisesInsideWhy": "Cada uno con su animación y sus instrucciones paso a paso.",

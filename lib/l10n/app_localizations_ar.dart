@@ -1811,6 +1811,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yoursToTakeWhy => 'صدّرها بصيغة CSV متى شئت واحذف كل شيء بخطوة واحدة.';
 
   @override
+  String get aboutMedicalDevice => 'هذا ليس جهازًا طبيًا.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'التتبع والتقديرات والأدلة معلوماتية ولا تشخّص حالة أو تعالجها أو تمنعها.';
+
+  @override
   String get whatsInside => 'المحتوى';
 
   @override

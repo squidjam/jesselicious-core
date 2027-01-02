@@ -1823,6 +1823,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get yoursToTakeWhy => 'Exporteer ze wanneer je wilt als CSV en verwijder alles in één keer.';
 
   @override
+  String get aboutMedicalDevice => 'Dit is geen medisch hulpmiddel.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Tracking, schattingen en bewijsmateriaal zijn informatief en diagnosticeren, behandelen of voorkomen geen aandoening.';
+
+  @override
   String get whatsInside => 'INHOUD';
 
   @override

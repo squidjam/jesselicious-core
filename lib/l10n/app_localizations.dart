@@ -3365,6 +3365,18 @@ abstract class AppLocalizations {
   /// **'Export it to CSV whenever you like, and delete it all in one tap.'**
   String get yoursToTakeWhy;
 
+  /// No description provided for @aboutMedicalDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a medical device.'**
+  String get aboutMedicalDevice;
+
+  /// No description provided for @aboutMedicalDeviceWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking, estimates, and evidence are informational and do not diagnose, treat, or prevent a condition.'**
+  String get aboutMedicalDeviceWhy;
+
   /// No description provided for @whatsInside.
   ///
   /// In en, this message translates to:

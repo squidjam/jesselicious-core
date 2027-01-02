@@ -1778,6 +1778,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get yoursToTakeWhy => 'Ekspor ke CSV kapan pun kamu mau, dan hapus semuanya dengan satu ketukan.';
 
   @override
+  String get aboutMedicalDevice => 'Ini bukan perangkat medis.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Pelacakan, perkiraan, dan bukti bersifat informasional serta tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun.';
+
+  @override
   String get whatsInside => 'ISINYA';
 
   @override

@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "Nessun account, nessun server. I tuoi allenamenti non lasciano mai questo telefono.",
   "yoursToTake": "I tuoi dati sono tuoi",
   "yoursToTakeWhy": "Esportali in CSV quando vuoi, ed eliminali tutti con un tocco.",
+  "aboutMedicalDevice": "Questo non è un dispositivo medico.",
+  "aboutMedicalDeviceWhy": "Tracciamento, stime ed evidenze sono informativi e non diagnosticano, trattano o prevengono alcuna condizione.",
   "whatsInside": "COSA C'È DENTRO",
   "exercisesInside": "{n} esercizi",
   "exercisesInsideWhy": "Ognuno con animazione e istruzioni passo passo.",

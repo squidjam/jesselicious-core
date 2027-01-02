@@ -1819,6 +1819,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get yoursToTakeWhy => 'Експортуй у CSV будь-коли й видаляй усе однією дією.';
 
   @override
+  String get aboutMedicalDevice => 'Це не медичний пристрій.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Відстеження, оцінки та докази мають інформаційний характер і не діагностують, не лікують і не запобігають захворюванням.';
+
+  @override
   String get whatsInside => 'ЩО ВСЕРЕДИНІ';
 
   @override

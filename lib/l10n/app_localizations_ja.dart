@@ -1769,6 +1769,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get yoursToTakeWhy => 'いつでもCSVで書き出し、ワンタップですべて削除できます。';
 
   @override
+  String get aboutMedicalDevice => 'これは医療機器ではありません。';
+
+  @override
+  String get aboutMedicalDeviceWhy => '記録、推定、根拠情報は参考用であり、状態の診断、治療、予防を行うものではありません。';
+
+  @override
   String get whatsInside => '内容';
 
   @override

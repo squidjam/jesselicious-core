@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "Hesap yok, sunucu yok. Antrenman verilerin bu telefondan asla çıkmaz.",
   "yoursToTake": "Verilerin sana ait",
   "yoursToTakeWhy": "İstediğin zaman CSV olarak dışa aktar ve her şeyi tek dokunuşla sil.",
+  "aboutMedicalDevice": "Bu tıbbi bir cihaz değildir.",
+  "aboutMedicalDeviceWhy": "Takip, tahminler ve kanıtlar bilgi amaçlıdır; herhangi bir durumu teşhis etmez, tedavi etmez veya önlemez.",
   "whatsInside": "İÇERİK",
   "exercisesInside": "{n} egzersiz",
   "exercisesInsideWhy": "Her birinde animasyon ve adım adım talimat var.",

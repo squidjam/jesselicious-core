@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "Bez konta, bez serwera. Twoje treningi nigdy nie opuszczają telefonu.",
   "yoursToTake": "Twoje dane należą do ciebie",
   "yoursToTakeWhy": "Eksportuj do CSV kiedy chcesz i usuń wszystko jednym ruchem.",
+  "aboutMedicalDevice": "To nie jest wyrób medyczny.",
+  "aboutMedicalDeviceWhy": "Śledzenie, szacunki i dowody mają charakter informacyjny i nie diagnozują, nie leczą ani nie zapobiegają stanom zdrowotnym.",
   "whatsInside": "ZAWARTOŚĆ",
   "exercisesInside": "{n} ćwiczeń",
   "exercisesInsideWhy": "Każde z animacją i instrukcją krok po kroku.",

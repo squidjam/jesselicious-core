@@ -1754,6 +1754,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yoursToTakeWhy => '随时导出为 CSV 文件，也可一键清空所有数据。';
 
   @override
+  String get aboutMedicalDevice => '这不是医疗器械。';
+
+  @override
+  String get aboutMedicalDeviceWhy => '记录、估算和证据仅供参考，不能诊断、治疗或预防任何状况。';
+
+  @override
   String get whatsInside => '功能一览';
 
   @override
@@ -12709,6 +12715,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get yoursToTakeWhy => '隨時匯出為 CSV，並可一次刪除所有資料。';
+
+  @override
+  String get aboutMedicalDevice => '這不是醫療器材。';
+
+  @override
+  String get aboutMedicalDeviceWhy => '記錄、估算與證據僅供參考，無法診斷、治療或預防任何狀況。';
 
   @override
   String get whatsInside => '內容';

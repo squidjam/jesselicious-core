@@ -538,6 +538,8 @@
   "fullyOfflineWhy": "Không tài khoản, không máy chủ. Dữ liệu tập luyện không bao giờ rời khỏi điện thoại này.",
   "yoursToTake": "Dữ liệu là của bạn",
   "yoursToTakeWhy": "Xuất ra CSV bất cứ khi nào bạn muốn, và xóa sạch chỉ với một lần chạm.",
+  "aboutMedicalDevice": "Đây không phải là thiết bị y tế.",
+  "aboutMedicalDeviceWhy": "Theo dõi, ước tính và bằng chứng chỉ mang tính thông tin, không chẩn đoán, điều trị hoặc phòng ngừa bệnh.",
   "whatsInside": "CÓ GÌ BÊN TRONG",
   "exercisesInside": "{n} bài tập",
   "exercisesInsideWhy": "Bài nào cũng có hình động và hướng dẫn từng bước.",

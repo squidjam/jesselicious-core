@@ -1782,6 +1782,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get yoursToTakeWhy => '언제든 CSV로 내보내고 한 번에 모두 삭제할 수 있습니다.';
 
   @override
+  String get aboutMedicalDevice => '이 앱은 의료기기가 아닙니다.';
+
+  @override
+  String get aboutMedicalDeviceWhy => '기록, 추정치 및 근거 자료는 참고용이며 질환을 진단, 치료 또는 예방하지 않습니다.';
+
+  @override
   String get whatsInside => '포함 내용';
 
   @override

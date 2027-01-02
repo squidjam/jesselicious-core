@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "\u65e0\u8d26\u53f7\u3001\u65e0\u670d\u52a1\u5668\u3002",
   "yoursToTake": "\u6570\u636e\u5f52\u4f60\u6240\u6709",
   "yoursToTakeWhy": "\u968f\u65f6\u5bfc\u51fa\u4e3a CSV \u6587\u4ef6\uff0c\u4e5f\u53ef\u4e00\u952e\u6e05\u7a7a\u6240\u6709\u6570\u636e\u3002",
+  "aboutMedicalDevice": "这不是医疗器械。",
+  "aboutMedicalDeviceWhy": "记录、估算和证据仅供参考，不能诊断、治疗或预防任何状况。",
   "whatsInside": "\u529f\u80fd\u4e00\u89c8",
   "exercisesInside": "{n} \u9879\u5185\u7f6e\u52a8\u4f5c",
   "exercisesInsideWhy": "\u5168\u90e8\u914d\u6709\u52a8\u4f5c\u52a8\u753b\u548c\u5206\u6b65\u56fe\u6587\u6307\u5bfc\u3002",

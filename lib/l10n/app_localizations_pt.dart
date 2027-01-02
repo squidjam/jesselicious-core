@@ -1823,6 +1823,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get yoursToTakeWhy => 'Exporte-os para CSV quando quiser e apague tudo com um único toque.';
 
   @override
+  String get aboutMedicalDevice => 'Isto não é um dispositivo médico.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Registos, estimativas e evidências são informativos e não diagnosticam, tratam nem previnem qualquer condição.';
+
+  @override
   String get whatsInside => 'O QUE HÁ DENTRO';
 
   @override

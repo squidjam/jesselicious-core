@@ -538,6 +538,8 @@
   "fullyOfflineWhy": "Tanpa akun, tanpa server. Latihanmu tidak pernah meninggalkan ponsel ini.",
   "yoursToTake": "Datamu milikmu",
   "yoursToTakeWhy": "Ekspor ke CSV kapan pun kamu mau, dan hapus semuanya dengan satu ketukan.",
+  "aboutMedicalDevice": "Ini bukan perangkat medis.",
+  "aboutMedicalDeviceWhy": "Pelacakan, perkiraan, dan bukti bersifat informasional serta tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun.",
   "whatsInside": "ISINYA",
   "exercisesInside": "{n} gerakan",
   "exercisesInsideWhy": "Masing-masing dengan animasi dan petunjuk langkah demi langkah.",

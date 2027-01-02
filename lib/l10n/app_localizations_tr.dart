@@ -1821,6 +1821,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yoursToTakeWhy => 'İstediğin zaman CSV olarak dışa aktar ve her şeyi tek dokunuşla sil.';
 
   @override
+  String get aboutMedicalDevice => 'Bu tıbbi bir cihaz değildir.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Takip, tahminler ve kanıtlar bilgi amaçlıdır; herhangi bir durumu teşhis etmez, tedavi etmez veya önlemez.';
+
+  @override
   String get whatsInside => 'İÇERİK';
 
   @override

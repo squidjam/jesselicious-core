@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "لا حساب ولا خادم. تمارينك لا تغادر هذا الهاتف أبدًا.",
   "yoursToTake": "بياناتك ملكك",
   "yoursToTakeWhy": "صدّرها بصيغة CSV متى شئت واحذف كل شيء بخطوة واحدة.",
+  "aboutMedicalDevice": "هذا ليس جهازًا طبيًا.",
+  "aboutMedicalDeviceWhy": "التتبع والتقديرات والأدلة معلوماتية ولا تشخّص حالة أو تعالجها أو تمنعها.",
   "whatsInside": "المحتوى",
   "exercisesInside": "{n} تمارين",
   "exercisesInsideWhy": "لكل تمرين رسوم متحركة وتعليمات خطوة بخطوة.",

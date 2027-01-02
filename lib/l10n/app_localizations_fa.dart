@@ -1812,6 +1812,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get yoursToTakeWhy => 'هر وقت خواستی به CSV خروجی بگیر و با یک ضربه همه‌اش را پاک کن.';
 
   @override
+  String get aboutMedicalDevice => 'این یک دستگاه پزشکی نیست.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'پیگیری، برآوردها و شواهد فقط اطلاع‌رسانی می‌کنند و بیماری‌ای را تشخیص، درمان یا پیشگیری نمی‌کنند.';
+
+  @override
   String get whatsInside => 'امکانات';
 
   @override

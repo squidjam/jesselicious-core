@@ -1775,6 +1775,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get yoursToTakeWhy => 'Xuất ra CSV bất cứ khi nào bạn muốn, và xóa sạch chỉ với một lần chạm.';
 
   @override
+  String get aboutMedicalDevice => 'Đây không phải là thiết bị y tế.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Theo dõi, ước tính và bằng chứng chỉ mang tính thông tin, không chẩn đoán, điều trị hoặc phòng ngừa bệnh.';
+
+  @override
   String get whatsInside => 'CÓ GÌ BÊN TRONG';
 
   @override

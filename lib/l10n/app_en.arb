@@ -593,6 +593,8 @@
   "fullyOfflineWhy": "No account, no servers. Your training never leaves this phone.",
   "yoursToTake": "Your data is yours",
   "yoursToTakeWhy": "Export it to CSV whenever you like, and delete it all in one tap.",
+  "aboutMedicalDevice": "This is not a medical device.",
+  "aboutMedicalDeviceWhy": "Tracking, estimates, and evidence are informational and do not diagnose, treat, or prevent a condition.",
   "whatsInside": "WHAT'S INSIDE",
   "exercisesInside": "{n} exercises",
   "@exercisesInside": { "placeholders": { "n": { "type": "int" } } },

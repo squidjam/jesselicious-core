@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "アカウントもサーバーも不要。ワークアウトデータはこの端末から出ません。",
   "yoursToTake": "データはあなたのもの",
   "yoursToTakeWhy": "いつでもCSVで書き出し、ワンタップですべて削除できます。",
+  "aboutMedicalDevice": "これは医療機器ではありません。",
+  "aboutMedicalDeviceWhy": "記録、推定、根拠情報は参考用であり、状態の診断、治療、予防を行うものではありません。",
   "whatsInside": "内容",
   "exercisesInside": "{n}種目",
   "exercisesInsideWhy": "すべてにアニメーションと手順説明があります。",

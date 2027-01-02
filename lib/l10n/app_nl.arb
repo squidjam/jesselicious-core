@@ -480,6 +480,8 @@
   "fullyOfflineWhy": "Geen account, geen server. Je trainingen verlaten deze telefoon nooit.",
   "yoursToTake": "Je gegevens zijn van jou",
   "yoursToTakeWhy": "Exporteer ze wanneer je wilt als CSV en verwijder alles in één keer.",
+  "aboutMedicalDevice": "Dit is geen medisch hulpmiddel.",
+  "aboutMedicalDeviceWhy": "Tracking, schattingen en bewijsmateriaal zijn informatief en diagnosticeren, behandelen of voorkomen geen aandoening.",
   "whatsInside": "INHOUD",
   "exercisesInside": "{n} oefeningen",
   "exercisesInsideWhy": "Elk met animatie en stapsgewijze instructies.",

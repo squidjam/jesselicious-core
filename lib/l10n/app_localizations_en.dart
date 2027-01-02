@@ -1819,6 +1819,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yoursToTakeWhy => 'Export it to CSV whenever you like, and delete it all in one tap.';
 
   @override
+  String get aboutMedicalDevice => 'This is not a medical device.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Tracking, estimates, and evidence are informational and do not diagnose, treat, or prevent a condition.';
+
+  @override
   String get whatsInside => 'WHAT\'S INSIDE';
 
   @override

@@ -1869,6 +1869,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yoursToTakeWhy => 'Выгружай их в CSV когда захочешь и удали всё одним нажатием.';
 
   @override
+  String get aboutMedicalDevice => 'Это не медицинское устройство.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Отслеживание, оценки и научные данные носят информационный характер и не диагностируют, не лечат и не предотвращают заболевания.';
+
+  @override
   String get whatsInside => 'ЧТО ВНУТРИ';
 
   @override

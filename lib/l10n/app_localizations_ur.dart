@@ -1809,6 +1809,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get yoursToTakeWhy => 'جب چاہو CSV میں ایکسپورٹ کرو، اور ایک ٹیپ میں سب حذف کرو۔';
 
   @override
+  String get aboutMedicalDevice => 'یہ طبی آلہ نہیں ہے۔';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'ٹریکن، اندازے اور شواہد صرف معلوماتی ہیں؛ یہ کسی حالت کی تشخیص، علاج یا روک تھام نہیں کرتے۔';
+
+  @override
   String get whatsInside => 'اندر کیا ہے';
 
   @override

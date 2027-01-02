@@ -143,7 +143,7 @@ void main() {
 
     test('catalog covers the current coaching categories without audit issues', () {
       expect(auditCoachingEvidence(now: reviewedAt), isEmpty);
-      for (final kind in const {'load', 'muscle', 'balance', 'up', 'period-performance', 'period-health'}) {
+      for (final kind in const {'load', 'muscle', 'balance', 'up', 'period-performance', 'period-health', 'period-products'}) {
         expect(coachingEvidenceFor(kind, now: reviewedAt), isNotEmpty, reason: kind);
       }
     });
@@ -167,6 +167,10 @@ void main() {
       expect(performance, hasLength(3));
       expect(health, hasLength(6));
       expect(performance.intersection(health), isEmpty);
+    });
+
+    test('period product evidence covers athlete bleeding context', () {
+      expect(coachingEvidenceFor('period-products', now: reviewedAt), hasLength(3));
     });
   });
 }

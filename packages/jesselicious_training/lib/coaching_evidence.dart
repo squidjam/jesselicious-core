@@ -234,6 +234,60 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
     limitation:
         'The data were self-reported and from selected users aged 21 to 33 without hormonal contraception or an IUD. Engagement and selection bias limit generalization.',
   ),
+  CoachingEvidence(
+    id: 'athlete-heavy-bleeding-prevalence-2016',
+    kinds: {'period-products'},
+    title:
+        'The Prevalence and Impact of Heavy Menstrual Bleeding (Menorrhagia) in Elite and Non-Elite Athletes',
+    authorBody: 'Bruinvels and colleagues',
+    published: '2016',
+    identifier: 'DOI 10.1371/journal.pone.0149881',
+    url: 'https://doi.org/10.1371/journal.pone.0149881',
+    takeaway:
+        'In this large exercising sample, frequent product changes were part of the heavy-bleeding screening definition, and heavy bleeding was associated with self-reported anemia and a perceived effect on training and performance.',
+    provenance: 'Peer-reviewed cross-sectional athlete study',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'bruinvels:2016:athlete-heavy-bleeding-v1',
+    strength: CoachingEvidenceStrength.moderate,
+    limitation:
+        'Bleeding burden, anemia, and performance impact were self-reported, the survey sample was self-selected, and a product-change count cannot diagnose heavy bleeding or anemia.',
+  ),
+  CoachingEvidence(
+    id: 'rugby-menstruation-performance-2020',
+    kinds: {'period-products'},
+    title:
+        'How the menstrual cycle and menstruation affect sporting performance: experiences and perceptions of elite female rugby players',
+    authorBody: 'Findlay and colleagues',
+    published: '2020',
+    identifier: 'DOI 10.1136/bjsports-2019-101486',
+    url: 'https://doi.org/10.1136/bjsports-2019-101486',
+    takeaway:
+        'Elite rugby players described flooding, reduced energy, and logistical concerns, while many perceived menstrual symptoms as affecting performance. Tracking product changes alongside symptoms can document these individual patterns.',
+    provenance: 'Peer-reviewed qualitative elite-athlete study',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'findlay:2020:rugby-menstruation-performance-v1',
+    strength: CoachingEvidenceStrength.limited,
+    limitation:
+        'The study had a small sport-specific sample and reports lived experience and perceived impact, not an objective training effect or a validated product-based bleeding threshold.',
+  ),
+  CoachingEvidence(
+    id: 'athlete-menstrual-blood-loss-iron-2025',
+    kinds: {'period-products'},
+    title:
+        'Menstrual blood loss as an initial trigger for adaptation of iron metabolism in eumenorrheic female athletes: an exploratory study',
+    authorBody: 'Nolte and colleagues',
+    published: '2025',
+    identifier: 'DOI 10.14814/phy2.70522',
+    url: 'https://doi.org/10.14814/phy2.70522',
+    takeaway:
+        'In ten female football players, greater estimated menstrual blood loss was associated with lower ferritin and signs of compensatory red-blood-cell production, supporting attention to bleeding patterns in athlete monitoring.',
+    provenance: 'Peer-reviewed exploratory athlete study',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'nolte:2025:athlete-menstrual-blood-loss-iron-v1',
+    strength: CoachingEvidenceStrength.limited,
+    limitation:
+        'The study was small and exploratory, measured menstrual blood loss with a research pictorial chart rather than this app’s fullness estimates, and cannot establish clinical thresholds.',
+  ),
 ];
 
 List<CoachingEvidence> coachingEvidenceFor(String kind, {DateTime? now}) {
@@ -272,6 +326,7 @@ List<String> auditCoachingEvidence({DateTime? now}) {
     'up',
     'period-performance',
     'period-health',
+    'period-products',
   }) {
     if (coachingEvidenceFor(kind, now: at).isEmpty) {
       issues.add('Missing evidence: $kind');

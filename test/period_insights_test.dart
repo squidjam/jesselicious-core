@@ -8,6 +8,7 @@ import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/period_insights.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_theme.dart';
+import 'package:jesselicious/widgets/period_insights_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -520,6 +521,60 @@ void main() {
     expect(phase.clotDays, {PeriodClotLevel.large: 1});
   });
 
+  testWidgets('period insight card surfaces product-use signals and sport evidence', (tester) async {
+    setAppLanguage('en');
+    final insights = PeriodInsights.calculate(
+      logs: [
+        PeriodDayLog(
+          id: 'product-day',
+          date: day,
+          productEvents: [
+            PeriodProductEvent(
+              id: 'product-change',
+              at: day.add(const Duration(hours: 8)),
+              product: PeriodProduct.cup,
+              action: PeriodProductAction.changed,
+              profileName: 'Daily cup',
+              fullnessPercent: 75,
+            ),
+          ],
+        ),
+      ],
+      sessions: const [],
+      phaseOn: (_) => PeriodPhase.menstrual,
+      cycleDayOn: (_) => 2,
+    );
+    await tester.binding.setSurfaceSize(const Size(400, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(
+            body: SingleChildScrollView(child: PeriodInsightsCard(insights: insights)),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Daily cup'), findsOneWidget);
+    expect(find.text('${t.periodProductTrainingChanges}: 1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final evidence = find.byKey(const ValueKey('period-insights-product-evidence'));
+    await tester.ensureVisible(evidence);
+    await tester.tap(evidence);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('open-evidence-athlete-heavy-bleeding-prevalence-2016')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('Progress exposes cycle-linked training charts when enabled', (tester) async {
     tester.view.physicalSize = const Size(900, 2000);
     tester.view.devicePixelRatio = 1;
@@ -604,18 +659,12 @@ void main() {
     final card = find.byKey(const ValueKey('cycle-training-dashboard'));
     await tester.ensureVisible(card);
     expect(find.text('Bench Press'), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('cycle-training-phase-bar-menstrual')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('cycle-training-phase-bar-menstrual')), findsOneWidget);
     expect(find.byKey(const ValueKey('cycle-training-history-chart')), findsOneWidget);
     final evidence = find.byKey(const ValueKey('cycle-training-evidence'));
     expect(evidence, findsOneWidget);
     await tester.tap(evidence);
     await tester.pumpAndSettle();
-    expect(
-      find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsOneWidget);
   });
 }

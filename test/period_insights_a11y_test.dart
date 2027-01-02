@@ -42,7 +42,22 @@ void main() {
   }
 
   PeriodDailyComparisonCard dailyCard() => PeriodDailyComparisonCard(
-    logs: [PeriodDayLog(id: 'day', date: DateTime(2026, 1, 3), energy: 4)],
+    logs: [
+      PeriodDayLog(
+        id: 'day',
+        date: DateTime(2026, 1, 3),
+        energy: 4,
+        productEvents: [
+          PeriodProductEvent(
+            id: 'product-change',
+            at: DateTime(2026, 1, 3, 8),
+            product: PeriodProduct.pad,
+            action: PeriodProductAction.changed,
+            fullnessPercent: 75,
+          ),
+        ],
+      ),
+    ],
     moods: [MoodEntry(id: 'mood', date: DateTime(2026, 1, 3), mood: 5, stress: 2)],
     sessions: [
       LoggedSession(DateTime(2026, 1, 3), 1800, [
@@ -109,6 +124,28 @@ void main() {
 
     expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsOneWidget);
     expect(find.byKey(const ValueKey('open-evidence-prospective-pmdd-diary-2017')), findsNothing);
+  });
+
+  testWidgets('product-use training signals open athlete evidence', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(host(dailyCard()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('period-daily-rating-select')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.periodProductTrainingChanges).last);
+    await tester.pumpAndSettle();
+    final evidence = find.byKey(const ValueKey('period-correlation-evidence'));
+    await tester.ensureVisible(evidence);
+    await tester.tap(evidence);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const ValueKey('open-evidence-athlete-heavy-bleeding-prevalence-2016')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsNothing);
   });
 
   testWidgets('period insights inherit RTL and reflow without overflow', (tester) async {

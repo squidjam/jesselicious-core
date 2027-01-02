@@ -10460,6 +10460,26 @@ class AppLocalizationsUk extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }

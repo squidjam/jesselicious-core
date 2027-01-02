@@ -4,7 +4,7 @@ import '../models/workout.dart';
 
 enum PeriodComparisonWindow { days7, days30, days90, months6 }
 
-enum PeriodDailyRatingMetric { energy, sleep, pain, mood, stress }
+enum PeriodDailyRatingMetric { energy, sleep, pain, mood, stress, productChanges, productFullness }
 
 enum PeriodDailyTrainingMetric { trainingDays, workingSets, minutes, liftLoad, liftReps }
 
@@ -36,6 +36,8 @@ class PeriodDailyComparisonPoint {
     required this.pain,
     required this.mood,
     required this.stress,
+    required this.productChanges,
+    required this.averageProductFullness,
     required this.workoutSessions,
     required this.workingSets,
     required this.workoutMinutes,
@@ -50,6 +52,8 @@ class PeriodDailyComparisonPoint {
   final int? pain;
   final int? mood;
   final int? stress;
+  final int? productChanges;
+  final double? averageProductFullness;
   final int workoutSessions;
   final int workingSets;
   final double workoutMinutes;
@@ -57,12 +61,14 @@ class PeriodDailyComparisonPoint {
   final PeriodPhase? estimatedPhase;
   final bool hasRecordedBleeding;
 
-  int? rating(PeriodDailyRatingMetric metric) => switch (metric) {
-    PeriodDailyRatingMetric.energy => energy,
-    PeriodDailyRatingMetric.sleep => sleep,
-    PeriodDailyRatingMetric.pain => pain,
-    PeriodDailyRatingMetric.mood => mood,
-    PeriodDailyRatingMetric.stress => stress,
+  double? rating(PeriodDailyRatingMetric metric) => switch (metric) {
+    PeriodDailyRatingMetric.energy => energy?.toDouble(),
+    PeriodDailyRatingMetric.sleep => sleep?.toDouble(),
+    PeriodDailyRatingMetric.pain => pain?.toDouble(),
+    PeriodDailyRatingMetric.mood => mood?.toDouble(),
+    PeriodDailyRatingMetric.stress => stress?.toDouble(),
+    PeriodDailyRatingMetric.productChanges => productChanges?.toDouble(),
+    PeriodDailyRatingMetric.productFullness => averageProductFullness,
   };
 
   double? trainingValue(PeriodDailyTrainingMetric metric, {String? exerciseId}) => switch (metric) {
@@ -95,7 +101,9 @@ class PeriodDailyComparison {
             point.sleep != null ||
             point.pain != null ||
             point.mood != null ||
-            point.stress != null,
+            point.stress != null ||
+            point.productChanges != null ||
+            point.averageProductFullness != null,
       )
       .length;
 
@@ -115,10 +123,22 @@ class PeriodDailyComparison {
       if (log.source != PeriodDayLogSource.local) continue;
       final date = _dateOnly(log.date);
       if (date.isBefore(startDate) || date.isAfter(endDate)) continue;
-      ratingsByDate.putIfAbsent(date, _DailyRatings.new)
+      final ratings = ratingsByDate.putIfAbsent(date, _DailyRatings.new)
         ..energy ??= _rating(log.energy, 1, 5)
         ..sleep ??= _rating(log.sleep, 1, 5)
         ..pain ??= _rating(log.painLevel, 0, 10);
+      if (log.productEvents.isNotEmpty) {
+        ratings.productChanges ??= 0;
+        for (final event in log.productEvents) {
+          if (event.action != PeriodProductAction.changed) continue;
+          ratings.productChanges = ratings.productChanges! + 1;
+          final fullness = event.fullnessPercent;
+          if (fullness != null && fullness >= 0 && fullness <= 100) {
+            ratings.productFullnessSum += fullness;
+            ratings.productFullnessCount++;
+          }
+        }
+      }
     }
     for (final mood in moods) {
       final date = _dateOnly(mood.date);
@@ -174,6 +194,10 @@ class PeriodDailyComparison {
         pain: ratings?.pain,
         mood: ratings?.mood,
         stress: ratings?.stress,
+        productChanges: ratings?.productChanges,
+        averageProductFullness: ratings == null || ratings.productFullnessCount == 0
+            ? null
+            : ratings.productFullnessSum / ratings.productFullnessCount,
         workoutSessions: training?.sessions ?? 0,
         workingSets: training?.workingSets ?? 0,
         workoutMinutes: (training?.durationSeconds ?? 0) / 60,
@@ -201,6 +225,9 @@ class _DailyRatings {
   int? pain;
   int? mood;
   int? stress;
+  int? productChanges;
+  int productFullnessSum = 0;
+  int productFullnessCount = 0;
 }
 
 class _DailyTraining {

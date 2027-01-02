@@ -40,7 +40,35 @@ void main() {
     final today = DateTime(2026, 3, 31);
     final result = PeriodDailyComparison.calculate(
       logs: [
-        PeriodDayLog(id: 'local', date: today, energy: 5, sleep: 2, painLevel: 0),
+        PeriodDayLog(
+          id: 'local',
+          date: today,
+          energy: 5,
+          sleep: 2,
+          painLevel: 0,
+          productEvents: [
+            PeriodProductEvent(
+              id: 'first-change',
+              at: today,
+              product: PeriodProduct.pad,
+              action: PeriodProductAction.changed,
+              fullnessPercent: 80,
+            ),
+            PeriodProductEvent(
+              id: 'second-change',
+              at: today,
+              product: PeriodProduct.pad,
+              action: PeriodProductAction.changed,
+              fullnessPercent: 100,
+            ),
+            PeriodProductEvent(
+              id: 'check',
+              at: today,
+              product: PeriodProduct.pad,
+              action: PeriodProductAction.checked,
+            ),
+          ],
+        ),
         PeriodDayLog(id: 'imported', date: today, energy: 1, source: PeriodDayLogSource.healthConnect),
       ],
       moods: [MoodEntry(id: 'mood', date: today, mood: 4, stress: 2)],
@@ -65,6 +93,10 @@ void main() {
     expect(point.pain, 0);
     expect(point.mood, 4);
     expect(point.stress, 2);
+    expect(point.productChanges, 2);
+    expect(point.averageProductFullness, 90);
+    expect(point.rating(PeriodDailyRatingMetric.productChanges), 2);
+    expect(point.rating(PeriodDailyRatingMetric.productFullness), 90);
     expect(point.workoutSessions, 1);
     expect(point.workingSets, 2);
     expect(point.workoutMinutes, 60);

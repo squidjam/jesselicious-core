@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/period.dart';
+import '../screens/coaching_evidence_sheet.dart';
 import '../services/period_insights.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -15,6 +16,11 @@ class PeriodInsightsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final productEventCount = insights.phases.values.fold<int>(
+      0,
+      (total, insight) =>
+          total + insight.productInsights.values.fold<int>(0, (count, product) => count + product.eventCount),
+    );
     return SoftCard(
       key: const ValueKey('period-insights-card'),
       radius: 18,
@@ -122,11 +128,57 @@ class PeriodInsightsCard extends StatelessWidget {
                 if (insight.workoutEnergy case final metric?) _metric(gc, t.checkInEnergy, metric),
                 if (insight.workoutSleep case final metric?) _metric(gc, t.checkInSleep, metric),
               ],
+              if (insight.productInsights.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  t.periodProductInsightsTitle,
+                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                ),
+                for (final product in insight.productInsights.values) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(
+                      '${product.profileName ?? _productLabel(product.product)} · ${t.periodProductInsightsEventCount(product.eventCount)}',
+                      style: AppTheme.f(12, color: gc.text),
+                    ),
+                  ),
+                  Text(
+                    '${t.periodProductTrainingChanges}: ${product.eventCounts[PeriodProductAction.changed] ?? 0}',
+                    style: AppTheme.f(11, color: gc.textSecondary),
+                  ),
+                  if (_averageFullness(product) case final fullness?)
+                    Text(
+                      '${t.periodProductTrainingFullness}: ${t.periodProductFullness(fullness.round())}',
+                      style: AppTheme.f(11, color: gc.textSecondary),
+                    ),
+                ],
+              ],
               if (insight.hasLowSample) ...[
                 const SizedBox(height: 5),
                 Text(t.periodInsightsSmallSample, style: AppTheme.f(11, color: gc.textTertiary)),
               ],
             ],
+          if (productEventCount > 0) ...[
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('period-insights-product-evidence'),
+                onPressed: () => showCoachingEvidenceSheet(
+                  context,
+                  'period-products',
+                  conclusion: t.periodProductTrainingEvidenceConclusion(productEventCount),
+                ),
+                icon: const Icon(Icons.menu_book_outlined, size: 13),
+                label: Text(t.coachingEvidenceTitle),
+                style: TextButton.styleFrom(
+                  foregroundColor: gc.textTertiary,
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ),
+          ],
           if (insights.unassignedDailyDays > 0 || insights.unassignedWorkoutSessions > 0) ...[
             const SizedBox(height: 12),
             Text(
@@ -154,6 +206,21 @@ class PeriodInsightsCard extends StatelessWidget {
     PeriodPhase.follicular => t.periodPhaseFollicular,
     PeriodPhase.ovulatory => t.periodPhaseOvulatory,
     PeriodPhase.luteal => t.periodPhaseLuteal,
+  };
+
+  double? _averageFullness(PeriodProductInsight product) {
+    final count = product.fullnessObservationCount;
+    if (count == 0) return null;
+    return product.fullnessAtChanges.entries.fold<int>(0, (total, entry) => total + entry.key * entry.value) /
+        count;
+  }
+
+  String _productLabel(PeriodProduct product) => switch (product) {
+    PeriodProduct.pad => t.periodProductPad,
+    PeriodProduct.tampon => t.periodProductTampon,
+    PeriodProduct.cup => t.periodProductCup,
+    PeriodProduct.disc => t.periodProductDisc,
+    PeriodProduct.other => t.periodProductOther,
   };
 
   List<MapEntry<String, int>> _sortedSymptoms(Map<String, int> symptoms) =>

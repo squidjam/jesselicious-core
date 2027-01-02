@@ -17957,6 +17957,24 @@ abstract class AppLocalizations {
   /// **'Product-use observations'**
   String get periodProductInsightsTitle;
 
+  /// Daily comparison label for the number of recorded menstrual-product changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Product changes'**
+  String get periodProductTrainingChanges;
+
+  /// Daily comparison label for the average recorded fullness percentage when a menstrual product is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Average fullness at change'**
+  String get periodProductTrainingFullness;
+
+  /// Evidence-sheet explanation for period-product data used as a training-context signal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No product events are aligned with a training day in this view yet.} one{One product event can provide an initial training-context signal; repeated days are more informative.} other{{count} product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.}} Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.'**
+  String periodProductTrainingEvidenceConclusion(int count);
+
   /// No description provided for @periodProductInsightsEventCount.
   ///
   /// In en, this message translates to:

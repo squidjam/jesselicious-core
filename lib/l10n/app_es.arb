@@ -6432,6 +6432,9 @@
     }
   },
   "periodProductInsightsTitle": "Product-use observations",
+  "periodProductTrainingChanges": "Product changes",
+  "periodProductTrainingFullness": "Average fullness at change",
+  "periodProductTrainingEvidenceConclusion": "{count, plural, =0{No product events are aligned with a training day in this view yet.} one{One product event can provide an initial training-context signal; repeated days are more informative.} other{{count} product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.}} Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.",
   "periodProductInsightsEventCount": "Events: {count}",
   "@periodProductInsightsEventCount": {
     "placeholders": {

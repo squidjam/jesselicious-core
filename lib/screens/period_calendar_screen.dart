@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/period.dart';
+import 'coaching_evidence_sheet.dart';
 import '../services/period_insights.dart';
 import '../services/period_product_timer.dart';
 import '../state/fit_state.dart';
@@ -1438,6 +1439,25 @@ class _PeriodScreenState extends State<PeriodScreen> {
                           _selectedProductProfileId = null;
                         }),
                       ),
+                      if (_product != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            key: const ValueKey('period-product-evidence'),
+                            onPressed: () => showCoachingEvidenceSheet(
+                              context,
+                              'period-products',
+                              conclusion: t.periodProductTrainingEvidenceConclusion(_productEvents.length),
+                            ),
+                            icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),
+                            label: Text(t.coachingEvidenceTitle),
+                            style: TextButton.styleFrom(
+                              foregroundColor: gc.textTertiary,
+                              padding: EdgeInsets.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                          ),
+                        ),
                       if (_product != null) ...[
                         const SizedBox(height: 8),
                         _dropdown<String>(

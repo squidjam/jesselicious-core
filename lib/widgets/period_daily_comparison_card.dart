@@ -61,7 +61,7 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
                 _training == PeriodDailyTrainingMetric.liftReps)
         ? PeriodDailyTrainingMetric.workingSets
         : _training;
-    final ratingValues = [for (final point in comparison.points) point.rating(_rating)?.toDouble()];
+    final ratingValues = [for (final point in comparison.points) point.rating(_rating)];
     final trainingValues = [
       for (final point in comparison.points) point.trainingValue(trainingMetric, exerciseId: exerciseId),
     ];
@@ -133,6 +133,8 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
                                 (PeriodDailyRatingMetric.pain, t.periodPainLevel),
                                 (PeriodDailyRatingMetric.mood, t.moodTracking),
                                 (PeriodDailyRatingMetric.stress, t.healthStress),
+                                (PeriodDailyRatingMetric.productChanges, t.periodProductTrainingChanges),
+                                (PeriodDailyRatingMetric.productFullness, t.periodProductTrainingFullness),
                               ],
                               onSelected: (value) => setState(() => _rating = value),
                             ),
@@ -203,8 +205,10 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
               key: const ValueKey('period-correlation-evidence'),
               onPressed: () => showCoachingEvidenceSheet(
                 context,
-                'period-health',
-                conclusion: t.periodCorrelationEvidenceConclusion(matchedDays),
+                _isProductSignal ? 'period-products' : 'period-health',
+                conclusion: _isProductSignal
+                    ? t.periodProductTrainingEvidenceConclusion(matchedDays)
+                    : t.periodCorrelationEvidenceConclusion(matchedDays),
               ),
               icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),
               label: Text(t.coachingEvidenceTitle),
@@ -378,7 +382,9 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
       ),
       const SizedBox(width: 6),
-      Text(label, style: AppTheme.f(10.5, color: color)),
+      Flexible(
+        child: Text(label, style: AppTheme.f(10.5, color: color), softWrap: true),
+      ),
     ],
   );
 
@@ -395,6 +401,8 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     PeriodDailyRatingMetric.pain => t.periodPainLevel,
     PeriodDailyRatingMetric.mood => t.moodTracking,
     PeriodDailyRatingMetric.stress => t.healthStress,
+    PeriodDailyRatingMetric.productChanges => t.periodProductTrainingChanges,
+    PeriodDailyRatingMetric.productFullness => t.periodProductTrainingFullness,
   };
 
   String _trainingLabel(PeriodDailyTrainingMetric metric) => switch (metric) {
@@ -418,6 +426,9 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
 
   String _dateKey(DateTime date) =>
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+
+  bool get _isProductSignal =>
+      _rating == PeriodDailyRatingMetric.productChanges || _rating == PeriodDailyRatingMetric.productFullness;
 }
 
 class _DailyComparisonTrack extends StatelessWidget {

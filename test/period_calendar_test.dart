@@ -591,6 +591,7 @@ void main() {
     await tester.tap(find.text(t.periodProductPad).last);
     await tester.pumpAndSettle();
 
+    expect(find.byKey(const ValueKey('period-product-evidence')), findsOneWidget);
     final illustration = find.byKey(const ValueKey('period-product-fullness-illustration'));
     final zeroAnchor = find.byKey(const ValueKey('period-product-fullness-anchor-0'));
     final recordFullness = find.byKey(const ValueKey('period-product-record-fullness'));

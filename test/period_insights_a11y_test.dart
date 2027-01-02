@@ -73,7 +73,21 @@ void main() {
     expect(find.bySemanticsLabel(t.checkInEnergy), findsWidgets);
     expect(find.bySemanticsLabel(t.allTimeSets), findsWidgets);
     expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);
-    expect(find.bySemanticsLabel(t.moodTracking), findsWidgets);
+    expect(find.byKey(const ValueKey('period-daily-rating-select')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-training-select')), findsOneWidget);
+    final ratingSelect = find.byKey(const ValueKey('period-daily-rating-select'));
+    await tester.ensureVisible(ratingSelect);
+    await tester.tap(ratingSelect);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.moodTracking).last);
+    await tester.pumpAndSettle();
+    final trainingSelect = find.byKey(const ValueKey('period-daily-training-select'));
+    await tester.ensureVisible(trainingSelect);
+    await tester.tap(trainingSelect);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.recapTickVolume).last);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('${t.moodTracking} · ${t.recapTickVolume}'), findsOneWidget);
     semantics.dispose();
   });
 

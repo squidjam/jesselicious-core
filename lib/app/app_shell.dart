@@ -1438,6 +1438,7 @@ class _Sidebar extends StatelessWidget {
   static const _main = [
     ('home', PhosphorIconsRegular.house, PhosphorIconsFill.house),
     ('progress', PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp),
+    ('health', PhosphorIconsRegular.heartbeat, PhosphorIconsFill.heartbeat),
     ('exercises', PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell),
     ('settings', PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle),
   ];
@@ -1445,6 +1446,7 @@ class _Sidebar extends StatelessWidget {
   String _label(String id) => switch (id) {
     'home' => sentenceCase(t.home),
     'progress' => titleCase(t.progress),
+    'health' => sentenceCase(t.healthTitle),
     'exercises' => titleCase(t.exercises),
     'settings' => sentenceCase(t.profile),
     'routines' => titleCase(t.routines),
@@ -1461,6 +1463,9 @@ class _Sidebar extends StatelessWidget {
         fit.goHome();
       case 'progress':
         fit.goProgress();
+      case 'health':
+        fit.goHome();
+        fit.pushRoute('health');
       case 'exercises':
         fit.goExercises();
       case 'settings':
@@ -1493,8 +1498,7 @@ class _Sidebar extends StatelessWidget {
     if (r == 'note-edit') return 'notes';
     if (r == 'tools-detail') return 'tools';
     if (r == 'exercise-detail') return 'exercises';
-    if (const ['history', 'workout', 'measures', 'timeline', 'compare', 'health'].contains(r))
-      return 'progress';
+    if (const ['history', 'workout', 'measures', 'timeline', 'compare'].contains(r)) return 'progress';
     if (const ['awards', 'moments', 'passes', 'about', 'places'].contains(r)) return 'settings';
     return r;
   }

@@ -657,41 +657,78 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     ];
     return SizedBox(
       height: 36,
-      child: ListView.separated(
-        key: const PageStorageKey('h-profile_screen-561'),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        itemCount: cells.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (context, i) {
-          final (icon, value, label) = cells[i];
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 15, color: gc.text),
-                const SizedBox(width: 7),
-                Text(
-                  value,
-                  style: AppTheme.f(
-                    13.5,
-                    weight: FontWeight.w800,
-                    color: gc.text,
-                  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-                ),
-                if (label.isNotEmpty) ...[
-                  const SizedBox(width: 5),
-                  Text(
-                    label,
-                    style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
+      child: Row(
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 20, end: 8),
+            child: Semantics(
+              button: true,
+              label: t.healthTitle,
+              child: Pressable(
+                key: const ValueKey('profile-health-shortcut'),
+                onTap: () => fit.pushRoute('health'),
+                child: ExcludeSemantics(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 13),
+                    decoration: BoxDecoration(
+                      color: gc.teal.withValues(alpha: .16),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(PhosphorIconsRegular.heartbeat, size: 15, color: gc.teal),
+                        const SizedBox(width: 7),
+                        Text(
+                          t.healthTitle,
+                          style: AppTheme.f(13, weight: FontWeight.w800, color: gc.teal),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ],
+                ),
+              ),
             ),
-          );
-        },
+          ),
+          Expanded(
+            child: ListView.separated(
+              key: const PageStorageKey('h-profile_screen-561'),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsetsDirectional.only(end: 20),
+              itemCount: cells.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, i) {
+                final (icon, value, label) = cells[i];
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 13),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, size: 15, color: gc.text),
+                      const SizedBox(width: 7),
+                      Text(
+                        value,
+                        style: AppTheme.f(
+                          13.5,
+                          weight: FontWeight.w800,
+                          color: gc.text,
+                        ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                      ),
+                      if (label.isNotEmpty) ...[
+                        const SizedBox(width: 5),
+                        Text(
+                          label,
+                          style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

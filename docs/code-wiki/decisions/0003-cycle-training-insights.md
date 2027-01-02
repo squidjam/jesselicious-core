@@ -46,6 +46,9 @@ recorded.
   one normalized overlay so users can inspect temporal associations without
   mixing units or implying causation. Exercise load and reps are available
   when that lift has observations in the selected window.
+- Correlation controls follow existing app patterns: a segmented time range
+  and compact selectors instead of a wall of chips. Health is reachable from
+  the desktop sidebar, Profile shortcuts, and the Period screen.
 - The main-app phase progress-bar treatment is preserved in the new lift
   dashboard, while the existing Progress-screen cycle chart remains unchanged.
 - Completed-cycle comparisons visualize pain and flow distributions rather

@@ -444,6 +444,40 @@ class _PeriodScreenState extends State<PeriodScreen> {
           ScreenHeader(title: t.periodLogTitle, onBack: () => fit.handleBack(), titleSize: 22),
           const SizedBox(height: 6),
           Text(t.periodCalendarIntro, style: AppTheme.f(12.5, color: gc.textSecondary, height: 1.4)),
+          const SizedBox(height: 12),
+          Semantics(
+            button: true,
+            label: t.periodInsightsTitle,
+            child: Pressable(
+              key: const ValueKey('period-open-health-insights'),
+              onTap: () => fit.pushRoute('health'),
+              child: ExcludeSemantics(
+                child: SoftCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  child: Row(
+                    children: [
+                      Icon(PhosphorIconsRegular.chartLineUp, color: gc.teal, size: 20),
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.periodInsightsTitle,
+                              style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(t.healthDashboardHint, style: AppTheme.f(11.5, color: gc.textSecondary)),
+                          ],
+                        ),
+                      ),
+                      Icon(PhosphorIconsBold.caretRight, color: gc.textTertiary, size: 13),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 18),
           _calendar(gc, estimatedPeriod, fertileWindow),
           const SizedBox(height: 10),

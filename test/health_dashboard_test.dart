@@ -104,8 +104,10 @@ void main() {
   testWidgets('profile opens health history', (tester) async {
     await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: ProfileScreen())));
     await tester.pump(const Duration(seconds: 1));
-    await tester.ensureVisible(find.text(t.healthDashboardHint));
-    await tester.tap(find.text(t.healthDashboardHint));
+    final shortcut = find.byKey(const ValueKey('profile-health-shortcut'));
+    expect(shortcut, findsOneWidget);
+    await tester.ensureVisible(shortcut);
+    await tester.tap(shortcut);
     await tester.pump(const Duration(milliseconds: 300));
     expect(fit.route, 'health');
   });

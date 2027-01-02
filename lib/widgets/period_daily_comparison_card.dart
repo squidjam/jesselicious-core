@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
-
 import '../l10n/l10n.dart';
 import '../models/mood.dart';
 import '../models/period.dart';
@@ -79,63 +77,91 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
           const SizedBox(height: 4),
           Text(t.periodInsightsDisclaimer, style: AppTheme.f(11, color: gc.textSecondary, height: 1.4)),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final (index, window) in PeriodComparisonWindow.values.indexed)
-                Semantics(
-                  sortKey: OrdinalSortKey(index.toDouble()),
-                  child: ChoiceChip(
-                    key: ValueKey('period-daily-window-${window.name}'),
-                    label: Text(_windowLabel(window)),
-                    selected: _window == window,
-                    onSelected: (_) => setState(() => _window = window),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: SegToggle(
+                    [
+                      for (final window in PeriodComparisonWindow.values)
+                        SegOption(
+                          _windowLabel(window),
+                          _window == window,
+                          () => setState(() => _window = window),
+                        ),
+                    ],
+                    key: const ValueKey('period-daily-window-toggle'),
+                    hPad: 16,
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 6,
-            children: [
-              _ratingChoice(PeriodDailyRatingMetric.energy, t.checkInEnergy),
-              _ratingChoice(PeriodDailyRatingMetric.sleep, t.checkInSleep),
-              _ratingChoice(PeriodDailyRatingMetric.pain, t.periodPainLevel),
-              _ratingChoice(PeriodDailyRatingMetric.mood, t.moodTracking),
-              _ratingChoice(PeriodDailyRatingMetric.stress, t.healthStress),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (comparison.exerciseOptions.isNotEmpty) ...[
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final (index, option) in comparison.exerciseOptions.indexed)
-                  Semantics(
-                    sortKey: OrdinalSortKey(index.toDouble()),
-                    child: ChoiceChip(
-                      key: ValueKey('period-daily-exercise-${option.id}'),
-                      label: Text(option.name),
-                      selected: exerciseId == option.id,
-                      onSelected: (_) => setState(() => _selectedExerciseId = option.id),
-                    ),
-                  ),
+                const SizedBox(height: 10),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final hasExercise = comparison.exerciseOptions.isNotEmpty;
+                    final fieldCount = hasExercise ? 3 : 2;
+                    final width = box.maxWidth < 560
+                        ? box.maxWidth
+                        : (box.maxWidth - 8 * (fieldCount - 1)) / fieldCount;
+                    return Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        SizedBox(
+                          width: width,
+                          child: _selectField(
+                            key: const ValueKey('period-daily-rating-select'),
+                            label: t.periodInsightsDailyTitle,
+                            value: _rating,
+                            options: [
+                              (PeriodDailyRatingMetric.energy, t.checkInEnergy),
+                              (PeriodDailyRatingMetric.sleep, t.checkInSleep),
+                              (PeriodDailyRatingMetric.pain, t.periodPainLevel),
+                              (PeriodDailyRatingMetric.mood, t.moodTracking),
+                              (PeriodDailyRatingMetric.stress, t.healthStress),
+                            ],
+                            onChanged: (value) => setState(() => _rating = value),
+                          ),
+                        ),
+                        if (hasExercise)
+                          SizedBox(
+                            width: width,
+                            child: _selectField(
+                              key: const ValueKey('period-daily-exercise-select'),
+                              label: t.exerciseName,
+                              value: exerciseId!,
+                              options: [
+                                for (final option in comparison.exerciseOptions) (option.id, option.name),
+                              ],
+                              onChanged: (value) => setState(() => _selectedExerciseId = value),
+                            ),
+                          ),
+                        SizedBox(
+                          width: width,
+                          child: _selectField(
+                            key: const ValueKey('period-daily-training-select'),
+                            label: t.periodInsightsWorkoutTitle,
+                            value: trainingMetric,
+                            options: [
+                              (PeriodDailyTrainingMetric.trainingDays, t.trainingDays),
+                              (PeriodDailyTrainingMetric.workingSets, t.allTimeSets),
+                              (PeriodDailyTrainingMetric.minutes, t.duration),
+                              if (exerciseId != null) ...[
+                                (PeriodDailyTrainingMetric.liftLoad, t.recapTickVolume),
+                                (PeriodDailyTrainingMetric.liftReps, t.trendReps),
+                              ],
+                            ],
+                            onChanged: (value) => setState(() => _training = value),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-          ],
-          Wrap(
-            spacing: 6,
-            children: [
-              _trainingChoice(PeriodDailyTrainingMetric.trainingDays, t.trainingDays),
-              _trainingChoice(PeriodDailyTrainingMetric.workingSets, t.allTimeSets),
-              _trainingChoice(PeriodDailyTrainingMetric.minutes, t.duration),
-              if (exerciseId != null) ...[
-                _trainingChoice(PeriodDailyTrainingMetric.liftLoad, t.recapTickVolume),
-                _trainingChoice(PeriodDailyTrainingMetric.liftReps, t.trendReps),
-              ],
-            ],
           ),
           const SizedBox(height: 10),
           Text(
@@ -202,25 +228,45 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     );
   }
 
-  Widget _ratingChoice(PeriodDailyRatingMetric metric, String label) => Semantics(
-    sortKey: OrdinalSortKey(metric.index.toDouble()),
-    child: ChoiceChip(
-      key: ValueKey('period-daily-rating-${metric.name}'),
-      label: Text(label),
-      selected: _rating == metric,
-      onSelected: (_) => setState(() => _rating = metric),
-    ),
-  );
-
-  Widget _trainingChoice(PeriodDailyTrainingMetric metric, String label) => Semantics(
-    sortKey: OrdinalSortKey(metric.index.toDouble()),
-    child: ChoiceChip(
-      key: ValueKey('period-daily-training-${metric.name}'),
-      label: Text(label),
-      selected: _training == metric,
-      onSelected: (_) => setState(() => _training = metric),
-    ),
-  );
+  Widget _selectField<T extends Object>({
+    Key? key,
+    required String label,
+    required T value,
+    required List<(T, String)> options,
+    required ValueChanged<T> onChanged,
+  }) {
+    final gc = context.gc;
+    return InputDecorator(
+      key: key,
+      decoration: InputDecoration(
+        labelText: label,
+        filled: true,
+        fillColor: gc.bgRaised,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: gc.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: gc.border),
+        ),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<T>(
+          value: value,
+          isExpanded: true,
+          isDense: true,
+          items: [
+            for (final (item, itemLabel) in options) DropdownMenuItem<T>(value: item, child: Text(itemLabel)),
+          ],
+          onChanged: (next) {
+            if (next != null) onChanged(next);
+          },
+        ),
+      ),
+    );
+  }
 
   double _seriesMaximum(List<double?> values) {
     final present = values.whereType<double>();

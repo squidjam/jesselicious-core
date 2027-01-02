@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/mood.dart';
 import '../models/period.dart';
@@ -6,6 +7,8 @@ import '../models/workout.dart';
 import '../services/period_daily_comparison.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'charts.dart';
+import 'glass.dart';
 import 'ui_kit.dart';
 
 class PeriodDailyComparisonCard extends StatefulWidget {
@@ -61,8 +64,6 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     final trainingValues = [
       for (final point in comparison.points) point.trainingValue(trainingMetric, exerciseId: exerciseId),
     ];
-    final ratingMaximum = _rating == PeriodDailyRatingMetric.pain ? 10.0 : 5.0;
-    final trainingMaximum = _seriesMaximum(trainingValues);
     return SoftCard(
       key: const ValueKey('period-daily-comparison-card'),
       radius: 18,
@@ -111,49 +112,72 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
                       children: [
                         SizedBox(
                           width: width,
-                          child: _selectField(
+                          child: _selectorTrigger(
+                            gc,
                             key: const ValueKey('period-daily-rating-select'),
                             label: t.periodInsightsDailyTitle,
-                            value: _rating,
-                            options: [
-                              (PeriodDailyRatingMetric.energy, t.checkInEnergy),
-                              (PeriodDailyRatingMetric.sleep, t.checkInSleep),
-                              (PeriodDailyRatingMetric.pain, t.periodPainLevel),
-                              (PeriodDailyRatingMetric.mood, t.moodTracking),
-                              (PeriodDailyRatingMetric.stress, t.healthStress),
-                            ],
-                            onChanged: (value) => setState(() => _rating = value),
+                            value: _ratingLabel(_rating),
+                            icon: PhosphorIconsRegular.heartbeat,
+                            onTap: () => _pickSelector(
+                              context,
+                              title: t.periodInsightsDailyTitle,
+                              current: _rating,
+                              options: [
+                                (PeriodDailyRatingMetric.energy, t.checkInEnergy),
+                                (PeriodDailyRatingMetric.sleep, t.checkInSleep),
+                                (PeriodDailyRatingMetric.pain, t.periodPainLevel),
+                                (PeriodDailyRatingMetric.mood, t.moodTracking),
+                                (PeriodDailyRatingMetric.stress, t.healthStress),
+                              ],
+                              onSelected: (value) => setState(() => _rating = value),
+                            ),
                           ),
                         ),
                         if (hasExercise)
                           SizedBox(
                             width: width,
-                            child: _selectField(
+                            child: _selectorTrigger(
+                              gc,
                               key: const ValueKey('period-daily-exercise-select'),
                               label: t.exerciseName,
-                              value: exerciseId!,
-                              options: [
-                                for (final option in comparison.exerciseOptions) (option.id, option.name),
-                              ],
-                              onChanged: (value) => setState(() => _selectedExerciseId = value),
+                              value: comparison.exerciseOptions
+                                  .firstWhere((option) => option.id == exerciseId)
+                                  .name,
+                              icon: PhosphorIconsRegular.barbell,
+                              onTap: () => _pickSelector(
+                                context,
+                                title: t.exerciseName,
+                                current: exerciseId!,
+                                options: [
+                                  for (final option in comparison.exerciseOptions) (option.id, option.name),
+                                ],
+                                onSelected: (value) => setState(() => _selectedExerciseId = value),
+                              ),
                             ),
                           ),
                         SizedBox(
                           width: width,
-                          child: _selectField(
+                          child: _selectorTrigger(
+                            gc,
                             key: const ValueKey('period-daily-training-select'),
                             label: t.periodInsightsWorkoutTitle,
-                            value: trainingMetric,
-                            options: [
-                              (PeriodDailyTrainingMetric.trainingDays, t.trainingDays),
-                              (PeriodDailyTrainingMetric.workingSets, t.allTimeSets),
-                              (PeriodDailyTrainingMetric.minutes, t.duration),
-                              if (exerciseId != null) ...[
-                                (PeriodDailyTrainingMetric.liftLoad, t.recapTickVolume),
-                                (PeriodDailyTrainingMetric.liftReps, t.trendReps),
+                            value: _trainingLabel(trainingMetric),
+                            icon: PhosphorIconsRegular.chartLineUp,
+                            onTap: () => _pickSelector(
+                              context,
+                              title: t.periodInsightsWorkoutTitle,
+                              current: trainingMetric,
+                              options: [
+                                (PeriodDailyTrainingMetric.trainingDays, t.trainingDays),
+                                (PeriodDailyTrainingMetric.workingSets, t.allTimeSets),
+                                (PeriodDailyTrainingMetric.minutes, t.duration),
+                                if (exerciseId != null) ...[
+                                  (PeriodDailyTrainingMetric.liftLoad, t.recapTickVolume),
+                                  (PeriodDailyTrainingMetric.liftReps, t.trendReps),
+                                ],
                               ],
-                            ],
-                            onChanged: (value) => setState(() => _training = value),
+                              onSelected: (value) => setState(() => _training = value),
+                            ),
                           ),
                         ),
                       ],
@@ -175,8 +199,6 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
             trainingLabel: _trainingLabel(trainingMetric),
             ratingValues: ratingValues,
             trainingValues: trainingValues,
-            ratingMaximum: ratingMaximum,
-            trainingMaximum: trainingMaximum,
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -228,51 +250,100 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     );
   }
 
-  Widget _selectField<T extends Object>({
+  Widget _selectorTrigger(
+    GymColors gc, {
     Key? key,
     required String label,
-    required T value,
-    required List<(T, String)> options,
-    required ValueChanged<T> onChanged,
+    required String value,
+    required IconData icon,
+    required VoidCallback onTap,
   }) {
-    final gc = context.gc;
-    return InputDecorator(
-      key: key,
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: gc.bgRaised,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: gc.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: gc.border),
-        ),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
-          value: value,
-          isExpanded: true,
-          isDense: true,
-          items: [
-            for (final (item, itemLabel) in options) DropdownMenuItem<T>(value: item, child: Text(itemLabel)),
-          ],
-          onChanged: (next) {
-            if (next != null) onChanged(next);
-          },
+    return Semantics(
+      button: true,
+      label: '$label: $value',
+      child: Pressable(
+        key: key,
+        onTap: onTap,
+        child: ExcludeSemantics(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 58),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: gc.border),
+            ),
+            child: Row(
+              children: [
+                Icon(icon, size: 17, color: gc.textSecondary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(label, style: AppTheme.f(9.5, color: gc.textTertiary, height: 1.1)),
+                      const SizedBox(height: 3),
+                      Text(
+                        value,
+                        style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(PhosphorIconsBold.caretDown, size: 12, color: gc.textTertiary),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
-  double _seriesMaximum(List<double?> values) {
-    final present = values.whereType<double>();
-    if (present.isEmpty) return 1;
-    final max = present.reduce((a, b) => a > b ? a : b);
-    return max > 0 ? max : 1;
+  void _pickSelector<T extends Object>(
+    BuildContext context, {
+    required String title,
+    required T current,
+    required List<(T, String)> options,
+    required ValueChanged<T> onSelected,
+  }) {
+    showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheet) {
+        final gc = sheet.gc;
+        return Container(
+          padding: sheetPad(sheet),
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * .75),
+          decoration: sheetDecoration(gc),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SheetHandle(),
+              const SizedBox(height: 16),
+              SheetTitle(title),
+              const SizedBox(height: 14),
+              Flexible(
+                child: OptionGroup([
+                  for (final (option, label) in options)
+                    OptionItem(
+                      label,
+                      selected: option == current,
+                      onTap: () {
+                        onSelected(option);
+                        Navigator.of(sheet).pop();
+                      },
+                    ),
+                ], scroll: options.length > 5),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget _chartLegend(Color color, String label) => Row(
@@ -333,16 +404,12 @@ class _DailyComparisonTrack extends StatelessWidget {
     required this.trainingLabel,
     required this.ratingValues,
     required this.trainingValues,
-    required this.ratingMaximum,
-    required this.trainingMaximum,
   });
 
   final String ratingLabel;
   final String trainingLabel;
   final List<double?> ratingValues;
   final List<double?> trainingValues;
-  final double ratingMaximum;
-  final double trainingMaximum;
 
   @override
   Widget build(BuildContext context) {
@@ -358,95 +425,15 @@ class _DailyComparisonTrack extends StatelessWidget {
           height: 132,
           child: Directionality(
             textDirection: TextDirection.ltr,
-            child: CustomPaint(
-              painter: _DailyComparisonPainter(
-                ratingValues: ratingValues,
-                trainingValues: trainingValues,
-                ratingMaximum: ratingMaximum,
-                trainingMaximum: trainingMaximum,
-                ratingLine: context.gc.magenta,
-                trainingLine: context.gc.teal,
-                grid: context.gc.border,
-                point: context.gc.text,
-              ),
+            child: ComparisonTrendChart(
+              first: ratingValues,
+              second: trainingValues,
+              firstColor: context.gc.magenta,
+              secondColor: context.gc.teal,
             ),
           ),
         ),
       ),
     );
   }
-}
-
-class _DailyComparisonPainter extends CustomPainter {
-  const _DailyComparisonPainter({
-    required this.ratingValues,
-    required this.trainingValues,
-    required this.ratingMaximum,
-    required this.trainingMaximum,
-    required this.ratingLine,
-    required this.trainingLine,
-    required this.grid,
-    required this.point,
-  });
-
-  final List<double?> ratingValues;
-  final List<double?> trainingValues;
-  final double ratingMaximum;
-  final double trainingMaximum;
-  final Color ratingLine;
-  final Color trainingLine;
-  final Color grid;
-  final Color point;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final gridPaint = Paint()
-      ..color = grid.withValues(alpha: .45)
-      ..strokeWidth = 1;
-    for (var i = 0; i <= 2; i++) {
-      final y = size.height * i / 2;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-    if (ratingValues.isEmpty && trainingValues.isEmpty) return;
-    void drawSeries(List<double?> values, double maximum, Color color) {
-      final linePaint = Paint()
-        ..color = color
-        ..strokeWidth = 2
-        ..style = PaintingStyle.stroke;
-      final pointPaint = Paint()..color = point;
-      Offset position(int index, double value) => Offset(
-        values.length == 1 ? 0 : size.width * index / (values.length - 1),
-        size.height - (value / maximum).clamp(0.0, 1.0) * size.height,
-      );
-      Path? path;
-      for (var i = 0; i < values.length; i++) {
-        final value = values[i];
-        if (value == null) {
-          if (path != null) canvas.drawPath(path, linePaint);
-          path = null;
-          continue;
-        }
-        final at = position(i, value);
-        if (path == null) {
-          path = Path()..moveTo(at.dx, at.dy);
-        } else {
-          path.lineTo(at.dx, at.dy);
-        }
-        canvas.drawCircle(at, 2, pointPaint);
-      }
-      if (path != null) canvas.drawPath(path, linePaint);
-    }
-
-    drawSeries(ratingValues, ratingMaximum, ratingLine);
-    drawSeries(trainingValues, trainingMaximum, trainingLine);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DailyComparisonPainter oldDelegate) =>
-      oldDelegate.ratingValues != ratingValues ||
-      oldDelegate.trainingValues != trainingValues ||
-      oldDelegate.ratingMaximum != ratingMaximum ||
-      oldDelegate.trainingMaximum != trainingMaximum ||
-      oldDelegate.ratingLine != ratingLine ||
-      oldDelegate.trainingLine != trainingLine;
 }

@@ -49,6 +49,8 @@ recorded.
 - Correlation controls use the app's established segmented time-range pattern
   plus compact selectors; the chart replaces the former chip wall. Health
   keeps its existing entry points rather than adding a new navigation action.
+- The aligned daily comparison uses the same smooth line, dotted grid, endpoint,
+  and area treatment as Progress through the shared ComparisonTrendChart.
 - Cycle-level training history is shown as a trend chart for training days and
   working sets, not as a repetitive date/value list.
 - The main-app phase progress-bar treatment is preserved in the new lift

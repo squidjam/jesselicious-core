@@ -9905,6 +9905,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get periodComparisonNormalizedHint => '各线使用独立刻度以比较趋势，而不是直接比较原始单位。图案显示关联，并不代表因果关系。';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '此时间段内有$count天同时包含两项所选数据。跨多个周期重复出现的时间点比单个数据点更有参考价值。',
+      one: '此时间段内有一天同时包含两项所选数据。跨多个周期重复出现的时间点比单个数据点更有参考价值。',
+      zero: '此时间段内还没有同时包含两项所选数据的日期。请继续记录。',
+    );
+    return '$_temp0 这只显示关联，并不说明因果；若反复影响日常生活或训练，建议与合格医疗人员讨论。';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override
@@ -20865,6 +20877,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get periodComparisonNormalizedHint => '各線使用獨立刻度以比較趨勢，而不是直接比較原始單位。圖案顯示關聯，並不代表因果關係。';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '此時間範圍內有$count天同時包含兩項所選資料。跨多個週期重複的時間點比單一資料點更有參考價值。',
+      one: '此時間範圍內有一天同時包含兩項所選資料。跨多個週期重複的時間點比單一資料點更有參考價值。',
+      zero: '此時間範圍內尚無同時包含兩項所選資料的日期。請繼續記錄。',
+    );
+    return '$_temp0 這只顯示關聯，並不代表因果；若反覆影響日常生活或訓練，建議與合格醫療人員討論。';
+  }
 
   @override
   String get periodTrackingPrivacyTitle => 'A note about period data';

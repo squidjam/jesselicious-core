@@ -10282,6 +10282,20 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her çizgi, ham birimler değil eğilimler karşılaştırılsın diye kendi ölçeğini kullanır. Örüntüler ilişki gösterir, nedenleri kanıtlamaz.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bu aralıktaki $count gün seçili iki sinyali de içeriyor. Birden çok döngüde tekrarlanan zamanlama, tek bir noktadan daha anlamlıdır.',
+      one:
+          'Bu aralıkta bir gün seçili iki sinyali de içeriyor. Birden çok döngüde tekrarlanan zamanlama, tek bir noktadan daha anlamlıdır.',
+      zero: 'Bu aralıkta seçili iki sinyali birden içeren gün henüz yok. İkisini de kaydetmeye devam et.',
+    );
+    return '$_temp0 Bu ilişki gösterir, neden değil; günlük yaşamı veya antrenmanı bozuyorsa kalifiye bir sağlık uzmanıyla görüşün.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

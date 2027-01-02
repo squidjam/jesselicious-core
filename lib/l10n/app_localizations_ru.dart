@@ -10626,6 +10626,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Каждая линия масштабируется отдельно для сравнения тенденций, а не исходных единиц. Паттерны показывают связи, а не причины.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'В $count днях этого периода есть оба выбранных сигнала. Повторение во времени в нескольких циклах информативнее одной точки.',
+      one:
+          'В один день этого периода есть оба выбранных сигнала. Повторение во времени в нескольких циклах информативнее одной точки.',
+      zero: 'В этом периоде пока нет дней с обоими выбранными сигналами. Продолжайте отмечать оба.',
+    );
+    return '$_temp0 Это показывает связи, а не причины; повторяющийся мешающий образец стоит обсудить с квалифицированным специалистом.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

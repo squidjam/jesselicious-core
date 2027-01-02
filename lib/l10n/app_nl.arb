@@ -6285,6 +6285,7 @@
   "periodCycleInProgress": "Huidige cyclus is nog bezig",
   "periodMonths6": "6 mnd",
   "periodComparisonNormalizedHint": "Elke lijn heeft een eigen schaal om trends te vergelijken, niet ruwe eenheden. Patronen tonen verbanden, geen oorzaken.",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{Er is in deze periode nog geen dag met beide gekozen signalen. Blijf beide bijhouden.} one{Op één dag in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.} other{Op {count} dagen in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.}} Dit toont verbanden, geen oorzaken; een terugkerend verstorend patroon bespreek je met een gekwalificeerde zorgprofessional.",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

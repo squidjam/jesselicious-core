@@ -10328,6 +10328,20 @@ class AppLocalizationsPt extends AppLocalizations {
       'Cada linha usa uma escala própria para comparar tendências, não unidades brutas. Os padrões mostram associações, não causas.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count dias neste período contêm ambos os sinais selecionados. A repetição em vários ciclos é mais informativa do que um ponto.',
+      one:
+          'Um dia neste período contém ambos os sinais selecionados. A repetição em vários ciclos é mais informativa do que um ponto.',
+      zero: 'Ainda não há dias neste período com ambos os sinais selecionados. Continue a registar os dois.',
+    );
+    return '$_temp0 Isto mostra associações, não causas; um padrão recorrente que afete o quotidiano ou o treino deve ser discutido com um profissional de saúde qualificado.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

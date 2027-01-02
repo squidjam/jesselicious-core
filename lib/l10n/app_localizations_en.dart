@@ -10261,6 +10261,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lines are independently scaled to compare trends, not raw units. Patterns show associations, not causes.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count days in this window contain both selected signals. Repeated timing across several cycles is more informative than one point.',
+      one:
+          'One day in this window contains both selected signals. Repeated timing across several cycles is more informative than a single point.',
+      zero: 'No day in this window contains both selected signals yet. Keep logging both.',
+    );
+    return '$_temp0 This shows associations, not causes; a repeated pattern that disrupts daily life or training is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

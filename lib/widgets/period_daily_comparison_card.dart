@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../models/mood.dart';
 import '../models/period.dart';
 import '../models/workout.dart';
+import '../screens/coaching_evidence_sheet.dart';
 import '../services/period_daily_comparison.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -64,6 +65,10 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     final trainingValues = [
       for (final point in comparison.points) point.trainingValue(trainingMetric, exerciseId: exerciseId),
     ];
+    final matchedDays = [
+      for (var index = 0; index < comparison.points.length; index++)
+        if (ratingValues[index] != null && trainingValues[index] != null) comparison.points[index],
+    ].length;
     return SoftCard(
       key: const ValueKey('period-daily-comparison-card'),
       radius: 18,
@@ -191,6 +196,24 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
           Text(
             t.periodComparisonNormalizedHint,
             style: AppTheme.f(10.5, color: gc.textSecondary, height: 1.35),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('period-correlation-evidence'),
+              onPressed: () => showCoachingEvidenceSheet(
+                context,
+                'period',
+                conclusion: t.periodCorrelationEvidenceConclusion(matchedDays),
+              ),
+              icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),
+              label: Text(t.coachingEvidenceTitle),
+              style: TextButton.styleFrom(
+                foregroundColor: gc.textTertiary,
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+            ),
           ),
           const SizedBox(height: 10),
           _DailyComparisonTrack(

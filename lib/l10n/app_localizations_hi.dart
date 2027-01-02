@@ -10254,6 +10254,19 @@ class AppLocalizationsHi extends AppLocalizations {
       'रुझान मिलाने के लिए हर रेखा अपने पैमाने पर है, कच्ची इकाइयों पर नहीं। पैटर्न संबंध दिखाते हैं, कारण नहीं।';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'इस अवधि के $count दिनों में दोनों चुने हुए संकेत हैं। कई चक्रों में दोहराव एक बिंदु से अधिक उपयोगी है।',
+      one: 'इस अवधि के एक दिन में दोनों चुने हुए संकेत हैं। कई चक्रों में दोहराव एक बिंदु से अधिक उपयोगी है।',
+      zero: 'इस अवधि में अभी ऐसा कोई दिन नहीं जिसमें दोनों चुने हुए संकेत हों। दोनों दर्ज करना जारी रखें।',
+    );
+    return '$_temp0 यह संबंध दिखाता है, कारण नहीं; दोहराव से जीवन या प्रशिक्षण प्रभावित हो तो योग्य स्वास्थ्य पेशेवर से बात करें।';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

@@ -10349,6 +10349,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque courbe utilise sa propre échelle pour comparer les tendances, pas les unités brutes. Les motifs montrent des associations, pas des causes.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count jours de cette période contiennent les deux signaux sélectionnés. Une répétition sur plusieurs cycles est plus informative qu’un point isolé.',
+      one:
+          'Un jour de cette période contient les deux signaux sélectionnés. Une répétition sur plusieurs cycles est plus informative qu’un point isolé.',
+      zero:
+          'Aucun jour de cette période ne contient encore les deux signaux sélectionnés. Continue à les noter.',
+    );
+    return '$_temp0 Cela montre des associations, pas des causes ; un motif récurrent et gênant mérite d’être discuté avec un professionnel de santé qualifié.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

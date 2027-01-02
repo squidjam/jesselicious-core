@@ -6285,6 +6285,7 @@
   "periodCycleInProgress": "?????????",
   "periodMonths6": "6??",
   "periodComparisonNormalizedHint": "各線使用獨立刻度以比較趨勢，而不是直接比較原始單位。圖案顯示關聯，並不代表因果關係。",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{此時間範圍內尚無同時包含兩項所選資料的日期。請繼續記錄。} one{此時間範圍內有一天同時包含兩項所選資料。跨多個週期重複的時間點比單一資料點更有參考價值。} other{此時間範圍內有{count}天同時包含兩項所選資料。跨多個週期重複的時間點比單一資料點更有參考價值。}} 這只顯示關聯，並不代表因果；若反覆影響日常生活或訓練，建議與合格醫療人員討論。",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

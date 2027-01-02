@@ -10139,6 +10139,20 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi đường dùng thang riêng để so sánh xu hướng, không phải đơn vị thô. Mẫu chỉ thể hiện liên hệ, không chứng minh nguyên nhân.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count ngày trong khoảng này có cả hai tín hiệu đã chọn. Thời điểm lặp lại qua nhiều chu kỳ hữu ích hơn một điểm.',
+      one:
+          'Một ngày trong khoảng này có cả hai tín hiệu đã chọn. Thời điểm lặp lại qua nhiều chu kỳ hữu ích hơn một điểm.',
+      zero: 'Chưa có ngày nào trong khoảng này chứa cả hai tín hiệu đã chọn. Hãy tiếp tục ghi cả hai.',
+    );
+    return '$_temp0 Điều này thể hiện liên hệ, không phải nguyên nhân; mẫu lặp lại gây ảnh hưởng đáng kể nên được trao đổi với chuyên gia y tế.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

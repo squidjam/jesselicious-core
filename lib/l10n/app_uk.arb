@@ -6287,6 +6287,7 @@
   "periodCycleInProgress": "???????? ???? ??????",
   "periodMonths6": "6 ???.",
   "periodComparisonNormalizedHint": "Кожну лінію масштабовано окремо для порівняння тенденцій, а не вихідних одиниць. Патерни показують зв’язки, а не причини.",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{У цьому періоді ще немає дня з обома вибраними сигналами. Продовжуйте фіксувати обидва.} one{Один день у цьому періоді містить обидва вибрані сигнали. Повторення в кількох циклах інформативніше за одну точку.} other{{count} днів у цьому періоді містять обидва вибрані сигнали. Повторення в кількох циклах інформативніше за одну точку.}} Це показує зв’язки, а не причини; повторюваний патерн, що заважає життю чи тренуванням, варто обговорити з кваліфікованим медичним фахівцем.",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

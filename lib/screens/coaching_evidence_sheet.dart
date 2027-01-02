@@ -9,19 +9,20 @@ import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 
-void showCoachingEvidenceSheet(BuildContext context, String kind) {
+void showCoachingEvidenceSheet(BuildContext context, String kind, {String? conclusion}) {
   showAppSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _CoachingEvidenceSheet(kind: kind),
+    builder: (_) => _CoachingEvidenceSheet(kind: kind, conclusion: conclusion),
   );
 }
 
 class _CoachingEvidenceSheet extends StatelessWidget {
-  const _CoachingEvidenceSheet({required this.kind});
+  const _CoachingEvidenceSheet({required this.kind, this.conclusion});
 
   final String kind;
+  final String? conclusion;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +32,23 @@ class _CoachingEvidenceSheet extends StatelessWidget {
       children: [
         SheetTitle(t.coachingEvidenceTitle, subtitle: t.coachingEvidenceSubtitle),
         const SizedBox(height: 18),
+        if (conclusion != null) ...[
+          SoftCard(
+            radius: 18,
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(PhosphorIconsRegular.lightbulb, size: 19, color: gc.teal),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Text(conclusion!, style: AppTheme.f(13, color: gc.textSecondary, height: 1.4)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+        ],
         if (evidence.isEmpty)
           SoftCard(
             child: Text(
@@ -63,6 +81,8 @@ class _CoachingEvidenceSheet extends StatelessWidget {
                     t.coachingEvidenceStrength(_strength(item.strength)),
                     style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.teal),
                   ),
+                  const SizedBox(height: 4),
+                  Text(item.takeaway, style: AppTheme.f(12.5, color: gc.text, height: 1.4)),
                   const SizedBox(height: 4),
                   Text(item.provenance, style: AppTheme.f(11.5, color: gc.textTertiary)),
                   const SizedBox(height: 3),

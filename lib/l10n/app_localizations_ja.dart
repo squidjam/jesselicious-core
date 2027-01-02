@@ -9980,6 +9980,18 @@ class AppLocalizationsJa extends AppLocalizations {
       '傾向を比べるため各線は独自の目盛りで表示し、元の単位同士は比較しません。パターンは関連を示し、原因を示すものではありません。';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この期間の$count日で、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。',
+      one: 'この期間の1日に、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。',
+      zero: 'この期間には、選択した両方の指標がある日はまだありません。両方の記録を続けてください。',
+    );
+    return '$_temp0 これは関連を示すだけで原因ではありません。生活や運動に支障が続く場合は資格を持つ医療専門職へ相談してください。';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

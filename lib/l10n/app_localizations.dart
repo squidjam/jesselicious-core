@@ -18041,6 +18041,12 @@ abstract class AppLocalizations {
   /// **'Lines are independently scaled to compare trends, not raw units. Patterns show associations, not causes.'**
   String get periodComparisonNormalizedHint;
 
+  /// Evidence-sheet summary for the currently selected cycle or wellbeing and training comparison.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No day in this window contains both selected signals yet. Keep logging both.} one{One day in this window contains both selected signals. Repeated timing across several cycles is more informative than a single point.} other{{count} days in this window contain both selected signals. Repeated timing across several cycles is more informative than one point.}} This shows associations, not causes; a repeated pattern that disrupts daily life or training is worth discussing with a qualified healthcare professional.'**
+  String periodCorrelationEvidenceConclusion(int count);
+
   /// No description provided for @periodTrackingPrivacyTitle.
   ///
   /// In en, this message translates to:

@@ -10523,6 +10523,20 @@ class AppLocalizationsPl extends AppLocalizations {
       'Każda linia ma własną skalę do porównywania trendów, nie surowych jednostek. Wzorce pokazują zależności, nie przyczyny.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count dni w tym okresie zawiera oba wybrane sygnały. Powtarzalny czas w wielu cyklach mówi więcej niż jeden punkt.',
+      one:
+          'Jeden dzień w tym okresie zawiera oba wybrane sygnały. Powtarzalny czas w wielu cyklach mówi więcej niż jeden punkt.',
+      zero: 'W tym okresie nie ma jeszcze dnia z obu wybranych sygnałami. Kontynuuj oba zapisy.',
+    );
+    return '$_temp0 To pokazuje zależności, nie przyczyny; powtarzalny wzorzec utrudniający życie lub trening omów z kwalifikowanym specjalistą zdrowia.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

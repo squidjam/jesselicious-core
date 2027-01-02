@@ -2,11 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/services/coaching_evidence.dart';
 
 void main() {
-  final reviewedAt = DateTime(2026, 12, 8);
+  final reviewedAt = DateTime(2027, 1, 2);
 
   test('catalog covers every current coaching insight without audit issues', () {
     expect(auditCoachingEvidence(now: reviewedAt), isEmpty);
-    for (final kind in const {'load', 'muscle', 'balance', 'up'}) {
+    for (final kind in const {'load', 'muscle', 'balance', 'up', 'period'}) {
       expect(coachingEvidenceFor(kind, now: reviewedAt), isNotEmpty, reason: kind);
     }
   });

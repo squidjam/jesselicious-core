@@ -89,6 +89,11 @@ void main() {
     await tester.tap(find.text(t.recapTickVolume).last);
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('${t.moodTracking} · ${t.recapTickVolume}'), findsOneWidget);
+    final evidence = find.byKey(const ValueKey('period-correlation-evidence'));
+    await tester.ensureVisible(evidence);
+    await tester.tap(evidence);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsOneWidget);
     semantics.dispose();
   });
 

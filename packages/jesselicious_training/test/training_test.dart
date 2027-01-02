@@ -139,11 +139,11 @@ void main() {
   });
 
   group('coaching evidence policy', () {
-    final reviewedAt = DateTime(2026, 12, 8);
+    final reviewedAt = DateTime(2027, 1, 2);
 
     test('catalog covers the current coaching categories without audit issues', () {
       expect(auditCoachingEvidence(now: reviewedAt), isEmpty);
-      for (final kind in const {'load', 'muscle', 'balance', 'up'}) {
+      for (final kind in const {'load', 'muscle', 'balance', 'up', 'period'}) {
         expect(coachingEvidenceFor(kind, now: reviewedAt), isNotEmpty, reason: kind);
       }
     });

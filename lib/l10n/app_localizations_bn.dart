@@ -10274,6 +10274,20 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রবণতা তুলনা করতে প্রতিটি রেখা আলাদা স্কেলে দেখানো হয়, কাঁচা এককে নয়। ধরণগুলো সম্পর্ক দেখায়, কারণ নয়।';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count দিনে নির্বাচিত দুই সংকেতই রয়েছে। একাধিক চক্রে পুনরাবৃত্ত সময় একটিমাত্র বিন্দুর চেয়ে বেশি তথ্যপূর্ণ।',
+      one:
+          'এই সময়সীমায় একটি দিন নির্বাচিত দুই সংকেতই রয়েছে। একাধিক চক্রে পুনরাবৃত্ত সময় একটিমাত্র বিন্দুর চেয়ে বেশি তথ্যপূর্ণ।',
+      zero: 'এই সময়সীমায় এখনো এমন কোনো দিন নেই যেখানে নির্বাচিত দুই সংকেতই আছে। দুটোই নথিভুক্ত করতে থাকুন।',
+    );
+    return '$_temp0 এটি সম্পর্ক দেখায়, কারণ নয়; দৈনন্দিন জীবন বা প্রশিক্ষণ বিঘ্নিত করলে যোগ্য চিকিৎসকের সঙ্গে আলোচনা করুন।';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

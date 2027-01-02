@@ -10388,6 +10388,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُقاس الخطوط كلٌّ بمقياس مستقل لمقارنة الاتجاهات، لا القيم الخام. الأنماط تُظهر ارتباطات وليست أسبابًا.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count يومًا في هذه النافذة تحتوي الإشارتين المحددتين. التكرار عبر دورات عدة أكثر دلالة من نقطة واحدة.',
+      one:
+          'يوم واحد في هذه النافذة يحتوي الإشارتين المحددتين. التكرار عبر دورات عدة أكثر دلالة من نقطة واحدة.',
+      zero: 'لا توجد بعد أيام تحتوي الإشارتين المحددتين في هذه النافذة. واصل تسجيلهما.',
+    );
+    return '$_temp0 يعرض هذا روابط، لا أسبابًا؛ والنمط المتكرر الذي يعطل الحياة اليومية أو التدريب يستحق المناقشة مع مختص رعاية صحية مؤهل.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

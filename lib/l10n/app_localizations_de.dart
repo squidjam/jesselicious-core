@@ -10349,6 +10349,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jede Linie wird für den Trendvergleich unabhängig skaliert, nicht in Rohwerten. Muster zeigen Zusammenhänge, keine Ursachen.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'An $count Tagen in diesem Zeitraum liegen beide ausgewählten Signale vor. Wiederholte Zeitpunkte über mehrere Zyklen sind aussagekräftiger als ein Punkt.',
+      one:
+          'An einem Tag in diesem Zeitraum liegen beide ausgewählten Signale vor. Wiederholte Zeitpunkte über mehrere Zyklen sind aussagekräftiger als ein Punkt.',
+      zero:
+          'In diesem Zeitraum gibt es noch keinen Tag mit beiden ausgewählten Signalen. Protokolliere beide weiter.',
+    );
+    return '$_temp0 Das zeigt Zusammenhänge, keine Ursachen; wiederkehrende Beeinträchtigungen sollten mit einer qualifizierten Fachperson besprochen werden.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

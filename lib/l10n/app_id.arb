@@ -6285,6 +6285,7 @@
   "periodCycleInProgress": "Siklus saat ini sedang berjalan",
   "periodMonths6": "6 bln",
   "periodComparisonNormalizedHint": "Setiap garis memakai skalanya sendiri untuk membandingkan tren, bukan satuan mentah. Pola menunjukkan asosiasi, bukan sebab.",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{Belum ada hari dalam rentang ini yang memuat kedua sinyal terpilih. Terus catat keduanya.} one{Satu hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.} other{{count} hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.}} Ini menunjukkan asosiasi, bukan sebab; pola berulang yang mengganggu sebaiknya dibahas dengan tenaga kesehatan yang berkualifikasi.",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

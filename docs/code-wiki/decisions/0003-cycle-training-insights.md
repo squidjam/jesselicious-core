@@ -51,6 +51,9 @@ recorded.
   keeps its existing entry points rather than adding a new navigation action.
 - The aligned daily comparison uses the same smooth line, dotted grid, endpoint,
   and area treatment as Progress through the shared ComparisonTrendChart.
+- The correlation card exposes a "Why this signal?" evidence sheet with matched-day
+  data, reviewed external sources, evidence strength, limitations, and a clinical
+  discussion cue. It summarizes associations and never diagnoses or prescribes.
 - Cycle-level training history is shown as a trend chart for training days and
   working sets, not as a repetitive date/value list.
 - The main-app phase progress-bar treatment is preserved in the new lift

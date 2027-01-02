@@ -6285,6 +6285,7 @@
   "periodCycleInProgress": "???????????",
   "periodMonths6": "6??",
   "periodComparisonNormalizedHint": "傾向を比べるため各線は独自の目盛りで表示し、元の単位同士は比較しません。パターンは関連を示し、原因を示すものではありません。",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{この期間には、選択した両方の指標がある日はまだありません。両方の記録を続けてください。} one{この期間の1日に、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。} other{この期間の{count}日で、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。}} これは関連を示すだけで原因ではありません。生活や運動に支障が続く場合は資格を持つ医療専門職へ相談してください。",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

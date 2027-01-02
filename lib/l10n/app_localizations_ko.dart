@@ -9992,6 +9992,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '추세를 비교할 수 있도록 각 선은 원시 단위가 아닌 독립된 척도로 표시됩니다. 패턴은 연관성을 보여주며 원인을 증명하지 않습니다.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 기간 중 $count일에 선택한 두 신호가 모두 있습니다. 여러 주기에서 반복되는 시점이 한 점보다 더 유익합니다.',
+      one: '이 기간 중 하루에 선택한 두 신호가 모두 있습니다. 여러 주기에서 반복되는 시점이 한 점보다 더 유익합니다.',
+      zero: '이 기간에는 선택한 두 신호가 모두 있는 날이 아직 없습니다. 둘 다 계속 기록하세요.',
+    );
+    return '$_temp0 이는 연관성을 보여줄 뿐 원인을 뜻하지 않으며, 반복되는 문제가 일상이나 운동을 방해하면 전문 의료진과 상의하세요.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

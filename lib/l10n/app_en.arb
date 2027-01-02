@@ -3389,6 +3389,8 @@
   "@periodMonths6": {"description": "Compact label for a six-month comparison window."},
   "periodComparisonNormalizedHint": "Lines are independently scaled to compare trends, not raw units. Patterns show associations, not causes.",
   "@periodComparisonNormalizedHint": {"description": "Explains that the mood, period, and training overlay normalizes each series independently and does not prove causation."},
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{No day in this window contains both selected signals yet. Keep logging both.} one{One day in this window contains both selected signals. Repeated timing across several cycles is more informative than a single point.} other{{count} days in this window contain both selected signals. Repeated timing across several cycles is more informative than one point.}} This shows associations, not causes; a repeated pattern that disrupts daily life or training is worth discussing with a qualified healthcare professional.",
+  "@periodCorrelationEvidenceConclusion": {"description": "Evidence-sheet summary for the currently selected cycle or wellbeing and training comparison.", "placeholders": {"count": {"type": "int"}}},
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

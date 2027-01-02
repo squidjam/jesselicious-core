@@ -10137,6 +10137,20 @@ class AppLocalizationsId extends AppLocalizations {
       'Setiap garis memakai skalanya sendiri untuk membandingkan tren, bukan satuan mentah. Pola menunjukkan asosiasi, bukan sebab.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.',
+      one:
+          'Satu hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.',
+      zero: 'Belum ada hari dalam rentang ini yang memuat kedua sinyal terpilih. Terus catat keduanya.',
+    );
+    return '$_temp0 Ini menunjukkan asosiasi, bukan sebab; pola berulang yang mengganggu sebaiknya dibahas dengan tenaga kesehatan yang berkualifikasi.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

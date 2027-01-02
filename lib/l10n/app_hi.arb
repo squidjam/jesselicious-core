@@ -6285,6 +6285,7 @@
   "periodCycleInProgress": "??????? ???? ???? ??",
   "periodMonths6": "6 ???",
   "periodComparisonNormalizedHint": "रुझान मिलाने के लिए हर रेखा अपने पैमाने पर है, कच्ची इकाइयों पर नहीं। पैटर्न संबंध दिखाते हैं, कारण नहीं।",
+  "periodCorrelationEvidenceConclusion": "{count, plural, =0{इस अवधि में अभी ऐसा कोई दिन नहीं जिसमें दोनों चुने हुए संकेत हों। दोनों दर्ज करना जारी रखें।} one{इस अवधि के एक दिन में दोनों चुने हुए संकेत हैं। कई चक्रों में दोहराव एक बिंदु से अधिक उपयोगी है।} other{इस अवधि के {count} दिनों में दोनों चुने हुए संकेत हैं। कई चक्रों में दोहराव एक बिंदु से अधिक उपयोगी है।}} यह संबंध दिखाता है, कारण नहीं; दोहराव से जीवन या प्रशिक्षण प्रभावित हो तो योग्य स्वास्थ्य पेशेवर से बात करें।",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

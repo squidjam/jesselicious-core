@@ -10324,6 +10324,20 @@ class AppLocalizationsNl extends AppLocalizations {
       'Elke lijn heeft een eigen schaal om trends te vergelijken, niet ruwe eenheden. Patronen tonen verbanden, geen oorzaken.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Op $count dagen in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.',
+      one:
+          'Op één dag in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.',
+      zero: 'Er is in deze periode nog geen dag met beide gekozen signalen. Blijf beide bijhouden.',
+    );
+    return '$_temp0 Dit toont verbanden, geen oorzaken; een terugkerend verstorend patroon bespreek je met een gekwalificeerde zorgprofessional.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

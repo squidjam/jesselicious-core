@@ -10215,6 +10215,19 @@ class AppLocalizationsUr extends AppLocalizations {
       'رجحانات دیکھنے کے لیے ہر لکیر اپنے پیمانے پر ہے، خام اکائیوں پر نہیں۔ نمونے تعلق دکھاتے ہیں، وجہ نہیں۔';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'اس دورانیے کے $count دنوں میں دونوں منتخب سگنل ہیں۔ کئی چکروں میں تکرار ایک نقطے سے زیادہ مفید ہے۔',
+      one: 'اس دورانیے کے ایک دن میں دونوں منتخب سگنل ہیں۔ کئی چکروں میں تکرار ایک نقطے سے زیادہ مفید ہے۔',
+      zero: 'اس دورانیے میں ابھی کوئی ایسا دن نہیں جس میں دونوں منتخب سگنل ہوں۔ دونوں کا ریکارڈ جاری رکھیں۔',
+    );
+    return '$_temp0 یہ تعلق دکھاتا ہے، وجہ نہیں؛ زندگی یا تربیت میں خلل ڈالنے والا بار بار آنے والا نمونہ اہل طبی ماہر سے بات کے قابل ہے۔';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

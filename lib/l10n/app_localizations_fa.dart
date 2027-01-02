@@ -10188,6 +10188,20 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر خط برای مقایسه روندها با مقیاس مستقل نمایش داده می‌شود، نه با واحد خام. الگوها ارتباط را نشان می‌دهند، نه علت را.';
 
   @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count روز در این بازه هر دو سیگنال انتخاب‌شده را دارند. تکرار زمان‌بندی در چند چرخه از یک نقطه اطلاعات بیشتری می‌دهد.',
+      one:
+          'یک روز در این بازه هر دو سیگنال انتخاب‌شده را دارد. تکرار زمان‌بندی در چند چرخه از یک نقطه اطلاعات بیشتری می‌دهد.',
+      zero: 'هنوز هیچ روزی در این بازه هر دو سیگنال انتخاب‌شده را ندارد. هر دو را ثبت کنید.',
+    );
+    return '$_temp0 این نمایش رابطه را نشان می‌دهد، نه علت را؛ الگوی آزاردهنده و تکراری را با یک متخصص سلامت مطرح کنید.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

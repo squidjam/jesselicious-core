@@ -81,10 +81,9 @@ import 'about_screen.dart';
 import 'backup_preflight_sheet.dart';
 import 'food_privacy_sheet.dart';
 
-const _kRepoUrl = 'https://github.com/InlitX/jesselicious-core';
+const _kRepoUrl = 'https://github.com/squidjam/jesselicious-core';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
 const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
 
 enum _ExportDestination { device, share }
 
@@ -1675,17 +1674,11 @@ class SettingsScreen extends StatelessWidget {
                 t.starOnGithub,
                 () => _open(context, _kRepoUrl),
               ),
-              (
-                PhosphorIconsRegular.coffee,
-                t.buyCoffee,
-                () => _open(context, _kKofiUrl),
-              ),
             ],
             hints: [
               t.supportHintBug,
               t.supportHintFeature,
               t.supportHintStar,
-              t.supportHintCoffee,
             ],
           ),
           const SizedBox(height: 28),
@@ -1886,7 +1879,6 @@ class SettingsScreen extends StatelessWidget {
           (t.reportBug, PhosphorIconsRegular.bug),
           (t.requestFeature, PhosphorIconsRegular.lightbulb),
           (t.starOnGithub, PhosphorIconsRegular.githubLogo),
-          (t.buyCoffee, PhosphorIconsRegular.coffee),
         ],
       ),
       _Category('about', PhosphorIconsRegular.info, t.aboutGymmane, [

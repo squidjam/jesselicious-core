@@ -40,6 +40,7 @@ class GymColors extends ThemeExtension<GymColors> {
     required this.cardShadowOffset,
     required this.cardShadowBlur,
     required this.cardRadius,
+    required this.controlRadius,
     required this.heroRadius,
     required this.pillRadius,
     required this.pressInDuration,
@@ -81,6 +82,7 @@ class GymColors extends ThemeExtension<GymColors> {
   final Offset cardShadowOffset;
   final double cardShadowBlur;
   final double cardRadius;
+  final double controlRadius;
   final double heroRadius;
   final double pillRadius;
   final Duration pressInDuration;
@@ -124,6 +126,7 @@ class GymColors extends ThemeExtension<GymColors> {
     cardShadowOffset: Offset(0, 4),
     cardShadowBlur: 18,
     cardRadius: 20,
+    controlRadius: 16,
     heroRadius: 26,
     pillRadius: 100,
     pressInDuration: Duration(milliseconds: 90),
@@ -166,6 +169,7 @@ class GymColors extends ThemeExtension<GymColors> {
     cardShadowOffset: Offset(0, 4),
     cardShadowBlur: 18,
     cardRadius: 20,
+    controlRadius: 16,
     heroRadius: 26,
     pillRadius: 100,
     pressInDuration: Duration(milliseconds: 90),
@@ -208,6 +212,7 @@ class GymColors extends ThemeExtension<GymColors> {
     cardShadowOffset: Offset(4, 4),
     cardShadowBlur: 0,
     cardRadius: 20,
+    controlRadius: 16,
     heroRadius: 26,
     pillRadius: 100,
     pressInDuration: Duration(milliseconds: 90),
@@ -251,6 +256,7 @@ class GymColors extends ThemeExtension<GymColors> {
     Offset? cardShadowOffset,
     double? cardShadowBlur,
     double? cardRadius,
+    double? controlRadius,
     double? heroRadius,
     double? pillRadius,
     Duration? pressInDuration,
@@ -292,6 +298,7 @@ class GymColors extends ThemeExtension<GymColors> {
       cardShadowOffset: cardShadowOffset ?? this.cardShadowOffset,
       cardShadowBlur: cardShadowBlur ?? this.cardShadowBlur,
       cardRadius: cardRadius ?? this.cardRadius,
+      controlRadius: controlRadius ?? this.controlRadius,
       heroRadius: heroRadius ?? this.heroRadius,
       pillRadius: pillRadius ?? this.pillRadius,
       pressInDuration: pressInDuration ?? this.pressInDuration,
@@ -339,6 +346,7 @@ class GymColors extends ThemeExtension<GymColors> {
       cardShadowOffset: Offset.lerp(cardShadowOffset, other.cardShadowOffset, t)!,
       cardShadowBlur: ui.lerpDouble(cardShadowBlur, other.cardShadowBlur, t)!,
       cardRadius: ui.lerpDouble(cardRadius, other.cardRadius, t)!,
+      controlRadius: ui.lerpDouble(controlRadius, other.controlRadius, t)!,
       heroRadius: ui.lerpDouble(heroRadius, other.heroRadius, t)!,
       pillRadius: ui.lerpDouble(pillRadius, other.pillRadius, t)!,
       pressInDuration: t < 0.5 ? pressInDuration : other.pressInDuration,

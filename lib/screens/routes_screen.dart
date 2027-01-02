@@ -285,6 +285,7 @@ class _SavedRouteCard extends StatelessWidget {
       onTap: () => fit.openSavedRoute(route.id),
       child: SoftCard(
         padding: const EdgeInsets.all(14),
+        borderColor: gc.teal,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -338,6 +339,7 @@ class _WorkoutRouteCard extends StatelessWidget {
       onTap: () => fit.openWorkout(session),
       child: SoftCard(
         padding: const EdgeInsets.all(14),
+        borderColor: gc.lavender,
         child: Row(
           children: [
             Icon(PhosphorIconsRegular.mapPin, size: 20, color: gc.teal),

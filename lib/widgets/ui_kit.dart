@@ -52,6 +52,33 @@ ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
   borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
 );
 
+String brandIconAsset(GymColors gc) =>
+    gc.isLight ? 'assets/icon/variants/light.webp' : 'assets/img/app_icon.png';
+
+class BrandIcon extends StatelessWidget {
+  const BrandIcon({
+    super.key,
+    this.width,
+    this.height,
+    this.fit = BoxFit.contain,
+    this.filterQuality = FilterQuality.medium,
+  });
+
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final FilterQuality filterQuality;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+        brandIconAsset(context.gc),
+        width: width,
+        height: height,
+        fit: fit,
+        filterQuality: filterQuality,
+      );
+}
+
 class AppSheet extends StatelessWidget {
   const AppSheet({
     super.key,

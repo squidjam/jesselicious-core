@@ -103,7 +103,7 @@ class _Sticker extends StatelessWidget {
               Center(
                 child: Padding(
                   padding: EdgeInsets.all(size * 0.17),
-                  child: Image.asset('assets/img/app_icon.png', fit: BoxFit.contain),
+                  child: const BrandIcon(fit: BoxFit.contain),
                 ),
               ),
             ]),
@@ -375,7 +375,7 @@ class _PhoneBack extends StatelessWidget {
             ),
           ),
           Center(
-            child: Image.asset('assets/img/app_icon.png', height: w * 0.3),
+            child: BrandIcon(height: w * 0.3),
           ),
         ]),
       ),

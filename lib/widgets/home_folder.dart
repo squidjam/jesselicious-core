@@ -46,7 +46,10 @@ class HomeFolder extends StatelessWidget {
               Positioned.fill(
                 top: 26,
                 child: CustomPaint(
-                  painter: _BackPainter(Color.lerp(gc.bgRaised, gc.bg, dark ? 0.45 : 0.6)!),
+                  painter: _BackPainter(
+                    Color.lerp(gc.bgRaised, gc.bgRaised2, dark ? 0.45 : 0.15)!,
+                    gc.border,
+                  ),
                 ),
               ),
               Positioned(left: 10, right: 10, top: 22, height: _front + 6, child: peek),
@@ -56,8 +59,8 @@ class HomeFolder extends StatelessWidget {
                   painter: _FrontPainter(
                     top: Color.lerp(gc.bgRaised, dark ? Colors.white : gc.bgRaised, dark ? 0.1 : 0)!,
                     bottom: Color.lerp(gc.bgRaised, dark ? Colors.white : gc.bg, dark ? 0.02 : 0.35)!,
-                    edge: dark ? Colors.white.withValues(alpha: 0.08) : gc.border,
-                    shadow: Colors.black.withValues(alpha: dark ? 0.5 : 0.12),
+                    edge: gc.border.withValues(alpha: gc.isLight ? 1 : 0.24),
+                    shadow: gc.cardShadow,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(13, 24, 10, 12),
@@ -138,16 +141,25 @@ Path _folderPath(Size s, {required bool tabLeft, double tab = 12}) {
 }
 
 class _BackPainter extends CustomPainter {
-  _BackPainter(this.color);
+  _BackPainter(this.color, this.edge);
   final Color color;
+  final Color edge;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawPath(_folderPath(size, tabLeft: false, tab: 10), Paint()..color = color);
+    final path = _folderPath(size, tabLeft: false, tab: 10);
+    canvas.drawPath(path, Paint()..color = color);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = edge,
+    );
   }
 
   @override
-  bool shouldRepaint(_BackPainter o) => o.color != color;
+  bool shouldRepaint(_BackPainter o) => o.color != color || o.edge != edge;
 }
 
 class _FrontPainter extends CustomPainter {
@@ -160,7 +172,7 @@ class _FrontPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = _folderPath(size, tabLeft: true);
-    canvas.drawShadow(path.shift(const Offset(0, -6)), shadow, 10, true);
+    canvas.drawPath(path.shift(const Offset(4, 4)), Paint()..color = shadow);
     canvas.drawPath(
       path,
       Paint()
@@ -174,13 +186,8 @@ class _FrontPainter extends CustomPainter {
       path,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [edge, edge.withValues(alpha: 0)],
-          stops: const [0, 0.6],
-        ).createShader(Offset.zero & size),
+        ..strokeWidth = 1.5
+        ..color = edge,
     );
   }
 
@@ -303,10 +310,8 @@ class ToolsPeek extends StatelessWidget {
             decoration: BoxDecoration(
               color: Color.lerp(base, tint, dark ? 0.16 : 0.12),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.06 : 0)),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.35 : 0.1), blurRadius: 6, offset: const Offset(0, 2)),
-              ],
+              border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+              boxShadow: [neoCardShadow(gc)],
             ),
             child: Icon(icon, size: 19, color: tint),
           ),

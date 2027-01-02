@@ -221,6 +221,7 @@ class _WeekCard extends StatelessWidget {
     return SoftCard(
       radius: 22,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      borderColor: gc.teal,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -306,7 +307,16 @@ class _KindCard extends StatelessWidget {
         scale: 0.96,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          decoration: neoCardDecoration(
+            gc,
+            radius: 22,
+            accentBorder: switch (kind) {
+              'sauna' => gc.magenta,
+              'cold' => gc.teal,
+              'contrast' => gc.lavender,
+              _ => gc.marigold,
+            },
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -354,7 +364,7 @@ class _MobilityRow extends StatelessWidget {
         scale: 0.97,
         child: Container(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 14, 14),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          decoration: neoCardDecoration(gc, radius: 22, accentBorder: gc.lavender),
           child: Row(
             children: [
               Container(
@@ -417,8 +427,10 @@ class _RecentRow extends StatelessWidget {
       label: '${recoveryKindName(e.kind)}, ${recoveryDetail(e)}',
       child: Pressable(
         onTap: () => showRecoverySheet(context, e.kind, entry: e),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+          decoration: neoCardDecoration(gc, radius: 16, dense: true),
           child: Row(
             children: [
               SizedBox(width: 46, height: 38, child: FittedBox(child: RecoveryArt(e.kind, size: 36))),

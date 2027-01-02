@@ -790,7 +790,8 @@ class _Tile extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: gc.border),
+        border: Border.all(color: glow ?? gc.border, width: gc.cardBorderWidth),
+        boxShadow: [neoCardShadow(gc, accent: glow)],
         color: gc.bgRaised,
         gradient: glow == null
             ? null

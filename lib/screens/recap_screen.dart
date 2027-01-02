@@ -2400,7 +2400,7 @@ class RecapCard extends StatelessWidget {
     children: [
       ClipRRect(
         borderRadius: BorderRadius.circular(5),
-        child: Image.asset('assets/img/app_icon.png', width: 20, height: 20),
+        child: const BrandIcon(width: 20, height: 20),
       ),
       const SizedBox(width: 7),
       Text(

@@ -1506,9 +1506,11 @@ class _Sidebar extends StatelessWidget {
     final live = fit.isSessionActive;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 20, 14, 16),
-      decoration: BoxDecoration(
-        color: gc.bgRaised.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(28),
+      decoration: neoCardDecoration(
+        gc,
+        fill: gc.bgRaised.withValues(alpha: 0.94),
+        radius: 28,
+        accentBorder: gc.lavender,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1519,8 +1521,7 @@ class _Sidebar extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    'assets/img/app_icon.png',
+                  child: BrandIcon(
                     width: 34,
                     height: 34,
                     filterQuality: FilterQuality.medium,
@@ -1602,7 +1603,12 @@ class _StartButton extends StatelessWidget {
         button: true,
         child: Container(
           height: 48,
-          decoration: BoxDecoration(color: gc.magenta, borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(
+            color: gc.magenta,
+            borderRadius: BorderRadius.circular(gc.pillRadius),
+            border: Border.all(color: gc.border, width: gc.cardBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -1668,16 +1674,28 @@ class _SideItemState extends State<_SideItem> {
             curve: Curves.easeOutCubic,
             height: h,
             padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
-            decoration: BoxDecoration(
-              color: on ? gc.bgRaised2 : (_hover ? gc.bgRaised2.withValues(alpha: 0.5) : Colors.transparent),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: on
+                ? neoCardDecoration(
+                    gc,
+                    fill: gc.isLight ? gc.marigold : gc.bgRaised2,
+                    accentBorder: gc.teal,
+                    radius: gc.controlRadius,
+                    dense: true,
+                  )
+                : BoxDecoration(
+                    color: _hover ? gc.bgRaised2.withValues(alpha: 0.65) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(gc.controlRadius),
+                    border: Border.all(
+                      color: _hover ? gc.border.withValues(alpha: gc.isLight ? 1 : 0.18) : Colors.transparent,
+                      width: gc.denseBorderWidth,
+                    ),
+                  ),
             child: Row(
               children: [
                 Icon(
                   on ? widget.iconFill : widget.icon,
                   size: widget.small ? 17 : 19,
-                  color: on ? gc.text : gc.textSecondary,
+                  color: on ? (gc.isLight ? gc.onMarigold : gc.text) : gc.textSecondary,
                 ),
                 const SizedBox(width: 13),
                 Expanded(
@@ -1688,7 +1706,7 @@ class _SideItemState extends State<_SideItem> {
                     style: AppTheme.f(
                       widget.small ? 13.5 : 14.5,
                       weight: on ? FontWeight.w800 : FontWeight.w600,
-                      color: on ? gc.text : gc.textSecondary,
+                      color: on ? (gc.isLight ? gc.onMarigold : gc.text) : gc.textSecondary,
                     ),
                   ),
                 ),

@@ -436,7 +436,7 @@ class _Heading extends StatelessWidget {
               child: Container(
                 height: 30,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                decoration: neoCardDecoration(gc, radius: 15, dense: true),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -642,10 +642,9 @@ class _DayDot extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: selected ? gc.teal : Colors.transparent,
+        border: Border.all(color: selected ? gc.border : Colors.transparent, width: gc.denseBorderWidth),
         shape: BoxShape.circle,
-        boxShadow: selected
-            ? [BoxShadow(color: gc.teal.withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 3))]
-            : null,
+        boxShadow: selected ? [neoCardShadow(gc, accent: gc.teal)] : null,
       ),
       child: selected || future
           ? Center(child: label)
@@ -765,7 +764,7 @@ Widget _macroSummary(BuildContext context, Macros m) {
   );
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+    decoration: neoCardDecoration(gc, fill: gc.bgRaised2, radius: 18, accentBorder: gc.lavender, dense: true),
     child: Column(
       children: [
         Row(

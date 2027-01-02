@@ -210,7 +210,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                                       style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
                                     ),
                                   ),
-                                  Icon(PhosphorIconsBold.caretRight, color: gc.textSecondary, size: 16),
+                                  Icon(
+                                    PhosphorIconsBold.caretRight,
+                                    color: gc.textSecondary,
+                                    size: 16,
+                                  ),
                                 ],
                               ),
                             ),
@@ -595,11 +599,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     final dark = gc.bg.computeLuminance() < 0.5;
     return Container(
       padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: gc.text.withValues(alpha: 0.05)),
-      ),
+      decoration: neoCardDecoration(gc, radius: 28, accentBorder: gc.lavender),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -667,7 +667,13 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           final (icon, value, label) = cells[i];
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 13),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+            decoration: neoCardDecoration(
+              gc,
+              fill: i.isEven ? gc.marigold : gc.lavenderSoft,
+              accentBorder: gc.border,
+              radius: 18,
+              dense: true,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -678,7 +684,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                   style: AppTheme.f(
                     13.5,
                     weight: FontWeight.w800,
-                    color: gc.text,
+                    color: i.isEven ? gc.onMarigold : gc.text,
                   ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
                 if (label.isNotEmpty) ...[

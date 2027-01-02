@@ -429,8 +429,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
             const SizedBox(width: 8),
             Pill(
               label: t.clearFilters,
-              bg: Colors.transparent,
-              fg: gc.teal,
+              bg: gc.danger,
+              fg: gc.onMarigold,
               onTap: _clearAll,
               hPad: 10,
               vPad: 7,
@@ -575,10 +575,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     return Container(
       decoration: BoxDecoration(
         color: gc.bgRaised,
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(first ? 24 : 0),
           bottom: Radius.circular(last ? 24 : 0),
         ),
+        boxShadow: [neoCardShadow(gc)],
       ),
       child: Column(
         children: [

@@ -44,6 +44,7 @@ void main() {
     expect(find.text(t.aboutMedicalDevice), findsOneWidget);
     expect(find.text(t.aboutMedicalDeviceWhy), findsOneWidget);
     expect(find.text(t.whatsInside), findsOneWidget);
-    expect(find.text('ko-fi.com/inlitx'), findsOneWidget);
+    expect(find.text('squidjam/jesselicious-core'), findsOneWidget);
+    expect(find.text('ko-fi.com/inlitx'), findsNothing);
   });
 }

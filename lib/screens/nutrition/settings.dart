@@ -540,7 +540,7 @@ Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (
       onTap: () async {
         try {
           await launchUrl(
-            Uri.parse('https://github.com/InlitX/jesselicious-core/issues'),
+            Uri.parse('https://github.com/squidjam/jesselicious-core/issues'),
             mode: LaunchMode.externalApplication,
           );
         } catch (_) {}

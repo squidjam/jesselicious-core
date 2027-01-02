@@ -92,7 +92,12 @@ class ToolsScreen extends StatelessWidget {
         width: 400,
         margin: const EdgeInsets.only(top: 26),
         padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
-        decoration: BoxDecoration(color: gc.bgRaised.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(26)),
+        decoration: neoCardDecoration(
+          gc,
+          fill: gc.bgRaised.withValues(alpha: 0.7),
+          radius: 26,
+          accentBorder: gc.lavender,
+        ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           layoutBuilder: (current, previous) => Stack(
@@ -107,16 +112,20 @@ class ToolsScreen extends StatelessWidget {
 
   Widget _row(GymColors gc, ToolMeta tool) {
     final on = fit.activeToolId == tool.id;
+    final foreground = on && gc.isLight ? gc.onMarigold : gc.text;
     return Pressable(
       onTap: () => fit.selectTool(tool.id),
       scale: 0.97,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
+        decoration: neoCardDecoration(
+          gc,
+          fill: on ? (gc.isLight ? gc.marigold : gc.bgRaised2) : gc.bgRaised,
+          accentBorder: on ? gc.teal : gc.border,
+          radius: 20,
+          shadow: on,
+          dense: true,
         ),
         child: Row(children: [
           const SizedBox(width: 4),
@@ -127,12 +136,17 @@ class ToolsScreen extends StatelessWidget {
               Text(t.toolName(tool.id),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                  style: AppTheme.f(15, weight: FontWeight.w800, color: foreground)),
               const SizedBox(height: 4),
               Text(t.toolDesc(tool.id),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                  style: AppTheme.f(
+                    11.5,
+                    weight: FontWeight.w500,
+                    color: on && gc.isLight ? gc.onMarigold : gc.textSecondary,
+                    height: 1.3,
+                  )),
             ]),
           ),
         ]),
@@ -146,10 +160,7 @@ class ToolsScreen extends StatelessWidget {
       scale: 0.96,
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: neoCardDecoration(gc, accentBorder: gc.teal, radius: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

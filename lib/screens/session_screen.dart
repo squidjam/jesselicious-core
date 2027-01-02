@@ -3073,10 +3073,7 @@ class SessionScreen extends StatelessWidget {
               right: -14,
               top: -6,
               bottom: -6,
-              child: Opacity(
-                opacity: 0.9,
-                child: Image.asset('assets/img/app_icon.png', fit: BoxFit.fitHeight),
-              ),
+              child: Opacity(opacity: 0.9, child: const BrandIcon(fit: BoxFit.fitHeight)),
             ),
             Padding(
               padding: const EdgeInsets.all(22),

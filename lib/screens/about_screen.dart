@@ -14,8 +14,7 @@ import '../widgets/ui_kit.dart';
 const kAppVersion = '2.5.0';
 const _kAuthor = 'InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
+const _kRepoUrl = 'https://github.com/squidjam/jesselicious-core';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -112,10 +111,7 @@ class AboutScreen extends StatelessWidget {
             right: 6,
             top: 14,
             bottom: 14,
-            child: Opacity(
-              opacity: 0.9,
-              child: Image.asset('assets/img/app_icon.png', fit: BoxFit.fitHeight),
-            ),
+            child: Opacity(opacity: 0.9, child: const BrandIcon(fit: BoxFit.fitHeight)),
           ),
           Padding(
             padding: const EdgeInsets.all(22),
@@ -157,7 +153,7 @@ class AboutScreen extends StatelessWidget {
   Widget _group(GymColors gc, List<(IconData, String, String)> rows) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: neoCardDecoration(gc, radius: 20),
       child: Column(
         children: [
           for (int i = 0; i < rows.length; i++)
@@ -207,12 +203,11 @@ class AboutScreen extends StatelessWidget {
   Widget _credits(GymColors gc) {
     final rows = <(IconData, String, String, String, Color?)>[
       (PhosphorIconsFill.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl, gc.teal),
-      (PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl, null),
-      (PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl, null),
+      (PhosphorIconsRegular.githubLogo, t.sourceCode, 'squidjam/jesselicious-core', _kRepoUrl, gc.magenta),
     ];
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: neoCardDecoration(gc, radius: 20, accentBorder: gc.magenta),
       child: Column(
         children: [
           for (int i = 0; i < rows.length; i++)

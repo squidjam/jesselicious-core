@@ -619,7 +619,7 @@ class _PlanDoc {
 
 const _author = 'InlitX';
 const _app = 'Jesselicious';
-const _site = 'https://github.com/InlitX/jesselicious-core';
+const _site = 'https://github.com/squidjam/jesselicious-core';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 

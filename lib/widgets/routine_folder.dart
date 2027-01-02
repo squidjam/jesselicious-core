@@ -63,6 +63,7 @@ class RoutineFolder extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: gc.bgRaised,
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  border: Border.all(color: gc.border, width: gc.denseBorderWidth),
                 ),
               ),
             ),
@@ -76,6 +77,7 @@ class RoutineFolder extends StatelessWidget {
                     bottomLeft: Radius.circular(22),
                     bottomRight: Radius.circular(22),
                   ),
+                  border: Border.all(color: gc.border, width: gc.denseBorderWidth),
                 ),
               ),
             ),
@@ -119,13 +121,8 @@ class RoutineFolder extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: front,
                   borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: dark ? 0.35 : 0.1),
-                      blurRadius: 14,
-                      offset: const Offset(0, -3),
-                    ),
-                  ],
+                  border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                  boxShadow: [neoCardShadow(gc)],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

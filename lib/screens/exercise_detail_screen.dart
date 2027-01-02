@@ -720,7 +720,11 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           child: open
               ? Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+                  child: SoftCard(
+                    padding: const EdgeInsets.all(16),
+                    borderColor: gc.lavender,
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+                  ),
                 )
               : const SizedBox(width: double.infinity),
         ),
@@ -1308,7 +1312,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: neoCardDecoration(gc, radius: 20),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -1333,11 +1337,16 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         Container(
           width: 24,
           height: 24,
-          decoration: BoxDecoration(color: gc.marigoldSoft, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: gc.marigold,
+            shape: BoxShape.circle,
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           alignment: Alignment.center,
           child: Text(
             '$n',
-            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.marigold),
+            style: AppTheme.f(12, weight: FontWeight.w800, color: gc.onMarigold),
           ),
         ),
         const SizedBox(width: 12),

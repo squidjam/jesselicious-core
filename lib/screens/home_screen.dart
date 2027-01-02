@@ -600,8 +600,7 @@ class HomeScreen extends StatelessWidget {
               bottom: 76,
               child: Opacity(
                 opacity: 0.9,
-                child: Image.asset(
-                  'assets/img/app_icon.png',
+                child: const BrandIcon(
                   width: 108,
                   height: 108,
                   fit: BoxFit.contain,
@@ -1026,8 +1025,23 @@ class _RoutesHomePeek extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final gc = context.gc;
     final track = fit.savedRoutes.firstOrNull?.track ?? fit.routeSessions.firstOrNull?.route;
-    if (track == null) return const Icon(PhosphorIconsRegular.mapTrifold);
+    if (track == null) {
+      return Center(
+        child: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: gc.marigold,
+            shape: BoxShape.circle,
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
+          child: Icon(PhosphorIconsRegular.mapTrifold, size: 22, color: gc.onMarigold),
+        ),
+      );
+    }
     return RouteTrace(track: track, height: 54);
   }
 }

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/period.dart';
+import '../screens/coaching_evidence_sheet.dart';
 import '../services/cycle_training_insights.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'charts.dart';
+import 'glass.dart';
 import 'ui_kit.dart';
 
 class CycleTrainingDashboard extends StatefulWidget {
@@ -45,9 +48,34 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
       key: const ValueKey('cycle-training-dashboard'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          t.periodInsightsWorkoutTitle,
-          style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              t.periodInsightsWorkoutTitle,
+              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                key: const ValueKey('cycle-training-evidence'),
+                onPressed: () => showCoachingEvidenceSheet(
+                  context,
+                  'period',
+                  conclusion: t.periodCorrelationEvidenceConclusion(
+                    {for (final item in observations) item.date}.length,
+                  ),
+                ),
+                icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),
+                label: Text(t.coachingEvidenceTitle),
+                style: TextButton.styleFrom(
+                  foregroundColor: gc.textTertiary,
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 4),
         Text(t.periodInsightsDisclaimer, style: AppTheme.f(11, color: gc.textSecondary, height: 1.4)),
@@ -60,21 +88,10 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        for (final (index, option) in options.indexed)
-                          Semantics(
-                            sortKey: OrdinalSortKey(index.toDouble()),
-                            child: ChoiceChip(
-                              key: ValueKey('cycle-training-exercise-${option.id}'),
-                              label: Text(option.name),
-                              selected: exerciseId == option.id,
-                              onSelected: (_) => setState(() => _selectedExerciseId = option.id),
-                            ),
-                          ),
-                      ],
+                    _selectorTrigger(
+                      gc,
+                      value: options.firstWhere((option) => option.id == exerciseId).name,
+                      onTap: options.length > 1 ? () => _pickExercise(context, options, exerciseId!) : null,
                     ),
                     const SizedBox(height: 10),
                     for (final phase in PeriodPhase.values)
@@ -182,6 +199,90 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
         observations.length;
   }
 
+  Widget _selectorTrigger(GymColors gc, {required String value, VoidCallback? onTap}) => Semantics(
+    button: onTap != null,
+    label: '${t.exerciseName}: $value',
+    child: Pressable(
+      key: const ValueKey('cycle-training-exercise-select'),
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          decoration: BoxDecoration(
+            color: gc.bgRaised2,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: gc.border),
+          ),
+          child: Row(
+            children: [
+              Icon(PhosphorIconsRegular.barbell, size: 17, color: gc.textSecondary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(t.exerciseName, style: AppTheme.f(9.5, color: gc.textTertiary)),
+                    const SizedBox(height: 3),
+                    Text(
+                      value,
+                      style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text),
+                    ),
+                  ],
+                ),
+              ),
+              if (onTap != null) ...[
+                const SizedBox(width: 6),
+                Icon(PhosphorIconsBold.caretDown, size: 12, color: gc.textTertiary),
+              ],
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  void _pickExercise(BuildContext context, List<({String id, String name})> options, String current) {
+    showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheet) {
+        final gc = sheet.gc;
+        return Container(
+          padding: sheetPad(sheet),
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * .75),
+          decoration: sheetDecoration(gc),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SheetHandle(),
+              const SizedBox(height: 16),
+              SheetTitle(t.exerciseName),
+              const SizedBox(height: 14),
+              Flexible(
+                child: OptionGroup([
+                  for (final option in options)
+                    OptionItem(
+                      option.name,
+                      icon: PhosphorIconsRegular.barbell,
+                      selected: option.id == current,
+                      onTap: () {
+                        setState(() => _selectedExerciseId = option.id);
+                        Navigator.of(sheet).pop();
+                      },
+                    ),
+                ], scroll: options.length > 5),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   String _phaseLabel(PeriodPhase phase) => switch (phase) {
     PeriodPhase.menstrual => t.periodPhaseMenstrual,
     PeriodPhase.follicular => t.periodPhaseFollicular,
@@ -206,35 +307,36 @@ class _CycleTrainingHistoryChart extends StatelessWidget {
       children: [
         SizedBox(
           height: 142,
-          child: CustomPaint(
-            painter: _CycleTrainingHistoryPainter(
-              windows: windows,
-              days: gc.teal,
-              sets: gc.lavender,
-              grid: gc.border,
-              point: gc.text,
-            ),
-            child: Row(
-              children: [
-                for (final window in windows)
-                  Expanded(
-                    child: Tooltip(
-                      message:
-                          '${material.formatShortDate(window.start)}: '
-                          '${t.dayCount(window.trainingDays)} · '
-                          '${t.setCount(window.workingSets)}',
-                      excludeFromSemantics: true,
-                      child: Semantics(
-                        label:
+          child: Stack(
+            children: [
+              ComparisonTrendChart(
+                first: [for (final window in windows) window.trainingDays.toDouble()],
+                second: [for (final window in windows) window.workingSets.toDouble()],
+                firstColor: gc.teal,
+                secondColor: gc.lavender,
+              ),
+              Row(
+                children: [
+                  for (final window in windows)
+                    Expanded(
+                      child: Tooltip(
+                        message:
                             '${material.formatShortDate(window.start)}: '
-                            '${t.dayCount(window.trainingDays)}, '
+                            '${t.dayCount(window.trainingDays)} · '
                             '${t.setCount(window.workingSets)}',
-                        child: const SizedBox.expand(),
+                        excludeFromSemantics: true,
+                        child: Semantics(
+                          label:
+                              '${material.formatShortDate(window.start)}: '
+                              '${t.dayCount(window.trainingDays)}, '
+                              '${t.setCount(window.workingSets)}',
+                          child: const SizedBox.expand(),
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ),
         ),
         Row(
@@ -297,61 +399,4 @@ class _CycleTrainingHistoryChart extends StatelessWidget {
       Text(label, style: AppTheme.f(10, color: color.withValues(alpha: .75))),
     ],
   );
-}
-
-class _CycleTrainingHistoryPainter extends CustomPainter {
-  const _CycleTrainingHistoryPainter({
-    required this.windows,
-    required this.days,
-    required this.sets,
-    required this.grid,
-    required this.point,
-  });
-
-  final List<CycleTrainingWindow> windows;
-  final Color days;
-  final Color sets;
-  final Color grid;
-  final Color point;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final gridPaint = Paint()
-      ..color = grid.withValues(alpha: .45)
-      ..strokeWidth = 1;
-    for (var i = 0; i <= 2; i++) {
-      final y = size.height * i / 2;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-    if (windows.isEmpty) return;
-    final maxDays = windows.map((window) => window.trainingDays).reduce((a, b) => a > b ? a : b);
-    final maxSets = windows.map((window) => window.workingSets).reduce((a, b) => a > b ? a : b);
-
-    void drawSeries(double Function(CycleTrainingWindow window) value, int maximum, Color color) {
-      final paint = Paint()
-        ..color = color
-        ..strokeWidth = 2.5
-        ..style = PaintingStyle.stroke;
-      final pointPaint = Paint()..color = point;
-      final path = Path();
-      for (var i = 0; i < windows.length; i++) {
-        final x = windows.length == 1 ? 0.0 : size.width * i / (windows.length - 1);
-        final y = size.height - value(windows[i]) / (maximum == 0 ? 1 : maximum) * size.height;
-        if (i == 0) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
-        canvas.drawCircle(Offset(x, y), i == windows.length - 1 ? 3.5 : 2.5, pointPaint);
-      }
-      canvas.drawPath(path, paint);
-    }
-
-    drawSeries((window) => window.trainingDays.toDouble(), maxDays, days);
-    drawSeries((window) => window.workingSets.toDouble(), maxSets, sets);
-  }
-
-  @override
-  bool shouldRepaint(covariant _CycleTrainingHistoryPainter oldDelegate) =>
-      oldDelegate.windows != windows || oldDelegate.days != days || oldDelegate.sets != sets;
 }

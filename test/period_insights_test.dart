@@ -520,7 +520,7 @@ void main() {
     expect(phase.clotDays, {PeriodClotLevel.large: 1});
   });
 
-  testWidgets('Progress exposes phase and cycle-day period charts when enabled', (tester) async {
+  testWidgets('Progress exposes cycle-linked training charts when enabled', (tester) async {
     tester.view.physicalSize = const Size(900, 2000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -592,60 +592,30 @@ void main() {
         ],
       ),
     );
-    fit.sessions.add(LoggedSession(loggedDay.add(const Duration(hours: 9)), 60 * 60, const [], energy: 5));
+    fit.sessions.add(
+      LoggedSession(loggedDay.add(const Duration(hours: 9)), 60 * 60, [
+        LoggedExercise('bench', 'Bench Press', 'chest', [LoggedSet(6, 60)]),
+      ], energy: 5),
+    );
 
     await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const ProgressScreen()));
     await tester.pumpAndSettle();
 
-    final card = find.byKey(const ValueKey('period-insights-chart-card'));
+    final card = find.byKey(const ValueKey('cycle-training-dashboard'));
     await tester.ensureVisible(card);
-    expect(find.text(t.periodInsightsMetric(t.periodTrainingReadiness, '4.0', 1)), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-phase-chart')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-chart-metric-dailyPain')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-phase-symptoms')), findsOneWidget);
-    expect(find.text('Cramps · n=1'), findsOneWidget);
-    expect(find.byKey(ValueKey('period-symptom-bar-cramps-${t.periodPhaseMenstrual}')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-phase-flow-clots')), findsOneWidget);
+    expect(find.text('Bench Press'), findsOneWidget);
     expect(
-      find.byKey(ValueKey('period-category-bar-PeriodFlow-light-${t.periodPhaseMenstrual}')),
+      find.byKey(const ValueKey('cycle-training-phase-bar-menstrual')),
       findsOneWidget,
     );
-    expect(
-      find.byKey(ValueKey('period-category-bar-PeriodClotLevel-none-${t.periodPhaseMenstrual}')),
-      findsOneWidget,
-    );
-    expect(find.text('Product-use observations'), findsOneWidget);
-    expect(find.text('Events: 3'), findsOneWidget);
-    expect(find.text('Recorded fullness at change (%)'), findsOneWidget);
-    expect(find.text('0% · n=1'), findsOneWidget);
-    expect(find.text('Changes without a fullness reading: 1'), findsOneWidget);
-    expect(
-      find.text(
-        'No Menstrual Pictogram result is shown; the instrument’s exact requirements and permission for use in this app have not been confirmed.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Cycle-to-cycle comparison'), findsOneWidget);
-    expect(find.text('Days with pain or flow logged: 1'), findsOneWidget);
-    expect(
-      find.byKey(ValueKey('period-cycle-pain-chart-${previousStart.millisecondsSinceEpoch}')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(
-        ValueKey('period-cycle-flow-chart-${previousStart.millisecondsSinceEpoch}-${PeriodFlow.heavy.name}'),
-      ),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(const ValueKey('period-insight-chart-metric-dailyPain')));
+    expect(find.byKey(const ValueKey('cycle-training-history-chart')), findsOneWidget);
+    final evidence = find.byKey(const ValueKey('cycle-training-evidence'));
+    expect(evidence, findsOneWidget);
+    await tester.tap(evidence);
     await tester.pumpAndSettle();
-    expect(find.text('4.0/10'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('period-insight-chart-axis-cycleDay')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('period-insight-cycle-day-chart')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-cycle-day-symptoms')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-insight-cycle-day-flow-clots')), findsOneWidget);
-    expect(find.text('Events: 3'), findsOneWidget);
-    expect(find.text('0% · n=1'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')),
+      findsOneWidget,
+    );
   });
 }

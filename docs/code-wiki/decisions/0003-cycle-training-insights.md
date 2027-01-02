@@ -46,6 +46,9 @@ recorded.
   one normalized overlay so users can inspect temporal associations without
   mixing units or implying causation. Exercise load and reps are available
   when that lift has observations in the selected window.
+- Progress is exercise-led: it shows one selected lift by phase plus a
+  cycle-to-cycle training trend. Health remains period-led: it shows daily
+  mood, symptoms, phase context, and optional training overlays.
 - Correlation controls use the app's established segmented time-range pattern
   plus compact selectors; the chart replaces the former chip wall. Health
   keeps its existing entry points rather than adding a new navigation action.

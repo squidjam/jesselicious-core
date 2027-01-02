@@ -429,7 +429,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.periodTracking), findsOneWidget);
-    expect(find.byKey(const ValueKey('cycle-training-dashboard')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-daily-comparison-card')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);
     final sevenDays = find.text(t.days7);

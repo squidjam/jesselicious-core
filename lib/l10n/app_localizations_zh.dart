@@ -1736,22 +1736,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutBlurb => '由健身者打造，为健身者而生。';
 
   @override
-  String get freeForever => '永久免费';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => '无订阅、无广告、无付费功能。';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '完全离线';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => '无账号、无服务器。';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => '数据归你所有';
 
   @override
-  String get yoursToTakeWhy => '随时导出为 CSV 文件，也可一键清空所有数据。';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
   String get aboutMedicalDevice => '这不是医疗器械。';
@@ -1798,7 +1800,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get welcomeKicker => '欢迎使用';
 
   @override
-  String get welcomeBlurb => '所有数据均保存在你的手机上。无账号、无网络连接要求、无任何费用。';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => '立即开始';
@@ -1824,13 +1827,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onbPhotoTitle => '给你的资料配张头像';
 
   @override
-  String get onbPhotoWhy => '可选。照片只存在手机里，随时可以在个人资料里更换。';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => '稍后';
 
   @override
-  String get onbNameWhy => '仅用于应用内的日常问候，绝不会离开你的手机。';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => '身体基本数据';
@@ -2179,7 +2184,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiRoutine => '用 AI 生成计划';
 
   @override
-  String get aiIntro => 'Jesselicious 不会和任何 AI 通信。你把动作清单导出，粘贴给你惯用的助手，再把它的回答导回来。手机不会自己往外发任何东西。';
+  String get aiIntro =>
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3108,7 +3114,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stepsInfoRead => '只读取步数。不读取其他任何内容，也不会写入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步数只保存在手机上。Jesselicious 从不联网。';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => '可随时在设置或 Health Connect 中关闭。';
@@ -4623,13 +4630,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get foodOnlineLookupTitle => '在线查找食品';
 
   @override
-  String get foodOnlineLookupHint => '启用后，Jesselicious 会将条形码和应用语言发送到 Open Food Facts。相机图像处理和扫描历史记录仍保留在此设备上。';
+  String get foodOnlineLookupHint =>
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => '在线查找食品为可选功能';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
-  String get onboardingFoodPrivacyWhy => '条形码扫描器可使用本地历史记录和手动输入。在线查找食品为可选功能。';
+  String get onboardingFoodPrivacyWhy =>
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => '食品图片';
@@ -4682,13 +4691,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get foodPrivacyRevenueNote => '不涉及广告收入或推广链接。你可以保持在线查找开启，同时关闭食品图片。';
 
   @override
-  String get scannerLookupTitle => '要在线查找此产品吗？';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
-  String get scannerLookupBody => 'Jesselicious 会将条形码和应用语言发送到 Open Food Facts。相机图像、活动数据和个人资料信息仍保留在此设备上。';
+  String get scannerLookupBody =>
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => '允许查找';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => '无法查找该产品。请重试或手动输入。';
@@ -4727,7 +4737,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scannerEnterManually => '手动输入产品';
 
   @override
-  String get scannerCameraLocal => '相机图像在此设备上处理。在线查找为可选功能。';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => '能量';
@@ -4810,7 +4821,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutritionAboutTitle => '关于饮食';
 
   @override
-  String get nutritionAboutSub => '它是什么，以及它永远不会是什么。';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => '训练的一部分';
@@ -4831,14 +4842,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      '应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 Jesselicious 的其他部分一样，一切都留在你的手机上。';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => '仍是测试版';
 
   @override
   String get nutritionAboutBeta =>
-      '如果缺少什么，请在 GitHub 上提出。只是别要扫码或更大的食物数据库：除了隐私问题，这还会让应用变得重得多。不需要饮食功能？在设置中关闭即可，你的数据会保留。';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => '提个建议';
@@ -5264,7 +5275,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pdfExport => '导出为 PDF';
 
   @override
-  String get pdfFooter => '免费、开源、离线可用';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => '这是奶昔';
@@ -7558,7 +7569,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealAiTitle => '用 AI 安排饮食';
 
   @override
-  String get mealAiSubtitle => '适用于任何聊天机器人。应用始终离线。';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => '提问';
@@ -7803,7 +7815,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get webOwnServer => '你的服务器，你说了算';
 
   @override
-  String get webOwnServerWhy => '没有账号，也没有第三方云。你的数据就在你运行它的地方。';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => '已保存到你的服务器';
@@ -12740,22 +12753,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aboutBlurb => '由訓練者為訓練者打造。';
 
   @override
-  String get freeForever => '永久免費';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => '無訂閱、無廣告、沒有付費鎖定功能。';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '100% 離線';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => '不需帳號、不連伺服器。你的訓練資料永遠不會離開這支手機。';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => '資料屬於你';
 
   @override
-  String get yoursToTakeWhy => '隨時匯出為 CSV，並可一次刪除所有資料。';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
   String get aboutMedicalDevice => '這不是醫療器材。';
@@ -12802,7 +12817,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get welcomeKicker => '歡迎使用';
 
   @override
-  String get welcomeBlurb => '所有資料都留在手機上。不需帳號、不需網路、不用付費。';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => '開始';
@@ -12828,13 +12844,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onbPhotoTitle => '替你的個人檔案配張頭像';
 
   @override
-  String get onbPhotoWhy => '可選。照片只存在手機裡，隨時可以在個人檔案裡更換。';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => '稍後';
 
   @override
-  String get onbNameWhy => '僅用於稱呼你。永遠不會離開你的手機。';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => '一些數據';
@@ -13186,7 +13204,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aiRoutine => 'AI 課表';
 
   @override
-  String get aiIntro => 'Jesselicious 絕不直接與 AI 通訊。你先匯出動作清單，貼到你已在使用的 AI 助手，再把回覆匯入。任何資料都不會自行離開手機。';
+  String get aiIntro =>
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -14129,7 +14148,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get stepsInfoRead => '只讀取步數。不讀取其他任何內容，也不會寫入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步數只保存在手機上。Jesselicious 從不連網。';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => '可隨時在設定或 Health Connect 中關閉。';
@@ -15644,13 +15664,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get foodOnlineLookupTitle => '線上查詢食品';
 
   @override
-  String get foodOnlineLookupHint => '啟用時，Jesselicious 會將條碼和應用程式語言傳送至 Open Food Facts。相機影像處理和掃描記錄仍保留在此裝置上。';
+  String get foodOnlineLookupHint =>
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => '線上查詢食品為選用功能';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
-  String get onboardingFoodPrivacyWhy => '條碼掃描器可搭配本機記錄和手動輸入使用。線上查詢食品為選用功能。';
+  String get onboardingFoodPrivacyWhy =>
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => '食品圖片';
@@ -15703,13 +15725,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get foodPrivacyRevenueNote => '不涉及廣告收益或聯盟連結。你可以保持線上查詢開啟，同時關閉食品圖片。';
 
   @override
-  String get scannerLookupTitle => '要線上查詢此產品嗎？';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
-  String get scannerLookupBody => 'Jesselicious 會將條碼和應用程式語言傳送至 Open Food Facts。相機影像、活動資料和個人檔案資訊仍保留在此裝置上。';
+  String get scannerLookupBody =>
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => '允許查詢';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => '找不到此產品。請再試一次，或手動輸入。';
@@ -15748,7 +15771,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get scannerEnterManually => '手動輸入產品';
 
   @override
-  String get scannerCameraLocal => '相機影像會在此裝置上處理。線上查詢為選用功能。';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => '能量';
@@ -15831,7 +15855,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nutritionAboutTitle => '關於飲食';
 
   @override
-  String get nutritionAboutSub => '它是什麼，以及它永遠不會是什麼。';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => '訓練的一部分';
@@ -15852,14 +15876,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get nutritionAboutLocal =>
-      'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 Jesselicious 的其他部分一樣，一切都留在你的手機上。';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => '仍是測試版';
 
   @override
   String get nutritionAboutBeta =>
-      '如果缺少什麼，請在 GitHub 上提出。只是別要掃描或更大的食物資料庫：除了隱私問題，這還會讓 App 變得重很多。不需要飲食功能？在設定中關閉即可，你的資料會保留。';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => '提個建議';
@@ -16285,7 +16309,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get pdfExport => '匯出為 PDF';
 
   @override
-  String get pdfFooter => '免費、開源、離線可用';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => '這是奶昔';
@@ -18579,7 +18603,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealAiTitle => '用 AI 安排飲食';
 
   @override
-  String get mealAiSubtitle => '適用於任何聊天機器人。App 始終離線。';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => '提問';
@@ -18824,7 +18849,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get webOwnServer => '你的伺服器，你說了算';
 
   @override
-  String get webOwnServerWhy => '沒有帳號，也沒有第三方雲端。你的資料就在你執行它的地方。';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => '已儲存到你的伺服器';

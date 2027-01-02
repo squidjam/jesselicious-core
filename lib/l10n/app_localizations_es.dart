@@ -1801,22 +1801,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutBlurb => 'Hecha por gente que entrena, para gente que entrena.';
 
   @override
-  String get freeForever => 'Gratis para siempre';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Sin suscripción, sin anuncios, nada escondido tras un muro de pago.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => 'Totalmente sin conexión';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'Sin cuenta, sin servidores. Tu entreno no sale de este móvil.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'Tus datos son tuyos';
 
   @override
-  String get yoursToTakeWhy => 'Expórtalos a CSV cuando quieras, y bórralos todos de un toque.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
   String get aboutMedicalDevice => 'Esto no es un dispositivo médico.';
@@ -1866,7 +1868,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get welcomeKicker => 'TE DAMOS LA BIENVENIDA A';
 
   @override
-  String get welcomeBlurb => 'Todo se queda en tu móvil. Sin cuenta, sin internet, sin pagar nada.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'EMPEZAR';
@@ -1893,13 +1896,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onbPhotoWhy =>
-      'Opcional. Se queda en el móvil y la puedes cambiar cuando quieras desde tu perfil.';
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'MÁS TARDE';
 
   @override
-  String get onbNameWhy => 'Solo para saludarte. No sale del móvil.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Cuatro números';
@@ -2268,7 +2272,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious no habla con ninguna IA. Tú sacas tu lista de ejercicios, la pegas en el asistente que ya uses y traes su respuesta de vuelta. Del móvil no sale nada solo.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3239,7 +3243,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stepsInfoRead => 'Solo lee tu número de pasos. Nunca lee nada más ni escribe en Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Tus pasos se quedan en el móvil. Jesselicious nunca se conecta a internet.';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'Puedes quitarlo cuando quieras, en Ajustes o en Health Connect.';
@@ -4825,14 +4830,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Al activarla, Jesselicious envía los códigos de barras y el idioma de la app a Open Food Facts. El procesamiento de la cámara y el historial de escaneos permanecen en este dispositivo.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Búsqueda opcional de alimentos en línea';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'El escáner de códigos de barras funciona con el historial local y la entrada manual. La búsqueda de productos en línea es opcional.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Imágenes de productos';
@@ -4893,14 +4898,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay ingresos ni enlaces de afiliación. Puedes mantener activada la búsqueda en línea y desactivadas las imágenes de productos.';
 
   @override
-  String get scannerLookupTitle => '¿Buscar este producto en línea?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious envía el código de barras y el idioma de la aplicación a Open Food Facts. Las imágenes de la cámara, la actividad y los datos del perfil permanecen en este dispositivo.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Permitir búsqueda';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed =>
@@ -4945,7 +4950,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scannerCameraLocal =>
-      'El procesamiento de la cámara se mantiene en este dispositivo. La búsqueda en línea es opcional.';
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Energía';
@@ -5031,7 +5036,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nutritionAboutTitle => 'Sobre Nutrición';
 
   @override
-  String get nutritionAboutSub => 'Qué es y qué no será nunca.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Parte de tu entreno';
@@ -5052,14 +5057,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'La app trae más de 500 alimentos con foto. Puedes añadir los tuyos, cambiarles la foto y editar sus valores. Todo se queda en tu móvil, como el resto de Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Todavía en beta';
 
   @override
   String get nutritionAboutBeta =>
-      'Si echas algo en falta, proponlo en GitHub. Eso sí, ni escáner ni una base de datos más grande: además de tu privacidad, haría la app mucho más pesada. ¿No necesitas Nutrición? Apágala en Ajustes y tus datos se quedan.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Proponer una idea';
@@ -5510,7 +5515,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pdfExport => 'Exportar en PDF';
 
   @override
-  String get pdfFooter => 'Gratis, de código abierto y sin conexión';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'Es un batido';
@@ -7910,7 +7915,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealAiTitle => 'Comidas con IA';
 
   @override
-  String get mealAiSubtitle => 'Vale con cualquier IA. La app sigue sin conexión.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Pedir';
@@ -8163,7 +8169,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get webOwnServer => 'Tu servidor, tus reglas';
 
   @override
-  String get webOwnServerWhy => 'Sin cuentas ni nubes de terceros. Tus datos viven donde tú lo montas.';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Guardado en tu servidor';

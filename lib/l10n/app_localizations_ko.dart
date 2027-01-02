@@ -1764,22 +1764,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutBlurb => '운동하는 사람이 운동하는 사람을 위해 만들었습니다.';
 
   @override
-  String get freeForever => '영원히 무료';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => '구독 없음, 광고 없음, 유료 잠금 없음.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '100% 오프라인';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => '계정도 서버도 없습니다. 운동 데이터는 이 휴대전화 밖으로 나가지 않습니다.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => '데이터는 사용자의 것입니다';
 
   @override
-  String get yoursToTakeWhy => '언제든 CSV로 내보내고 한 번에 모두 삭제할 수 있습니다.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
   String get aboutMedicalDevice => '이 앱은 의료기기가 아닙니다.';
@@ -1827,7 +1829,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get welcomeKicker => '환영합니다';
 
   @override
-  String get welcomeBlurb => '모든 데이터는 휴대전화에 남습니다. 계정, 인터넷, 결제가 필요 없습니다.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => '시작';
@@ -1853,13 +1856,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onbPhotoTitle => '프로필에 얼굴을 넣어 보세요';
 
   @override
-  String get onbPhotoWhy => '선택 사항이에요. 휴대폰에만 저장되고 프로필에서 언제든 바꿀 수 있어요.';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => '나중에';
 
   @override
-  String get onbNameWhy => '인사에만 사용됩니다. 휴대전화 밖으로 나가지 않습니다.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => '몇 가지 정보';
@@ -2213,7 +2218,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious은 AI와 직접 통신하지 않습니다. 운동 목록을 내보내고 이미 사용하는 AI 도우미에 붙여넣은 뒤 응답을 다시 가져옵니다. 어떤 데이터도 자동으로 휴대전화 밖으로 나가지 않습니다.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3158,7 +3163,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stepsInfoRead => '걸음 수만 읽어요. 다른 건 읽지 않고 Health Connect에 쓰지도 않아요.';
 
   @override
-  String get stepsInfoLocal => '걸음 수는 휴대폰에만 남아요. Jesselicious은 인터넷에 연결하지 않아요.';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => '설정이나 Health Connect에서 언제든 끌 수 있어요.';
@@ -4681,13 +4687,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      '켜면 Jesselicious가 바코드와 앱 언어를 Open Food Facts에 보내요. 카메라 처리와 스캔 기록은 이 기기에 남아요.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => '온라인 음식 검색은 선택 사항이에요';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
-  String get onboardingFoodPrivacyWhy => '바코드 스캐너는 로컬 기록과 직접 입력만으로도 사용할 수 있어요. 온라인 음식 검색은 선택 사항이에요.';
+  String get onboardingFoodPrivacyWhy =>
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => '식품 이미지';
@@ -4741,14 +4748,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get foodPrivacyRevenueNote => '광고 수익이나 제휴 링크는 없어요. 온라인 검색을 켜고 식품 이미지는 끌 수 있어요.';
 
   @override
-  String get scannerLookupTitle => '이 제품을 온라인에서 검색할까요?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious가 바코드와 앱 언어를 Open Food Facts에 보내요. 카메라 이미지, 활동 및 프로필 데이터는 이 기기에 남아요.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => '검색 허용';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => '제품을 찾지 못했어요. 다시 시도하거나 직접 입력해 주세요.';
@@ -4787,7 +4794,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scannerEnterManually => '제품 직접 입력';
 
   @override
-  String get scannerCameraLocal => '카메라 이미지는 이 기기에서 처리돼요. 온라인 검색은 선택 사항이에요.';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => '에너지';
@@ -4870,7 +4878,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nutritionAboutTitle => '식단 정보';
 
   @override
-  String get nutritionAboutSub => '무엇인지, 그리고 절대 되지 않을 것.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => '운동의 일부';
@@ -4891,14 +4899,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      '앱에는 사진이 있는 음식이 500개 넘게 들어 있습니다. 직접 음식을 추가하고, 사진을 바꾸고, 값을 수정할 수 있습니다. Jesselicious의 다른 부분처럼 모든 것이 휴대폰에 남습니다.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => '아직 베타';
 
   @override
   String get nutritionAboutBeta =>
-      '부족한 것이 있다면 GitHub에 제안해 주세요. 다만 스캐너나 더 큰 음식 데이터베이스는 빼고요. 개인정보 문제 외에도 앱이 훨씬 무거워집니다. 식단이 필요 없나요? 설정에서 끄면 되고, 데이터는 그대로 남습니다.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => '아이디어 제안';
@@ -5330,7 +5338,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pdfExport => 'PDF로 내보내기';
 
   @override
-  String get pdfFooter => '무료 · 오픈 소스 · 오프라인';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => '셰이크예요';
@@ -7634,7 +7642,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mealAiTitle => 'AI로 식사 짜기';
 
   @override
-  String get mealAiSubtitle => '어떤 챗봇과도 쓸 수 있어요. 앱은 오프라인 그대로예요.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => '묻기';
@@ -7879,7 +7888,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get webOwnServer => '내 서버, 내 규칙';
 
   @override
-  String get webOwnServerWhy => '계정도 제3자 클라우드도 없어요. 데이터는 직접 돌리는 곳에 있어요.';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => '내 서버에 저장됨';

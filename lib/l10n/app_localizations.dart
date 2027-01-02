@@ -3332,25 +3332,25 @@ abstract class AppLocalizations {
   /// No description provided for @freeForever.
   ///
   /// In en, this message translates to:
-  /// **'Free forever'**
+  /// **'Free and ad-free'**
   String get freeForever;
 
   /// No description provided for @freeForeverWhy.
   ///
   /// In en, this message translates to:
-  /// **'No subscription, no ads, nothing locked behind a paywall.'**
+  /// **'No subscription, ads, or paywall in the current app.'**
   String get freeForeverWhy;
 
   /// No description provided for @fullyOffline.
   ///
   /// In en, this message translates to:
-  /// **'Fully offline'**
+  /// **'Offline-ready'**
   String get fullyOffline;
 
   /// No description provided for @fullyOfflineWhy.
   ///
   /// In en, this message translates to:
-  /// **'No account, no servers. Your training never leaves this phone.'**
+  /// **'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.'**
   String get fullyOfflineWhy;
 
   /// No description provided for @yoursToTake.
@@ -3362,7 +3362,7 @@ abstract class AppLocalizations {
   /// No description provided for @yoursToTakeWhy.
   ///
   /// In en, this message translates to:
-  /// **'Export it to CSV whenever you like, and delete it all in one tap.'**
+  /// **'Export a copy whenever you like, or delete your local data after confirming the action.'**
   String get yoursToTakeWhy;
 
   /// No description provided for @aboutMedicalDevice.
@@ -3446,7 +3446,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Offline by default. No account or subscription. Nothing leaves this device unless you choose an optional connected feature.'**
+  /// **'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.'**
   String get welcomeBlurb;
 
   /// No description provided for @welcomeStart.
@@ -3494,7 +3494,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbPhotoWhy.
   ///
   /// In en, this message translates to:
-  /// **'Optional. It stays on your phone and you can change it any time from your profile.'**
+  /// **'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.'**
   String get onbPhotoWhy;
 
   /// No description provided for @onbPhotoLater.
@@ -3506,7 +3506,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbNameWhy.
   ///
   /// In en, this message translates to:
-  /// **'Only used to greet you. It never leaves the phone.'**
+  /// **'Used locally to greet you. It is included only when you choose to export, back up, or share your data.'**
   String get onbNameWhy;
 
   /// No description provided for @onbBodyTitle.
@@ -4166,7 +4166,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In en, this message translates to:
-  /// **'Jesselicious never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
+  /// **'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.'**
   String get aiIntro;
 
   /// No description provided for @aiMissing.
@@ -5876,7 +5876,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepsInfoLocal.
   ///
   /// In en, this message translates to:
-  /// **'Your steps stay on your phone. Jesselicious never connects to the internet.'**
+  /// **'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.'**
   String get stepsInfoLocal;
 
   /// No description provided for @stepsInfoOff.
@@ -8588,19 +8588,19 @@ abstract class AppLocalizations {
   /// No description provided for @foodOnlineLookupHint.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, Jesselicious sends barcodes and app language to Open Food Facts. Camera processing and scan history stay on this device.'**
+  /// **'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.'**
   String get foodOnlineLookupHint;
 
   /// No description provided for @onboardingFoodPrivacyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Optional online food lookup'**
+  /// **'You control online access'**
   String get onboardingFoodPrivacyTitle;
 
   /// No description provided for @onboardingFoodPrivacyWhy.
   ///
   /// In en, this message translates to:
-  /// **'The barcode scanner works with local history and manual entry. Online product lookup is optional.'**
+  /// **'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.'**
   String get onboardingFoodPrivacyWhy;
 
   /// No description provided for @foodProductImagesTitle.
@@ -8702,19 +8702,19 @@ abstract class AppLocalizations {
   /// No description provided for @scannerLookupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Look this product up online?'**
+  /// **'Send this barcode for online lookup?'**
   String get scannerLookupTitle;
 
   /// No description provided for @scannerLookupBody.
   ///
   /// In en, this message translates to:
-  /// **'Jesselicious sends the barcode and app language to Open Food Facts. Camera images, activity and profile data stay on this device.'**
+  /// **'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.'**
   String get scannerLookupBody;
 
   /// No description provided for @scannerLookupAllow.
   ///
   /// In en, this message translates to:
-  /// **'Allow lookup'**
+  /// **'Send to Open Food Facts'**
   String get scannerLookupAllow;
 
   /// No description provided for @scannerLookupFailed.
@@ -8792,7 +8792,7 @@ abstract class AppLocalizations {
   /// No description provided for @scannerCameraLocal.
   ///
   /// In en, this message translates to:
-  /// **'Camera processing stays on this device. Online lookup is optional.'**
+  /// **'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.'**
   String get scannerCameraLocal;
 
   /// No description provided for @scannerEnergy.
@@ -8954,7 +8954,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutSub.
   ///
   /// In en, this message translates to:
-  /// **'What it is, and what it will never be.'**
+  /// **'What it does, and where its boundaries are.'**
   String get nutritionAboutSub;
 
   /// No description provided for @nutritionAboutWhatTitle.
@@ -8990,7 +8990,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutLocal.
   ///
   /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of Jesselicious.'**
+  /// **'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.'**
   String get nutritionAboutLocal;
 
   /// No description provided for @nutritionAboutBetaTitle.
@@ -9002,7 +9002,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutBeta.
   ///
   /// In en, this message translates to:
-  /// **'If you miss something, suggest it on GitHub. Just not scanning or a bigger food database: besides your privacy, it would make the app much heavier. Don\'t need Nutrition? Turn it off in Settings and your data stays.'**
+  /// **'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.'**
   String get nutritionAboutBeta;
 
   /// No description provided for @nutritionAboutSuggest.
@@ -9782,7 +9782,7 @@ abstract class AppLocalizations {
   /// No description provided for @pdfFooter.
   ///
   /// In en, this message translates to:
-  /// **'Free, open source and offline'**
+  /// **'Free and open source - core features work offline'**
   String get pdfFooter;
 
   /// No description provided for @shakeTag.
@@ -13820,7 +13820,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealAiSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Works with any chatbot. The app stays offline.'**
+  /// **'Works with your chosen chatbot. You control what data you copy out of the app.'**
   String get mealAiSubtitle;
 
   /// No description provided for @mealAiStepAsk.
@@ -14288,7 +14288,7 @@ abstract class AppLocalizations {
   /// No description provided for @webOwnServerWhy.
   ///
   /// In en, this message translates to:
-  /// **'No accounts and no third-party cloud. Your data lives where you run it.'**
+  /// **'Core data lives where you run the server. Connected services are used only when you enable them.'**
   String get webOwnServerWhy;
 
   /// No description provided for @webServerSaved.

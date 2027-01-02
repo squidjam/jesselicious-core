@@ -1811,22 +1811,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get aboutBlurb => 'যারা ওজন তোলে, তাদেরই হাতে তৈরি, তাদের জন্য।';
 
   @override
-  String get freeForever => 'চিরকাল বিনামূল্যে';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'কোনো সাবস্ক্রিপশন নেই, বিজ্ঞাপন নেই, কিছুই টাকার দেয়ালের পেছনে বন্ধ নয়।';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => 'পুরোপুরি অফলাইন';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'অ্যাকাউন্ট নেই, সার্ভার নেই। তোমার ট্রেনিং কখনো এই ফোন ছাড়ে না।';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'তোমার ডেটা তোমারই';
 
   @override
-  String get yoursToTakeWhy => 'যখন খুশি CSV-তে এক্সপোর্ট করো, আর এক ট্যাপে সব মুছে ফেলো।';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
   String get aboutMedicalDevice => 'এটি কোনো চিকিৎসা ডিভাইস নয়।';
@@ -1875,7 +1877,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get welcomeKicker => 'স্বাগতম';
 
   @override
-  String get welcomeBlurb => 'সবকিছু তোমার ফোনেই থাকে। অ্যাকাউন্ট নেই, ইন্টারনেট নেই, কোনো খরচ নেই।';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'শুরু করো';
@@ -1901,13 +1904,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onbPhotoTitle => 'তোমার প্রোফাইলে একটা মুখ দাও';
 
   @override
-  String get onbPhotoWhy => 'ঐচ্ছিক। এটা তোমার ফোনেই থাকে আর প্রোফাইল থেকে যেকোনো সময় বদলাতে পারো।';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'পরে';
 
   @override
-  String get onbNameWhy => 'শুধু তোমাকে শুভেচ্ছা জানাতে। এটা কখনো ফোন ছাড়ে না।';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'কয়েকটা সংখ্যা';
@@ -2273,7 +2278,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious কখনো কোনো AI-এর সাথে কথা বলে না। তুমি তোমার ব্যায়ামের তালিকা বের করো, যে অ্যাসিস্ট্যান্ট আগে থেকে ব্যবহার করো তাতে পেস্ট করো, আর তার উত্তর ফিরিয়ে আনো। ফোন থেকে নিজে থেকে কিছুই বাইরে যায় না।';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3240,7 +3245,8 @@ class AppLocalizationsBn extends AppLocalizations {
       'এটা শুধু তোমার পদক্ষেপের সংখ্যা পড়ে। অন্য কিছু কখনো পড়ে না, আর Health Connect-এ লেখেও না।';
 
   @override
-  String get stepsInfoLocal => 'তোমার পদক্ষেপ তোমার ফোনেই থাকে। Jesselicious কখনো ইন্টারনেটে যুক্ত হয় না।';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'সেটিংস বা Health Connect-এ যেকোনো সময় বন্ধ করো।';
@@ -4808,14 +4814,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'চালু থাকলে Jesselicious বারকোড ও অ্যাপের ভাষা Open Food Facts-এ পাঠায়। ক্যামেরার প্রক্রিয়াকরণ ও স্ক্যানের ইতিহাস এই ডিভাইসেই থাকে।';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'অনলাইন খাবার খোঁজা ঐচ্ছিক';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'বারকোড স্ক্যানার স্থানীয় ইতিহাস ও হাতে লেখা তথ্য দিয়েও কাজ করে। অনলাইনে খাবার খোঁজা ঐচ্ছিক।';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'খাবারের ছবি';
@@ -4876,14 +4882,14 @@ class AppLocalizationsBn extends AppLocalizations {
       'কোনো বিজ্ঞাপন বা অ্যাফিলিয়েট লিংক নেই। অনলাইন খোঁজা চালু রেখেও খাবারের ছবি বন্ধ রাখতে পারেন।';
 
   @override
-  String get scannerLookupTitle => 'এই খাবারটি অনলাইনে খুঁজবেন?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious বারকোড ও অ্যাপের ভাষা Open Food Facts-এ পাঠায়। ক্যামেরার ছবি, কার্যকলাপ ও প্রোফাইলের তথ্য এই ডিভাইসেই থাকে।';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'খোঁজার অনুমতি দিন';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'খাবারটি খুঁজে পাওয়া যায়নি। আবার চেষ্টা করুন অথবা নিজে তথ্য লিখুন।';
@@ -4926,7 +4932,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get scannerEnterManually => 'খাবারের তথ্য নিজে লিখুন';
 
   @override
-  String get scannerCameraLocal => 'ক্যামেরার প্রক্রিয়াকরণ এই ডিভাইসেই হয়। অনলাইন খোঁজা ঐচ্ছিক।';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'শক্তি';
@@ -5010,7 +5017,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get nutritionAboutTitle => 'পুষ্টি সম্পর্কে';
 
   @override
-  String get nutritionAboutSub => 'এটা কী, আর এটা কখনো কী হবে না।';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'তোমার ট্রেনিংয়ের অংশ';
@@ -5031,14 +5038,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'ছবিসহ 500-র বেশি খাবার অ্যাপের ভেতরেই আছে। তুমি নিজের খাবার যোগ করতে, ছবি বদলাতে আর মান সম্পাদনা করতে পারো। Jesselicious-এর বাকি সবকিছুর মতো, সব তোমার ফোনেই থাকে।';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'এখনও বেটায়';
 
   @override
   String get nutritionAboutBeta =>
-      'কিছু কম মনে হলে GitHub-এ জানাও। শুধু স্ক্যানিং বা আরও বড় খাবারের ডেটাবেস নয়: তোমার গোপনীয়তার পাশাপাশি এতে অ্যাপটা অনেক ভারী হয়ে যাবে। পুষ্টি লাগবে না? সেটিংসে বন্ধ করো, তোমার ডেটা থেকে যাবে।';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'আইডিয়া দাও';
@@ -5489,7 +5496,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pdfExport => 'PDF হিসেবে এক্সপোর্ট করো';
 
   @override
-  String get pdfFooter => 'বিনামূল্যে, ওপেন সোর্স আর অফলাইন';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'এটা একটা শেক';
@@ -7882,7 +7889,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mealAiTitle => 'AI দিয়ে খাবার';
 
   @override
-  String get mealAiSubtitle => 'যেকোনো চ্যাটবটে কাজ করে। অ্যাপ অফলাইনেই থাকে।';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'জিজ্ঞেস করো';
@@ -8135,7 +8143,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get webOwnServerWhy =>
-      'কোনো অ্যাকাউন্ট নেই আর অন্য কারো ক্লাউড নেই। তুমি যেখানে চালাও তোমার ডেটা সেখানেই থাকে।';
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'তোমার সার্ভারে সেভ হয়েছে';

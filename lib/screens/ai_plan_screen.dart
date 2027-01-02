@@ -1,21 +1,20 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../services/byok_ai_service.dart';
 import '../services/byok_ai_transport.dart';
 import '../services/byok_ai_types.dart';
 import '../services/byok_routine_request.dart';
-import '../l10n/l10n.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/ui_kit.dart';
 import '../widgets/byok_ai_scope.dart';
 import '../widgets/byok_request_preview_sheet.dart';
-import '../widgets/ui_kit.dart';
 import 'plan_import_sheet.dart';
 import '../services/file_share.dart';
 
@@ -28,45 +27,46 @@ class AiPlanScreen extends StatefulWidget {
 
 class _AiPlanScreenState extends State<AiPlanScreen> {
   final TextEditingController _answer = TextEditingController();
+  final TextEditingController _goal = TextEditingController();
+  final TextEditingController _sessionLength = TextEditingController();
+  final TextEditingController _constraints = TextEditingController();
   List<String> _missed = const [];
   int _added = 0;
   int _routines = 0;
   int _notesAdded = 0;
   bool _unreadable = false;
   bool _format = false;
-
-  @override
   bool _useCopyPaste = false;
   bool _directHasResponse = false;
   bool _directBusy = false;
   String? _directFailure;
   ByokCancellationToken? _activeCancellation;
+
+  @override
   void dispose() {
-    _answer.dispose();
-    super.dispose();
     _activeCancellation?.cancel();
+    _answer.dispose();
+    _goal.dispose();
+    _sessionLength.dispose();
+    _constraints.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final service = ByokAiScope.maybeOf(context);
+    if (fit.byokAiState.enabled && service != null && !_useCopyPaste) {
+      return _buildDirect(context, service);
+    }
     final gc = context.gc;
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
-    final service = ByokAiScope.maybeOf(context);
-    if (fit.byokAiState.enabled && service != null && !_useCopyPaste) {
-      return _buildDirect(context, service);
-    }
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan, titleSize: 22),
-            const SizedBox(height: 20),
-            SoftCard(
-              radius: 22,
-              child: Column(
             if (fit.byokAiState.enabled && service != null && _useCopyPaste) ...[
               TextButton(
                 key: const ValueKey('byok-routine-use-gemini'),
@@ -79,19 +79,35 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
                 ),
               ),
             ],
+            ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan, titleSize: 22),
+            const SizedBox(height: 20),
+            SoftCard(
+              radius: 22,
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    Icon(PhosphorIconsRegular.shieldCheck, size: 18, color: gc.lavender),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(t.fullyOffline.toUpperCase(),
-                          style: AppTheme.f(12, weight: FontWeight.w700, color: gc.lavender, letterSpacing: 1.4)),
-                    ),
-                  ]),
+                  Row(
+                    children: [
+                      Icon(PhosphorIconsRegular.shieldCheck, size: 18, color: gc.lavender),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          t.fullyOffline.toUpperCase(),
+                          style: AppTheme.f(
+                            12,
+                            weight: FontWeight.w700,
+                            color: gc.lavender,
+                            letterSpacing: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 10),
-                  Text(t.aiIntro,
-                      style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
+                  Text(
+                    t.aiIntro,
+                    style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5),
+                  ),
                   const SizedBox(height: 18),
                   for (var i = 0; i < _steps.length; i++) ...[
                     if (i > 0) const SizedBox(height: 12),
@@ -119,34 +135,48 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
                 filled: true,
                 fillColor: gc.bgRaised,
                 contentPadding: const EdgeInsets.all(16),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
             const SizedBox(height: 10),
-            Row(children: [
-              _chip(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
-              const SizedBox(width: 8),
-              _chip(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file),
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _format = !_format),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                    child: Text(t.showFormat,
+            Row(
+              children: [
+                _chip(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
+                const SizedBox(width: 8),
+                _chip(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _format = !_format),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                      child: Text(
+                        t.showFormat,
                         textAlign: TextAlign.end,
-                        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.teal)),
+                        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.teal),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ]),
+              ],
+            ),
             if (_format) ...[
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
-                child: SelectableText(FitState.planTemplate,
-                    style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: gc.textSecondary, height: 1.4)),
+                child: SelectableText(
+                  FitState.planTemplate,
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 11.5,
+                    color: gc.textSecondary,
+                    height: 1.4,
+                  ),
+                ),
               ),
             ],
             const SizedBox(height: 14),
@@ -166,36 +196,6 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
     );
   }
 
-  List<String> get _steps => [t.aiStepCopy, t.aiStepAsk, t.aiStepPaste];
-
-  Widget _chip(GymColors gc, IconData icon, String label, VoidCallback onTap) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 15, color: gc.text),
-            const SizedBox(width: 7),
-            Text(label, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
-          ]),
-        ),
-      );
-
-  Widget _step(GymColors gc, int n, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 22,
-          height: 22,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: gc.marigoldSoft, shape: BoxShape.circle),
-          child: Text('$n', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.marigold)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-            child: Text(text, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.45))),
   Widget _buildDirect(BuildContext context, ByokAiService service) {
     final gc = context.gc;
     return SafeArea(
@@ -381,6 +381,49 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
     });
   }
 
+  List<String> get _steps => [t.aiStepCopy, t.aiStepAsk, t.aiStepPaste];
+
+  Widget _chip(GymColors gc, IconData icon, String label, VoidCallback onTap) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: gc.text),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _step(GymColors gc, int n, String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 22,
+          height: 22,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: gc.marigoldSoft, shape: BoxShape.circle),
+          child: Text(
+            '$n',
+            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.marigold),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.45),
+          ),
+        ),
       ],
     );
   }
@@ -401,26 +444,33 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
             _unreadable
                 ? t.planFailed
                 : _added > 0
-                    ? '${t.routinesAdded(_routines)} · ${t.exerciseCount(_added)}'
-                    : _notesAdded > 0
-                    ? '${t.routineNotesAdded} · ${t.noteCount(_notesAdded)}'
-                    : t.planNothing,
+                ? '${t.routinesAdded(_routines)} · ${t.exerciseCount(_added)}'
+                : _notesAdded > 0
+                ? '${t.routineNotesAdded} · ${t.noteCount(_notesAdded)}'
+                : t.planNothing,
             style: AppTheme.f(13.5, weight: FontWeight.w600, color: good ? gc.lavender : gc.text),
           ),
           if (_missed.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(t.aiMissing(_missed.length),
-                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            Text(
+              t.aiMissing(_missed.length),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
             const SizedBox(height: 4),
-            Text(_missed.join(' · '),
-                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
+            Text(
+              _missed.join(' · '),
+              style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4),
+            ),
           ],
           if (good) ...[
             const SizedBox(height: 10),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: fit.backFromAiPlan,
-              child: Text(t.routines, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.teal)),
+              child: Text(
+                t.routines,
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.teal),
+              ),
             ),
           ],
         ],
@@ -431,14 +481,23 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: fit.planRequestText()));
     if (!mounted) return;
-    showNotchToast(context, t.copiedDone,
-        subtitle: t.aiStepAsk, icon: PhosphorIconsFill.copy, accent: context.gc.lavender);
+    showNotchToast(
+      context,
+      t.copiedDone,
+      subtitle: t.aiStepAsk,
+      icon: PhosphorIconsFill.copy,
+      accent: context.gc.lavender,
+    );
   }
 
   Future<void> _export() async {
     try {
-      await shareFile('jesselicious-exercises.txt', utf8Bytes(fit.planRequestText()),
-          mime: 'text/plain', subject: 'Jesselicious exercises');
+      await shareFile(
+        'jesselicious-exercises.txt',
+        utf8Bytes(fit.planRequestText()),
+        mime: 'text/plain',
+        subject: 'Jesselicious exercises',
+      );
     } catch (_) {}
   }
 

@@ -106,7 +106,7 @@ Future<void> main() async {
   runApp(
     HeartMonitorScope(
       monitor: monitor,
-      child: LibrePodsScope(monitor: librePods, child: const JesseliciousApp()),
+      child: LibrePodsScope(monitor: librePods, child: app),
     ),
   );
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../l10n/l10n.dart';
 import '../models/period.dart';
@@ -63,12 +64,15 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
           Wrap(
             spacing: 6,
             children: [
-              for (final window in PeriodComparisonWindow.values)
-                ChoiceChip(
-                  key: ValueKey('period-daily-window-${window.name}'),
-                  label: Text(window.label),
-                  selected: _window == window,
-                  onSelected: (_) => setState(() => _window = window),
+              for (final (index, window) in PeriodComparisonWindow.values.indexed)
+                Semantics(
+                  sortKey: OrdinalSortKey(index.toDouble()),
+                  child: ChoiceChip(
+                    key: ValueKey('period-daily-window-${window.name}'),
+                    label: Text(_windowLabel(window)),
+                    selected: _window == window,
+                    onSelected: (_) => setState(() => _window = window),
+                  ),
                 ),
             ],
           ),
@@ -84,8 +88,8 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
           const SizedBox(height: 6),
           _DailyTrack(
             key: const ValueKey('period-daily-rating-chart'),
+            label: _ratingLabel(_rating),
             values: ratingValues,
-            points: comparison.points,
             maximum: _rating == PeriodDailyRatingMetric.pain ? 10 : 5,
             color: gc.magenta,
           ),
@@ -101,8 +105,8 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
           const SizedBox(height: 6),
           _DailyTrack(
             key: const ValueKey('period-daily-training-chart'),
+            label: _trainingLabel(_training),
             values: trainingValues,
-            points: comparison.points,
             maximum: _seriesMaximum(trainingValues),
             color: gc.teal,
           ),
@@ -115,18 +119,27 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
                 for (final point in comparison.points)
                   Tooltip(
                     message: MaterialLocalizations.of(context).formatShortDate(point.date),
-                    child: Container(
-                      key: ValueKey('period-daily-marker-${_dateKey(point.date)}'),
-                      width: comparison.points.length > 90 ? 5 : 8,
-                      height: 7,
-                      margin: const EdgeInsetsDirectional.only(end: 1),
-                      decoration: BoxDecoration(
-                        color: point.hasRecordedBleeding
-                            ? gc.magenta
+                    excludeFromSemantics: true,
+                    child: Semantics(
+                      label: MaterialLocalizations.of(context).formatShortDate(point.date),
+                      value: _markerValue(point),
+                      child: Container(
+                        key: ValueKey('period-daily-marker-${_dateKey(point.date)}'),
+                        width: comparison.points.length > 90 ? 5 : 8,
+                        height: point.hasRecordedBleeding
+                            ? 12
                             : point.estimatedPhase == null
-                            ? gc.bgRaised2
-                            : gc.lavender.withValues(alpha: .5),
-                        borderRadius: BorderRadius.circular(2),
+                            ? 3
+                            : 8,
+                        margin: const EdgeInsetsDirectional.only(end: 1),
+                        decoration: BoxDecoration(
+                          color: point.hasRecordedBleeding
+                              ? gc.magenta
+                              : point.estimatedPhase == null
+                              ? gc.bgRaised2
+                              : gc.lavender.withValues(alpha: .5),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
                   ),
@@ -138,18 +151,24 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     );
   }
 
-  Widget _ratingChoice(PeriodDailyRatingMetric metric, String label) => ChoiceChip(
-    key: ValueKey('period-daily-rating-${metric.name}'),
-    label: Text(label),
-    selected: _rating == metric,
-    onSelected: (_) => setState(() => _rating = metric),
+  Widget _ratingChoice(PeriodDailyRatingMetric metric, String label) => Semantics(
+    sortKey: OrdinalSortKey(metric.index.toDouble()),
+    child: ChoiceChip(
+      key: ValueKey('period-daily-rating-${metric.name}'),
+      label: Text(label),
+      selected: _rating == metric,
+      onSelected: (_) => setState(() => _rating = metric),
+    ),
   );
 
-  Widget _trainingChoice(PeriodDailyTrainingMetric metric, String label) => ChoiceChip(
-    key: ValueKey('period-daily-training-${metric.name}'),
-    label: Text(label),
-    selected: _training == metric,
-    onSelected: (_) => setState(() => _training = metric),
+  Widget _trainingChoice(PeriodDailyTrainingMetric metric, String label) => Semantics(
+    sortKey: OrdinalSortKey(metric.index.toDouble()),
+    child: ChoiceChip(
+      key: ValueKey('period-daily-training-${metric.name}'),
+      label: Text(label),
+      selected: _training == metric,
+      onSelected: (_) => setState(() => _training = metric),
+    ),
   );
 
   double _seriesMaximum(List<double?> values) {
@@ -159,6 +178,37 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     return max > 0 ? max : 1;
   }
 
+  String _windowLabel(PeriodComparisonWindow window) => switch (window) {
+    PeriodComparisonWindow.days7 => t.days7,
+    PeriodComparisonWindow.days30 => t.days30,
+    PeriodComparisonWindow.days90 => t.days90,
+    PeriodComparisonWindow.months6 => t.periodMonths6,
+  };
+
+  String _ratingLabel(PeriodDailyRatingMetric metric) => switch (metric) {
+    PeriodDailyRatingMetric.energy => t.checkInEnergy,
+    PeriodDailyRatingMetric.sleep => t.checkInSleep,
+    PeriodDailyRatingMetric.pain => t.periodPainLevel,
+  };
+
+  String _trainingLabel(PeriodDailyTrainingMetric metric) => switch (metric) {
+    PeriodDailyTrainingMetric.trainingDays => t.trainingDays,
+    PeriodDailyTrainingMetric.workingSets => t.allTimeSets,
+    PeriodDailyTrainingMetric.minutes => t.duration,
+    PeriodDailyTrainingMetric.liftLoad || PeriodDailyTrainingMetric.liftReps => t.trainingDays,
+  };
+
+  String _markerValue(PeriodDailyComparisonPoint point) {
+    if (point.hasRecordedBleeding) return t.periodFlow;
+    return switch (point.estimatedPhase) {
+      null => t.periodInsightsNoPhaseData,
+      PeriodPhase.menstrual => t.periodPhaseMenstrual,
+      PeriodPhase.follicular => t.periodPhaseFollicular,
+      PeriodPhase.ovulatory => t.periodPhaseOvulatory,
+      PeriodPhase.luteal => t.periodPhaseLuteal,
+    };
+  }
+
   String _dateKey(DateTime date) =>
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 }
@@ -166,30 +216,39 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
 class _DailyTrack extends StatelessWidget {
   const _DailyTrack({
     super.key,
+    required this.label,
     required this.values,
-    required this.points,
     required this.maximum,
     required this.color,
   });
 
+  final String label;
   final List<double?> values;
-  final List<PeriodDailyComparisonPoint> points;
   final double maximum;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 92,
-      child: CustomPaint(
-        painter: _DailyTrackPainter(
-          values: values,
-          maximum: maximum,
-          line: color,
-          grid: context.gc.border,
-          point: context.gc.text,
+    final observations = values.whereType<double>().length;
+    return Semantics(
+      label: label,
+      value: t.periodInsightsObservationCount(observations),
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: 92,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: CustomPaint(
+              painter: _DailyTrackPainter(
+                values: values,
+                maximum: maximum,
+                line: color,
+                grid: context.gc.border,
+                point: context.gc.text,
+              ),
+            ),
+          ),
         ),
-        child: Semantics(label: '${values.whereType<double>().length} / ${points.length}'),
       ),
     );
   }

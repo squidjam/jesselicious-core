@@ -1483,7 +1483,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           gc,
           icon: PhosphorIconsRegular.drop,
           title: t.periodTracking,
-          detail: 'Keep cycle dates and symptoms on this device only, ready for future training context.',
+          detail: t.periodTrackingOnboardingHint,
           on: fit.periodTrackingEnabled,
           onTap: () async {
             if (fit.periodTrackingEnabled) {
@@ -1509,58 +1509,63 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }) {
     return Semantics(
       button: true,
-      selected: on,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: on ? gc.teal.withValues(alpha: 0.14) : gc.bgRaised2,
-                  shape: BoxShape.circle,
+      toggled: on,
+      label: title,
+      hint: detail,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: on ? gc.teal.withValues(alpha: 0.14) : gc.bgRaised2,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 18,
+                    color: on ? gc.teal : gc.textSecondary,
+                  ),
                 ),
-                child: Icon(
-                  icon,
-                  size: 18,
-                  color: on ? gc.teal : gc.textSecondary,
-                ),
-              ),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 1),
-                    Text(
-                      title,
-                      style: AppTheme.f(
-                        14.5,
-                        weight: FontWeight.w800,
-                        color: gc.text,
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 1),
+                      Text(
+                        title,
+                        style: AppTheme.f(
+                          14.5,
+                          weight: FontWeight.w800,
+                          color: gc.text,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      detail,
-                      style: AppTheme.f(
-                        12.2,
-                        weight: FontWeight.w500,
-                        color: gc.textSecondary,
-                        height: 1.4,
+                      const SizedBox(height: 3),
+                      Text(
+                        detail,
+                        style: AppTheme.f(
+                          12.2,
+                          weight: FontWeight.w500,
+                          color: gc.textSecondary,
+                          height: 1.4,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              TinySwitch(on: on),
-            ],
+                const SizedBox(width: 10),
+                TinySwitch(on: on),
+              ],
+            ),
           ),
         ),
       ),

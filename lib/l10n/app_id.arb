@@ -6279,6 +6279,11 @@
       }
     }
   },
+  "periodTrackingOnboardingHint": "Simpan tanggal dan gejala siklus di perangkat ini, siap memberi konteks latihan pada masa mendatang.",
+  "periodSettingsNoHistory": "Belum ada siklus yang dicatat.",
+  "periodSettingsHistoryLocal": "Riwayat siklus tersedia secara lokal.",
+  "periodCycleInProgress": "Siklus saat ini sedang berjalan",
+  "periodMonths6": "6 bln",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

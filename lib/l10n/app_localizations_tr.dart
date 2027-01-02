@@ -10262,6 +10262,22 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'D?ng? tarihlerini ve belirtileri bu cihazda tut; b?ylece gelecekteki antrenman ba?lam? i?in haz?r olsun.';
+
+  @override
+  String get periodSettingsNoHistory => 'Hen?z kaydedilmi? bir d?ng? yok.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'D?ng? ge?mi?i yerel olarak kullan?labilir.';
+
+  @override
+  String get periodCycleInProgress => 'Mevcut d?ng? devam ediyor';
+
+  @override
+  String get periodMonths6 => '6 ay';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

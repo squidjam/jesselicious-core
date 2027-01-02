@@ -10308,6 +10308,22 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'Guarde as datas e os sintomas do ciclo neste dispositivo, prontos para dar contexto aos treinos futuros.';
+
+  @override
+  String get periodSettingsNoHistory => 'Nenhum ciclo registado.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'O hist?rico do ciclo est? dispon?vel localmente.';
+
+  @override
+  String get periodCycleInProgress => 'Ciclo atual em curso';
+
+  @override
+  String get periodMonths6 => '6M';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

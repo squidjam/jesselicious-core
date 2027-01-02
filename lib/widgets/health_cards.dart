@@ -326,22 +326,28 @@ class HealthScreen extends StatelessWidget {
               const _HealthHistoryCharts(),
               if (fit.periodTrackingEnabled && fit.lastPeriod != null) ...[
                 const SizedBox(height: 20),
-                Pressable(
-                  onTap: () => fit.pushRoute('period'),
-                  child: SoftCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    child: Row(
-                      children: [
-                        Icon(PhosphorIconsRegular.drop, size: 19, color: gc.lavender),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            t.periodTracking,
-                            style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
-                          ),
+                Semantics(
+                  button: true,
+                  label: t.periodTracking,
+                  child: ExcludeSemantics(
+                    child: Pressable(
+                      onTap: () => fit.pushRoute('period'),
+                      child: SoftCard(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        child: Row(
+                          children: [
+                            Icon(PhosphorIconsRegular.drop, size: 19, color: gc.lavender),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                t.periodTracking,
+                                style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
+                              ),
+                            ),
+                            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+                          ],
                         ),
-                        Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-                      ],
+                      ),
                     ),
                   ),
                 ),

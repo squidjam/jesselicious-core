@@ -18005,6 +18005,36 @@ abstract class AppLocalizations {
   /// **'Days with pain or flow logged: {count}'**
   String periodCycleComparisonLoggedDays(int count);
 
+  /// Onboarding hint explaining where period data is stored and how it will be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep cycle dates and symptoms on this device, ready for future training context.'**
+  String get periodTrackingOnboardingHint;
+
+  /// Settings hint shown when period tracking is enabled but no cycle has been recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No cycle recorded.'**
+  String get periodSettingsNoHistory;
+
+  /// Settings hint shown when locally recorded cycle history is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle history is available locally.'**
+  String get periodSettingsHistoryLocal;
+
+  /// Text status indicating that the newest cycle window is still ongoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Current cycle in progress'**
+  String get periodCycleInProgress;
+
+  /// Compact label for a six-month comparison window.
+  ///
+  /// In en, this message translates to:
+  /// **'6M'**
+  String get periodMonths6;
+
   /// No description provided for @periodTrackingPrivacyTitle.
   ///
   /// In en, this message translates to:

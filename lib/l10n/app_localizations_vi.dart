@@ -10119,6 +10119,22 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'L?u ng?y v? tri?u ch?ng c?a chu k? tr?n thi?t b? n?y ?? d?ng l?m b?i c?nh cho c?c bu?i t?p sau.';
+
+  @override
+  String get periodSettingsNoHistory => 'Ch?a c? chu k? n?o ???c ghi l?i.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'L?ch s? chu k? c? s?n c?c b?.';
+
+  @override
+  String get periodCycleInProgress => 'Chu k? hi?n t?i v?n ?ang di?n ra';
+
+  @override
+  String get periodMonths6 => '6 th?ng';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

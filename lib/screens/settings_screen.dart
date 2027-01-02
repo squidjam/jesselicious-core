@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1274,8 +1275,11 @@ class SettingsScreen extends StatelessWidget {
                       : 'Today is logged.',
                 ),
               ),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            _periodAction(
+              order: 0,
+              label: t.periodTracking,
+              hint: t.periodTrackingPrivacyBody,
+              toggled: fit.periodTrackingEnabled,
               onTap: () async {
                 if (fit.periodTrackingEnabled) {
                   fit.setPeriodTrackingEnabled(false);
@@ -1295,8 +1299,12 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             if (fit.periodTrackingEnabled)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              _periodAction(
+                order: 1,
+                label: t.periodLogTitle,
+                hint: fit.lastPeriod == null
+                    ? t.periodSettingsNoHistory
+                    : t.periodSettingsHistoryLocal,
                 onTap: () => fit.pushRoute('period'),
                 child: _prefRow(
                   gc,
@@ -1304,14 +1312,17 @@ class SettingsScreen extends StatelessWidget {
                   t.periodLogTitle,
                   const Icon(PhosphorIconsBold.caretRight),
                   hint: fit.lastPeriod == null
-                      ? 'No cycle recorded.'
-                      : 'Cycle history is available locally.',
+                      ? t.periodSettingsNoHistory
+                      : t.periodSettingsHistoryLocal,
                 ),
               ),
             if (fit.periodTrackingEnabled &&
                 HealthMetrics.supportsPeriodSync) ...[
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              _periodAction(
+                order: 2,
+                label: t.healthLinkReadPeriods,
+                hint: t.healthLinkReadPeriodsHint,
+                toggled: fit.hcPeriodsRead,
                 onTap: () => fit.setHcPeriodsRead(!fit.hcPeriodsRead),
                 child: _prefRow(
                   gc,
@@ -1321,8 +1332,11 @@ class SettingsScreen extends StatelessWidget {
                   hint: t.healthLinkReadPeriodsHint,
                 ),
               ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              _periodAction(
+                order: 3,
+                label: t.healthLinkWritePeriods,
+                hint: t.healthLinkWritePeriodsHint,
+                toggled: fit.hcPeriodsWrite,
                 onTap: () async {
                   if (fit.hcPeriodsWrite) {
                     await fit.setHcPeriodsWrite(false);
@@ -1342,8 +1356,10 @@ class SettingsScreen extends StatelessWidget {
               ),
             ],
             if (fit.periodTrackingEnabled) ...[
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              _periodAction(
+                order: 4,
+                label: t.periodExportTitle,
+                hint: t.periodExportHint,
                 onTap: () => shareFile(
                   t.periodExportFilename,
                   utf8Bytes(exportLocalPeriodHistory(fit)),
@@ -1358,8 +1374,10 @@ class SettingsScreen extends StatelessWidget {
                   hint: t.periodExportHint,
                 ),
               ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              _periodAction(
+                order: 5,
+                label: t.periodDeleteLocalTitle,
+                hint: t.periodDeleteLocalHint,
                 onTap: () async {
                   if (!await askConfirm(
                     context,
@@ -2036,6 +2054,31 @@ class SettingsScreen extends StatelessWidget {
               control,
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _periodAction({
+    required double order,
+    required String label,
+    required String hint,
+    required VoidCallback onTap,
+    required Widget child,
+    bool? toggled,
+  }) {
+    return Semantics(
+      button: true,
+      toggled: toggled,
+      label: label,
+      hint: hint,
+      sortKey: OrdinalSortKey(order),
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: child,
         ),
       ),
     );

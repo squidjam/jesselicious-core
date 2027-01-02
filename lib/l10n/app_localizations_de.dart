@@ -10329,6 +10329,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'Zyklusdaten und Symptome auf diesem Ger?t speichern, damit sie k?nftig f?r den Trainingskontext verf?gbar sind.';
+
+  @override
+  String get periodSettingsNoHistory => 'Noch kein Zyklus erfasst.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'Der Zyklusverlauf ist lokal verf?gbar.';
+
+  @override
+  String get periodCycleInProgress => 'Aktueller Zyklus l?uft noch';
+
+  @override
+  String get periodMonths6 => '6M';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

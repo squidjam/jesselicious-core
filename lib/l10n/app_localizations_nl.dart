@@ -10304,6 +10304,22 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'Bewaar cyclusdata en symptomen op dit apparaat, klaar voor latere trainingscontext.';
+
+  @override
+  String get periodSettingsNoHistory => 'Er is nog geen cyclus vastgelegd.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'De cyclusgeschiedenis is lokaal beschikbaar.';
+
+  @override
+  String get periodCycleInProgress => 'Huidige cyclus is nog bezig';
+
+  @override
+  String get periodMonths6 => '6 mnd';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

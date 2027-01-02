@@ -10117,6 +10117,22 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get periodTrackingOnboardingHint =>
+      'Simpan tanggal dan gejala siklus di perangkat ini, siap memberi konteks latihan pada masa mendatang.';
+
+  @override
+  String get periodSettingsNoHistory => 'Belum ada siklus yang dicatat.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'Riwayat siklus tersedia secara lokal.';
+
+  @override
+  String get periodCycleInProgress => 'Siklus saat ini sedang berjalan';
+
+  @override
+  String get periodMonths6 => '6 bln';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

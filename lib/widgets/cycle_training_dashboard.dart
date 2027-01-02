@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../l10n/l10n.dart';
 import '../models/period.dart';
@@ -50,22 +51,21 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          for (final option in options)
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(end: 6),
-                              child: ChoiceChip(
-                                key: ValueKey('cycle-training-exercise-${option.id}'),
-                                label: Text(option.name),
-                                selected: exerciseId == option.id,
-                                onSelected: (_) => setState(() => _selectedExerciseId = option.id),
-                              ),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final (index, option) in options.indexed)
+                          Semantics(
+                            sortKey: OrdinalSortKey(index.toDouble()),
+                            child: ChoiceChip(
+                              key: ValueKey('cycle-training-exercise-${option.id}'),
+                              label: Text(option.name),
+                              selected: exerciseId == option.id,
+                              onSelected: (_) => setState(() => _selectedExerciseId = option.id),
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     for (final phase in PeriodPhase.values)
@@ -119,53 +119,81 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
         : useReps
         ? t.voiceReps(average.round())
         : fit.weightLabel(average);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              t.periodInsightsPhaseHeader(_phaseLabel(phase)),
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.text),
-            ),
+    final phaseName = _phaseLabel(phase);
+    return Semantics(
+      label: average == null
+          ? t.periodInsightsPhasePointEmpty(phaseName)
+          : t.periodInsightsPhasePoint(phaseName, value, observations.length),
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      t.periodInsightsPhaseHeader(phaseName),
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.text),
+                    ),
+                  ),
+                  if (observations.isNotEmpty)
+                    Text(
+                      t.periodInsightsCount(observations.length),
+                      style: AppTheme.f(10, color: gc.textSecondary),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 3),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  value,
+                  style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text),
+                ),
+              ),
+            ],
           ),
-          Text(
-            value,
-            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text),
-          ),
-          const SizedBox(width: 8),
-          if (observations.isNotEmpty)
-            Text(t.periodInsightsCount(observations.length), style: AppTheme.f(10, color: gc.textTertiary)),
-        ],
+        ),
       ),
     );
   }
 
   Widget _cycleRow(BuildContext context, CycleTrainingWindow window) {
     final gc = context.gc;
+    final material = MaterialLocalizations.of(context);
     final range = window.nextStart == null
-        ? MaterialLocalizations.of(context).formatShortDate(window.start)
-        : '${MaterialLocalizations.of(context).formatShortDate(window.start)}–${MaterialLocalizations.of(context).formatShortDate(window.nextStart!)}';
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
+        ? material.formatShortDate(window.start)
+        : '${material.formatShortDate(window.start)}–${material.formatShortDate(window.nextStart!)}';
+    return Semantics(
+      container: true,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
               range,
               style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.text),
             ),
-          ),
-          Text(
-            '${window.trainingDays} · ${t.setCount(window.workingSets)}',
-            style: AppTheme.f(11, color: gc.textSecondary),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            t.periodDays(window.cycleDays),
-            style: AppTheme.f(10.5, color: window.inProgress ? gc.teal : gc.textTertiary),
-          ),
-        ],
+            const SizedBox(height: 3),
+            Wrap(
+              spacing: 10,
+              runSpacing: 3,
+              children: [
+                Text(t.dayCount(window.trainingDays), style: AppTheme.f(11, color: gc.textSecondary)),
+                Text(t.setCount(window.workingSets), style: AppTheme.f(11, color: gc.textSecondary)),
+                Text(t.periodDays(window.cycleDays), style: AppTheme.f(10.5, color: gc.textSecondary)),
+                if (window.inProgress)
+                  Text(
+                    t.periodCycleInProgress,
+                    style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.teal),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

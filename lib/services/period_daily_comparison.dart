@@ -16,13 +16,6 @@ class PeriodDailyLiftObservation {
 }
 
 extension PeriodComparisonWindowRange on PeriodComparisonWindow {
-  String get label => switch (this) {
-    PeriodComparisonWindow.days7 => '7D',
-    PeriodComparisonWindow.days30 => '30D',
-    PeriodComparisonWindow.days90 => '90D',
-    PeriodComparisonWindow.months6 => '6M',
-  };
-
   DateTime startDate(DateTime endDate) {
     final end = _dateOnly(endDate);
     return switch (this) {

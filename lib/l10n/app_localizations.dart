@@ -3368,7 +3368,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutMedicalDevice.
   ///
   /// In en, this message translates to:
-  /// **'This is not a medical device.'**
+  /// **'This software is not a medical device.'**
   String get aboutMedicalDevice;
 
   /// No description provided for @aboutMedicalDeviceWhy.

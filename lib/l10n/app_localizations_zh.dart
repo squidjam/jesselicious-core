@@ -12779,7 +12779,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => '這不是醫療器材。';
+  String get aboutMedicalDevice => '本軟體不是醫療器材。';
 
   @override
   String get aboutMedicalDeviceWhy => '記錄、估算與證據僅供參考，無法診斷、治療或預防任何狀況。';

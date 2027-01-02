@@ -12,14 +12,43 @@ import 'svg_icon.dart';
 
 const kSheetRadius = 28.0;
 
+BoxShadow neoCardShadow(GymColors gc, {Color? accent}) => BoxShadow(
+  color: accent == null ? gc.cardShadow : accent.withValues(alpha: gc.isLight ? 1 : 0.28),
+  offset: gc.isLight ? gc.cardShadowOffset : const Offset(0, 4),
+  blurRadius: gc.isLight ? gc.cardShadowBlur : gc.cardShadowBlur,
+);
+
+BoxDecoration neoCardDecoration(
+  GymColors gc, {
+  Color? fill,
+  Color? accentBorder,
+  double? radius,
+  bool dense = false,
+  bool shadow = true,
+}) => BoxDecoration(
+  color: fill ?? gc.bgRaised,
+  border: Border.all(
+    color: accentBorder ?? gc.border.withValues(alpha: gc.isLight ? 1 : 0.16),
+    width: dense ? gc.denseBorderWidth : gc.cardBorderWidth,
+  ),
+  borderRadius: BorderRadius.circular(radius ?? gc.cardRadius),
+  boxShadow: shadow ? [neoCardShadow(gc, accent: accentBorder)] : null,
+);
+
 BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
   color: gc.bgRaised,
-  border: Border.all(color: gc.border.withValues(alpha: 0.6)),
+  border: Border.all(
+    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.22),
+    width: gc.cardBorderWidth,
+  ),
   borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
 );
 
 ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
-  side: BorderSide(color: gc.border.withValues(alpha: 0.6)),
+  side: BorderSide(
+    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.22),
+    width: gc.cardBorderWidth,
+  ),
   borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
 );
 
@@ -346,7 +375,9 @@ class SoftCard extends StatelessWidget {
     this.borderColor,
     this.color,
     this.clip = false,
-    this.border = false,
+    this.border = true,
+    this.shadow = true,
+    this.dense = false,
   });
 
   final Widget child;
@@ -356,13 +387,18 @@ class SoftCard extends StatelessWidget {
   final Color? color;
   final bool clip;
   final bool border;
+  final bool shadow;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final edge = borderColor == null
-        ? (border ? Border.all(color: gc.border) : null)
-        : Border.all(color: borderColor!);
+    final edge = border
+        ? Border.all(
+            color: borderColor ?? gc.border.withValues(alpha: gc.isLight ? 1 : 0.16),
+            width: dense ? gc.denseBorderWidth : gc.cardBorderWidth,
+          )
+        : null;
     final shape = BorderRadius.circular(radius);
     if (clip && edge != null) {
       return DecoratedBox(
@@ -380,11 +416,14 @@ class SoftCard extends StatelessWidget {
     return Container(
       padding: padding,
       clipBehavior: clip ? Clip.antiAlias : Clip.none,
-      decoration: BoxDecoration(
-        color: color ?? gc.bgRaised,
-        border: edge,
-        borderRadius: shape,
-      ),
+      decoration: edge == null && !shadow
+          ? BoxDecoration(color: color ?? gc.bgRaised, borderRadius: shape)
+          : BoxDecoration(
+              color: color ?? gc.bgRaised,
+              border: edge,
+              borderRadius: shape,
+              boxShadow: shadow ? [neoCardShadow(gc, accent: borderColor)] : null,
+            ),
       child: child,
     );
   }
@@ -486,8 +525,9 @@ class TinySwitch extends StatelessWidget {
       alignment: on ? Alignment.centerRight : Alignment.centerLeft,
       decoration: BoxDecoration(
         color: on ? gc.teal : gc.bgRaised2,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: on ? gc.teal : gc.border),
+        borderRadius: BorderRadius.circular(gc.pillRadius),
+        border: Border.all(color: on ? gc.teal : gc.border, width: gc.denseBorderWidth),
+        boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
       ),
       child: Container(
         width: 20,
@@ -525,6 +565,7 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final tap = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: widget.onTap,
@@ -534,7 +575,11 @@ class _PressableState extends State<Pressable> {
       onTapCancel: () => _set(false),
       child: AnimatedScale(
         scale: _down ? widget.scale : 1,
-        duration: Duration(milliseconds: _down ? 90 : 260),
+        duration: reduceMotion
+            ? Duration.zero
+            : _down
+            ? context.gc.pressInDuration
+            : context.gc.pressOutDuration,
         curve: _down ? Curves.easeOut : Curves.easeOutBack,
         child: widget.child,
       ),
@@ -569,8 +614,12 @@ class GhostButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: highlight ? gc.tealSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(100),
-          border: highlight ? Border.all(color: gc.teal.withValues(alpha: 0.55), width: 1.2) : null,
+          borderRadius: BorderRadius.circular(gc.pillRadius),
+          border: Border.all(
+            color: highlight ? gc.teal : gc.border.withValues(alpha: gc.isLight ? 1 : 0.18),
+            width: gc.denseBorderWidth,
+          ),
+          boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -834,7 +883,8 @@ class RoundAction extends StatelessWidget {
         decoration: BoxDecoration(
           color: filled ? gc.magenta : gc.bgRaised,
           shape: BoxShape.circle,
-          border: Border.all(color: filled ? gc.magenta : gc.border),
+          border: Border.all(color: filled ? gc.magentaDeep : gc.border, width: gc.denseBorderWidth),
+          boxShadow: filled || gc.isLight ? [neoCardShadow(gc, accent: filled ? gc.magenta : null)] : null,
         ),
         child: Center(child: child),
       ),
@@ -923,12 +973,13 @@ class BetaTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final gc = context.gc;
     final tone = context.gc.bg.computeLuminance() < 0.5 ? const Color(0xFFD08CF2) : const Color(0xFF9333C4);
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(small ? 5 : 6, small ? 2 : 3, small ? 6 : 7, small ? 2 : 3),
       decoration: BoxDecoration(
         color: tone.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: BorderRadius.circular(gc.pillRadius),
         border: Border.all(color: tone.withValues(alpha: 0.5), width: 0.8),
       ),
       child: Row(
@@ -1268,14 +1319,22 @@ class ToolGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: neoCardDecoration(gc, radius: 20),
       child: ColoredBox(
-        color: gc.bgRaised,
+        color: Colors.transparent,
         child: Column(
           children: [
             for (var i = 0; i < rows.length; i++) ...[
-              if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+              if (i > 0)
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  indent: 16,
+                  endIndent: 16,
+                  color: gc.border.withValues(alpha: gc.isLight ? 0.24 : 0.16),
+                ),
               rows[i]._line(context),
             ],
           ],
@@ -1306,7 +1365,12 @@ class SegToggle extends StatelessWidget {
     const motion = Duration(milliseconds: 320);
     return Container(
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(gc.pillRadius),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
+      ),
       child: IntrinsicWidth(
         child: Stack(
           children: [
@@ -1320,7 +1384,11 @@ class SegToggle extends StatelessWidget {
                     widthFactor: 1 / options.length,
                     heightFactor: 1,
                     child: DecoratedBox(
-                      decoration: BoxDecoration(color: gc.teal, borderRadius: BorderRadius.circular(100)),
+                      decoration: BoxDecoration(
+                        color: gc.teal,
+                        borderRadius: BorderRadius.circular(gc.pillRadius),
+                        border: Border.all(color: gc.onTeal, width: gc.denseBorderWidth),
+                      ),
                     ),
                   ),
                 ),
@@ -1422,6 +1490,7 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final gc = context.gc;
     final text = Text(
       titleCase(label),
       style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg),
@@ -1431,8 +1500,21 @@ class Pill extends StatelessWidget {
       onLongPress: onLongPress,
       scale: 0.94,
       child: Container(
-        padding: EdgeInsetsDirectional.fromSTEB(icon == null ? hPad : hPad - 3, vPad, hPad, vPad),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          (icon == null ? hPad : hPad - 3) - gc.denseBorderWidth,
+          vPad - gc.denseBorderWidth,
+          hPad - gc.denseBorderWidth,
+          vPad - gc.denseBorderWidth,
+        ),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(gc.pillRadius),
+          border: Border.all(
+            color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.2),
+            width: gc.denseBorderWidth,
+          ),
+          boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
+        ),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
@@ -1478,7 +1560,21 @@ class PrimaryButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: height,
-        decoration: BoxDecoration(color: bg ?? gc.magenta, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(
+          color: bg ?? gc.magenta,
+          borderRadius: BorderRadius.circular(gc.pillRadius),
+          border: Border.all(color: gc.border, width: gc.cardBorderWidth),
+          boxShadow: [
+            if (gc.isLight)
+              neoCardShadow(gc)
+            else
+              BoxShadow(
+                color: (bg ?? gc.magenta).withValues(alpha: 0.38),
+                blurRadius: gc.cardShadowBlur,
+                offset: gc.cardShadowOffset,
+              ),
+          ],
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

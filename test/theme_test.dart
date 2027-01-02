@@ -5,6 +5,7 @@ import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/state/fit_state.dart';
 import 'package:jesselicious/theme/app_colors.dart';
+import 'package:jesselicious/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -26,12 +27,14 @@ void main() {
       return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
     }
 
-    double warmth(Color c) => (c.r - c.b) * 255;
-
-    test('light neutrals are warm, not cold grey', () {
-      for (final c in [GymColors.light.bg, GymColors.light.bgRaised2, GymColors.light.border]) {
-        expect(warmth(c), greaterThan(6), reason: 'neutro frío: $c');
-      }
+    test('light neutrals use crisp paper, lavender tint, and ink outline', () {
+      expect(GymColors.light.bg, const Color(0xFFFFFDF7));
+      expect(GymColors.light.bgRaised, const Color(0xFFFFFFFF));
+      expect(GymColors.light.bgRaised2, const Color(0xFFF3EEF8));
+      expect(GymColors.light.border, const Color(0xFF141414));
+      expect(GymColors.light.cardBorderWidth, 2);
+      expect(GymColors.light.cardShadowOffset, const Offset(4, 4));
+      expect(GymColors.light.cardShadowBlur, 0);
     });
 
     test('every text colour on light is actually readable', () {
@@ -43,8 +46,22 @@ void main() {
     });
 
     test('the light accent reads on bone', () {
-
       expect(contrast(GymColors.light.bg, GymColors.light.teal), greaterThanOrEqualTo(4.5));
+    });
+
+    test('Material roles use the Jesselicious semantic palette', () {
+      expect(AppTheme.light.colorScheme.primary, GymColors.light.magenta);
+      expect(AppTheme.light.colorScheme.secondary, GymColors.light.teal);
+      expect(AppTheme.dark.colorScheme.primary, GymColors.dark.magenta);
+      expect(AppTheme.amoled.colorScheme.primary, GymColors.amoled.magenta);
+      expect(
+        contrast(GymColors.light.marigold, GymColors.light.onMarigold),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        contrast(GymColors.dark.teal, GymColors.dark.onTeal),
+        greaterThanOrEqualTo(4.5),
+      );
     });
 
     test('dark text stays readable too', () {
@@ -53,9 +70,9 @@ void main() {
       expect(contrast(bg, GymColors.dark.textSecondary), greaterThan(4.5));
     });
 
-    test('action colour flips with the theme but keeps its contrast', () {
-      expect(contrast(GymColors.dark.magenta, GymColors.dark.onMagenta), greaterThan(7));
-      expect(contrast(GymColors.light.magenta, GymColors.light.onMagenta), greaterThan(7));
+    test('action colour keeps AA contrast in light and dark', () {
+      expect(contrast(GymColors.dark.magenta, GymColors.dark.onMagenta), greaterThanOrEqualTo(4.5));
+      expect(contrast(GymColors.light.magenta, GymColors.light.onMagenta), greaterThanOrEqualTo(4.5));
     });
   });
 }

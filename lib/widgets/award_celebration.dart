@@ -16,16 +16,6 @@ import 'medal.dart';
 import 'profile_avatar.dart';
 import 'ui_kit.dart';
 
-const _confettiColors = [
-  Color(0xFFFF4D6D),
-  Color(0xFF4CC3FF),
-  Color(0xFF57D68D),
-  Color(0xFFFFC93C),
-  Color(0xFFB06CFF),
-  Color(0xFFFF8A3D),
-  Color(0xFFF4F6FA),
-];
-
 class AwardCelebration extends StatefulWidget {
   const AwardCelebration({super.key, required this.id, required this.onClose});
 
@@ -46,7 +36,8 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
     vsync: this,
     duration: const Duration(milliseconds: 5200),
   )..forward();
-  late final List<_Bit> _bits = _seedBits(widget.id);
+  late List<_Bit> _bits;
+  bool _bitsReady = false;
   bool _card = false;
   bool _saving = false;
   String? _toast;
@@ -57,6 +48,14 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
     Medal.paused = true;
     HapticFeedback.mediumImpact();
     _in.addStatusListener(_settled);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_bitsReady) return;
+    _bits = _seedBits(widget.id, context.gc.celebrationColors);
+    _bitsReady = true;
   }
 
   void _settled(AnimationStatus status) {
@@ -393,7 +392,7 @@ class _Bit {
   final Color color;
 }
 
-List<_Bit> _seedBits(AwardId id) {
+List<_Bit> _seedBits(AwardId id, List<Color> colors) {
   final rnd = math.Random(id.index * 7717 + 13);
   return List.generate(84, (_) {
     final strip = rnd.nextDouble() < 0.35;
@@ -405,7 +404,7 @@ List<_Bit> _seedBits(AwardId id) {
       (rnd.nextDouble() - 0.5) * 15,
       strip ? 5 : 8 + rnd.nextDouble() * 4,
       strip ? 16 + rnd.nextDouble() * 8 : 8 + rnd.nextDouble() * 4,
-      _confettiColors[rnd.nextInt(_confettiColors.length)],
+      colors[rnd.nextInt(colors.length)],
     );
   });
 }

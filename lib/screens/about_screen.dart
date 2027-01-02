@@ -87,7 +87,7 @@ class AboutScreen extends StatelessWidget {
     return Container(
       height: 178,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: neoCardDecoration(gc, accentBorder: gc.lavender, radius: 22),
       child: Stack(
         children: [
           Positioned(
@@ -112,7 +112,10 @@ class AboutScreen extends StatelessWidget {
             right: 6,
             top: 14,
             bottom: 14,
-            child: Opacity(opacity: 0.6, child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight)),
+            child: Opacity(
+              opacity: 0.9,
+              child: Image.asset('assets/img/app_icon.png', fit: BoxFit.fitHeight),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(22),

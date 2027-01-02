@@ -593,10 +593,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: neoCardDecoration(gc, radius: 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -607,7 +604,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 thickness: 1,
                 indent: 16,
                 endIndent: 16,
-                color: gc.border.withValues(alpha: 0.6),
+                color: gc.border.withValues(alpha: gc.isLight ? 0.28 : 0.16),
               ),
             rows[i],
           ],
@@ -639,7 +636,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _in(
                     0,
                     Image.asset(
-                      'assets/img/runner.png',
+                      'assets/img/app_icon.png',
                       height: 170,
                       opacity: const AlwaysStoppedAnimation(0.9),
                     ),
@@ -681,9 +678,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Container(
               margin: const EdgeInsetsDirectional.fromSTEB(0, 8, 28, 4),
               padding: const EdgeInsets.all(28),
-              decoration: BoxDecoration(
-                color: gc.bgRaised.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(24),
+              decoration: neoCardDecoration(
+                gc,
+                fill: gc.bgRaised.withValues(alpha: 0.5),
+                radius: 24,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -738,7 +736,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 0,
                 Center(
                   child: Image.asset(
-                    'assets/img/runner.png',
+                    'assets/img/app_icon.png',
                     height: 196,
                     opacity: const AlwaysStoppedAnimation(0.9),
                   ),

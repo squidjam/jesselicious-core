@@ -35,9 +35,28 @@ void main() {
     expect(normal.duration, const Duration(milliseconds: 140));
   });
 
+  testWidgets('Pressable collapses motion under the system preference', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: const [GymColors.dark]),
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Scaffold(
+            body: Center(child: Pressable(onTap: () {}, child: const Text('Press'))),
+          ),
+        ),
+      ),
+    );
+    final scale = tester.widget<AnimatedScale>(find.byType(AnimatedScale));
+    expect(scale.duration, Duration.zero);
+  });
+
   testWidgets('OptionGroup keyboard mode is opt-in and keeps touch selection', (tester) async {
     var selected = 0;
-    await pump(tester, OptionGroup([OptionItem('Choose', onTap: () => selected++)], keyboard: true, scroll: true));
+    await pump(
+      tester,
+      OptionGroup([OptionItem('Choose', onTap: () => selected++)], keyboard: true, scroll: true),
+    );
     expect(find.byType(InkWell), findsOneWidget);
     expect(find.byType(ScrollFade), findsOneWidget);
     await tester.tap(find.text('Choose'));
@@ -55,7 +74,7 @@ void main() {
     );
     final decoration = container.decoration! as BoxDecoration;
     expect(decoration.color, GymColors.dark.tealSoft);
-    expect(decoration.border, Border.all(color: GymColors.dark.teal.withValues(alpha: 0.55), width: 1.2));
+    expect(decoration.border, Border.all(color: GymColors.dark.teal, width: GymColors.dark.denseBorderWidth));
   });
 
   testWidgets('LinkButton exposes an accessible tap target', (tester) async {
@@ -89,10 +108,13 @@ void main() {
     Container card() => tester.widget<Container>(
       find.descendant(of: find.byType(SoftCard), matching: find.byType(Container)),
     );
-    expect((card().decoration! as BoxDecoration).border, isNull);
+    expect(
+      (card().decoration! as BoxDecoration).border,
+      Border.all(color: GymColors.dark.border.withValues(alpha: 0.16), width: GymColors.dark.cardBorderWidth),
+    );
 
-    await pump(tester, const SoftCard(child: Text('Bordered'), border: true));
-    expect((card().decoration! as BoxDecoration).border, Border.all(color: GymColors.dark.border));
+    await pump(tester, const SoftCard(child: Text('No border'), border: false));
+    expect((card().decoration! as BoxDecoration).border, isNull);
 
     await pump(tester, const SoftCard(child: Text('Clipped'), border: true, clip: true));
     final border = tester.widget<DecoratedBox>(
@@ -102,18 +124,21 @@ void main() {
     expect(find.descendant(of: find.byType(SoftCard), matching: find.byType(ClipRRect)), findsOneWidget);
   });
 
+  test('light card decoration uses the sticker border and hard shadow tokens', () {
+    final decoration = neoCardDecoration(GymColors.light, radius: 20);
+    expect(
+      decoration.border,
+      Border.all(color: GymColors.light.border, width: GymColors.light.cardBorderWidth),
+    );
+    expect(decoration.boxShadow?.single.color, GymColors.light.cardShadow);
+    expect(decoration.boxShadow?.single.offset, GymColors.light.cardShadowOffset);
+    expect(decoration.boxShadow?.single.blurRadius, 0);
+  });
+
   testWidgets('FadedStrip supports caller-selected gaps and horizontal scrolling', (tester) async {
     await pump(
       tester,
-      const SizedBox(
-        width: 120,
-        height: 50,
-        child: FadedStrip(
-          itemCount: 4,
-          gap: 18,
-          itemBuilder: _tile,
-        ),
-      ),
+      const SizedBox(width: 120, height: 50, child: FadedStrip(itemCount: 4, gap: 18, itemBuilder: _tile)),
     );
     expect(tester.widget<FadedStrip>(find.byType(FadedStrip)).gap, 18);
     expect(tester.widget<ListView>(find.byType(ListView)).scrollDirection, Axis.horizontal);

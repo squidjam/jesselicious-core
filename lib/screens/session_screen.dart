@@ -3057,7 +3057,7 @@ class SessionScreen extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: Container(
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+        decoration: neoCardDecoration(gc, accentBorder: gc.magenta, radius: 24),
         child: Stack(
           children: [
             Positioned(
@@ -3074,8 +3074,8 @@ class SessionScreen extends StatelessWidget {
               top: -6,
               bottom: -6,
               child: Opacity(
-                opacity: 0.45,
-                child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
+                opacity: 0.9,
+                child: Image.asset('assets/img/app_icon.png', fit: BoxFit.fitHeight),
               ),
             ),
             Padding(
@@ -4264,7 +4264,7 @@ class _CelebrateState extends State<_Celebrate> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final gc = context.gc;
-      celebrate(context, colors: [gc.teal, gc.marigold, gc.lavender, gc.text]);
+      celebrate(context, colors: [gc.magenta, gc.teal, gc.marigold, gc.lavender, gc.text]);
     });
   }
 

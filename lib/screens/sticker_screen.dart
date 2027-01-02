@@ -580,7 +580,7 @@ class _Sticker extends StatelessWidget {
         final brand = _brand(context.gc);
         return Row(mainAxisSize: MainAxisSize.min, children: [
           Image.asset(
-            'assets/img/runner.png',
+            'assets/img/app_icon.png',
             height: size + 5,
             color: brand,
             colorBlendMode: BlendMode.srcIn,

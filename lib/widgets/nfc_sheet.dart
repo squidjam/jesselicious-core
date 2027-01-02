@@ -103,8 +103,7 @@ class _Sticker extends StatelessWidget {
               Center(
                 child: Padding(
                   padding: EdgeInsets.all(size * 0.17),
-                  child: Image.asset('assets/img/runner.png',
-                      color: const Color(0xFF1C1411), colorBlendMode: BlendMode.srcIn, fit: BoxFit.contain),
+                  child: Image.asset('assets/img/app_icon.png', fit: BoxFit.contain),
                 ),
               ),
             ]),
@@ -278,6 +277,7 @@ class _PhoneBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final gc = context.gc;
     final w = width;
     Widget lens(double d) => Container(
           width: d,
@@ -368,15 +368,14 @@ class _PhoneBack extends StatelessWidget {
                   child: Container(
                     width: module * 0.05,
                     height: module * 0.05,
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF0C0B0A)),
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: gc.bg),
                   ),
                 ),
               ]),
             ),
           ),
           Center(
-            child: Image.asset('assets/img/runner.png',
-                height: w * 0.3, color: Colors.white.withValues(alpha: 0.2), colorBlendMode: BlendMode.srcIn),
+            child: Image.asset('assets/img/app_icon.png', height: w * 0.3),
           ),
         ]),
       ),

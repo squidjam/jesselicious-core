@@ -53,7 +53,14 @@ class AppBackground extends StatelessWidget {
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.infinite,
-          painter: _BgPainter(pattern: pattern, color: gc.border),
+          painter: _BgPainter(
+            pattern: pattern,
+            ink: gc.border,
+            magenta: gc.magenta,
+            teal: gc.teal,
+            lavender: gc.lavender,
+            isLight: gc.isLight,
+          ),
         ),
       ),
     );
@@ -61,26 +68,50 @@ class AppBackground extends StatelessWidget {
 }
 
 class _BgPainter extends CustomPainter {
-  _BgPainter({required this.pattern, required this.color});
+  _BgPainter({
+    required this.pattern,
+    required this.ink,
+    required this.magenta,
+    required this.teal,
+    required this.lavender,
+    required this.isLight,
+  });
 
   final String pattern;
-  final Color color;
+  final Color ink;
+  final Color magenta;
+  final Color teal;
+  final Color lavender;
+  final bool isLight;
   static const _gap = 26.0;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (!isLight) {
+      final glow = Paint();
+      for (final (center, color) in [
+        (Offset(size.width, 0), magenta),
+        (Offset(0, size.height), teal),
+      ]) {
+        final radius = size.shortestSide * 0.42;
+        glow.shader = RadialGradient(
+          colors: [color.withValues(alpha: 0.08), color.withValues(alpha: 0)],
+        ).createShader(Rect.fromCircle(center: center, radius: radius));
+        canvas.drawCircle(center, radius, glow);
+      }
+    }
     if (pattern == 'dots') {
-      canvas.drawPoints(
-        ui.PointMode.points,
-        [
-          for (double y = _gap; y < size.height; y += _gap)
-            for (double x = _gap; x < size.width; x += _gap) Offset(x, y),
-        ],
-        Paint()
-          ..color = color.withValues(alpha: 0.5)
-          ..strokeWidth = 2.2
-          ..strokeCap = StrokeCap.round,
-      );
+      final paint = Paint()
+        ..strokeWidth = 2.2
+        ..strokeCap = StrokeCap.round;
+      final accents = [ink, magenta, teal, lavender];
+      var index = 0;
+      for (double y = _gap; y < size.height; y += _gap) {
+        for (double x = _gap; x < size.width; x += _gap) {
+          paint.color = accents[index++ % accents.length].withValues(alpha: isLight ? 0.12 : 0.08);
+          canvas.drawCircle(Offset(x, y), 1.1, paint);
+        }
+      }
     } else {
       canvas.drawPoints(
         ui.PointMode.lines,
@@ -89,12 +120,18 @@ class _BgPainter extends CustomPainter {
           for (double y = _gap; y < size.height; y += _gap) ...[Offset(0, y), Offset(size.width, y)],
         ],
         Paint()
-          ..color = color.withValues(alpha: 0.35)
+          ..color = ink.withValues(alpha: isLight ? 0.12 : 0.08)
           ..strokeWidth = 1,
       );
     }
   }
 
   @override
-  bool shouldRepaint(_BgPainter old) => old.pattern != pattern || old.color != color;
+  bool shouldRepaint(_BgPainter old) =>
+      old.pattern != pattern ||
+      old.ink != ink ||
+      old.magenta != magenta ||
+      old.teal != teal ||
+      old.lavender != lavender ||
+      old.isLight != isLight;
 }

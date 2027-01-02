@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 @immutable
@@ -31,6 +33,17 @@ class GymColors extends ThemeExtension<GymColors> {
     required this.info,
     required this.warn,
     required this.danger,
+    required this.isLight,
+    required this.cardBorderWidth,
+    required this.denseBorderWidth,
+    required this.cardShadow,
+    required this.cardShadowOffset,
+    required this.cardShadowBlur,
+    required this.cardRadius,
+    required this.heroRadius,
+    required this.pillRadius,
+    required this.pressInDuration,
+    required this.pressOutDuration,
   });
 
   final Color pageBg;
@@ -61,6 +74,19 @@ class GymColors extends ThemeExtension<GymColors> {
   final Color info;
   final Color warn;
   final Color danger;
+  final bool isLight;
+  final double cardBorderWidth;
+  final double denseBorderWidth;
+  final Color cardShadow;
+  final Offset cardShadowOffset;
+  final double cardShadowBlur;
+  final double cardRadius;
+  final double heroRadius;
+  final double pillRadius;
+  final Duration pressInDuration;
+  final Duration pressOutDuration;
+
+  List<Color> get celebrationColors => [magenta, teal, marigold, lavender, text];
 
   static const dark = GymColors(
     pageBg: Color(0xFF121218),
@@ -72,8 +98,8 @@ class GymColors extends ThemeExtension<GymColors> {
     text: Color(0xFFFFFDF7),
     textSecondary: Color(0xFFB8B8C8),
     textTertiary: Color(0xFF8A8A9A),
-    magenta: Color(0xFFA00059),
-    magentaDeep: Color(0xFF8E004F),
+    magenta: Color(0xFFD61676),
+    magentaDeep: Color(0xFFC90066),
     onMagenta: Color(0xFFFFFDF7),
     magentaSoft: Color(0x1AFF2E93),
     magentaShadow: Color(0x80FF2E93),
@@ -91,6 +117,17 @@ class GymColors extends ThemeExtension<GymColors> {
     info: Color(0xFF00C4B4),
     warn: Color(0xFFFFD23F),
     danger: Color(0xFFFF2E93),
+    isLight: false,
+    cardBorderWidth: 1.5,
+    denseBorderWidth: 1,
+    cardShadow: Color(0x6609090E),
+    cardShadowOffset: Offset(0, 4),
+    cardShadowBlur: 18,
+    cardRadius: 20,
+    heroRadius: 26,
+    pillRadius: 100,
+    pressInDuration: Duration(milliseconds: 90),
+    pressOutDuration: Duration(milliseconds: 260),
   );
 
   static const amoled = GymColors(
@@ -103,8 +140,8 @@ class GymColors extends ThemeExtension<GymColors> {
     text: Color(0xFFFFFDF7),
     textSecondary: Color(0xFFB8B8C8),
     textTertiary: Color(0xFF8A8A9A),
-    magenta: Color(0xFFA00059),
-    magentaDeep: Color(0xFF8E004F),
+    magenta: Color(0xFFD61676),
+    magentaDeep: Color(0xFFC90066),
     onMagenta: Color(0xFFFFFDF7),
     magentaSoft: Color(0x1AFF2E93),
     magentaShadow: Color(0x80FF2E93),
@@ -117,29 +154,40 @@ class GymColors extends ThemeExtension<GymColors> {
     lavender: Color(0xFF9B5DE5),
     lavenderSoft: Color(0x299B5DE5),
     onLavender: Color(0xFFFFFDF7),
-    mutedFill: Color(0xFF1A1A20),
+    mutedFill: Color(0xFF161620),
     heatEmpty: Color(0xFF121218),
     info: Color(0xFF00C4B4),
     warn: Color(0xFFFFD23F),
     danger: Color(0xFFFF2E93),
+    isLight: false,
+    cardBorderWidth: 1.5,
+    denseBorderWidth: 1,
+    cardShadow: Color(0x6609090E),
+    cardShadowOffset: Offset(0, 4),
+    cardShadowBlur: 18,
+    cardRadius: 20,
+    heroRadius: 26,
+    pillRadius: 100,
+    pressInDuration: Duration(milliseconds: 90),
+    pressOutDuration: Duration(milliseconds: 260),
   );
 
   static const light = GymColors(
     pageBg: Color(0xFFFFFDF7),
     bg: Color(0xFFFFFDF7),
-    bgRaised: Color(0xFFFFFDF7),
-    bgRaised2: Color(0xFFF7F0E7),
-    border: Color(0xFF4A3528),
+    bgRaised: Color(0xFFFFFFFF),
+    bgRaised2: Color(0xFFF3EEF8),
+    border: Color(0xFF141414),
     navBg: Color(0xF2FFFDF7),
     text: Color(0xFF141414),
     textSecondary: Color(0xFF4A4A58),
-    textTertiary: Color(0xFF8A8A9A),
-    magenta: Color(0xFFA00059),
-    magentaDeep: Color(0xFF8E004F),
+    textTertiary: Color(0xFF76768A),
+    magenta: Color(0xFFD61676),
+    magentaDeep: Color(0xFFC90066),
     onMagenta: Color(0xFFFFFDF7),
     magentaSoft: Color(0x1AFF2E93),
-    magentaShadow: Color(0x1F141414),
-    teal: Color(0xFF006E65),
+    magentaShadow: Color(0xFF141414),
+    teal: Color(0xFF007C72),
     tealSoft: Color(0x2900C4B4),
     onTeal: Color(0xFF141414),
     marigold: Color(0xFFFFD23F),
@@ -148,11 +196,22 @@ class GymColors extends ThemeExtension<GymColors> {
     lavender: Color(0xFF9B5DE5),
     lavenderSoft: Color(0x299B5DE5),
     onLavender: Color(0xFFFFFDF7),
-    mutedFill: Color(0xFFE2E2EC),
-    heatEmpty: Color(0xFFE2E2EC),
+    mutedFill: Color(0xFFECE8F2),
+    heatEmpty: Color(0xFFECE8F2),
     info: Color(0xFF00C4B4),
     warn: Color(0xFFFFD23F),
     danger: Color(0xFFFF2E93),
+    isLight: true,
+    cardBorderWidth: 2,
+    denseBorderWidth: 1.5,
+    cardShadow: Color(0xFF141414),
+    cardShadowOffset: Offset(4, 4),
+    cardShadowBlur: 0,
+    cardRadius: 20,
+    heroRadius: 26,
+    pillRadius: 100,
+    pressInDuration: Duration(milliseconds: 90),
+    pressOutDuration: Duration(milliseconds: 260),
   );
 
   @override
@@ -185,6 +244,17 @@ class GymColors extends ThemeExtension<GymColors> {
     Color? info,
     Color? warn,
     Color? danger,
+    bool? isLight,
+    double? cardBorderWidth,
+    double? denseBorderWidth,
+    Color? cardShadow,
+    Offset? cardShadowOffset,
+    double? cardShadowBlur,
+    double? cardRadius,
+    double? heroRadius,
+    double? pillRadius,
+    Duration? pressInDuration,
+    Duration? pressOutDuration,
   }) {
     return GymColors(
       pageBg: pageBg ?? this.pageBg,
@@ -215,6 +285,17 @@ class GymColors extends ThemeExtension<GymColors> {
       info: info ?? this.info,
       warn: warn ?? this.warn,
       danger: danger ?? this.danger,
+      isLight: isLight ?? this.isLight,
+      cardBorderWidth: cardBorderWidth ?? this.cardBorderWidth,
+      denseBorderWidth: denseBorderWidth ?? this.denseBorderWidth,
+      cardShadow: cardShadow ?? this.cardShadow,
+      cardShadowOffset: cardShadowOffset ?? this.cardShadowOffset,
+      cardShadowBlur: cardShadowBlur ?? this.cardShadowBlur,
+      cardRadius: cardRadius ?? this.cardRadius,
+      heroRadius: heroRadius ?? this.heroRadius,
+      pillRadius: pillRadius ?? this.pillRadius,
+      pressInDuration: pressInDuration ?? this.pressInDuration,
+      pressOutDuration: pressOutDuration ?? this.pressOutDuration,
     );
   }
 
@@ -251,6 +332,17 @@ class GymColors extends ThemeExtension<GymColors> {
       info: c(info, other.info),
       warn: c(warn, other.warn),
       danger: c(danger, other.danger),
+      isLight: t < 0.5 ? isLight : other.isLight,
+      cardBorderWidth: ui.lerpDouble(cardBorderWidth, other.cardBorderWidth, t)!,
+      denseBorderWidth: ui.lerpDouble(denseBorderWidth, other.denseBorderWidth, t)!,
+      cardShadow: c(cardShadow, other.cardShadow),
+      cardShadowOffset: Offset.lerp(cardShadowOffset, other.cardShadowOffset, t)!,
+      cardShadowBlur: ui.lerpDouble(cardShadowBlur, other.cardShadowBlur, t)!,
+      cardRadius: ui.lerpDouble(cardRadius, other.cardRadius, t)!,
+      heroRadius: ui.lerpDouble(heroRadius, other.heroRadius, t)!,
+      pillRadius: ui.lerpDouble(pillRadius, other.pillRadius, t)!,
+      pressInDuration: t < 0.5 ? pressInDuration : other.pressInDuration,
+      pressOutDuration: t < 0.5 ? pressOutDuration : other.pressOutDuration,
     );
   }
 }

@@ -1075,19 +1075,19 @@ class _NavBarState extends State<_NavBar> {
           clipBehavior: Clip.none,
           children: [
             Positioned.fill(
-              child: DecoratedBox(
+              child: Container(
                 decoration: BoxDecoration(
+                  color: gc.navBg,
                   borderRadius: BorderRadius.circular(h / 2),
+                  border: Border.all(
+                    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.2),
+                    width: gc.cardBorderWidth,
+                  ),
                   boxShadow: [
-                    BoxShadow(color: const Color(0x66000000), blurRadius: 28, offset: const Offset(0, 10)),
+                    neoCardShadow(gc),
                   ],
                 ),
-                child: GlassSurface(
-                  radius: h / 2,
-                  blur: 30,
-                  tint: fit.dark ? const Color(0xFF131313).withValues(alpha: 0.72) : null,
-                  child: const SizedBox.expand(),
-                ),
+                child: const SizedBox.expand(),
               ),
             ),
             Positioned(
@@ -1099,7 +1099,7 @@ class _NavBarState extends State<_NavBar> {
                 left: _slotX(_selectedIndex) - _gap * 0.2,
                 dragLeft: drag == null ? null : drag - _iw / 2 - _gap * 0.2,
                 width: _iw + _gap * 0.4,
-                color: gc.text.withValues(alpha: fit.dark ? 0.13 : 0.08),
+                color: gc.isLight ? gc.lavenderSoft : gc.magentaSoft,
               ),
             ),
             Positioned(
@@ -1244,17 +1244,14 @@ class _NavBarState extends State<_NavBar> {
         width: _fabW,
         height: _fabW,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [gc.teal, gc.marigold],
-          ),
+          color: gc.magenta,
           shape: BoxShape.circle,
+          border: Border.all(color: gc.border, width: gc.cardBorderWidth),
           boxShadow: [
-            BoxShadow(color: gc.teal.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
+            neoCardShadow(gc, accent: gc.magenta),
           ],
         ),
-        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
+        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.onMagenta),
       ),
     );
   }

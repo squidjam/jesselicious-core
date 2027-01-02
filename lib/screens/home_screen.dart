@@ -570,10 +570,10 @@ class HomeScreen extends StatelessWidget {
               ? '${focus.subtitle} · ${t.exerciseCount(fit.getFilteredExercises(focus.muscles).length)}'
               : t.firstSessionHint);
 
-    final card = ClipRRect(
-      borderRadius: BorderRadius.circular(26),
-      child: Container(
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+    final card = Container(
+      decoration: neoCardDecoration(gc, accentBorder: gc.magenta, radius: 26),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(gc.heroRadius),
         child: Stack(
           children: [
             Positioned(
@@ -599,8 +599,13 @@ class HomeScreen extends StatelessWidget {
               top: 12,
               bottom: 76,
               child: Opacity(
-                opacity: 0.6,
-                child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
+                opacity: 0.9,
+                child: Image.asset(
+                  'assets/img/app_icon.png',
+                  width: 108,
+                  height: 108,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
             Padding(
@@ -711,7 +716,6 @@ class HomeScreen extends StatelessWidget {
   Widget _weekCard(BuildContext context, GymColors gc) {
     final card = SoftCard(
       radius: 22,
-      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -917,6 +921,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _slowerHint(GymColors gc, String text) => SoftCard(
     radius: 18,
+    borderColor: gc.warn,
     color: Color.lerp(gc.bgRaised, gc.warn, 0.08),
     padding: const EdgeInsets.all(16),
     child: Row(

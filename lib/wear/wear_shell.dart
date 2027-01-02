@@ -1085,6 +1085,7 @@ class WearSession extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (fit.session == null) return const WearHome();
     final gc = context.gc;
     return fit.isSessionComplete ? _complete(gc) : _active(context, gc);
   }

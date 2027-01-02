@@ -105,10 +105,7 @@ class _TrainScreenState extends State<TrainScreen> {
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
-          ),
+          decoration: neoCardDecoration(gc, radius: 24, accentBorder: gc.teal),
           child: BodyMap(
             selected: fit.selectedMuscles.toSet(),
             onToggle: fit.toggleMuscle,
@@ -159,7 +156,11 @@ class _TrainScreenState extends State<TrainScreen> {
         onTap: () => fit.startKindWorkout(kind),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: neoCardDecoration(
+            gc,
+            radius: 20,
+            accentBorder: kind == 'warmup' ? gc.marigold : gc.teal,
+          ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 36,
@@ -178,7 +179,13 @@ class _TrainScreenState extends State<TrainScreen> {
   Widget _chip(GymColors gc, String id) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: gc.magentaSoft, borderRadius: BorderRadius.circular(100)),
+      decoration: neoCardDecoration(
+        gc,
+        fill: gc.magentaSoft,
+        accentBorder: gc.magenta,
+        radius: 100,
+        dense: true,
+      ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Text(t.muscle(id), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.magenta)),
         const SizedBox(width: 6),

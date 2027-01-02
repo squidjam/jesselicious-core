@@ -10250,6 +10250,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get periodMonths6 => '6 ???';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'रुझान मिलाने के लिए हर रेखा अपने पैमाने पर है, कच्ची इकाइयों पर नहीं। पैटर्न संबंध दिखाते हैं, कारण नहीं।';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

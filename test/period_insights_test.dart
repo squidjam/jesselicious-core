@@ -606,12 +606,14 @@ void main() {
     expect(find.text('Cramps · n=1'), findsOneWidget);
     expect(find.byKey(ValueKey('period-symptom-bar-cramps-${t.periodPhaseMenstrual}')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-insight-phase-flow-clots')), findsOneWidget);
-    expect(find.text('Light · n=1'), findsOneWidget);
     expect(
       find.byKey(ValueKey('period-category-bar-PeriodFlow-light-${t.periodPhaseMenstrual}')),
       findsOneWidget,
     );
-    expect(find.text('None · n=1'), findsOneWidget);
+    expect(
+      find.byKey(ValueKey('period-category-bar-PeriodClotLevel-none-${t.periodPhaseMenstrual}')),
+      findsOneWidget,
+    );
     expect(find.text('Product-use observations'), findsOneWidget);
     expect(find.text('Events: 3'), findsOneWidget);
     expect(find.text('Recorded fullness at change (%)'), findsOneWidget);

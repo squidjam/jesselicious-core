@@ -412,27 +412,53 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
           ),
           const SizedBox(height: 5),
           SizedBox(
-            height: 38,
+            height: 68,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final flow in PeriodFlow.values)
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Align(
-                        alignment: AlignmentDirectional.bottomCenter,
-                        child: FractionallySizedBox(
-                          heightFactor: _flowShare(comparison.flowDays, flow),
-                          widthFactor: 1,
-                          child: DecoratedBox(
-                            key: ValueKey(
-                              'period-cycle-flow-chart-${comparison.startDate.millisecondsSinceEpoch}-${flow.name}',
-                            ),
-                            decoration: BoxDecoration(
-                              color: _flowTone(gc, flow),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
+                      child: Tooltip(
+                        message:
+                            '${_flowLabel(flow)} · ${t.periodInsightsCount(comparison.flowDays[flow] ?? 0)}',
+                        excludeFromSemantics: true,
+                        child: Semantics(
+                          label: _flowLabel(flow),
+                          value: t.periodInsightsCount(comparison.flowDays[flow] ?? 0),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Align(
+                                  alignment: AlignmentDirectional.bottomCenter,
+                                  child: FractionallySizedBox(
+                                    heightFactor: _flowShare(comparison.flowDays, flow),
+                                    widthFactor: 1,
+                                    child: DecoratedBox(
+                                      key: ValueKey(
+                                        'period-cycle-flow-chart-${comparison.startDate.millisecondsSinceEpoch}-${flow.name}',
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: _flowTone(gc, flow),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                _flowLabel(flow),
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                style: AppTheme.f(8.5, color: gc.textSecondary),
+                              ),
+                              Text(
+                                '${comparison.flowDays[flow] ?? 0}',
+                                style: AppTheme.f(8.5, color: gc.textTertiary),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -440,18 +466,6 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
                   ),
               ],
             ),
-          ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 4,
-            runSpacing: 4,
-            children: [
-              for (final entry in comparison.flowDays.entries)
-                Chip(
-                  visualDensity: VisualDensity.compact,
-                  label: Text('${_flowLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}'),
-                ),
-            ],
           ),
         ],
         if (comparison.pain == null && comparison.flowDays.isEmpty)
@@ -867,27 +881,53 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
         ),
         const SizedBox(height: 5),
         SizedBox(
-          height: 34,
+          height: 66,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final category in categories)
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: Align(
-                      alignment: AlignmentDirectional.bottomCenter,
-                      child: FractionallySizedBox(
-                        heightFactor: maximum == 0 ? 0 : (group.counts[category] ?? 0) / maximum,
-                        widthFactor: 1,
-                        child: DecoratedBox(
-                          key: ValueKey(
-                            'period-category-bar-${category.runtimeType}-${category.name}-${group.label}',
-                          ),
-                          decoration: BoxDecoration(
-                            color: _categoryTone(gc, category),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
+                    child: Tooltip(
+                      message:
+                          '${categoryLabel(category)} · ${t.periodInsightsCount(group.counts[category] ?? 0)}',
+                      excludeFromSemantics: true,
+                      child: Semantics(
+                        label: categoryLabel(category),
+                        value: t.periodInsightsCount(group.counts[category] ?? 0),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Align(
+                                alignment: AlignmentDirectional.bottomCenter,
+                                child: FractionallySizedBox(
+                                  heightFactor: maximum == 0 ? 0 : (group.counts[category] ?? 0) / maximum,
+                                  widthFactor: 1,
+                                  child: DecoratedBox(
+                                    key: ValueKey(
+                                      'period-category-bar-${category.runtimeType}-${category.name}-${group.label}',
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _categoryTone(gc, category),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              categoryLabel(category),
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(8.5, color: gc.textSecondary),
+                            ),
+                            Text(
+                              '${group.counts[category] ?? 0}',
+                              style: AppTheme.f(8.5, color: gc.textTertiary),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -895,19 +935,6 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
                 ),
             ],
           ),
-        ),
-        const SizedBox(height: 5),
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          children: [
-            for (final category in categories)
-              if (group.counts[category] case final count?)
-                Chip(
-                  visualDensity: VisualDensity.compact,
-                  label: Text('${categoryLabel(category)} · ${t.periodInsightsCount(count)}'),
-                ),
-          ],
         ),
       ],
     );

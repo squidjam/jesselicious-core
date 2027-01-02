@@ -10270,6 +10270,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get periodMonths6 => '? ???';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'প্রবণতা তুলনা করতে প্রতিটি রেখা আলাদা স্কেলে দেখানো হয়, কাঁচা এককে নয়। ধরণগুলো সম্পর্ক দেখায়, কারণ নয়।';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

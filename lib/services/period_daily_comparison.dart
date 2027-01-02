@@ -1,9 +1,10 @@
+import '../models/mood.dart';
 import '../models/period.dart';
 import '../models/workout.dart';
 
 enum PeriodComparisonWindow { days7, days30, days90, months6 }
 
-enum PeriodDailyRatingMetric { energy, sleep, pain }
+enum PeriodDailyRatingMetric { energy, sleep, pain, mood, stress }
 
 enum PeriodDailyTrainingMetric { trainingDays, workingSets, minutes, liftLoad, liftReps }
 
@@ -33,6 +34,8 @@ class PeriodDailyComparisonPoint {
     required this.energy,
     required this.sleep,
     required this.pain,
+    required this.mood,
+    required this.stress,
     required this.workoutSessions,
     required this.workingSets,
     required this.workoutMinutes,
@@ -45,6 +48,8 @@ class PeriodDailyComparisonPoint {
   final int? energy;
   final int? sleep;
   final int? pain;
+  final int? mood;
+  final int? stress;
   final int workoutSessions;
   final int workingSets;
   final double workoutMinutes;
@@ -56,6 +61,8 @@ class PeriodDailyComparisonPoint {
     PeriodDailyRatingMetric.energy => energy,
     PeriodDailyRatingMetric.sleep => sleep,
     PeriodDailyRatingMetric.pain => pain,
+    PeriodDailyRatingMetric.mood => mood,
+    PeriodDailyRatingMetric.stress => stress,
   };
 
   double? trainingValue(PeriodDailyTrainingMetric metric, {String? exerciseId}) => switch (metric) {
@@ -81,12 +88,21 @@ class PeriodDailyComparison {
   final List<PeriodDailyComparisonPoint> points;
   final List<({String id, String name})> exerciseOptions;
 
-  int get ratingObservations =>
-      points.where((point) => point.energy != null || point.sleep != null || point.pain != null).length;
+  int get ratingObservations => points
+      .where(
+        (point) =>
+            point.energy != null ||
+            point.sleep != null ||
+            point.pain != null ||
+            point.mood != null ||
+            point.stress != null,
+      )
+      .length;
 
   static PeriodDailyComparison calculate({
     required Iterable<PeriodDayLog> logs,
     required Iterable<LoggedSession> sessions,
+    Iterable<MoodEntry> moods = const [],
     required PeriodPhase? Function(DateTime date) phaseOn,
     required bool Function(DateTime date) isPeriodDay,
     required DateTime today,
@@ -103,6 +119,13 @@ class PeriodDailyComparison {
         ..energy ??= _rating(log.energy, 1, 5)
         ..sleep ??= _rating(log.sleep, 1, 5)
         ..pain ??= _rating(log.painLevel, 0, 10);
+    }
+    for (final mood in moods) {
+      final date = _dateOnly(mood.date);
+      if (date.isBefore(startDate) || date.isAfter(endDate)) continue;
+      ratingsByDate.putIfAbsent(date, _DailyRatings.new)
+        ..mood ??= _rating(mood.mood, 1, 5)
+        ..stress ??= _rating(mood.stress, 1, 5);
     }
 
     final trainingByDate = <DateTime, _DailyTraining>{};
@@ -149,6 +172,8 @@ class PeriodDailyComparison {
         energy: ratings?.energy,
         sleep: ratings?.sleep,
         pain: ratings?.pain,
+        mood: ratings?.mood,
+        stress: ratings?.stress,
         workoutSessions: training?.sessions ?? 0,
         workingSets: training?.workingSets ?? 0,
         workoutMinutes: (training?.durationSeconds ?? 0) / 60,
@@ -174,6 +199,8 @@ class _DailyRatings {
   int? energy;
   int? sleep;
   int? pain;
+  int? mood;
+  int? stress;
 }
 
 class _DailyTraining {

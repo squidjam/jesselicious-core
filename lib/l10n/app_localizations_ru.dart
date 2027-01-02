@@ -10622,6 +10622,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodMonths6 => '6 ???.';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'Каждая линия масштабируется отдельно для сравнения тенденций, а не исходных единиц. Паттерны показывают связи, а не причины.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

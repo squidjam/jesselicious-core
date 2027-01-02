@@ -10135,6 +10135,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodMonths6 => '6 th?ng';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'Mỗi đường dùng thang riêng để so sánh xu hướng, không phải đơn vị thô. Mẫu chỉ thể hiện liên hệ, không chứng minh nguyên nhân.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

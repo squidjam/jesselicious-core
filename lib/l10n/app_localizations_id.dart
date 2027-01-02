@@ -10133,6 +10133,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get periodMonths6 => '6 bln';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'Setiap garis memakai skalanya sendiri untuk membandingkan tren, bukan satuan mentah. Pola menunjukkan asosiasi, bukan sebab.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

@@ -9902,6 +9902,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get periodMonths6 => '6??';
 
   @override
+  String get periodComparisonNormalizedHint => '各线使用独立刻度以比较趋势，而不是直接比较原始单位。图案显示关联，并不代表因果关系。';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override
@@ -20859,6 +20862,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get periodMonths6 => '6??';
+
+  @override
+  String get periodComparisonNormalizedHint => '各線使用獨立刻度以比較趨勢，而不是直接比較原始單位。圖案顯示關聯，並不代表因果關係。';
 
   @override
   String get periodTrackingPrivacyTitle => 'A note about period data';

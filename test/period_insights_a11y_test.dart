@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
+import 'package:jesselicious/models/mood.dart';
 import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/cycle_training_insights.dart';
@@ -42,6 +43,7 @@ void main() {
 
   PeriodDailyComparisonCard dailyCard() => PeriodDailyComparisonCard(
     logs: [PeriodDayLog(id: 'day', date: DateTime(2026, 1, 3), energy: 4)],
+    moods: [MoodEntry(id: 'mood', date: DateTime(2026, 1, 3), mood: 5, stress: 2)],
     sessions: [
       LoggedSession(DateTime(2026, 1, 3), 1800, [
         LoggedExercise('squat', 'Squat', 'legs', [LoggedSet(8, 0)]),
@@ -70,6 +72,8 @@ void main() {
     expect(bars.map((bar) => bar.value), [0, 1, 0, 0]);
     expect(find.bySemanticsLabel(t.checkInEnergy), findsWidgets);
     expect(find.bySemanticsLabel(t.allTimeSets), findsWidgets);
+    expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);
+    expect(find.bySemanticsLabel(t.moodTracking), findsWidgets);
     semantics.dispose();
   });
 

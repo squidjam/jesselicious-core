@@ -9976,6 +9976,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get periodMonths6 => '6??';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      '傾向を比べるため各線は独自の目盛りで表示し、元の単位同士は比較しません。パターンは関連を示し、原因を示すものではありません。';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

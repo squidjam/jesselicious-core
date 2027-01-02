@@ -9988,6 +9988,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get periodMonths6 => '6??';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      '추세를 비교할 수 있도록 각 선은 원시 단위가 아닌 독립된 척도로 표시됩니다. 패턴은 연관성을 보여주며 원인을 증명하지 않습니다.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

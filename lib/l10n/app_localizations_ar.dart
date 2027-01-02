@@ -10384,6 +10384,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get periodMonths6 => '? ????';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'تُقاس الخطوط كلٌّ بمقياس مستقل لمقارنة الاتجاهات، لا القيم الخام. الأنماط تُظهر ارتباطات وليست أسبابًا.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

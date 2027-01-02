@@ -18035,6 +18035,12 @@ abstract class AppLocalizations {
   /// **'6M'**
   String get periodMonths6;
 
+  /// Explains that the mood, period, and training overlay normalizes each series independently and does not prove causation.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines are independently scaled to compare trends, not raw units. Patterns show associations, not causes.'**
+  String get periodComparisonNormalizedHint;
+
   /// No description provided for @periodTrackingPrivacyTitle.
   ///
   /// In en, this message translates to:

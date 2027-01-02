@@ -10184,6 +10184,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get periodMonths6 => '? ???';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'هر خط برای مقایسه روندها با مقیاس مستقل نمایش داده می‌شود، نه با واحد خام. الگوها ارتباط را نشان می‌دهند، نه علت را.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

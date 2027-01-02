@@ -10278,6 +10278,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get periodMonths6 => '6 ay';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'Her çizgi, ham birimler değil eğilimler karşılaştırılsın diye kendi ölçeğini kullanır. Örüntüler ilişki gösterir, nedenleri kanıtlamaz.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

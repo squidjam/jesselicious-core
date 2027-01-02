@@ -6284,6 +6284,7 @@
   "periodSettingsHistoryLocal": "Der Zyklusverlauf ist lokal verf?gbar.",
   "periodCycleInProgress": "Aktueller Zyklus l?uft noch",
   "periodMonths6": "6M",
+  "periodComparisonNormalizedHint": "Jede Linie wird für den Trendvergleich unabhängig skaliert, nicht in Rohwerten. Muster zeigen Zusammenhänge, keine Ursachen.",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

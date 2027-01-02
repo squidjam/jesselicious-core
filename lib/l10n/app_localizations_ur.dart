@@ -10211,6 +10211,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get periodMonths6 => '6 ???';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'رجحانات دیکھنے کے لیے ہر لکیر اپنے پیمانے پر ہے، خام اکائیوں پر نہیں۔ نمونے تعلق دکھاتے ہیں، وجہ نہیں۔';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

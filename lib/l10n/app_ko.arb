@@ -6284,6 +6284,7 @@
   "periodSettingsHistoryLocal": "?? ??? ???? ??? ? ????.",
   "periodCycleInProgress": "?? ?? ?? ????",
   "periodMonths6": "6??",
+  "periodComparisonNormalizedHint": "추세를 비교할 수 있도록 각 선은 원시 단위가 아닌 독립된 척도로 표시됩니다. 패턴은 연관성을 보여주며 원인을 증명하지 않습니다.",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

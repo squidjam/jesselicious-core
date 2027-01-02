@@ -6284,6 +6284,7 @@
   "periodSettingsHistoryLocal": "???? ?? ?????? ??????? ??? ?? ?????? ???",
   "periodCycleInProgress": "??????? ???? ???? ??",
   "periodMonths6": "6 ???",
+  "periodComparisonNormalizedHint": "रुझान मिलाने के लिए हर रेखा अपने पैमाने पर है, कच्ची इकाइयों पर नहीं। पैटर्न संबंध दिखाते हैं, कारण नहीं।",
   "periodTrackingPrivacyTitle": "A note about period data",
   "periodTrackingPrivacyBody": "In some jurisdictions, menstrual-cycle data has been sought or used in legal proceedings, including prosecutions related to pregnancy outcomes. Consider the laws where you live and who can access your device before recording it.",
   "periodHealthConnectWriteWarningTitle": "Before enabling Health Connect writes",

@@ -10257,6 +10257,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodMonths6 => '6M';
 
   @override
+  String get periodComparisonNormalizedHint =>
+      'Lines are independently scaled to compare trends, not raw units. Patterns show associations, not causes.';
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

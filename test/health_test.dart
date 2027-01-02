@@ -431,8 +431,7 @@ void main() {
     expect(find.text(t.periodTracking), findsOneWidget);
     expect(find.byKey(const ValueKey('cycle-training-dashboard')), findsOneWidget);
     expect(find.byKey(const ValueKey('period-daily-comparison-card')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-daily-rating-chart')), findsOneWidget);
-    expect(find.byKey(const ValueKey('period-daily-training-chart')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);
     final sevenDays = find.byKey(const ValueKey('period-daily-window-days7'));
     await tester.ensureVisible(sevenDays);
     await tester.tap(sevenDays);

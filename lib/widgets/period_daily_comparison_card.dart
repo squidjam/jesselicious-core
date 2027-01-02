@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../l10n/l10n.dart';
+import '../models/mood.dart';
 import '../models/period.dart';
 import '../models/workout.dart';
 import '../services/period_daily_comparison.dart';
@@ -17,9 +18,11 @@ class PeriodDailyComparisonCard extends StatefulWidget {
     required this.phaseOn,
     required this.isPeriodDay,
     required this.today,
+    this.moods = const [],
   });
 
   final Iterable<PeriodDayLog> logs;
+  final Iterable<MoodEntry> moods;
   final Iterable<LoggedSession> sessions;
   final PeriodPhase? Function(DateTime date) phaseOn;
   final bool Function(DateTime date) isPeriodDay;
@@ -33,6 +36,7 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
   PeriodComparisonWindow _window = PeriodComparisonWindow.days30;
   PeriodDailyRatingMetric _rating = PeriodDailyRatingMetric.energy;
   PeriodDailyTrainingMetric _training = PeriodDailyTrainingMetric.workingSets;
+  String? _selectedExerciseId;
 
   @override
   Widget build(BuildContext context) {
@@ -40,13 +44,27 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     final comparison = PeriodDailyComparison.calculate(
       logs: widget.logs,
       sessions: widget.sessions,
+      moods: widget.moods,
       phaseOn: widget.phaseOn,
       isPeriodDay: widget.isPeriodDay,
       today: widget.today,
       window: _window,
     );
+    final exerciseId = comparison.exerciseOptions.any((option) => option.id == _selectedExerciseId)
+        ? _selectedExerciseId!
+        : comparison.exerciseOptions.firstOrNull?.id;
+    final trainingMetric =
+        exerciseId == null &&
+            (_training == PeriodDailyTrainingMetric.liftLoad ||
+                _training == PeriodDailyTrainingMetric.liftReps)
+        ? PeriodDailyTrainingMetric.workingSets
+        : _training;
     final ratingValues = [for (final point in comparison.points) point.rating(_rating)?.toDouble()];
-    final trainingValues = [for (final point in comparison.points) point.trainingValue(_training)];
+    final trainingValues = [
+      for (final point in comparison.points) point.trainingValue(trainingMetric, exerciseId: exerciseId),
+    ];
+    final ratingMaximum = _rating == PeriodDailyRatingMetric.pain ? 10.0 : 5.0;
+    final trainingMaximum = _seriesMaximum(trainingValues);
     return SoftCard(
       key: const ValueKey('period-daily-comparison-card'),
       radius: 18,
@@ -55,7 +73,7 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            t.periodInsightsDailyTitle,
+            t.periodInsightsTitle,
             style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
           ),
           const SizedBox(height: 4),
@@ -83,32 +101,65 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
               _ratingChoice(PeriodDailyRatingMetric.energy, t.checkInEnergy),
               _ratingChoice(PeriodDailyRatingMetric.sleep, t.checkInSleep),
               _ratingChoice(PeriodDailyRatingMetric.pain, t.periodPainLevel),
+              _ratingChoice(PeriodDailyRatingMetric.mood, t.moodTracking),
+              _ratingChoice(PeriodDailyRatingMetric.stress, t.healthStress),
             ],
           ),
-          const SizedBox(height: 6),
-          _DailyTrack(
-            key: const ValueKey('period-daily-rating-chart'),
-            label: _ratingLabel(_rating),
-            values: ratingValues,
-            maximum: _rating == PeriodDailyRatingMetric.pain ? 10 : 5,
-            color: gc.magenta,
-          ),
           const SizedBox(height: 12),
+          if (comparison.exerciseOptions.isNotEmpty) ...[
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final (index, option) in comparison.exerciseOptions.indexed)
+                  Semantics(
+                    sortKey: OrdinalSortKey(index.toDouble()),
+                    child: ChoiceChip(
+                      key: ValueKey('period-daily-exercise-${option.id}'),
+                      label: Text(option.name),
+                      selected: exerciseId == option.id,
+                      onSelected: (_) => setState(() => _selectedExerciseId = option.id),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
           Wrap(
             spacing: 6,
             children: [
               _trainingChoice(PeriodDailyTrainingMetric.trainingDays, t.trainingDays),
               _trainingChoice(PeriodDailyTrainingMetric.workingSets, t.allTimeSets),
               _trainingChoice(PeriodDailyTrainingMetric.minutes, t.duration),
+              if (exerciseId != null) ...[
+                _trainingChoice(PeriodDailyTrainingMetric.liftLoad, t.recapTickVolume),
+                _trainingChoice(PeriodDailyTrainingMetric.liftReps, t.trendReps),
+              ],
             ],
           ),
-          const SizedBox(height: 6),
-          _DailyTrack(
-            key: const ValueKey('period-daily-training-chart'),
-            label: _trainingLabel(_training),
-            values: trainingValues,
-            maximum: _seriesMaximum(trainingValues),
-            color: gc.teal,
+          const SizedBox(height: 10),
+          Text(
+            t.periodComparisonNormalizedHint,
+            style: AppTheme.f(10.5, color: gc.textSecondary, height: 1.35),
+          ),
+          const SizedBox(height: 10),
+          _DailyComparisonTrack(
+            key: const ValueKey('period-daily-comparison-chart'),
+            ratingLabel: _ratingLabel(_rating),
+            trainingLabel: _trainingLabel(trainingMetric),
+            ratingValues: ratingValues,
+            trainingValues: trainingValues,
+            ratingMaximum: ratingMaximum,
+            trainingMaximum: trainingMaximum,
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 14,
+            runSpacing: 6,
+            children: [
+              _chartLegend(gc.magenta, _ratingLabel(_rating)),
+              _chartLegend(gc.teal, _trainingLabel(trainingMetric)),
+            ],
           ),
           const SizedBox(height: 8),
           SingleChildScrollView(
@@ -178,6 +229,19 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     return max > 0 ? max : 1;
   }
 
+  Widget _chartLegend(Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 18,
+        height: 3,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: AppTheme.f(10.5, color: color)),
+    ],
+  );
+
   String _windowLabel(PeriodComparisonWindow window) => switch (window) {
     PeriodComparisonWindow.days7 => t.days7,
     PeriodComparisonWindow.days30 => t.days30,
@@ -189,13 +253,16 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
     PeriodDailyRatingMetric.energy => t.checkInEnergy,
     PeriodDailyRatingMetric.sleep => t.checkInSleep,
     PeriodDailyRatingMetric.pain => t.periodPainLevel,
+    PeriodDailyRatingMetric.mood => t.moodTracking,
+    PeriodDailyRatingMetric.stress => t.healthStress,
   };
 
   String _trainingLabel(PeriodDailyTrainingMetric metric) => switch (metric) {
     PeriodDailyTrainingMetric.trainingDays => t.trainingDays,
     PeriodDailyTrainingMetric.workingSets => t.allTimeSets,
     PeriodDailyTrainingMetric.minutes => t.duration,
-    PeriodDailyTrainingMetric.liftLoad || PeriodDailyTrainingMetric.liftReps => t.trainingDays,
+    PeriodDailyTrainingMetric.liftLoad => t.recapTickVolume,
+    PeriodDailyTrainingMetric.liftReps => t.trendReps,
   };
 
   String _markerValue(PeriodDailyComparisonPoint point) {
@@ -213,36 +280,46 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 }
 
-class _DailyTrack extends StatelessWidget {
-  const _DailyTrack({
+class _DailyComparisonTrack extends StatelessWidget {
+  const _DailyComparisonTrack({
     super.key,
-    required this.label,
-    required this.values,
-    required this.maximum,
-    required this.color,
+    required this.ratingLabel,
+    required this.trainingLabel,
+    required this.ratingValues,
+    required this.trainingValues,
+    required this.ratingMaximum,
+    required this.trainingMaximum,
   });
 
-  final String label;
-  final List<double?> values;
-  final double maximum;
-  final Color color;
+  final String ratingLabel;
+  final String trainingLabel;
+  final List<double?> ratingValues;
+  final List<double?> trainingValues;
+  final double ratingMaximum;
+  final double trainingMaximum;
 
   @override
   Widget build(BuildContext context) {
-    final observations = values.whereType<double>().length;
+    final ratingObservations = ratingValues.whereType<double>().length;
+    final trainingObservations = trainingValues.whereType<double>().length;
     return Semantics(
-      label: label,
-      value: t.periodInsightsObservationCount(observations),
+      label: '$ratingLabel · $trainingLabel',
+      value:
+          '${t.periodInsightsObservationCount(ratingObservations)} · '
+          '${t.periodInsightsObservationCount(trainingObservations)}',
       child: ExcludeSemantics(
         child: SizedBox(
-          height: 92,
+          height: 132,
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: CustomPaint(
-              painter: _DailyTrackPainter(
-                values: values,
-                maximum: maximum,
-                line: color,
+              painter: _DailyComparisonPainter(
+                ratingValues: ratingValues,
+                trainingValues: trainingValues,
+                ratingMaximum: ratingMaximum,
+                trainingMaximum: trainingMaximum,
+                ratingLine: context.gc.magenta,
+                trainingLine: context.gc.teal,
                 grid: context.gc.border,
                 point: context.gc.text,
               ),
@@ -254,18 +331,24 @@ class _DailyTrack extends StatelessWidget {
   }
 }
 
-class _DailyTrackPainter extends CustomPainter {
-  const _DailyTrackPainter({
-    required this.values,
-    required this.maximum,
-    required this.line,
+class _DailyComparisonPainter extends CustomPainter {
+  const _DailyComparisonPainter({
+    required this.ratingValues,
+    required this.trainingValues,
+    required this.ratingMaximum,
+    required this.trainingMaximum,
+    required this.ratingLine,
+    required this.trainingLine,
     required this.grid,
     required this.point,
   });
 
-  final List<double?> values;
-  final double maximum;
-  final Color line;
+  final List<double?> ratingValues;
+  final List<double?> trainingValues;
+  final double ratingMaximum;
+  final double trainingMaximum;
+  final Color ratingLine;
+  final Color trainingLine;
   final Color grid;
   final Color point;
 
@@ -278,35 +361,46 @@ class _DailyTrackPainter extends CustomPainter {
       final y = size.height * i / 2;
       canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
     }
-    if (values.isEmpty) return;
-    final linePaint = Paint()
-      ..color = line
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-    final pointPaint = Paint()..color = point;
-    Offset position(int index, double value) => Offset(
-      values.length == 1 ? 0 : size.width * index / (values.length - 1),
-      size.height - (value / maximum).clamp(0.0, 1.0) * size.height,
-    );
-    Path? path;
-    for (var i = 0; i < values.length; i++) {
-      final value = values[i];
-      if (value == null) {
-        if (path != null) canvas.drawPath(path, linePaint);
-        path = null;
-        continue;
+    if (ratingValues.isEmpty && trainingValues.isEmpty) return;
+    void drawSeries(List<double?> values, double maximum, Color color) {
+      final linePaint = Paint()
+        ..color = color
+        ..strokeWidth = 2
+        ..style = PaintingStyle.stroke;
+      final pointPaint = Paint()..color = point;
+      Offset position(int index, double value) => Offset(
+        values.length == 1 ? 0 : size.width * index / (values.length - 1),
+        size.height - (value / maximum).clamp(0.0, 1.0) * size.height,
+      );
+      Path? path;
+      for (var i = 0; i < values.length; i++) {
+        final value = values[i];
+        if (value == null) {
+          if (path != null) canvas.drawPath(path, linePaint);
+          path = null;
+          continue;
+        }
+        final at = position(i, value);
+        if (path == null) {
+          path = Path()..moveTo(at.dx, at.dy);
+        } else {
+          path.lineTo(at.dx, at.dy);
+        }
+        canvas.drawCircle(at, 2, pointPaint);
       }
-      final at = position(i, value);
-      path ??= Path()..moveTo(at.dx, at.dy);
-      if (path.getBounds().isEmpty || at.dx != path.getBounds().right || at.dy != path.getBounds().bottom) {
-        path.lineTo(at.dx, at.dy);
-      }
-      canvas.drawCircle(at, 2, pointPaint);
+      if (path != null) canvas.drawPath(path, linePaint);
     }
-    if (path != null) canvas.drawPath(path, linePaint);
+
+    drawSeries(ratingValues, ratingMaximum, ratingLine);
+    drawSeries(trainingValues, trainingMaximum, trainingLine);
   }
 
   @override
-  bool shouldRepaint(covariant _DailyTrackPainter oldDelegate) =>
-      oldDelegate.values != values || oldDelegate.maximum != maximum || oldDelegate.line != line;
+  bool shouldRepaint(covariant _DailyComparisonPainter oldDelegate) =>
+      oldDelegate.ratingValues != ratingValues ||
+      oldDelegate.trainingValues != trainingValues ||
+      oldDelegate.ratingMaximum != ratingMaximum ||
+      oldDelegate.trainingMaximum != trainingMaximum ||
+      oldDelegate.ratingLine != ratingLine ||
+      oldDelegate.trainingLine != trainingLine;
 }

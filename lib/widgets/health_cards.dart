@@ -362,6 +362,7 @@ class HealthScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 PeriodDailyComparisonCard(
                   logs: fit.periodDayLogs,
+                  moods: fit.moodEntries,
                   sessions: fit.sessions,
                   phaseOn: fit.phaseOn,
                   isPeriodDay: fit.isPeriodDay,

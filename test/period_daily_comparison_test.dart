@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jesselicious/models/mood.dart';
 import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/models/workout.dart';
 import 'package:jesselicious/services/period_daily_comparison.dart';
@@ -42,6 +43,7 @@ void main() {
         PeriodDayLog(id: 'local', date: today, energy: 5, sleep: 2, painLevel: 0),
         PeriodDayLog(id: 'imported', date: today, energy: 1, source: PeriodDayLogSource.healthConnect),
       ],
+      moods: [MoodEntry(id: 'mood', date: today, mood: 4, stress: 2)],
       sessions: [
         LoggedSession(DateTime(2026, 3, 31, 9), 3600, [
           LoggedExercise('squat', 'Squat', 'legs', [
@@ -61,6 +63,8 @@ void main() {
     expect(point.energy, 5);
     expect(point.sleep, 2);
     expect(point.pain, 0);
+    expect(point.mood, 4);
+    expect(point.stress, 2);
     expect(point.workoutSessions, 1);
     expect(point.workingSets, 2);
     expect(point.workoutMinutes, 60);

@@ -42,6 +42,10 @@ recorded.
 - Calculations are reusable services independent of Flutter presentation.
 - Health gains useful cycle/training context without replacing the existing
   period flow.
+- The daily explorer aligns mood, wellbeing, and selected training metrics on
+  one normalized overlay so users can inspect temporal associations without
+  mixing units or implying causation. Exercise load and reps are available
+  when that lift has observations in the selected window.
 - The main-app phase progress-bar treatment is preserved in the new lift
   dashboard, while the existing Progress-screen cycle chart remains unchanged.
 - Completed-cycle comparisons visualize pain and flow distributions rather

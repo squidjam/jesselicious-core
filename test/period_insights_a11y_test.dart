@@ -70,6 +70,7 @@ void main() {
     final bars = tester.widgetList<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).toList();
     expect(bars, hasLength(4));
     expect(bars.map((bar) => bar.value), [0, 1, 0, 0]);
+    expect(find.byKey(const ValueKey('cycle-training-history-chart')), findsOneWidget);
     expect(find.bySemanticsLabel(t.checkInEnergy), findsWidgets);
     expect(find.bySemanticsLabel(t.allTimeSets), findsWidgets);
     expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);

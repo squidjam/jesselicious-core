@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jesselicious/l10n/l10n.dart';
 import 'package:jesselicious/models/period.dart';
 import 'package:jesselicious/models/workout.dart';
-import 'package:jesselicious/screens/period_calendar_screen.dart';
 import 'package:jesselicious/screens/progress_screen.dart';
 import 'package:jesselicious/services/local_store.dart';
 import 'package:jesselicious/services/period_insights.dart';
@@ -648,26 +647,5 @@ void main() {
     expect(find.byKey(const ValueKey('period-insight-cycle-day-flow-clots')), findsOneWidget);
     expect(find.text('Events: 3'), findsOneWidget);
     expect(find.text('0% · n=1'), findsOneWidget);
-  });
-
-  testWidgets('period screen links directly to health correlations', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    await Store.instance.init();
-    fit.resetAllData();
-    fit.periodTrackingEnabled = true;
-
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: const Scaffold(body: PeriodScreen()),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    final link = find.byKey(const ValueKey('period-open-health-insights'));
-    expect(link, findsOneWidget);
-    await tester.tap(link);
-    await tester.pump();
-    expect(fit.route, 'health');
   });
 }

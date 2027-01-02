@@ -46,9 +46,11 @@ recorded.
   one normalized overlay so users can inspect temporal associations without
   mixing units or implying causation. Exercise load and reps are available
   when that lift has observations in the selected window.
-- Correlation controls follow existing app patterns: a segmented time range
-  and compact selectors instead of a wall of chips. Health is reachable from
-  the desktop sidebar, Profile shortcuts, and the Period screen.
+- Correlation controls use the app's established segmented time-range pattern
+  plus compact selectors; the chart replaces the former chip wall. Health
+  keeps its existing entry points rather than adding a new navigation action.
+- Cycle-level training history is shown as a trend chart for training days and
+  working sets, not as a repetitive date/value list.
 - The main-app phase progress-bar treatment is preserved in the new lift
   dashboard, while the existing Progress-screen cycle chart remains unchanged.
 - Completed-cycle comparisons visualize pain and flow distributions rather

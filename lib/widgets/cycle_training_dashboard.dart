@@ -97,7 +97,7 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
               if (widget.insights.cycleWindows.isEmpty)
                 Text(t.periodInsightsNoPhaseData, style: AppTheme.f(12, color: gc.textSecondary))
               else
-                for (final window in widget.insights.cycleWindows) _cycleRow(context, window),
+                _CycleTrainingHistoryChart(windows: widget.insights.cycleWindows),
               const SizedBox(height: 8),
               Text(t.periodInsightsDisclaimer, style: AppTheme.f(10.5, color: gc.textTertiary, height: 1.35)),
             ],
@@ -182,48 +182,176 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
         observations.length;
   }
 
-  Widget _cycleRow(BuildContext context, CycleTrainingWindow window) {
-    final gc = context.gc;
-    final material = MaterialLocalizations.of(context);
-    final range = window.nextStart == null
-        ? material.formatShortDate(window.start)
-        : '${material.formatShortDate(window.start)}–${material.formatShortDate(window.nextStart!)}';
-    return Semantics(
-      container: true,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              range,
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.text),
-            ),
-            const SizedBox(height: 3),
-            Wrap(
-              spacing: 10,
-              runSpacing: 3,
-              children: [
-                Text(t.dayCount(window.trainingDays), style: AppTheme.f(11, color: gc.textSecondary)),
-                Text(t.setCount(window.workingSets), style: AppTheme.f(11, color: gc.textSecondary)),
-                Text(t.periodDays(window.cycleDays), style: AppTheme.f(10.5, color: gc.textSecondary)),
-                if (window.inProgress)
-                  Text(
-                    t.periodCycleInProgress,
-                    style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.teal),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   String _phaseLabel(PeriodPhase phase) => switch (phase) {
     PeriodPhase.menstrual => t.periodPhaseMenstrual,
     PeriodPhase.follicular => t.periodPhaseFollicular,
     PeriodPhase.ovulatory => t.periodPhaseOvulatory,
     PeriodPhase.luteal => t.periodPhaseLuteal,
   };
+}
+
+class _CycleTrainingHistoryChart extends StatelessWidget {
+  const _CycleTrainingHistoryChart({required this.windows});
+
+  final List<CycleTrainingWindow> windows;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final material = MaterialLocalizations.of(context);
+    final latest = windows.last;
+    return Column(
+      key: const ValueKey('cycle-training-history-chart'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 142,
+          child: CustomPaint(
+            painter: _CycleTrainingHistoryPainter(
+              windows: windows,
+              days: gc.teal,
+              sets: gc.lavender,
+              grid: gc.border,
+              point: gc.text,
+            ),
+            child: Row(
+              children: [
+                for (final window in windows)
+                  Expanded(
+                    child: Tooltip(
+                      message:
+                          '${material.formatShortDate(window.start)}: '
+                          '${t.dayCount(window.trainingDays)} · '
+                          '${t.setCount(window.workingSets)}',
+                      excludeFromSemantics: true,
+                      child: Semantics(
+                        label:
+                            '${material.formatShortDate(window.start)}: '
+                            '${t.dayCount(window.trainingDays)}, '
+                            '${t.setCount(window.workingSets)}',
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            for (final window in windows)
+              Expanded(
+                child: Text(
+                  material.formatShortDate(window.start),
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(8.5, color: gc.textTertiary),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 14,
+          runSpacing: 6,
+          children: [_legend(gc.teal, t.trainingDays), _legend(gc.lavender, t.allTimeSets)],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 16,
+          runSpacing: 8,
+          children: [
+            _latestStat(t.trainingDays, t.dayCount(latest.trainingDays), gc.teal),
+            _latestStat(t.allTimeSets, '${latest.workingSets}', gc.lavender),
+            if (latest.inProgress)
+              Text(
+                t.periodCycleInProgress,
+                style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.teal),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _legend(Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 18,
+        height: 3,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: AppTheme.f(10.5, color: color)),
+    ],
+  );
+
+  Widget _latestStat(String label, String value, Color color) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        value,
+        style: AppTheme.f(13.5, weight: FontWeight.w800, color: color),
+      ),
+      Text(label, style: AppTheme.f(10, color: color.withValues(alpha: .75))),
+    ],
+  );
+}
+
+class _CycleTrainingHistoryPainter extends CustomPainter {
+  const _CycleTrainingHistoryPainter({
+    required this.windows,
+    required this.days,
+    required this.sets,
+    required this.grid,
+    required this.point,
+  });
+
+  final List<CycleTrainingWindow> windows;
+  final Color days;
+  final Color sets;
+  final Color grid;
+  final Color point;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gridPaint = Paint()
+      ..color = grid.withValues(alpha: .45)
+      ..strokeWidth = 1;
+    for (var i = 0; i <= 2; i++) {
+      final y = size.height * i / 2;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
+    }
+    if (windows.isEmpty) return;
+    final maxDays = windows.map((window) => window.trainingDays).reduce((a, b) => a > b ? a : b);
+    final maxSets = windows.map((window) => window.workingSets).reduce((a, b) => a > b ? a : b);
+
+    void drawSeries(double Function(CycleTrainingWindow window) value, int maximum, Color color) {
+      final paint = Paint()
+        ..color = color
+        ..strokeWidth = 2.5
+        ..style = PaintingStyle.stroke;
+      final pointPaint = Paint()..color = point;
+      final path = Path();
+      for (var i = 0; i < windows.length; i++) {
+        final x = windows.length == 1 ? 0.0 : size.width * i / (windows.length - 1);
+        final y = size.height - value(windows[i]) / (maximum == 0 ? 1 : maximum) * size.height;
+        if (i == 0) {
+          path.moveTo(x, y);
+        } else {
+          path.lineTo(x, y);
+        }
+        canvas.drawCircle(Offset(x, y), i == windows.length - 1 ? 3.5 : 2.5, pointPaint);
+      }
+      canvas.drawPath(path, paint);
+    }
+
+    drawSeries((window) => window.trainingDays.toDouble(), maxDays, days);
+    drawSeries((window) => window.workingSets.toDouble(), maxSets, sets);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CycleTrainingHistoryPainter oldDelegate) =>
+      oldDelegate.windows != windows || oldDelegate.days != days || oldDelegate.sets != sets;
 }

@@ -548,6 +548,7 @@ void main() {
       PeriodDayLog(
         id: 'previous-cycle-flow',
         date: previousStart.add(const Duration(days: 2)),
+        painLevel: 4,
         flow: PeriodFlow.heavy,
       ),
     );
@@ -619,6 +620,16 @@ void main() {
     );
     expect(find.text('Cycle-to-cycle comparison'), findsOneWidget);
     expect(find.text('Days with pain or flow logged: 1'), findsOneWidget);
+    expect(
+      find.byKey(ValueKey('period-cycle-pain-chart-${previousStart.millisecondsSinceEpoch}')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(
+        ValueKey('period-cycle-flow-chart-${previousStart.millisecondsSinceEpoch}-${PeriodFlow.heavy.name}'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('period-insight-chart-metric-dailyPain')));
     await tester.pumpAndSettle();
     expect(find.text('4.0/10'), findsOneWidget);

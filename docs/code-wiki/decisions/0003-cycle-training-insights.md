@@ -44,6 +44,9 @@ recorded.
   period flow.
 - The main-app phase progress-bar treatment is preserved in the new lift
   dashboard, while the existing Progress-screen cycle chart remains unchanged.
+- Completed-cycle comparisons visualize pain and flow distributions rather
+  than relying on numeric text and count chips alone; exact values remain
+  available as labels for precision and accessibility.
 - Phase assignments remain estimates and must not be described as medical
   conclusions.
 - User-facing strings stay in localization resources; the dedicated

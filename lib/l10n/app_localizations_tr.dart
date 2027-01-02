@@ -3652,6 +3652,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appIconMarble => 'Mermer';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC etiketi';
 
   @override

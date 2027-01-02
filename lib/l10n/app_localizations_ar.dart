@@ -3643,6 +3643,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appIconMarble => 'رخام';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'ملصق NFC';
 
   @override

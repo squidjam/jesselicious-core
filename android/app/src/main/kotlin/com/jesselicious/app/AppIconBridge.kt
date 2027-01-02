@@ -11,6 +11,7 @@ object AppIconBridge {
     private val NAMES = listOf(
         DEFAULT, "light", "sand", "graphite", "sage", "night",
         "material", "medal", "glass", "stopwatch", "marble",
+        "verticons", "monoicons",
     )
 
     fun attach(context: Context, channel: MethodChannel) {

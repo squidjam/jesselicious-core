@@ -2250,6 +2250,8 @@
   "appIconHint": "Jak Jesselicious wygląda na ekranie głównym",
   "appIconLight": "Jasna",
   "appIconMarble": "Marmur",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "Medal",
   "appIconNight": "Noc",

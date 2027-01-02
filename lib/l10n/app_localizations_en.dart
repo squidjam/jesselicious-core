@@ -3644,6 +3644,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appIconMarble => 'Marble';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC sticker';
 
   @override

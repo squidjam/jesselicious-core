@@ -6557,6 +6557,18 @@ abstract class AppLocalizations {
   /// **'Marble'**
   String get appIconMarble;
 
+  /// No description provided for @appIconVerticons.
+  ///
+  /// In en, this message translates to:
+  /// **'Verticons'**
+  String get appIconVerticons;
+
+  /// No description provided for @appIconMonoicons.
+  ///
+  /// In en, this message translates to:
+  /// **'Monoicons'**
+  String get appIconMonoicons;
+
   /// No description provided for @nfcRow.
   ///
   /// In en, this message translates to:

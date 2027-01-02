@@ -29,6 +29,8 @@ class AppIcon {
     AppIconStyle('glass', true),
     AppIconStyle('stopwatch', true),
     AppIconStyle('marble', true),
+    AppIconStyle('verticons', true),
+    AppIconStyle('monoicons', true),
   ];
 
   static final current = ValueNotifier<String>('default');

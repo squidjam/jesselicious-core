@@ -3581,6 +3581,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appIconMarble => 'Đá cẩm thạch';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'Nhãn NFC';
 
   @override

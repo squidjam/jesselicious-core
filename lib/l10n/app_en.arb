@@ -1187,6 +1187,8 @@
   "appIconGlass": "Glass",
   "appIconStopwatch": "Stopwatch",
   "appIconMarble": "Marble",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "nfcRow": "NFC sticker",
   "nfcRowHint": "Tap your phone on it to see today's workout",
   "nfcTitle": "NFC sticker",

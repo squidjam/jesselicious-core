@@ -1067,6 +1067,8 @@
   "appIconGlass": "Kính",
   "appIconStopwatch": "Đồng hồ bấm giờ",
   "appIconMarble": "Đá cẩm thạch",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "nfcRow": "Nhãn NFC",
   "nfcRowHint": "Chạm điện thoại vào để xem buổi tập hôm nay",
   "nfcTitle": "Nhãn NFC",

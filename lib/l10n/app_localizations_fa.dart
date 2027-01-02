@@ -3632,6 +3632,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appIconMarble => 'مرمر';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'برچسب NFC';
 
   @override

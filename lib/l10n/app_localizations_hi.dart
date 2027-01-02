@@ -3647,6 +3647,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appIconMarble => 'संगमरमर';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC स्टिकर';
 
   @override

@@ -303,6 +303,38 @@
                 android:resource="@xml/shortcuts"/>
         </activity-alias>
         <activity-alias
+            android:name=".IconVerticons"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_verticons"
+            android:roundIcon="@mipmap/ic_launcher_verticons"
+            android:label="Jesselicious"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts"/>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconMonoicons"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_monoicons"
+            android:roundIcon="@mipmap/ic_launcher_monoicons"
+            android:label="Jesselicious"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts"/>
+        </activity-alias>
+        <activity-alias
             android:name=".NfcToday"
             android:enabled="false"
             android:exported="true"

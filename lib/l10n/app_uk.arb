@@ -2250,6 +2250,8 @@
   "appIconHint": "\u042f\u043a Jesselicious \u0432\u0438\u0433\u043b\u044f\u0434\u0430\u0454 \u043d\u0430 \u0433\u043e\u043b\u043e\u0432\u043d\u043e\u043c\u0443 \u0435\u043a\u0440\u0430\u043d\u0456",
   "appIconLight": "\u0421\u0432\u0456\u0442\u043b\u0438\u0439",
   "appIconMarble": "\u041c\u0430\u0440\u043c\u0443\u0440",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "\u041c\u0435\u0434\u0430\u043b\u044c",
   "appIconNight": "\u041d\u0456\u0447",

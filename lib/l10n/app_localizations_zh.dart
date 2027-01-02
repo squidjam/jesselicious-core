@@ -3503,6 +3503,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appIconMarble => '大理石';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC 贴纸';
 
   @override
@@ -14535,6 +14541,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get appIconMarble => '大理石';
+
+  @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
 
   @override
   String get nfcRow => 'NFC 貼紙';

@@ -3756,6 +3756,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appIconMarble => 'Мрамор';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC-метка';
 
   @override

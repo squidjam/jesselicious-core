@@ -1067,6 +1067,8 @@
   "appIconGlass": "Cristal",
   "appIconStopwatch": "Cronómetro",
   "appIconMarble": "Mármol",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "nfcRow": "Pegatina NFC",
   "nfcRowHint": "Acerca el móvil y ves el entreno de hoy",
   "nfcTitle": "Pegatina NFC",

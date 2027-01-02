@@ -3669,6 +3669,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appIconMarble => 'Marbre';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'Sticker NFC';
 
   @override

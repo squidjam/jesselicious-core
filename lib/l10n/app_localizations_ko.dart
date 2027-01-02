@@ -3559,6 +3559,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appIconMarble => '대리석';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC 스티커';
 
   @override

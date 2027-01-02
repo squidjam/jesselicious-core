@@ -3667,6 +3667,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appIconMarble => 'Мармур';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC-мітка';
 
   @override

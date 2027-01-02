@@ -2250,6 +2250,8 @@
   "appIconHint": "So sieht Jesselicious auf deinem Startbildschirm aus",
   "appIconLight": "Hell",
   "appIconMarble": "Marmor",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "Medaille",
   "appIconNight": "Nacht",

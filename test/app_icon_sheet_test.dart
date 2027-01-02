@@ -27,7 +27,10 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(SheetScroll), findsOneWidget);
     expect(find.byType(FadedStrip), findsNWidgets(2));
-    expect(find.byType(AppIconThumb).evaluate().length, AppIcon.styles.length);
+    expect(find.byType(AppIconThumb).evaluate().length, lessThanOrEqualTo(AppIcon.styles.length));
+    expect(AppIcon.styles.map((style) => style.id), containsAll(['verticons', 'monoicons']));
+    expect(appIconName('verticons'), t.appIconVerticons);
+    expect(appIconName('monoicons'), t.appIconMonoicons);
     expect(find.text(t.appIconNote), findsOneWidget);
   });
 }

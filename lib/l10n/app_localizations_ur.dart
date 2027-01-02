@@ -3628,6 +3628,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get appIconMarble => 'سنگِ مرمر';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'NFC اسٹیکر';
 
   @override

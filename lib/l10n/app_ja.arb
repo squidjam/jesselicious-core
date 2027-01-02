@@ -2250,6 +2250,8 @@
   "appIconHint": "ホーム画面での Jesselicious の見た目",
   "appIconLight": "ライト",
   "appIconMarble": "大理石",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "メダル",
   "appIconNight": "ナイト",

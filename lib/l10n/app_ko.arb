@@ -2250,6 +2250,8 @@
   "appIconHint": "\ud648 \ud654\uba74\uc5d0\uc11c Jesselicious\uc774 \ubcf4\uc774\ub294 \ubaa8\uc2b5",
   "appIconLight": "\ub77c\uc774\ud2b8",
   "appIconMarble": "\ub300\ub9ac\uc11d",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "\uba54\ub2ec",
   "appIconNight": "\ub098\uc774\ud2b8",

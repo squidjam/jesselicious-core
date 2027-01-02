@@ -3648,6 +3648,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appIconMarble => 'Mármol';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'Pegatina NFC';
 
   @override

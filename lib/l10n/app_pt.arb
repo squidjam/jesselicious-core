@@ -2250,6 +2250,8 @@
   "appIconHint": "Como o Jesselicious aparece na tela inicial",
   "appIconLight": "Claro",
   "appIconMarble": "Mármore",
+  "appIconVerticons": "Verticons",
+  "appIconMonoicons": "Monoicons",
   "appIconMaterial": "Material",
   "appIconMedal": "Medalha",
   "appIconNight": "Noite",

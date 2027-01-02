@@ -3648,6 +3648,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appIconMarble => 'Mármore';
 
   @override
+  String get appIconVerticons => 'Verticons';
+
+  @override
+  String get appIconMonoicons => 'Monoicons';
+
+  @override
   String get nfcRow => 'Adesivo NFC';
 
   @override

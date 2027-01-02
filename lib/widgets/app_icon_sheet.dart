@@ -20,6 +20,8 @@ String appIconName(String id) => switch (id) {
       'glass' => t.appIconGlass,
       'stopwatch' => t.appIconStopwatch,
       'marble' => t.appIconMarble,
+      'verticons' => t.appIconVerticons,
+      'monoicons' => t.appIconMonoicons,
       _ => t.appIconDefault,
     };
 

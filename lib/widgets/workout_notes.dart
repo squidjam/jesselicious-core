@@ -45,7 +45,7 @@ class WorkoutNoteStrip extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: gc.border.withValues(alpha: 0.8)),
+              border: Border.all(color: gc.border),
             ),
             child: Row(children: [
               Icon(PhosphorIconsRegular.pushPin, size: 14, color: gc.textTertiary),

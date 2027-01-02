@@ -55,7 +55,7 @@ class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           side: BorderSide(
-            color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.16),
+            color: gc.border,
             width: gc.cardBorderWidth,
           ),
           borderRadius: BorderRadius.circular(20),
@@ -94,7 +94,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           side: BorderSide(
-            color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.2),
+            color: gc.border,
             width: gc.cardBorderWidth,
           ),
           borderRadius: BorderRadius.circular(20),

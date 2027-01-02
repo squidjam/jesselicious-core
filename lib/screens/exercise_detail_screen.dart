@@ -171,7 +171,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 onTap: () => showExercisePreview(context, ex),
                 child: SizedBox(
                   width: double.infinity,
-                  child: ExerciseMedia(ex: ex, height: 220, radius: 22, live: true, bordered: false),
+                  child: ExerciseMedia(ex: ex, height: 220, radius: 22, live: true),
                 ),
               ),
               Positioned(
@@ -244,7 +244,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       if (pr != null) ...[
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border, width: gc.cardBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -586,7 +591,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         scale: 0.98,
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -617,6 +627,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                         decoration: BoxDecoration(
                           color: gc.bgRaised2,
                           borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -747,7 +758,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   height: 30,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised,
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                    boxShadow: [neoCardShadow(gc)],
+                  ),
                   child: Text(
                     t.healthSeeAll,
                     style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text),
@@ -828,9 +844,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final e = h.ex;
     if (mode.isNotEmpty) {
       return Container(
-        padding: const EdgeInsets.symmetric(vertical: 13),
+        margin: EdgeInsets.only(bottom: border ? 8 : 0),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         decoration: BoxDecoration(
-          border: border ? Border(bottom: BorderSide(color: gc.border.withValues(alpha: 0.55))) : null,
+          color: gc.bgRaised,
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [neoCardShadow(gc)],
         ),
         child: Row(
           children: [
@@ -862,9 +882,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       );
     }
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 13),
+      margin: EdgeInsets.only(bottom: border ? 8 : 0),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
-        border: border ? Border(bottom: BorderSide(color: gc.border.withValues(alpha: 0.55))) : null,
+        color: gc.bgRaised,
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [neoCardShadow(gc)],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -918,7 +942,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         onTap: () => fit.goNotes(exerciseId: exId, all: true),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           child: Row(
             children: [
               _rowIcon(gc, PhosphorIconsRegular.notebook, n > 0),
@@ -955,7 +984,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         scale: 0.98,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: [neoCardShadow(gc)],
+          ),
           child: Row(
             children: [
               _rowIcon(gc, PhosphorIconsRegular.listPlus, n > 0),
@@ -1051,7 +1085,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Row(
           children: [
             SizedBox(width: 48, child: ExerciseMedia(ex: s, height: 48, radius: 14, bordered: false)),
@@ -1238,7 +1277,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _archivedBanner(GymColors gc, Exercise ex) => Container(
     padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-    decoration: BoxDecoration(color: gc.tealSoft, borderRadius: BorderRadius.circular(16)),
+    decoration: BoxDecoration(
+      color: gc.tealSoft,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: gc.teal, width: gc.denseBorderWidth),
+      boxShadow: [neoCardShadow(gc, accent: gc.teal)],
+    ),
     child: Row(
       children: [
         Icon(PhosphorIconsFill.archive, size: 17, color: gc.teal),
@@ -1664,7 +1708,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            border: Border.all(color: gc.border),
+            border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+            boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -1707,8 +1752,12 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          border: Border.all(color: done ? gc.teal : Colors.transparent),
+          border: Border.all(
+            color: done ? gc.teal : gc.border,
+            width: done ? gc.cardBorderWidth : gc.denseBorderWidth,
+          ),
           borderRadius: BorderRadius.circular(20),
+          boxShadow: [neoCardShadow(gc, accent: done ? gc.teal : null)],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

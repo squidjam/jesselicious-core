@@ -35,6 +35,20 @@ void main() {
     expect(normal.duration, const Duration(milliseconds: 140));
   });
 
+  testWidgets('TinySwitch uses a readable light thumb on selected teal', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: const [GymColors.light]),
+        home: const Scaffold(body: Center(child: TinySwitch(on: true))),
+      ),
+    );
+    final containers = tester.widgetList<Container>(
+      find.descendant(of: find.byType(TinySwitch), matching: find.byType(Container)),
+    );
+    final thumb = containers.last.decoration! as BoxDecoration;
+    expect(thumb.color, GymColors.light.bgRaised);
+  });
+
   testWidgets('Pressable collapses motion under the system preference', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -77,6 +91,43 @@ void main() {
     expect(decoration.border, Border.all(color: GymColors.dark.teal, width: GymColors.dark.denseBorderWidth));
   });
 
+  testWidgets('SegToggle selected label stays readable on its pill', (tester) async {
+    await pump(tester, SegToggle([SegOption('Fixed week', true, () {})]));
+    final style = tester.widget<AnimatedDefaultTextStyle>(
+      find.descendant(of: find.byType(SegToggle), matching: find.byType(AnimatedDefaultTextStyle)),
+    );
+    expect(style.style.color, GymColors.dark.onTeal);
+    final pill = tester
+        .widgetList<DecoratedBox>(
+          find.descendant(of: find.byType(SegToggle), matching: find.byType(DecoratedBox)),
+        )
+        .firstWhere((box) => (box.decoration as BoxDecoration).color == GymColors.dark.teal);
+    expect((pill.decoration as BoxDecoration).color, GymColors.dark.teal);
+  });
+
+  testWidgets('Pill composites translucent light fills into an opaque surface', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: const [GymColors.light]),
+        home: Scaffold(
+          body: Center(
+            child: Pill(
+              label: 'Tinted',
+              bg: GymColors.light.lavenderSoft,
+              fg: GymColors.light.text,
+              onTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    final container = tester.widget<Container>(
+      find.descendant(of: find.byType(Pill), matching: find.byType(Container)),
+    );
+    final decoration = container.decoration! as BoxDecoration;
+    expect(decoration.color, Color.alphaBlend(GymColors.light.lavenderSoft, GymColors.light.bgRaised));
+  });
+
   testWidgets('LinkButton exposes an accessible tap target', (tester) async {
     var taps = 0;
     await pump(tester, LinkButton('More information', onTap: () => taps++));
@@ -110,7 +161,7 @@ void main() {
     );
     expect(
       (card().decoration! as BoxDecoration).border,
-      Border.all(color: GymColors.dark.border.withValues(alpha: 0.16), width: GymColors.dark.cardBorderWidth),
+      Border.all(color: GymColors.dark.border, width: GymColors.dark.cardBorderWidth),
     );
 
     await pump(tester, const SoftCard(child: Text('No border'), border: false));
@@ -133,6 +184,14 @@ void main() {
     expect(decoration.boxShadow?.single.color, GymColors.light.cardShadow);
     expect(decoration.boxShadow?.single.offset, GymColors.light.cardShadowOffset);
     expect(decoration.boxShadow?.single.blurRadius, 0);
+  });
+
+  test('dark card decoration uses the full semantic white border', () {
+    final decoration = neoCardDecoration(GymColors.dark);
+    expect(
+      decoration.border,
+      Border.all(color: GymColors.dark.border, width: GymColors.dark.cardBorderWidth),
+    );
   });
 
   testWidgets('FadedStrip supports caller-selected gaps and horizontal scrolling', (tester) async {

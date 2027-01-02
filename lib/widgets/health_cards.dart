@@ -143,7 +143,7 @@ class HealthCard extends StatelessWidget {
       scale: 0.98,
       child: Container(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+        decoration: neoCardDecoration(gc, radius: 26, accentBorder: gc.magenta),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

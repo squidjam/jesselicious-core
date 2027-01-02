@@ -30,7 +30,7 @@ class HomeCardsPanel extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.fromLTRB(18, 18, 14, 14),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+          decoration: neoCardDecoration(gc, radius: 28, accentBorder: gc.magenta),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -63,6 +63,8 @@ class HomeCardsPanel extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: gc.bgRaised2,
                                 borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                                boxShadow: [neoCardShadow(gc)],
                               ),
                               child: Row(
                                 children: [
@@ -74,7 +76,7 @@ class HomeCardsPanel extends StatelessWidget {
                                       style: AppTheme.f(
                                         13.5,
                                         weight: FontWeight.w700,
-                                        color: on ? gc.text : gc.textSecondary,
+                                        color: gc.text,
                                       ),
                                     ),
                                   ),
@@ -108,7 +110,12 @@ class HomeCardsPanel extends StatelessWidget {
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 46),
                   padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised2,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                    boxShadow: [neoCardShadow(gc)],
+                  ),
                   child: Row(
                     children: [
                       Expanded(

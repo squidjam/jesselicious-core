@@ -193,7 +193,7 @@ class GymColors extends ThemeExtension<GymColors> {
     magentaShadow: Color(0xFF141414),
     teal: Color(0xFF007C72),
     tealSoft: Color(0x2900C4B4),
-    onTeal: Color(0xFF141414),
+    onTeal: Color(0xFFFFFFFF),
     marigold: Color(0xFFFFD23F),
     marigoldSoft: Color(0x29FFD23F),
     onMarigold: Color(0xFF141414),

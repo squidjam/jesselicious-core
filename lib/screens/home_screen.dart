@@ -269,7 +269,7 @@ class HomeScreen extends StatelessWidget {
           fit.goProgress,
           SoftCard(
             radius: 22,
-            borderColor: Colors.transparent,
+            borderColor: gc.teal,
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
             child: fit.heatmapYear
                 ? HeatmapYear(
@@ -467,7 +467,12 @@ class HomeScreen extends StatelessWidget {
           onTap: fit.goProgress,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(100),
+              border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+              boxShadow: [neoCardShadow(gc)],
+            ),
             child: Row(
               children: [
                 SvgPathIcon(Ic.flame, size: 15, color: gc.teal),
@@ -514,7 +519,11 @@ class HomeScreen extends StatelessWidget {
                   height: 28,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                  ),
                   child: Text(
                     t.healthSeeAll,
                     style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text),
@@ -783,7 +792,7 @@ class HomeScreen extends StatelessWidget {
   Widget _weekStats(BuildContext context, GymColors gc) {
     return SoftCard(
       radius: 22,
-      borderColor: Colors.transparent,
+      borderColor: gc.marigold,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -865,7 +874,7 @@ class HomeScreen extends StatelessWidget {
       onTap: fit.goMoments,
       child: SoftCard(
         radius: 22,
-        borderColor: Colors.transparent,
+        borderColor: gc.lavender,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Row(
           children: [
@@ -898,7 +907,12 @@ class HomeScreen extends StatelessWidget {
       child: Container(
         width: 132,
         padding: const EdgeInsets.all(9),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -991,7 +1005,12 @@ class HomeScreen extends StatelessWidget {
     onTap: onTap,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: [neoCardShadow(gc)],
+      ),
       child: Row(
         children: [
           Icon(icon, color: gc.lavender, size: 18),

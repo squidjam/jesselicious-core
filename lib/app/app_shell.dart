@@ -1080,7 +1080,7 @@ class _NavBarState extends State<_NavBar> {
                   color: gc.navBg,
                   borderRadius: BorderRadius.circular(h / 2),
                   border: Border.all(
-                    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.2),
+                    color: gc.border,
                     width: gc.cardBorderWidth,
                   ),
                   boxShadow: [
@@ -1099,7 +1099,7 @@ class _NavBarState extends State<_NavBar> {
                 left: _slotX(_selectedIndex) - _gap * 0.2,
                 dragLeft: drag == null ? null : drag - _iw / 2 - _gap * 0.2,
                 width: _iw + _gap * 0.4,
-                color: gc.isLight ? gc.lavenderSoft : gc.magentaSoft,
+                color: gc.isLight ? gc.lavenderSoft : gc.lavender,
               ),
             ),
             Positioned(
@@ -1218,11 +1218,19 @@ class _NavBarState extends State<_NavBar> {
                 children: [
                   Opacity(
                     opacity: 0.7 * (1 - v),
-                    child: Icon(icon, size: 24, color: gc.text),
+                    child: Icon(
+                      icon,
+                      size: 24,
+                      color: gc.text,
+                    ),
                   ),
                   Opacity(
                     opacity: v,
-                    child: Icon(iconFill, size: 24, color: gc.text),
+                    child: Icon(
+                      iconFill,
+                      size: 24,
+                      color: gc.isLight ? gc.text : gc.onLavender,
+                    ),
                   ),
                 ],
               ),
@@ -1686,7 +1694,7 @@ class _SideItemState extends State<_SideItem> {
                     color: _hover ? gc.bgRaised2.withValues(alpha: 0.65) : Colors.transparent,
                     borderRadius: BorderRadius.circular(gc.controlRadius),
                     border: Border.all(
-                      color: _hover ? gc.border.withValues(alpha: gc.isLight ? 1 : 0.18) : Colors.transparent,
+                      color: _hover ? gc.border : Colors.transparent,
                       width: gc.denseBorderWidth,
                     ),
                   ),

@@ -89,7 +89,7 @@ class TimerPanel extends StatelessWidget {
               decoration: BoxDecoration(
                 color: gc.bgRaised,
                 borderRadius: BorderRadius.circular(26),
-                border: Border.all(color: gc.border.withValues(alpha: 0.5)),
+                border: Border.all(color: gc.border),
               ),
               child: Column(
                 children: [

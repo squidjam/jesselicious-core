@@ -59,6 +59,10 @@ void main() {
         greaterThanOrEqualTo(4.5),
       );
       expect(
+        contrast(GymColors.light.teal, GymColors.light.onTeal),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
         contrast(GymColors.dark.teal, GymColors.dark.onTeal),
         greaterThanOrEqualTo(4.5),
       );

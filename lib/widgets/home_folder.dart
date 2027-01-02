@@ -59,7 +59,7 @@ class HomeFolder extends StatelessWidget {
                   painter: _FrontPainter(
                     top: Color.lerp(gc.bgRaised, dark ? Colors.white : gc.bgRaised, dark ? 0.1 : 0)!,
                     bottom: Color.lerp(gc.bgRaised, dark ? Colors.white : gc.bg, dark ? 0.02 : 0.35)!,
-                    edge: gc.border.withValues(alpha: gc.isLight ? 1 : 0.24),
+                    edge: gc.border,
                     shadow: gc.cardShadow,
                   ),
                   child: Padding(

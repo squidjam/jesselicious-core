@@ -299,7 +299,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           onTap: () => _pickGroup(routine),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+              boxShadow: [neoCardShadow(gc)],
+            ),
             child: Row(
               children: [
                 Icon(PhosphorIconsRegular.folderSimple, size: 17, color: gc.textSecondary),
@@ -488,7 +493,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         curve: Curves.easeOutCubic,
         width: 38,
         height: 38,
-        decoration: BoxDecoration(color: on ? gc.teal : gc.bgRaised2, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: on ? gc.teal : gc.bgRaised2,
+          shape: BoxShape.circle,
+          border: Border.all(color: on ? gc.teal : gc.border, width: gc.denseBorderWidth),
+          boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
+        ),
         alignment: Alignment.center,
         child: AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 220),
@@ -628,7 +638,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(
+                  color: gc.bgRaised2,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+                  boxShadow: [neoCardShadow(gc)],
+                ),
                 child: Row(
                   children: [
                     Icon(PhosphorIconsFill.listChecks, size: 20, color: gc.teal),
@@ -730,7 +745,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: [neoCardShadow(gc)],
+      ),
       child: Row(
         children: [
           ReorderableDragStartListener(
@@ -946,8 +966,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          border: Border.all(color: inRoutine ? gc.teal.withValues(alpha: 0.75) : Colors.transparent),
+          border: Border.all(
+            color: inRoutine ? gc.teal : gc.border,
+            width: inRoutine ? gc.cardBorderWidth : gc.denseBorderWidth,
+          ),
           borderRadius: BorderRadius.circular(18),
+          boxShadow: [neoCardShadow(gc, accent: inRoutine ? gc.teal : null)],
         ),
         child: Row(
           children: [
@@ -1183,7 +1207,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => fit.toggleRoutineSides(routine.id, slot),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Row(
           children: [
             Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: on ? gc.text : gc.textSecondary),
@@ -1222,7 +1251,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => showProgressionSheet(sheet, ex.id),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Row(
           children: [
             SvgPathIcon(Ic.trendUp, size: 19, color: on ? gc.text : gc.textSecondary),
@@ -1263,7 +1297,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     },
     child: Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: [neoCardShadow(gc)],
+      ),
       child: Row(
         children: [
           Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textSecondary),
@@ -1300,7 +1339,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => _pickAlts(sheet, routine.id, slot, ex),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Row(
           children: [
             Icon(
@@ -1395,7 +1439,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => showLadderSheet(sheet, routine.id, ex),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+          boxShadow: [neoCardShadow(gc)],
+        ),
         child: Row(
           children: [
             Icon(PhosphorIconsRegular.stairs, size: 19, color: own != null ? gc.lavender : gc.textSecondary),
@@ -1437,7 +1486,12 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     String label(int s) => s == 0 ? t.restOff : clockLabel(s);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised2,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+        boxShadow: [neoCardShadow(gc)],
+      ),
       child: Row(
         children: [
           Icon(PhosphorIconsRegular.timer, size: 19, color: own != null ? gc.text : gc.textSecondary),
@@ -1731,7 +1785,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   color: gc.bgRaised2,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: p.kind == SetKind.normal ? Colors.transparent : setKindColor(gc, p.kind),
+                    color: p.kind == SetKind.normal ? gc.border : setKindColor(gc, p.kind),
+                    width: gc.denseBorderWidth,
                   ),
                 ),
                 child: Text(
@@ -1909,7 +1964,12 @@ class _RoutineBodyMapState extends State<_RoutineBodyMap> {
           onTap: () => setState(() => _open = !_open),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: gc.border, width: gc.denseBorderWidth),
+              boxShadow: [neoCardShadow(gc)],
+            ),
             child: Row(
               children: [
                 Icon(PhosphorIconsRegular.personArmsSpread, size: 17, color: gc.textSecondary),

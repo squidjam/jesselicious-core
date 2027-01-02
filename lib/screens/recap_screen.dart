@@ -2188,7 +2188,7 @@ class _WorkoutsPageState extends State<_WorkoutsPage> with SingleTickerProviderS
                             shape: BoxShape.circle,
                             border: lit.contains(d)
                                 ? null
-                                : Border.all(color: gc.border.withValues(alpha: 0.7)),
+                                : Border.all(color: gc.border),
                           ),
                           child: Text(
                             '$d',

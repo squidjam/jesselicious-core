@@ -28,7 +28,7 @@ BoxDecoration neoCardDecoration(
 }) => BoxDecoration(
   color: fill ?? gc.bgRaised,
   border: Border.all(
-    color: accentBorder ?? gc.border.withValues(alpha: gc.isLight ? 1 : 0.16),
+    color: accentBorder ?? gc.border,
     width: dense ? gc.denseBorderWidth : gc.cardBorderWidth,
   ),
   borderRadius: BorderRadius.circular(radius ?? gc.cardRadius),
@@ -38,7 +38,7 @@ BoxDecoration neoCardDecoration(
 BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
   color: gc.bgRaised,
   border: Border.all(
-    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.22),
+    color: gc.border,
     width: gc.cardBorderWidth,
   ),
   borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
@@ -46,7 +46,7 @@ BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
 
 ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
   side: BorderSide(
-    color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.22),
+    color: gc.border,
     width: gc.cardBorderWidth,
   ),
   borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
@@ -422,7 +422,7 @@ class SoftCard extends StatelessWidget {
     final gc = context.gc;
     final edge = border
         ? Border.all(
-            color: borderColor ?? gc.border.withValues(alpha: gc.isLight ? 1 : 0.16),
+            color: borderColor ?? gc.border,
             width: dense ? gc.denseBorderWidth : gc.cardBorderWidth,
           )
         : null;
@@ -643,7 +643,7 @@ class GhostButton extends StatelessWidget {
           color: highlight ? gc.tealSoft : gc.bgRaised2,
           borderRadius: BorderRadius.circular(gc.pillRadius),
           border: Border.all(
-            color: highlight ? gc.teal : gc.border.withValues(alpha: gc.isLight ? 1 : 0.18),
+            color: highlight ? gc.teal : gc.border,
             width: gc.denseBorderWidth,
           ),
           boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
@@ -1423,7 +1423,7 @@ class SegToggle extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: gc.teal,
                         borderRadius: BorderRadius.circular(gc.pillRadius),
-                        border: Border.all(color: gc.onTeal, width: gc.denseBorderWidth),
+                        border: Border.all(color: gc.border, width: gc.denseBorderWidth),
                       ),
                     ),
                   ),
@@ -1543,10 +1543,10 @@ class Pill extends StatelessWidget {
           vPad - gc.denseBorderWidth,
         ),
         decoration: BoxDecoration(
-          color: bg,
+          color: gc.isLight ? Color.alphaBlend(bg, gc.bgRaised) : bg,
           borderRadius: BorderRadius.circular(gc.pillRadius),
           border: Border.all(
-            color: gc.border.withValues(alpha: gc.isLight ? 1 : 0.2),
+            color: gc.border,
             width: gc.denseBorderWidth,
           ),
           boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,

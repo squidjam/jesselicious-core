@@ -42,8 +42,8 @@ class RoutineFolder extends StatelessWidget {
     final n = r.exerciseIds.length;
     final hue = folderHue(r);
     final dark = gc.bg.computeLuminance() < 0.5;
-    final back = Color.lerp(hue, Colors.black, dark ? 0.42 : 0.18)!;
-    final front = Color.lerp(gc.bgRaised2, hue, dark ? 0.14 : 0.3)!;
+    final back = Color.lerp(hue, Colors.black, dark ? 0.42 : 0.12)!;
+    final front = Color.lerp(gc.bgRaised2, hue, dark ? 0.14 : 0.38)!;
     final ink = Color.lerp(hue, Colors.black, 0.35)!;
     final ago = lastDone ? fit.daysSinceDone(r.id) : null;
 

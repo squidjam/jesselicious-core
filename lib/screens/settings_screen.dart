@@ -1736,10 +1736,7 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _card(GymColors gc, List<Widget> rows) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-    decoration: BoxDecoration(
-      color: gc.bgRaised,
-      borderRadius: BorderRadius.circular(26),
-    ),
+    decoration: neoCardDecoration(gc, radius: 26),
     child: Column(children: rows),
   );
 
@@ -4765,10 +4762,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
                         color: gc.bgRaised,
                         borderRadius: BorderRadius.circular(pillH / 2),
                         border: Border.all(
-                          color: gc.text.withValues(
-                            alpha: _focus.hasFocus ? 0.16 : 0,
-                          ),
+                          color: _focus.hasFocus ? gc.teal : gc.border,
+                          width: gc.denseBorderWidth,
                         ),
+                        boxShadow: gc.isLight ? [neoCardShadow(gc)] : null,
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Stack(
@@ -4890,14 +4887,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
         duration: const Duration(milliseconds: 180),
         height: 64,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent,
-            width: 1.4,
-          ),
-        ),
+        decoration: neoCardDecoration(gc, radius: 22, accentBorder: on ? gc.teal : gc.border, shadow: true),
         child: Row(
           children: [
             _circle(gc, c.icon),

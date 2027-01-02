@@ -656,11 +656,12 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       (PhosphorIconsRegular.scales, fit.weightLabel(fit.profile.weightKg), ''),
     ];
     return SizedBox(
-      height: 36,
+      height: 48,
       child: ListView.separated(
         key: const PageStorageKey('h-profile_screen-561'),
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        clipBehavior: Clip.none,
+        padding: const EdgeInsets.fromLTRB(20, 5, 24, 7),
         itemCount: cells.length,
         separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
@@ -669,7 +670,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             padding: const EdgeInsets.symmetric(horizontal: 13),
             decoration: neoCardDecoration(
               gc,
-              fill: i.isEven ? gc.marigold : gc.lavenderSoft,
+              fill: i.isEven ? gc.marigold : gc.lavender,
               accentBorder: gc.border,
               radius: 18,
               dense: true,
@@ -677,21 +678,25 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 15, color: gc.text),
+                Icon(icon, size: 15, color: i.isEven ? gc.onMarigold : gc.onLavender),
                 const SizedBox(width: 7),
                 Text(
                   value,
                   style: AppTheme.f(
                     13.5,
                     weight: FontWeight.w800,
-                    color: i.isEven ? gc.onMarigold : gc.text,
+                    color: i.isEven ? gc.onMarigold : gc.onLavender,
                   ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
                 if (label.isNotEmpty) ...[
                   const SizedBox(width: 5),
                   Text(
                     label,
-                    style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary),
+                    style: AppTheme.f(
+                      13,
+                      weight: FontWeight.w500,
+                      color: i.isEven ? gc.onMarigold : gc.onLavender,
+                    ),
                   ),
                 ],
               ],

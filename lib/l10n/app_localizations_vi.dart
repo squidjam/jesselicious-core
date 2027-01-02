@@ -10160,6 +10160,27 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Tóm tắt sức khỏe chu kỳ';
+
+  @override
+  String get periodHealthCyclesLogged => 'Chu kỳ đã ghi';
+
+  @override
+  String get periodHealthDailyEntries => 'Ghi chép hằng ngày';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ghi chép hằng ngày có thể cho thấy thời điểm và sự lặp lại giữa các chu kỳ.',
+      one: 'Một ghi chép hằng ngày bắt đầu hồ sơ cá nhân, nhưng cần nhiều chu kỳ để hiểu thời điểm.',
+      zero: 'Chưa có ghi chép hằng ngày. Theo dõi tiếp có thể cho thấy thời điểm và sự lặp lại.',
+    );
+    return '$_temp0 Tóm tắt này hỗ trợ trao đổi với chuyên môn y tế, không phải chẩn đoán.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

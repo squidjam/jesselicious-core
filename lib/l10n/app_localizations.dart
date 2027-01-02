@@ -18059,6 +18059,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No day in this window contains both selected signals yet. Keep logging both.} one{One day in this window contains both selected signals. Repeated timing across several cycles is more informative than a single point.} other{{count} days in this window contain both selected signals. Repeated timing across several cycles is more informative than one point.}} This shows associations, not causes; a repeated pattern that disrupts daily life or training is worth discussing with a qualified healthcare professional.'**
   String periodCorrelationEvidenceConclusion(int count);
 
+  /// No description provided for @periodHealthSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle health summary'**
+  String get periodHealthSummaryTitle;
+
+  /// No description provided for @periodHealthCyclesLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles logged'**
+  String get periodHealthCyclesLogged;
+
+  /// No description provided for @periodHealthDailyEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily entries'**
+  String get periodHealthDailyEntries;
+
+  /// Evidence-sheet summary for the period-specific Health log.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No daily entries are logged yet. A prospective record can help show timing and recurrence.} one{One daily entry can begin a personal record, but repeated cycles are needed to interpret timing.} other{{count} daily entries can help show timing and recurrence across cycles.}} This summary can support a conversation with a clinician, but it does not diagnose a condition.'**
+  String periodHealthEvidenceConclusion(int count);
+
   /// No description provided for @periodTrackingPrivacyTitle.
   ///
   /// In en, this message translates to:

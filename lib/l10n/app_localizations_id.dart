@@ -10158,6 +10158,27 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Ringkasan kesehatan siklus';
+
+  @override
+  String get periodHealthCyclesLogged => 'Siklus tercatat';
+
+  @override
+  String get periodHealthDailyEntries => 'Catatan harian';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catatan harian dapat menunjukkan waktu dan pengulangan antarsiklus.',
+      one: 'Satu catatan harian memulai riwayat pribadi, tetapi memahami waktu memerlukan beberapa siklus.',
+      zero: 'Belum ada catatan harian. Pencatatan prospektif dapat menunjukkan waktu dan pengulangan.',
+    );
+    return '$_temp0 Ringkasan ini dapat mendukung diskusi klinis, bukan diagnosis.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

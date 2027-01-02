@@ -10332,6 +10332,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Resumen de salud del ciclo';
+
+  @override
+  String get periodHealthCyclesLogged => 'Ciclos registrados';
+
+  @override
+  String get periodHealthDailyEntries => 'Registros diarios';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros diarios pueden mostrar tiempos y recurrencias entre ciclos.',
+      one:
+          'Un registro diario inicia un historial personal, pero interpretar el tiempo requiere ciclos repetidos.',
+      zero: 'Aún no hay registros diarios. Un seguimiento prospectivo puede mostrar tiempos y recurrencias.',
+    );
+    return '$_temp0 Esto apoya una conversación clínica, pero no diagnostica.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

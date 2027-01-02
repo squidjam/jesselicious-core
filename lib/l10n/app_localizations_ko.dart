@@ -10010,6 +10010,27 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => '주기 건강 요약';
+
+  @override
+  String get periodHealthCyclesLogged => '기록된 주기';
+
+  @override
+  String get periodHealthDailyEntries => '일일 기록';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개의 일일 기록은 주기별 시기와 반복을 보여줄 수 있습니다.',
+      one: '하루 기록은 개인 기록의 시작이지만 시기를 해석하려면 여러 주기가 필요합니다.',
+      zero: '아직 일일 기록이 없습니다. 앞으로의 기록은 시기와 반복을 보여줄 수 있습니다.',
+    );
+    return '$_temp0 이 요약은 진료 상담에 도움이 될 수 있지만 진단은 아닙니다.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

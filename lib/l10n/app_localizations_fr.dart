@@ -10371,6 +10371,29 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Synthèse de santé du cycle';
+
+  @override
+  String get periodHealthCyclesLogged => 'Cycles enregistrés';
+
+  @override
+  String get periodHealthDailyEntries => 'Entrées quotidiennes';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entrées quotidiennes peuvent montrer le calendrier et les récurrences entre cycles.',
+      one:
+          'Une entrée quotidienne commence un historique personnel, mais le calendrier demande plusieurs cycles.',
+      zero:
+          'Aucune entrée quotidienne pour l’instant. Des notes prospectives peuvent montrer le calendrier et les récurrences.',
+    );
+    return '$_temp0 Cette synthèse aide un échange clinique, sans poser de diagnostic.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

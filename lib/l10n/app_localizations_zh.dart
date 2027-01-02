@@ -9923,6 +9923,27 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => '周期健康摘要';
+
+  @override
+  String get periodHealthCyclesLogged => '已记录周期';
+
+  @override
+  String get periodHealthDailyEntries => '每日记录';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '此期间有$count条每日记录，可显示跨周期的时机与重复。',
+      one: '一条每日记录可开始个人记录，但判断时机需要多个周期。',
+      zero: '此期间尚无每日记录。持续前瞻记录可显示时机与重复。',
+    );
+    return '$_temp0 此摘要可支持临床讨论，但不能诊断。';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override
@@ -20900,6 +20921,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       zero: '此時間範圍內尚無同時包含兩項所選資料的日期。請繼續記錄。',
     );
     return '$_temp0 這只顯示關聯，並不代表因果；若反覆影響日常生活或訓練，建議與合格醫療人員討論。';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => '週期健康摘要';
+
+  @override
+  String get periodHealthCyclesLogged => '已記錄週期';
+
+  @override
+  String get periodHealthDailyEntries => '每日記錄';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '此期間有$count筆每日記錄，可顯示跨週期的時機與重複。',
+      one: '一筆每日記錄可開始個人記錄，但判讀時機需要多個週期。',
+      zero: '此期間尚無每日記錄。持續前瞻記錄可顯示時機與重複。',
+    );
+    return '$_temp0 此摘要可支援臨床討論，但不能診斷。';
   }
 
   @override

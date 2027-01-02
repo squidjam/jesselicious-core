@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/measures_screen.dart' show showMeasureSheet;
+import '../screens/coaching_evidence_sheet.dart';
 import '../screens/trend_screen.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
@@ -350,6 +351,8 @@ class HealthScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
+                const _PeriodHealthSummaryCard(),
+                const SizedBox(height: 14),
                 PeriodDailyComparisonCard(
                   logs: fit.periodDayLogs,
                   moods: fit.moodEntries,
@@ -404,6 +407,87 @@ class HealthScreen extends StatelessWidget {
       ),
     ],
   ];
+}
+
+class _PeriodHealthSummaryCard extends StatelessWidget {
+  const _PeriodHealthSummaryCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final logs = fit.periodDayLogs;
+    final symptomDays = logs
+        .where((log) => log.painLevel != null || log.flow != null || log.symptoms.isNotEmpty)
+        .length;
+    return SoftCard(
+      key: const ValueKey('period-health-summary-card'),
+      radius: 18,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                t.periodHealthSummaryTitle,
+                style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text),
+              ),
+              TextButton.icon(
+                key: const ValueKey('period-health-evidence'),
+                onPressed: () => showCoachingEvidenceSheet(
+                  context,
+                  'period-health',
+                  conclusion: t.periodHealthEvidenceConclusion(logs.length),
+                ),
+                icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),
+                label: Text(t.coachingEvidenceTitle),
+                style: TextButton.styleFrom(
+                  foregroundColor: gc.textTertiary,
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 18,
+            runSpacing: 12,
+            children: [
+              _summary(gc, '${fit.periodEntries.length}', t.periodHealthCyclesLogged, gc.lavender),
+              _summary(gc, '${logs.length}', t.periodHealthDailyEntries, gc.teal),
+              _summary(
+                gc,
+                fit.avgCycleLength == null ? t.periodNotRecorded : t.periodDays(fit.avgCycleLength!),
+                t.periodAverageCycle,
+                gc.text,
+              ),
+              _summary(gc, '$symptomDays', t.periodSymptoms, gc.magenta),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _summary(GymColors gc, String value, String label, Color color) => SizedBox(
+    width: 138,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: AppTheme.f(18, weight: FontWeight.w800, color: color),
+        ),
+        const SizedBox(height: 2),
+        Text(label, style: AppTheme.f(10.5, color: gc.textSecondary, height: 1.25)),
+      ],
+    ),
+  );
 }
 
 class _HealthHistoryCharts extends StatelessWidget {

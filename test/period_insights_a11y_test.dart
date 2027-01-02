@@ -93,8 +93,22 @@ void main() {
     await tester.ensureVisible(evidence);
     await tester.tap(evidence);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsOneWidget);
+    expect(find.byKey(const ValueKey('open-evidence-prospective-pmdd-diary-2017')), findsOneWidget);
+    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsNothing);
     semantics.dispose();
+  });
+
+  testWidgets('exercise progress uses performance evidence', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(host(cycleDashboard()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cycle-training-evidence')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('open-evidence-menstrual-cycle-performance-meta-2020')), findsOneWidget);
+    expect(find.byKey(const ValueKey('open-evidence-prospective-pmdd-diary-2017')), findsNothing);
   });
 
   testWidgets('period insights inherit RTL and reflow without overflow', (tester) async {

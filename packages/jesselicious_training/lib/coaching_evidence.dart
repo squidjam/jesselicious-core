@@ -76,8 +76,9 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
   ),
   CoachingEvidence(
     id: 'menstrual-cycle-performance-meta-2020',
-    kinds: {'period'},
-    title: 'The Effects of Menstrual Cycle Phase on Exercise Performance in Eumenorrheic Women',
+    kinds: {'period-performance'},
+    title:
+        'The Effects of Menstrual Cycle Phase on Exercise Performance in Eumenorrheic Women',
     authorBody: 'McNulty and colleagues',
     published: '2020',
     identifier: 'DOI 10.1007/s40279-020-01319-3',
@@ -93,8 +94,9 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
   ),
   CoachingEvidence(
     id: 'menstrual-cycle-strength-meta-2024',
-    kinds: {'period'},
-    title: 'The Influence of Menstrual Cycle Phases on Maximal Strength Performance in Healthy Female Adults',
+    kinds: {'period-performance'},
+    title:
+        'The Influence of Menstrual Cycle Phases on Maximal Strength Performance in Healthy Female Adults',
     authorBody: 'Niering and colleagues',
     published: '2024',
     identifier: 'DOI 10.3390/sports12010031',
@@ -110,7 +112,7 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
   ),
   CoachingEvidence(
     id: 'exercise-pms-meta-2020',
-    kinds: {'period'},
+    kinds: {'period-performance'},
     title: 'Exercise for premenstrual syndrome',
     authorBody: 'Pearce and colleagues',
     published: '2020',
@@ -118,7 +120,8 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
     url: 'https://doi.org/10.3399/bjgpopen20X101032',
     takeaway:
         'Exercise may improve physical and psychological PMS symptoms for some people, but the evidence is heterogeneous and often at high risk of bias.',
-    provenance: 'Peer-reviewed systematic review and meta-analysis of randomized trials',
+    provenance:
+        'Peer-reviewed systematic review and meta-analysis of randomized trials',
     reviewedOn: DateTime(2027, 1, 2),
     fingerprint: 'pearce:2020:exercise-pms-meta-v1',
     strength: CoachingEvidenceStrength.limited,
@@ -126,63 +129,119 @@ final coachingEvidenceCatalog = <CoachingEvidence>[
         'A possible group benefit does not prove that a training pattern caused an individual symptom change or that exercise replaces medical care.',
   ),
   CoachingEvidence(
-    id: 'rcog-pms-diary-2018',
-    kinds: {'period'},
-    title: 'Managing premenstrual syndrome (PMS)',
-    authorBody: 'Royal College of Obstetricians and Gynaecologists',
-    published: '2018',
-    identifier: 'Patient information guidance',
-    url:
-        'https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/',
+    id: 'prospective-pmdd-diary-2017',
+    kinds: {'period-health'},
+    title:
+        'Toward the Reliable Diagnosis of DSM-5 Premenstrual Dysphoric Disorder',
+    authorBody: 'Eisenlohr-Moul and colleagues',
+    published: '2017',
+    identifier: 'DOI 10.1176/appi.ajp.2016.15121510',
+    url: 'https://doi.org/10.1176/appi.ajp.2016.15121510',
     takeaway:
-        'Symptoms may vary from cycle to cycle; prospective notes across at least two consecutive cycles can help a clinician assess a repeatable pattern.',
-    provenance: 'National obstetric and gynaecology patient guidance',
+        'Prospective daily symptom ratings across multiple cycles can help clinicians assess recurrent premenstrual mood symptoms more reliably than recall alone.',
+    provenance: 'Peer-reviewed prospective validation study',
     reviewedOn: DateTime(2027, 1, 2),
-    fingerprint: 'rcog:2018:pms-diary-guidance-v1',
-    strength: CoachingEvidenceStrength.consensus,
+    fingerprint: 'eisenlohr-moul:2017:pmdd-prospective-diary-v1',
+    strength: CoachingEvidenceStrength.moderate,
     limitation:
-        'A diary alone does not diagnose PMS or PMDD, and the guidance is explicitly for discussion with a healthcare professional.',
+        'The study recruited people reporting premenstrual emotional symptoms. A diary in this app is not the validated clinical instrument and cannot diagnose PMDD.',
   ),
   CoachingEvidence(
-    id: 'statpearls-premenstrual-disorders-2026',
-    kinds: {'period'},
-    title: 'Premenstrual Disorders',
-    authorBody: 'Miller and Carlson',
-    published: '2026',
-    identifier: 'PubMed PMID 30335340',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/30335340/',
-    takeaway:
-        'Clinical assessment of PMDD includes prospective daily ratings across at least two symptomatic cycles; a clinician may assess sooner when symptoms are severe.',
-    provenance: 'Clinical reference indexed by PubMed',
-    reviewedOn: DateTime(2027, 1, 2),
-    fingerprint: 'statpearls:30335340:premenstrual-disorders-v1',
-    strength: CoachingEvidenceStrength.limited,
-    limitation:
-        'This is a clinical reference rather than a controlled trial. The app cannot make a diagnosis or decide when someone is safe to wait for care.',
-  ),
-  CoachingEvidence(
-    id: 'acog-painful-periods-2020',
-    kinds: {'period'},
-    title: 'Painful Periods',
-    authorBody: 'American College of Obstetricians and Gynecologists',
-    published: '2020; reviewed 2026',
+    id: 'nhs-pmdd-2026',
+    kinds: {'period-health'},
+    title: 'Premenstrual dysphoric disorder (PMDD)',
+    authorBody: 'National Health Service',
+    published: 'Reviewed 2026',
     identifier: 'Patient guidance',
-    url: 'https://www.acog.org/womens-health/faqs/painful-periods',
+    url: 'https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/',
     takeaway:
-        'Recurring period pain that is severe, worsening, or disruptive is a reason to seek medical guidance rather than assume it is normal.',
-    provenance: 'Professional obstetric and gynecology patient guidance',
+        'Severe emotional symptoms may recur before a period and improve after it starts. A symptom diary over at least two cycles can support a clinician discussion.',
+    provenance: 'National public-health patient guidance',
     reviewedOn: DateTime(2027, 1, 2),
-    fingerprint: 'acog:2020:painful-periods-v1',
+    fingerprint: 'nhs:2026:pmdd-guidance-v1',
     strength: CoachingEvidenceStrength.consensus,
     limitation:
-        'The guidance addresses painful periods, not every cause of mood, energy, or training changes. Use it to support, not replace, individualized clinical advice.',
+        'Timing alone does not establish PMDD. Seek help for concerning symptoms without waiting to complete a diary, especially in a mental-health crisis.',
+  ),
+  CoachingEvidence(
+    id: 'nhs-irregular-periods-2026',
+    kinds: {'period-health'},
+    title: 'Irregular periods',
+    authorBody: 'National Health Service',
+    published: 'Reviewed 2026',
+    identifier: 'Patient guidance',
+    url: 'https://www.nhs.uk/symptoms/irregular-periods/',
+    takeaway:
+        'Recording period start dates can reveal a new or repeated change in a personal pattern and provide useful context for a clinician.',
+    provenance: 'National public-health patient guidance',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'nhs:2026:irregular-periods-guidance-v1',
+    strength: CoachingEvidenceStrength.consensus,
+    limitation:
+        'Variation is not necessarily a problem. Age, contraception, pregnancy, illness, and other circumstances can all affect cycle timing.',
+  ),
+  CoachingEvidence(
+    id: 'nhs-heavy-periods-2024',
+    kinds: {'period-health'},
+    title: 'Heavy periods',
+    authorBody: 'National Health Service',
+    published: 'Reviewed 2024',
+    identifier: 'Patient guidance',
+    url: 'https://www.nhs.uk/conditions/heavy-periods/',
+    takeaway:
+        'Heavy bleeding that affects daily life, persists, or occurs with severe pain, between periods, or after sex merits clinical review.',
+    provenance: 'National public-health patient guidance',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'nhs:2024:heavy-periods-guidance-v1',
+    strength: CoachingEvidenceStrength.consensus,
+    limitation:
+        'Product changes and duration can support a discussion, but they do not prove a cause or quantify blood loss accurately for an individual.',
+  ),
+  CoachingEvidence(
+    id: 'acog-menstrual-vital-sign-2015',
+    kinds: {'period-health'},
+    title:
+        'Menstruation in Girls and Adolescents: Using the Menstrual Cycle as a Vital Sign',
+    authorBody: 'American College of Obstetricians and Gynecologists',
+    published: '2015; reaffirmed 2025',
+    identifier: 'Committee opinion',
+    url:
+        'https://www.acog.org/clinical/guidance/committee-opinion/2015/12/menstruation-in-girls-and-adolescents-using-the-menstrual-cycle-as-a-vital-sign/',
+    takeaway:
+        'Menstrual timing and bleeding patterns can be a useful part of an overall health conversation.',
+    provenance: 'Professional obstetric and gynecology committee opinion',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'acog:2015:menstrual-cycle-vital-sign-v1',
+    strength: CoachingEvidenceStrength.consensus,
+    limitation:
+        'This guidance specifically concerns adolescents. A menstrual pattern alone does not identify a condition or determine treatment.',
+  ),
+  CoachingEvidence(
+    id: 'self-tracked-cycle-variation-2020',
+    kinds: {'period-health'},
+    title:
+        'Characterizing physiological and symptomatic variation in menstrual cycles using self-tracked mobile-health data',
+    authorBody: 'Li and colleagues',
+    published: '2020',
+    identifier: 'DOI 10.1038/s41746-020-0269-8',
+    url: 'https://doi.org/10.1038/s41746-020-0269-8',
+    takeaway:
+        'Longitudinal self-tracking can reveal variation in cycle length and reported symptoms across cycles.',
+    provenance: 'Peer-reviewed observational study of mobile-health data',
+    reviewedOn: DateTime(2027, 1, 2),
+    fingerprint: 'li:2020:self-tracked-cycle-variation-v1',
+    strength: CoachingEvidenceStrength.moderate,
+    limitation:
+        'The data were self-reported and from selected users aged 21 to 33 without hormonal contraception or an IUD. Engagement and selection bias limit generalization.',
   ),
 ];
 
 List<CoachingEvidence> coachingEvidenceFor(String kind, {DateTime? now}) {
   final at = now ?? DateTime.now();
   return List.unmodifiable(
-    coachingEvidenceCatalog.where((e) => e.kinds.contains(kind) && e.isSafeAndCurrent(at)),
+    coachingEvidenceCatalog.where(
+      (e) => e.kinds.contains(kind) && e.isSafeAndCurrent(at),
+    ),
   );
 }
 
@@ -206,7 +265,14 @@ List<String> auditCoachingEvidence({DateTime? now}) {
       issues.add('Stale evidence: ${evidence.id}');
     }
   }
-  for (final kind in const {'load', 'muscle', 'balance', 'up', 'period'}) {
+  for (final kind in const {
+    'load',
+    'muscle',
+    'balance',
+    'up',
+    'period-performance',
+    'period-health',
+  }) {
     if (coachingEvidenceFor(kind, now: at).isEmpty) {
       issues.add('Missing evidence: $kind');
     }

@@ -61,7 +61,7 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
                 key: const ValueKey('cycle-training-evidence'),
                 onPressed: () => showCoachingEvidenceSheet(
                   context,
-                  'period',
+                  'period-performance',
                   conclusion: t.periodCorrelationEvidenceConclusion(
                     {for (final item in observations) item.date}.length,
                   ),

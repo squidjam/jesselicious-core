@@ -10349,6 +10349,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Riepilogo salute del ciclo';
+
+  @override
+  String get periodHealthCyclesLogged => 'Cicli registrati';
+
+  @override
+  String get periodHealthDailyEntries => 'Voci giornaliere';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci giornaliere possono mostrare tempi e ricorrenze tra cicli.',
+      one: 'Una voce giornaliera avvia uno storico personale, ma per interpretare i tempi servono più cicli.',
+      zero: 'Non ci sono ancora voci giornaliere. Le note prospettiche possono mostrare tempi e ricorrenze.',
+    );
+    return '$_temp0 Questo riepilogo può aiutare un confronto clinico, ma non è una diagnosi.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

@@ -9998,6 +9998,27 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => '周期の健康サマリー';
+
+  @override
+  String get periodHealthCyclesLogged => '記録した周期';
+
+  @override
+  String get periodHealthDailyEntries => '日々の記録';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の日次記録は、周期間のタイミングや再発を示すことがあります。',
+      one: '1件の日次記録は個人の履歴の始まりですが、タイミングの判断には複数周期が必要です。',
+      zero: '日々の記録はまだありません。継続記録はタイミングと再発を示すことがあります。',
+    );
+    return '$_temp0 これは医療相談を支える情報であり、診断ではありません。';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

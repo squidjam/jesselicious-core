@@ -10295,6 +10295,27 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'চক্রের স্বাস্থ্য সারাংশ';
+
+  @override
+  String get periodHealthCyclesLogged => 'নথিভুক্ত চক্র';
+
+  @override
+  String get periodHealthDailyEntries => 'দৈনিক এন্ট্রি';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি দৈনিক এন্ট্রি চক্রজুড়ে সময় ও পুনরাবৃত্তি বোঝাতে পারে।',
+      one: 'একটি দৈনিক এন্ট্রি ব্যক্তিগত রেকর্ড শুরু করে, কিন্তু সময় বোঝাতে পুনরাবৃত্ত চক্র দরকার।',
+      zero: 'এখনো কোনো দৈনিক এন্ট্রি নেই। ভবিষ্যতের নোট সময় ও পুনরাবৃত্তি বোঝাতে পারে।',
+    );
+    return '$_temp0 এটি চিকিৎসকের সঙ্গে আলোচনায় সহায়ক, কিন্তু রোগ নির্ণয় করে না।';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

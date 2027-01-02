@@ -10274,6 +10274,27 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'चक्र स्वास्थ्य सारांश';
+
+  @override
+  String get periodHealthCyclesLogged => 'दर्ज चक्र';
+
+  @override
+  String get periodHealthDailyEntries => 'दैनिक प्रविष्टियाँ';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दैनिक प्रविष्टियाँ चक्रों में समय और दोहराव दिखा सकती हैं।',
+      one: 'एक दैनिक प्रविष्टि व्यक्तिगत रिकॉर्ड शुरू करती है; समय समझने के लिए कई चक्र चाहिए।',
+      zero: 'अभी कोई दैनिक प्रविष्टि नहीं है। आगे के नोट्स समय और दोहराव दिखा सकते हैं।',
+    );
+    return '$_temp0 यह सारांश चिकित्सक से चर्चा में सहायक है, लेकिन निदान नहीं है।';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

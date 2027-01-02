@@ -10345,6 +10345,27 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Samenvatting cyclusgezondheid';
+
+  @override
+  String get periodHealthCyclesLogged => 'Vastgelegde cycli';
+
+  @override
+  String get periodHealthDailyEntries => 'Dagelijkse registraties';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagelijkse registraties kunnen timing en herhaling tussen cycli laten zien.',
+      one: 'Eén dagelijkse registratie begint een persoonlijk dossier; timing vraagt om meerdere cycli.',
+      zero: 'Nog geen dagelijkse registraties. Prospectieve notities kunnen timing en herhaling laten zien.',
+    );
+    return '$_temp0 Deze samenvatting ondersteunt een klinisch gesprek, maar is geen diagnose.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

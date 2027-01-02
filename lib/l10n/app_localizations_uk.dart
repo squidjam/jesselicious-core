@@ -10538,6 +10538,28 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Зведення здоров’я циклу';
+
+  @override
+  String get periodHealthCyclesLogged => 'Записані цикли';
+
+  @override
+  String get periodHealthDailyEntries => 'Щоденні записи';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count щоденних записів можуть показати час і повторюваність між циклами.',
+      one:
+          'Один щоденний запис починає особисту історію, але для інтерпретації часу потрібні повторні цикли.',
+      zero: 'Щоденних записів ще немає. Проспективні нотатки можуть показати час і повторюваність.',
+    );
+    return '$_temp0 Це зведення допомагає клінічній розмові, але не ставить діагноз.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

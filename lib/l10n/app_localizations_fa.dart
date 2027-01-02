@@ -10209,6 +10209,27 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'خلاصه سلامت چرخه';
+
+  @override
+  String get periodHealthCyclesLogged => 'چرخه‌های ثبت‌شده';
+
+  @override
+  String get periodHealthDailyEntries => 'ورودی‌های روزانه';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ورودی روزانه می‌تواند زمان‌بندی و تکرار بین چرخه‌ها را نشان دهد.',
+      one: 'یک ورودی روزانه شروع یک سابقه شخصی است، اما تفسیر زمان‌بندی به چرخه‌های تکراری نیاز دارد.',
+      zero: 'هنوز ورودی روزانه‌ای نیست. یادداشت‌های آینده می‌توانند زمان‌بندی و تکرار را نشان دهند.',
+    );
+    return '$_temp0 این خلاصه گفت‌وگو با متخصص را پشتیبانی می‌کند، اما تشخیص نیست.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

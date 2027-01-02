@@ -10303,6 +10303,27 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'Döngü sağlık özeti';
+
+  @override
+  String get periodHealthCyclesLogged => 'Kaydedilen döngüler';
+
+  @override
+  String get periodHealthDailyEntries => 'Günlük kayıtlar';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count günlük kayıt döngüler arasındaki zamanlama ve tekrarı gösterebilir.',
+      one: 'Bir günlük kayıt kişisel geçmiş başlatır; zamanlamayı yorumlamak için birden çok döngü gerekir.',
+      zero: 'Henüz günlük kayıt yok. İleriye dönük notlar zamanlama ve tekrarı gösterebilir.',
+    );
+    return '$_temp0 Bu özet klinik görüşmeyi destekler, tanı koymaz.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

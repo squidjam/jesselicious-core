@@ -203,7 +203,7 @@ class _PeriodDailyComparisonCardState extends State<PeriodDailyComparisonCard> {
               key: const ValueKey('period-correlation-evidence'),
               onPressed: () => showCoachingEvidenceSheet(
                 context,
-                'period',
+                'period-health',
                 conclusion: t.periodCorrelationEvidenceConclusion(matchedDays),
               ),
               icon: const Icon(PhosphorIconsRegular.bookOpen, size: 13),

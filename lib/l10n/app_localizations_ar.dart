@@ -10409,6 +10409,27 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'ملخص صحة الدورة';
+
+  @override
+  String get periodHealthCyclesLogged => 'الدورات المسجلة';
+
+  @override
+  String get periodHealthDailyEntries => 'إدخالات يومية';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إدخالًا يوميًا قد يوضح التوقيت والتكرار عبر الدورات.',
+      one: 'إدخال يومي واحد يبدأ سجلاً شخصيًا، لكن تفسير التوقيت يحتاج دورات متكررة.',
+      zero: 'لا توجد إدخالات يومية بعد. يمكن للسجل المستقبلي أن يوضح التوقيت والتكرار.',
+    );
+    return '$_temp0 يمكن لهذا الملخص دعم حديث مع مختص، لكنه لا يشخّص حالة.';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

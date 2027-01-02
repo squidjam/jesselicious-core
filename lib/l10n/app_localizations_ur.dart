@@ -10235,6 +10235,27 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get periodHealthSummaryTitle => 'چکر کی صحت کا خلاصہ';
+
+  @override
+  String get periodHealthCyclesLogged => 'درج شدہ چکر';
+
+  @override
+  String get periodHealthDailyEntries => 'روزانہ اندراجات';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count روزانہ اندراج چکروں کے درمیان وقت اور تکرار دکھا سکتے ہیں۔',
+      one: 'ایک روزانہ اندراج ذاتی ریکارڈ شروع کرتا ہے، مگر وقت سمجھنے کے لیے کئی چکر چاہییں۔',
+      zero: 'ابھی کوئی روزانہ اندراج نہیں۔ آئندہ نوٹس وقت اور تکرار دکھا سکتے ہیں۔',
+    );
+    return '$_temp0 یہ خلاصہ طبی گفتگو میں مدد دیتا ہے، تشخیص نہیں ہے۔';
+  }
+
+  @override
   String get periodTrackingPrivacyTitle => 'A note about period data';
 
   @override

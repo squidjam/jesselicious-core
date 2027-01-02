@@ -1,0 +1,63 @@
+# 0003 — Add cycle-aware training and daily comparisons
+
+- **Status:** Accepted
+- **Date:** 2027-01-02
+- **Owners:** Product and engineering
+
+## Context
+
+Customers can record period days and workouts separately, but the product did
+not expose a focused comparison of shared dates. The desired view needed to
+preserve missing observations, separate session data from daily self-ratings,
+and avoid implying that cycle phase causes performance outcomes.
+
+## Decision
+
+Add two Health views:
+
+- A cycle-training dashboard that compares each selected lift's best working
+  set by estimated phase and summarizes training days and working sets for
+  recent cycle windows.
+- A daily comparison for 7D, 30D, 90D, and 6M that aligns daily energy, sleep,
+  pain, workout sessions, working sets, and duration with estimated cycle
+  context.
+
+Missing values remain gaps. A non-zero or zero training value is never
+substituted for an absent daily rating. The views use neutral, non-causal copy
+and appear only when period tracking is enabled and a period has been
+recorded.
+
+## Alternatives considered
+
+- Port the candidate aggregate dashboard. Rejected because it mixed
+  calculations and presentation, depended on incomplete APIs, and made
+  broader claims than the available data supports.
+- Fill missing days with zero. Rejected because it would misrepresent absent
+  observations as real values.
+- Show the views for all Health users. Rejected because the analysis depends
+  on recorded period and consent-gated state.
+
+## Consequences
+
+- Calculations are reusable services independent of Flutter presentation.
+- Health gains useful cycle/training context without replacing the existing
+  period flow.
+- Phase assignments remain estimates and must not be described as medical
+  conclusions.
+- User-facing strings stay in localization resources; the dedicated
+  localization pass remains deferred.
+
+## Validation
+
+- `test/cycle_training_insights_test.dart`
+- `test/period_daily_comparison_test.dart`
+- `test/health_test.dart`
+- The Android debug APK builds successfully.
+
+## Implementation
+
+- `lib/services/cycle_training_insights.dart`
+- `lib/services/period_daily_comparison.dart`
+- `lib/widgets/cycle_training_dashboard.dart`
+- `lib/widgets/period_daily_comparison_card.dart`
+- `lib/widgets/health_cards.dart`

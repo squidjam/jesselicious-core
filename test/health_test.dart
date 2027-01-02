@@ -429,7 +429,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.periodTracking), findsOneWidget);
-    await tester.tap(find.text(t.periodTracking));
+    expect(find.byKey(const ValueKey('cycle-training-dashboard')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-comparison-card')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-rating-chart')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-training-chart')), findsOneWidget);
+    final sevenDays = find.byKey(const ValueKey('period-daily-window-days7'));
+    await tester.ensureVisible(sevenDays);
+    await tester.tap(sevenDays);
+    await tester.pump();
+    expect(tester.widget<ChoiceChip>(sevenDays).selected, isTrue);
+    final periodLink = find.text(t.periodTracking);
+    await tester.ensureVisible(periodLink);
+    await tester.tap(periodLink);
     expect(fit.route, 'period');
   });
 

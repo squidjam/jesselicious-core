@@ -64,7 +64,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _frames.addAll(list);
     if (_frames.length < 45) return;
     _stopProbe();
-    final heavy = _frames.where((f) => (f.buildDuration + f.rasterDuration).inMilliseconds > 24).length;
+    final heavy = _frames
+        .where((f) => (f.buildDuration + f.rasterDuration).inMilliseconds > 24)
+        .length;
     if (heavy > _frames.length * 0.25) _markSlow();
   }
 
@@ -91,7 +93,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _go(int i) {
     FocusManager.instance.primaryFocus?.unfocus();
-    _page.animateToPage(i, duration: const Duration(milliseconds: 340), curve: Curves.easeOutCubic);
+    _page.animateToPage(
+      i,
+      duration: const Duration(milliseconds: 340),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _onPage(int i) {
@@ -107,7 +113,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (keyboardInUse) {
       FocusManager.instance.primaryFocus?.unfocus();
       await SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
-      for (var i = 0; i < 10 && mounted && MediaQuery.viewInsetsOf(context).bottom > 0; i++) {
+      for (
+        var i = 0;
+        i < 10 && mounted && MediaQuery.viewInsetsOf(context).bottom > 0;
+        i++
+      ) {
         await Future<void>.delayed(const Duration(milliseconds: 50));
       }
     }
@@ -117,7 +127,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     for (final preset in kPlacePresets) {
       final gear = _places[preset];
       if (gear == null) continue;
-      final id = fit.addPlace(t.placePresetName(preset), equipment: {...gear, 'Bodyweight'});
+      final id = fit.addPlace(
+        t.placePresetName(preset),
+        equipment: {...gear, 'Bodyweight'},
+      );
       if (id.isNotEmpty) first ??= id;
     }
     if (first != null && fit.activePlaceId != first) fit.setActivePlace(first);
@@ -170,14 +183,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       width: size,
                       height: size,
                       clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
+                      decoration: BoxDecoration(
+                        color: gc.bgRaised,
+                        shape: BoxShape.circle,
+                      ),
                       foregroundDecoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(color: gc.border, width: 1.5),
                       ),
                       child: bytes == null
                           ? DefaultProfileAvatar(size: size)
-                          : Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
+                          : Image.memory(
+                              bytes,
+                              fit: BoxFit.cover,
+                              gaplessPlayback: true,
+                            ),
                     ),
                     Positioned(
                       right: size * 0.02,
@@ -190,7 +210,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: gc.bg, width: 3),
                         ),
-                        child: Icon(PhosphorIconsBold.camera, size: badge * 0.44, color: gc.onMagenta),
+                        child: Icon(
+                          PhosphorIconsBold.camera,
+                          size: badge * 0.44,
+                          color: gc.onMagenta,
+                        ),
                       ),
                     ),
                   ],
@@ -214,7 +238,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _wide = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
     final content = Column(
       children: [
-        ValueListenableBuilder<int>(valueListenable: _at, builder: (_, _, _) => _topBar(gc)),
+        ValueListenableBuilder<int>(
+          valueListenable: _at,
+          builder: (_, _, _) => _topBar(gc),
+        ),
         Expanded(
           child: RepaintBoundary(
             child: PageView(
@@ -237,7 +264,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
         ),
-        ValueListenableBuilder<int>(valueListenable: _at, builder: (_, _, _) => _bottomBar(gc)),
+        ValueListenableBuilder<int>(
+          valueListenable: _at,
+          builder: (_, _, _) => _bottomBar(gc),
+        ),
       ],
     );
     return Scaffold(
@@ -274,7 +304,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _topBar(GymColors gc) {
     return Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 30, 36, 0) : const EdgeInsets.fromLTRB(24, 16, 16, 0),
+      padding: _wide
+          ? const EdgeInsets.fromLTRB(44, 30, 36, 0)
+          : const EdgeInsets.fromLTRB(24, 16, 16, 0),
       child: Row(
         children: [
           Expanded(
@@ -304,7 +336,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
               child: Text(
                 t.skip2,
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary),
+                style: AppTheme.f(
+                  12.5,
+                  weight: FontWeight.w600,
+                  color: gc.textTertiary,
+                ),
               ),
             ),
           ),
@@ -323,7 +359,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       onTap: () => _index == _last ? _finish() : _go(_index + 1),
     );
     return Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
+      padding: _wide
+          ? const EdgeInsets.fromLTRB(44, 8, 44, 32)
+          : const EdgeInsets.fromLTRB(24, 8, 24, 22),
       child: Row(
         children: [
           if (_index > 0)
@@ -334,11 +372,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: 56,
                 height: 56,
                 margin: const EdgeInsetsDirectional.only(end: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.textSecondary),
+                decoration: BoxDecoration(
+                  color: gc.bgRaised,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  PhosphorIconsBold.arrowLeft,
+                  size: 18,
+                  color: gc.textSecondary,
+                ),
               ),
             ),
-          if (_wide) ...[const Spacer(), SizedBox(width: 240, child: next)] else Expanded(child: next),
+          if (_wide) ...[
+            const Spacer(),
+            SizedBox(width: 240, child: next),
+          ] else
+            Expanded(child: next),
         ],
       ),
     );
@@ -352,7 +401,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     required Widget child,
     Widget Function(double height)? hero,
   }) {
-    if (_wide) return _split(gc, step: step, title: title, why: why, child: child, hero: hero);
+    if (_wide)
+      return _split(
+        gc,
+        step: step,
+        title: title,
+        why: why,
+        child: child,
+        hero: hero,
+      );
     return LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
@@ -389,7 +446,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     title,
-                    style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, height: 1.12),
+                    style: AppTheme.f(
+                      30,
+                      weight: FontWeight.w800,
+                      color: gc.text,
+                      height: 1.12,
+                    ),
                   ),
                 ),
               ),
@@ -400,7 +462,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     why,
-                    style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
+                    style: AppTheme.f(
+                      13.5,
+                      weight: FontWeight.w500,
+                      color: gc.textSecondary,
+                      height: 1.45,
+                    ),
                   ),
                 ),
               ),
@@ -448,7 +515,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         1,
                         Text(
                           title,
-                          style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text, height: 1.08),
+                          style: AppTheme.f(
+                            40,
+                            weight: FontWeight.w800,
+                            color: gc.text,
+                            height: 1.08,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -478,7 +550,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(28),
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: box.maxHeight - 40 - 56),
+                      constraints: BoxConstraints(
+                        minHeight: box.maxHeight - 40 - 56,
+                      ),
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 440),
@@ -486,7 +560,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              if (heroBox != null) ...[_in(0, heroBox), const SizedBox(height: 26)],
+                              if (heroBox != null) ...[
+                                _in(0, heroBox),
+                                const SizedBox(height: 26),
+                              ],
                               _in(3, child),
                             ],
                           ),
@@ -505,13 +582,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _label(GymColors gc, String text) => Text(
     text.toUpperCase(),
-    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4),
+    style: AppTheme.f(
+      10.5,
+      weight: FontWeight.w700,
+      color: gc.textTertiary,
+      letterSpacing: 1.4,
+    ),
   );
 
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -533,7 +618,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _rowIcon(GymColors gc, IconData icon, {Color? color}) => Padding(
     padding: const EdgeInsetsDirectional.only(end: 14),
-    child: SizedBox(width: 22, child: Icon(icon, size: 19, color: color ?? gc.textSecondary)),
+    child: SizedBox(
+      width: 22,
+      child: Icon(icon, size: 19, color: color ?? gc.textSecondary),
+    ),
   );
 
   Widget _welcome(GymColors gc) {
@@ -563,7 +651,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     2,
                     Text(
                       'Jesselicious',
-                      style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1),
+                      style: AppTheme.f(
+                        52,
+                        weight: FontWeight.w800,
+                        color: gc.text,
+                        height: 1,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -571,7 +664,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     3,
                     Text(
                       kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
-                      style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5),
+                      style: AppTheme.f(
+                        15,
+                        weight: FontWeight.w500,
+                        color: gc.textSecondary,
+                        height: 1.5,
+                      ),
                     ),
                   ),
                 ],
@@ -593,11 +691,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: _in(
                     4,
                     _group(gc, [
-                      _promise(gc, PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
+                      _promise(
+                        gc,
+                        PhosphorIconsRegular.gift,
+                        t.freeForever,
+                        t.freeForeverWhy,
+                      ),
                       kIsWeb
-                          ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-                          : _promise(gc, PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
-                      _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+                          ? _promise(
+                              gc,
+                              PhosphorIconsRegular.hardDrives,
+                              t.webOwnServer,
+                              t.webOwnServerWhy,
+                            )
+                          : _promise(
+                              gc,
+                              PhosphorIconsRegular.wifiSlash,
+                              t.fullyOffline,
+                              t.fullyOfflineWhy,
+                            ),
+                      _promise(
+                        gc,
+                        PhosphorIconsRegular.export,
+                        t.yoursToTake,
+                        t.yoursToTakeWhy,
+                      ),
                     ]),
                   ),
                 ),
@@ -649,7 +767,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     'Jesselicious',
-                    style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1),
+                    style: AppTheme.f(
+                      44,
+                      weight: FontWeight.w800,
+                      color: gc.text,
+                      height: 1,
+                    ),
                   ),
                 ),
               ),
@@ -660,7 +783,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
-                    style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5),
+                    style: AppTheme.f(
+                      14.5,
+                      weight: FontWeight.w500,
+                      color: gc.textSecondary,
+                      height: 1.5,
+                    ),
                   ),
                 ),
               ),
@@ -668,11 +796,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               _in(
                 4,
                 _group(gc, [
-                  _promise(gc, PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
+                  _promise(
+                    gc,
+                    PhosphorIconsRegular.gift,
+                    t.freeForever,
+                    t.freeForeverWhy,
+                  ),
                   kIsWeb
-                      ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-                      : _promise(gc, PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
-                  _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+                      ? _promise(
+                          gc,
+                          PhosphorIconsRegular.hardDrives,
+                          t.webOwnServer,
+                          t.webOwnServerWhy,
+                        )
+                      : _promise(
+                          gc,
+                          PhosphorIconsRegular.wifiSlash,
+                          t.fullyOffline,
+                          t.fullyOfflineWhy,
+                        ),
+                  _promise(
+                    gc,
+                    PhosphorIconsRegular.export,
+                    t.yoursToTake,
+                    t.yoursToTakeWhy,
+                  ),
                 ]),
               ),
             ],
@@ -682,31 +830,44 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _promise(GymColors gc, IconData icon, String title, String why) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(padding: const EdgeInsets.only(top: 1), child: _rowIcon(gc, icon)),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text),
+  Widget _promise(GymColors gc, IconData icon, String title, String why) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: _rowIcon(gc, icon),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTheme.f(
+                      14.5,
+                      weight: FontWeight.w600,
+                      color: gc.text,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    why,
+                    style: AppTheme.f(
+                      12.5,
+                      weight: FontWeight.w500,
+                      color: gc.textSecondary,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 3),
-              Text(
-                why,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   Widget _nameStep(GymColors gc) {
     return _step(
@@ -748,7 +909,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       : Text(
                           name.characters.first.toUpperCase(),
                           key: ValueKey(name.characters.first.toUpperCase()),
-                          style: AppTheme.f(avatar * 0.44, weight: FontWeight.w800, color: gc.onMagenta),
+                          style: AppTheme.f(
+                            avatar * 0.44,
+                            weight: FontWeight.w800,
+                            color: gc.onMagenta,
+                          ),
                         ),
                 ),
               ),
@@ -760,7 +925,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   t.onbHello(name.isEmpty ? '…' : name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text),
+                  style: AppTheme.f(
+                    26,
+                    weight: FontWeight.w800,
+                    color: gc.text,
+                  ),
                 ),
               ),
             ],
@@ -778,12 +947,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.done,
-                  style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text),
+                  style: AppTheme.f(
+                    17,
+                    weight: FontWeight.w700,
+                    color: gc.text,
+                  ),
                   cursorColor: gc.teal,
                   onSubmitted: (_) => _go(2),
                   decoration: InputDecoration(
                     hintText: t.onbNameHint,
-                    hintStyle: AppTheme.f(17, weight: FontWeight.w600, color: gc.textTertiary),
+                    hintStyle: AppTheme.f(
+                      17,
+                      weight: FontWeight.w600,
+                      color: gc.textTertiary,
+                    ),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 20),
                   ),
@@ -822,7 +999,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           switchInCurve: Curves.easeOutCubic,
           transitionBuilder: (child, a) => FadeTransition(
             opacity: a,
-            child: ScaleTransition(scale: Tween(begin: 0.94, end: 1.0).animate(a), child: child),
+            child: ScaleTransition(
+              scale: Tween(begin: 0.94, end: 1.0).animate(a),
+              child: child,
+            ),
           ),
           child: SizedBox(
             key: ValueKey(art.id),
@@ -860,15 +1040,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           PhosphorIconsRegular.genderIntersex,
           'Gender',
           SegToggle([
-            SegOption(t.male, p.gender == 'male', () => _up(() => fit.updateProfile(gender: 'male'))),
-            SegOption(t.female, p.gender == 'female', () => _up(() => fit.updateProfile(gender: 'female'))),
-            SegOption('Both', p.gender == 'both', () => _up(() => fit.updateProfile(gender: 'both'))),
-            SegOption('None', p.gender == 'none', () => _up(() => fit.updateProfile(gender: 'none'))),
+            SegOption(
+              t.male,
+              p.gender == 'male',
+              () => _up(() => fit.updateProfile(gender: 'male')),
+            ),
+            SegOption(
+              t.female,
+              p.gender == 'female',
+              () => _up(() => fit.updateProfile(gender: 'female')),
+            ),
+            SegOption(
+              'Both',
+              p.gender == 'both',
+              () => _up(() => fit.updateProfile(gender: 'both')),
+            ),
+            SegOption(
+              'None',
+              p.gender == 'none',
+              () => _up(() => fit.updateProfile(gender: 'none')),
+            ),
           ], hPad: 6),
           responsive: true,
         ),
-        _valueRow(gc, PhosphorIconsRegular.cake, t.ageLabel, '${p.age}', editAge),
-        _valueRow(gc, PhosphorIconsRegular.ruler, t.heightLabel, fit.heightLabel(p.heightCm), editHeight),
+        _valueRow(
+          gc,
+          PhosphorIconsRegular.cake,
+          t.ageLabel,
+          '${p.age}',
+          editAge,
+        ),
+        _valueRow(
+          gc,
+          PhosphorIconsRegular.ruler,
+          t.heightLabel,
+          fit.heightLabel(p.heightCm),
+          editHeight,
+        ),
         _valueRow(
           gc,
           PhosphorIconsRegular.scales,
@@ -880,46 +1088,58 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _bodyRow(GymColors gc, IconData icon, String label, Widget control, {bool responsive = false}) =>
-      ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 58),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final labelWidget = Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _rowIcon(gc, icon),
-                  Flexible(
-                    child: Text(
-                      sentenceCase(label),
-                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text),
-                    ),
+  Widget _bodyRow(
+    GymColors gc,
+    IconData icon,
+    String label,
+    Widget control, {
+    bool responsive = false,
+  }) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 58),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final labelWidget = Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _rowIcon(gc, icon),
+              Flexible(
+                child: Text(
+                  sentenceCase(label),
+                  style: AppTheme.f(
+                    14.5,
+                    weight: FontWeight.w500,
+                    color: gc.text,
                   ),
-                ],
-              );
-              if (responsive && constraints.maxWidth < 430) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    labelWidget,
-                    const SizedBox(height: 8),
-                    Align(alignment: AlignmentDirectional.centerEnd, child: control),
-                  ],
-                );
-              }
-              return Row(
-                children: [
-                  Expanded(child: labelWidget),
-                  const SizedBox(width: 12),
-                  control,
-                ],
-              );
-            },
-          ),
-        ),
-      );
+                ),
+              ),
+            ],
+          );
+          if (responsive && constraints.maxWidth < 430) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                labelWidget,
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: control,
+                ),
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: labelWidget),
+              const SizedBox(width: 12),
+              control,
+            ],
+          );
+        },
+      ),
+    ),
+  );
 
   Widget _valueRow(
     GymColors gc,
@@ -944,10 +1164,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               Text(
                 value,
-                style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text),
+                style: AppTheme.f(
+                  15.5,
+                  weight: FontWeight.w700,
+                  color: gc.text,
+                ),
               ),
               const SizedBox(width: 8),
-              Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+              Icon(
+                PhosphorIconsBold.caretRight,
+                size: 13,
+                color: gc.textTertiary,
+              ),
             ],
           ),
         ),
@@ -978,7 +1206,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   MediaQuery.withNoTextScaling(
                     child: RollingText(
                       '$goal',
-                      style: AppTheme.d(h * 0.3, weight: FontWeight.w800, color: gc.text, height: 1.4),
+                      style: AppTheme.d(
+                        h * 0.3,
+                        weight: FontWeight.w800,
+                        color: gc.text,
+                        height: 1.4,
+                      ),
                     ),
                   ),
                   SizedBox(
@@ -986,7 +1219,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        t.perWeek(goal).replaceFirst('$goal', '').trim().toUpperCase(),
+                        t
+                            .perWeek(goal)
+                            .replaceFirst('$goal', '')
+                            .trim()
+                            .toUpperCase(),
                         textAlign: TextAlign.center,
                         style: AppTheme.f(
                           10,
@@ -1023,7 +1260,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     label: t.perWeek(n),
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => _up(() => fit.updateProfile(weeklyGoalDelta: n - goal)),
+                      onTap: () => _up(
+                        () => fit.updateProfile(weeklyGoalDelta: n - goal),
+                      ),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
@@ -1033,7 +1272,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: n <= goal ? gc.lavender : gc.bgRaised2,
                           shape: BoxShape.circle,
-                          border: n <= goal ? null : Border.all(color: gc.border, width: 1.5),
+                          border: n <= goal
+                              ? null
+                              : Border.all(color: gc.border, width: 1.5),
                         ),
                         child: Text(
                           '$n',
@@ -1076,7 +1317,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     MediaQuery.withNoTextScaling(
                       child: RollingText(
                         kg ? '100' : '225',
-                        style: AppTheme.d(h * 0.42, weight: FontWeight.w800, color: gc.text, height: 1.4),
+                        style: AppTheme.d(
+                          h * 0.42,
+                          weight: FontWeight.w800,
+                          color: gc.text,
+                          height: 1.4,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -1085,7 +1331,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Text(
                         fit.units,
                         key: ValueKey(fit.units),
-                        style: AppTheme.f(h * 0.15, weight: FontWeight.w800, color: gc.magenta),
+                        style: AppTheme.f(
+                          h * 0.15,
+                          weight: FontWeight.w800,
+                          color: gc.magenta,
+                        ),
                       ),
                     ),
                   ],
@@ -1125,9 +1375,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           decoration: BoxDecoration(
             color: gc.bgRaised,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: on ? gc.magenta : gc.border, width: on ? 2 : 1.5),
+            border: Border.all(
+              color: on ? gc.magenta : gc.border,
+              width: on ? 2 : 1.5,
+            ),
             boxShadow: on
-                ? [BoxShadow(color: dark ? gc.magenta : gc.border, offset: const Offset(3, 3))]
+                ? [
+                    BoxShadow(
+                      color: dark ? gc.magenta : gc.border,
+                      offset: const Offset(3, 3),
+                    ),
+                  ]
                 : null,
           ),
           child: Column(
@@ -1139,19 +1397,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   AnimatedOpacity(
                     duration: const Duration(milliseconds: 200),
                     opacity: on ? 1 : 0,
-                    child: Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.magenta),
+                    child: Icon(
+                      PhosphorIconsFill.checkCircle,
+                      size: 18,
+                      color: gc.magenta,
+                    ),
                   ),
                 ],
               ),
               const Spacer(),
               Text(
                 u,
-                style: AppTheme.f(30, weight: FontWeight.w800, color: on ? gc.magenta : gc.text, height: 1),
+                style: AppTheme.f(
+                  30,
+                  weight: FontWeight.w800,
+                  color: on ? gc.magenta : gc.text,
+                  height: 1,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
                 sample,
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
+                style: AppTheme.f(
+                  11.5,
+                  weight: FontWeight.w600,
+                  color: gc.textTertiary,
+                ),
               ),
             ],
           ),
@@ -1184,7 +1455,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       step: 6,
       title: t.onboardingFoodPrivacyTitle,
       why: t.onboardingFoodPrivacyWhy,
-      hero: (h) => Icon(PhosphorIconsRegular.shieldCheck, size: h * 0.55, color: gc.teal),
+      hero: (h) => Icon(
+        PhosphorIconsRegular.shieldCheck,
+        size: h * 0.55,
+        color: gc.teal,
+      ),
       child: _group(gc, [
         _optInRow(
           gc,
@@ -1192,7 +1467,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           title: t.foodOnlineLookupTitle,
           detail: t.foodOnlineLookupHint,
           on: fit.foodOnlineLookup,
-          onTap: () => _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
+          onTap: () =>
+              _up(() => fit.setFoodOnlineLookup(!fit.foodOnlineLookup)),
         ),
         _optInRow(
           gc,
@@ -1200,7 +1476,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           title: t.moodTracking,
           detail: 'Log daily mood and optional energy, stress, sleep and pain scores locally.',
           on: fit.moodTrackingEnabled,
-          onTap: () => _up(() => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled)),
+          onTap: () =>
+              _up(() => fit.setMoodTrackingEnabled(!fit.moodTrackingEnabled)),
         ),
         _optInRow(
           gc,
@@ -1214,7 +1491,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               return;
             }
             if (await askPeriodTrackingPrivacyWarning(context) && mounted) {
-              _up(() => fit.setPeriodTrackingEnabled(true));
+              _up(fit.enablePeriodTrackingWithConsent);
             }
           },
         ),
@@ -1248,7 +1525,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   color: on ? gc.teal.withValues(alpha: 0.14) : gc.bgRaised2,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 18, color: on ? gc.teal : gc.textSecondary),
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: on ? gc.teal : gc.textSecondary,
+                ),
               ),
               const SizedBox(width: 13),
               Expanded(
@@ -1258,12 +1539,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const SizedBox(height: 1),
                     Text(
                       title,
-                      style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text),
+                      style: AppTheme.f(
+                        14.5,
+                        weight: FontWeight.w800,
+                        color: gc.text,
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       detail,
-                      style: AppTheme.f(12.2, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
+                      style: AppTheme.f(
+                        12.2,
+                        weight: FontWeight.w500,
+                        color: gc.textSecondary,
+                        height: 1.4,
+                      ),
                     ),
                   ],
                 ),
@@ -1286,8 +1576,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: SpeedPanel(
         footer: t.onbSpeedLater,
         rows: [
-          (t.blurSetting, t.onbSpeedBlurHint, _blur, () => setState(() => _blur = !_blur)),
-          (t.onbSpeedMotion, t.onbSpeedMotionHint, _motion, () => setState(() => _motion = !_motion)),
+          (
+            t.blurSetting,
+            t.onbSpeedBlurHint,
+            _blur,
+            () => setState(() => _blur = !_blur),
+          ),
+          (
+            t.onbSpeedMotion,
+            t.onbSpeedMotionHint,
+            _motion,
+            () => setState(() => _motion = !_motion),
+          ),
         ],
       ),
     );
@@ -1300,7 +1600,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
       hero: (h) {
-        final gear = <String>{'Bodyweight', for (final g in _places.values) ...g};
+        final gear = <String>{
+          'Bodyweight',
+          for (final g in _places.values) ...g,
+        };
         final n = _places.isEmpty
             ? fit.allExercises.length
             : fit.allExercises.where((e) => gear.contains(e.equipment)).length;
@@ -1318,17 +1621,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: h * 0.22,
                     height: h * 0.22,
                     decoration: BoxDecoration(
-                      color: _places.containsKey(preset) ? _placeAccent(gc, preset) : gc.bgRaised,
+                      color: _places.containsKey(preset)
+                          ? _placeAccent(gc, preset)
+                          : gc.bgRaised,
                       borderRadius: BorderRadius.circular(h * 0.07),
                       border: Border.all(
-                        color: _places.containsKey(preset) ? _placeAccent(gc, preset) : gc.border,
+                        color: _places.containsKey(preset)
+                            ? _placeAccent(gc, preset)
+                            : gc.border,
                         width: _places.containsKey(preset) ? 2 : 1.5,
                       ),
                     ),
                     child: Icon(
                       _placeIcons[preset],
                       size: h * 0.1,
-                      color: _places.containsKey(preset) ? _placeOnAccent(gc, preset) : gc.textTertiary,
+                      color: _places.containsKey(preset)
+                          ? _placeOnAccent(gc, preset)
+                          : gc.textTertiary,
                     ),
                   ),
               ],
@@ -1337,12 +1646,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             MediaQuery.withNoTextScaling(
               child: RollingText(
                 '$n',
-                style: AppTheme.d(h * 0.28, weight: FontWeight.w800, color: gc.text, height: 1.4),
+                style: AppTheme.d(
+                  h * 0.28,
+                  weight: FontWeight.w800,
+                  color: gc.text,
+                  height: 1.4,
+                ),
               ),
             ),
             Text(
               t.onbPlaceHero.toUpperCase(),
-              style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2),
+              style: AppTheme.f(
+                10,
+                weight: FontWeight.w700,
+                color: gc.textTertiary,
+                letterSpacing: 1.2,
+              ),
             ),
           ],
         );
@@ -1350,7 +1669,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _group(gc, [for (final preset in kPlacePresets) _placeRow(gc, preset)]),
+          _group(gc, [
+            for (final preset in kPlacePresets) _placeRow(gc, preset),
+          ]),
           AnimatedSize(
             duration: const Duration(milliseconds: 260),
             curve: Curves.easeOutCubic,
@@ -1365,7 +1686,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         for (final preset in kPlacePresets)
                           if (_places[preset] case final gear?) ...[
                             Padding(
-                              padding: const EdgeInsetsDirectional.only(start: 4),
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 4,
+                              ),
                               child: _label(
                                 gc,
                                 _places.length > 1
@@ -1382,8 +1705,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   if (e != 'Bodyweight')
                                     Pill(
                                       label: t.equipment(e),
-                                      bg: gear.contains(e) ? gc.lavender : gc.bgRaised,
-                                      fg: gear.contains(e) ? gc.onLavender : gc.textSecondary,
+                                      bg: gear.contains(e)
+                                          ? gc.lavender
+                                          : gc.bgRaised,
+                                      fg: gear.contains(e)
+                                          ? gc.onLavender
+                                          : gc.textSecondary,
                                       onTap: () => setState(() {
                                         if (!gear.remove(e)) gear.add(e);
                                       }),
@@ -1407,7 +1734,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _placeRow(GymColors gc, String preset) {
     final on = _places.containsKey(preset);
     final accent = _placeAccent(gc, preset);
-    final gear = {...?(_places[preset] ?? kPlacePresetGear[preset]), 'Bodyweight'};
+    final gear = {
+      ...?(_places[preset] ?? kPlacePresetGear[preset]),
+      'Bodyweight',
+    };
     final n = fit.allExercises.where((e) => gear.contains(e.equipment)).length;
     return Semantics(
       button: true,
@@ -1416,7 +1746,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         behavior: HitTestBehavior.opaque,
         onTap: () => setState(() {
           if (_places.remove(preset) == null) {
-            _places[preset] = {...?kPlacePresetGear[preset]}..remove('Bodyweight');
+            _places[preset] = {...?kPlacePresetGear[preset]}
+              ..remove('Bodyweight');
           }
         }),
         child: Padding(
@@ -1439,7 +1770,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const SizedBox(height: 2),
                     Text(
                       t.exerciseCount(n),
-                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
+                      style: AppTheme.f(
+                        12,
+                        weight: FontWeight.w500,
+                        color: gc.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -1447,7 +1782,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               AnimatedOpacity(
                 duration: const Duration(milliseconds: 200),
                 opacity: on ? 1 : 0,
-                child: Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.magenta),
+                child: Icon(
+                  PhosphorIconsFill.checkCircle,
+                  size: 18,
+                  color: gc.magenta,
+                ),
               ),
             ],
           ),
@@ -1482,12 +1821,19 @@ class _WeekRing extends CustomPainter {
         ..strokeWidth = stroke
         ..strokeCap = StrokeCap.round
         ..color = Color.lerp(off, on, fill)!;
-      canvas.drawArc(rect, -math.pi / 2 + i * sweep + gap / 2, sweep - gap, false, paint);
+      canvas.drawArc(
+        rect,
+        -math.pi / 2 + i * sweep + gap / 2,
+        sweep - gap,
+        false,
+        paint,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_WeekRing old) => old.lit != lit || old.on != on || old.off != off;
+  bool shouldRepaint(_WeekRing old) =>
+      old.lit != lit || old.on != on || old.off != off;
 }
 
 class _Glow extends StatelessWidget {
@@ -1502,7 +1848,10 @@ class _Glow extends StatelessWidget {
         gradient: RadialGradient(
           center: const Alignment(0.9, -0.85),
           radius: 1.1,
-          colors: [gc.magenta.withValues(alpha: 0.12), gc.bg.withValues(alpha: 0)],
+          colors: [
+            gc.magenta.withValues(alpha: 0.12),
+            gc.bg.withValues(alpha: 0),
+          ],
         ),
       ),
       child: DecoratedBox(
@@ -1510,7 +1859,10 @@ class _Glow extends StatelessWidget {
           gradient: RadialGradient(
             center: const Alignment(-0.9, 0.9),
             radius: 1.0,
-            colors: [gc.marigold.withValues(alpha: 0.07), gc.bg.withValues(alpha: 0)],
+            colors: [
+              gc.marigold.withValues(alpha: 0.07),
+              gc.bg.withValues(alpha: 0),
+            ],
           ),
         ),
         child: const SizedBox.expand(),

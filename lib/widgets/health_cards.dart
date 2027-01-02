@@ -7,16 +7,19 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../screens/measures_screen.dart' show showMeasureSheet;
 import '../screens/trend_screen.dart';
+import '../services/cycle_training_insights.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'charts.dart';
+import 'cycle_training_dashboard.dart';
 import 'entrance.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
 import 'nutrition_art.dart' show ValueLineChart;
+import 'period_daily_comparison_card.dart';
 import 'steps_card.dart' show showStepsSheet;
 import 'ui_kit.dart';
 
@@ -341,6 +344,22 @@ class HealthScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                ),
+                const SizedBox(height: 20),
+                CycleTrainingDashboard(
+                  insights: CycleTrainingInsights.calculate(
+                    periodEntries: fit.periodEntries,
+                    sessions: fit.sessions,
+                    phaseOn: fit.phaseOn,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                PeriodDailyComparisonCard(
+                  logs: fit.periodDayLogs,
+                  sessions: fit.sessions,
+                  phaseOn: fit.phaseOn,
+                  isPeriodDay: fit.isPeriodDay,
+                  today: DateTime.now(),
                 ),
               ],
               for (final g in HealthGroup.values)

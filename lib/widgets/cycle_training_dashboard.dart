@@ -32,6 +32,15 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
         ? const <CycleLiftObservation>[]
         : widget.insights.observationsFor(exerciseId);
     final useReps = observations.isNotEmpty && observations.every((item) => item.load <= 0);
+    final phaseObservations = {
+      for (final phase in PeriodPhase.values)
+        phase: observations.where((item) => item.phase == phase).toList(),
+    };
+    final phaseAverages = phaseObservations.values
+        .map((items) => _phaseAverage(items, useReps))
+        .whereType<double>()
+        .toList();
+    final phaseScale = phaseAverages.isEmpty ? 1.0 : phaseAverages.reduce((a, b) => a > b ? a : b);
     return Column(
       key: const ValueKey('cycle-training-dashboard'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,12 +78,7 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
                     ),
                     const SizedBox(height: 10),
                     for (final phase in PeriodPhase.values)
-                      _phaseRow(
-                        context,
-                        phase,
-                        observations.where((item) => item.phase == phase).toList(),
-                        useReps,
-                      ),
+                      _phaseRow(context, phase, phaseObservations[phase]!, useReps, phaseScale),
                   ],
                 ),
         ),
@@ -108,12 +112,10 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
     PeriodPhase phase,
     List<CycleLiftObservation> observations,
     bool useReps,
+    double scale,
   ) {
     final gc = context.gc;
-    final average = observations.isEmpty
-        ? null
-        : observations.fold<double>(0, (sum, item) => sum + (useReps ? item.reps : item.load)) /
-              observations.length;
+    final average = _phaseAverage(observations, useReps);
     final value = average == null
         ? t.periodInsightsNoPhaseData
         : useReps
@@ -146,18 +148,38 @@ class _CycleTrainingDashboardState extends State<CycleTrainingDashboard> {
                 ],
               ),
               const SizedBox(height: 3),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  value,
-                  style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text),
-                ),
+              LinearProgressIndicator(
+                key: ValueKey('cycle-training-phase-bar-${phase.name}'),
+                value: average == null ? 0 : (average / scale).clamp(0, 1).toDouble(),
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(5),
+                backgroundColor: gc.bgRaised2,
+                color: average == null ? gc.bgRaised2 : gc.lavender,
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  const Spacer(),
+                  Flexible(
+                    child: Text(
+                      value,
+                      textAlign: TextAlign.end,
+                      style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  double? _phaseAverage(List<CycleLiftObservation> observations, bool useReps) {
+    if (observations.isEmpty) return null;
+    return observations.fold<double>(0, (sum, item) => sum + (useReps ? item.reps : item.load)) /
+        observations.length;
   }
 
   Widget _cycleRow(BuildContext context, CycleTrainingWindow window) {

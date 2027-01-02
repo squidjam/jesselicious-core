@@ -65,6 +65,9 @@ void main() {
       find.bySemanticsLabel(t.periodInsightsPhasePoint(t.periodPhaseFollicular, t.voiceReps(8), 1)),
       findsOneWidget,
     );
+    final bars = tester.widgetList<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).toList();
+    expect(bars, hasLength(4));
+    expect(bars.map((bar) => bar.value), [0, 1, 0, 0]);
     expect(find.bySemanticsLabel(t.checkInEnergy), findsWidgets);
     expect(find.bySemanticsLabel(t.allTimeSets), findsWidgets);
     semantics.dispose();

@@ -42,6 +42,8 @@ recorded.
 - Calculations are reusable services independent of Flutter presentation.
 - Health gains useful cycle/training context without replacing the existing
   period flow.
+- The main-app phase progress-bar treatment is preserved in the new lift
+  dashboard, while the existing Progress-screen cycle chart remains unchanged.
 - Phase assignments remain estimates and must not be described as medical
   conclusions.
 - User-facing strings stay in localization resources; the dedicated

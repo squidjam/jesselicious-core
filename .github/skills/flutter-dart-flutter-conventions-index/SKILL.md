@@ -36,6 +36,7 @@ Assumes a **single-package Flutter app** by default. Monorepo / pub-workspace gu
 | Writing `main()`, error handlers, DI overrides, warm-up, app-lifecycle flush-on-background/resume | `flutter-dart-app-startup-and-bootstrap` |
 | Writing a `Notifier`/`AsyncNotifier`, `family`/`autoDispose`, the single write path | `flutter-dart-state-management-riverpod` |
 | Building or refactoring UI, writing `build()`, layout/insets | `flutter-dart-widget-composition` |
+| Designing or improving a screen's hierarchy, visual polish, component inventory, states, and overall experience | `flutter-dart-ui-ux` |
 | Configuring the app router, redirects/auth guards, deep links, nav shells, transitions, PopScope, 404 | `flutter-dart-navigation-and-routing` |
 | Building a `Form`, sync/async field validation, focus traversal, keyboard actions, input formatters | `flutter-dart-forms-and-input` |
 | Rendering loading/empty/error states, snackbars, banners, dialogs, Undo, retry | `flutter-dart-ui-states-and-feedback` |
@@ -77,7 +78,7 @@ Assumes a **single-package Flutter app** by default. Monorepo / pub-workspace gu
 2. **Data layer** Ã¢â‚¬â€ repository = single source of truth / single write path; Drift table + DAO if persisted Ã¢â€ â€™ `flutter-dart-persistence-drift`, `flutter-dart-error-handling-typed-results`
 3. **Service seams** Ã¢â‚¬â€ every side effect behind an injected interface Ã¢â€ â€™ `flutter-dart-service-boundary-and-native`
 4. **ViewModel** Ã¢â‚¬â€ `Notifier`/`AsyncNotifier`, `family`/`autoDispose`, intent methods Ã¢â€ â€™ `flutter-dart-state-management-riverpod`
-5. **View + widgets** Ã¢â‚¬â€ dumb `ConsumerWidget`, small `const` widget classes, forms, responsive layout, RTL-safe geometry, and the loading/empty/error states before the happy path is called done Ã¢â€ â€™ `flutter-dart-widget-composition`, `flutter-dart-ui-states-and-feedback`, `flutter-dart-forms-and-input`, `flutter-dart-adaptive-layout`, `flutter-dart-i18n-rtl-l10n`, `flutter-dart-accessibility-as-code`
+5. **View + widgets** Ã¢â‚¬â€ define the screen hierarchy and visual contract, then build dumb `ConsumerWidget` views from small `const` widget classes, forms, responsive layout, RTL-safe geometry, and the loading/empty/error states before the happy path is called done Ã¢â€ â€™ `flutter-dart-ui-ux`, `flutter-dart-widget-composition`, `flutter-dart-ui-states-and-feedback`, `flutter-dart-forms-and-input`, `flutter-dart-adaptive-layout`, `flutter-dart-i18n-rtl-l10n`, `flutter-dart-accessibility-as-code`
 6. **Wire DI + routing** Ã¢â‚¬â€ providers overridden at the composition root; the feature route registers into the single `go_router` Ã¢â€ â€™ `flutter-dart-app-startup-and-bootstrap`, `flutter-dart-navigation-and-routing`, `flutter-dart-scaffold-feature-module`
 7. **Docs + tests** Ã¢â‚¬â€ `///` on the public surface; core invariants + container/widget tests with fakes Ã¢â€ â€™ `flutter-dart-dartdoc-conventions`, `flutter-dart-testing-strategy`, `flutter-dart-widget-golden-and-a11y-testing`
 8. **Profile, then the CI gate** Ã¢â‚¬â€ measure in profile mode; format/analyze/codegen/test green Ã¢â€ â€™ `flutter-dart-flutter-performance`, `flutter-dart-codegen-and-toolchain`, `flutter-dart-ci-pipeline-and-gates`

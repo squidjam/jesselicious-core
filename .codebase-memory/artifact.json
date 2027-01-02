@@ -1,11 +1,11 @@
 {
     "schema_version": 2,
-    "commit": "fe7539872910235070d47e9a403bec9513715442",
-    "indexed_at": "2027-01-02T17:02:56Z",
+    "commit": "60307b09f17170f38f4eccfd9bcb2ddf55dc55fe",
+    "indexed_at": "2027-01-02T17:27:17Z",
     "project": "C-Projects-jesselicious-core",
-    "nodes": 32054,
-    "edges": 111699,
-    "original_size": 933363712,
-    "compressed_size": 14279464,
-    "compression_level": 3
+    "nodes": 26864,
+    "edges": 107355,
+    "original_size": 1032388608,
+    "compressed_size": 8860659,
+    "compression_level": 9
 }

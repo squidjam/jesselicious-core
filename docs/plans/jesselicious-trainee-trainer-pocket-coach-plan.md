@@ -2,8 +2,8 @@
 
 **Status:** Iteration 4; proposed architecture plan; not authorized for implementation
 **Prepared:** 2026-12-08
-**Replaces for planning purposes:** `assets/docs/plans/system_specification_v19_0_gymmane_fork_trainee_app_zero_retention_trainer_ecosystem.md`
-**Inputs considered:** the v19 ecosystem specification, `docs/server-architecture.md`, `docs/feature-implementation-roadmap.md`, the existing Jesselicious Flutter app and Dart self-host server, Royal Fitness, GymCoach, Endurance Coach, Personal Trainer Skill, Strength Training Coach, AI Gym Coach, Gym AI Trainer, and AI Fitness Planner.
+**Replaces for planning purposes:** `docs/plans/archive/system_specification_v19_0_gymmane_fork_trainee_app_zero_retention_trainer_ecosystem.md`
+**Inputs considered:** the v19 ecosystem specification, `docs/server-architecture.md`, `docs/plans/feature-implementation-roadmap.md`, the existing Jesselicious Flutter app and Dart self-host server, Royal Fitness, GymCoach, Endurance Coach, Personal Trainer Skill, Strength Training Coach, AI Gym Coach, Gym AI Trainer, and AI Fitness Planner.
 
 ## 1. Purpose
 

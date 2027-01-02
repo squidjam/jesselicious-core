@@ -1459,7 +1459,7 @@ Decide and record:
 4. Exact request/response byte limits.
 5. Privacy/legal disclosure review.
 6. Web/Wear behavior.
-7. Whether a provider test call is included and what minimal non-user request it sends.
+7. Include an optional, explicitly initiated provider connection test. It uses a fixed system instruction requiring exactly `{"jesselicious_byok_test":"ok"}` and the fixed user text `Perform the Jesselicious BYOK connection check and return the required marker.` It sends no profile, workout, nutrition, note, image, or other user-entered data; uses a 64-token output cap; shows the exact request in the normal preview and requires explicit Send; never runs on startup, settings open, key save, or activation; and does not persist the response. The preview warns that provider quota or charges may apply.
 
 Stop if:
 
@@ -1587,6 +1587,43 @@ Only after Gemini is stable:
 Do not add multiple provider adapters to make the first phase appear complete. Provider breadth is
 less important than an exact, testable first path.
 
+Implementation record: Phase 7 adds one OpenAI Chat Completions adapter behind the shared provider
+interface. It uses only the fixed `https://api.openai.com/v1/chat/completions` endpoint and bearer
+authentication; users cannot configure a custom host. The stored credential is provider-bound, and
+the transport rejects provider/authentication/host mismatches before opening a client. Shared
+localized copy substitutes the selected provider name while preserving existing translations. No
+workflow parser or application layer is changed for the additional provider.
+
+### Phase 8: Anthropic Messages API
+
+Implement one Anthropic Messages adapter behind the existing provider interface:
+
+1. Use only `https://api.anthropic.com/v1/messages`; do not allow custom hosts or paths.
+2. Send credentials only in `x-api-key` and pin `anthropic-version: 2023-06-01`.
+3. Keep the system instruction separate from the user message and encode supported images as base64
+   image content blocks.
+4. Preserve the shared request, image, response and timeout limits; do not retry or silently change
+   the selected model.
+5. Bind the stored key to Anthropic and verify cross-provider credentials are rejected before
+   transport dispatch.
+6. Map authentication, permission, missing-model, oversized-request, rate-limit, overload,
+   refusal, and truncated-response outcomes to typed failures.
+7. Expose Anthropic in provider settings and preview localization without changing workflow parsers,
+   application layers, review actions or the legacy copy/paste path.
+
+Acceptance:
+
+- adapter request/response, endpoint, credential, transport, settings, localization and security
+  tests pass;
+- no request is sent before the existing explicit preview confirmation;
+- routine, meal/day-plan and food workflows retain the shared parser/review/save boundaries.
+
+Implementation record: Phase 8 adds the Anthropic Messages API as a third selectable provider using
+the fixed endpoint, `x-api-key` authentication and pinned API-version header. The adapter sends the
+shared system instruction separately, uses supported base64 image blocks, treats refusal and
+`max_tokens` stops as typed failures, and shares the existing credential, preview, transport and
+workflow boundaries. No live provider request was made.
+
 ## Suggested first implementation slice
 
 The smallest complete vertical slice is:
@@ -1651,7 +1688,7 @@ The feature is complete when:
 - [ ] Backup restore force-disables BYOK.
 - [ ] Every direct call has exact prompt/attachment/provider preview.
 - [ ] Every direct call requires an explicit Send action.
-- [ ] Gemini direct requests go from the device to Gemini, not through Jesselicious.
+- [ ] Each provider request goes from the device to that provider's allowlisted endpoint, not through Jesselicious.
 - [ ] Routine, meal/day and food-label workflows all use the same core service.
 - [ ] Existing parsers receive provider text and remain the trust boundary.
 - [ ] No routine, meal, recipe, plan or food is persisted before current review actions.

@@ -65,7 +65,7 @@
 - settings_showcase.dart
 - wear_shell.dart
 - onboarding_screen.dart
-- server_card.dart
+- report_sheet.dart
 - backup_zip.dart
 - exercise_preview.dart
 - workout.dart
@@ -83,7 +83,7 @@
 - note_edit_screen.dart
 - period_insights.dart
 - food_scanner.dart
-- sticker_screen.dart
+- ai_plan_screen.dart
 - measures_screen.dart
 - auto_backup.dart
 - fit_file.dart
@@ -109,7 +109,7 @@
 - sqlite_reader.dart
 - desktop.dart
 - svg_icon.dart
-- routes_screen.dart
+- sticker_screen.dart
 - server_link.dart
 - _
 - profile.dart
@@ -118,7 +118,7 @@
 - food_library.dart
 - report_doc.dart
 - home_widget_bridge.dart
-- report_sheet.dart
+- app_colors.dart
 - moments_screen.dart
 - watch_link.dart
 - beeper.dart
@@ -284,11 +284,11 @@ Nodes (656): Batch get, _, _activeCancellation, adding, _aiTagLabel, _aiTags, am
 
 ### Community 24 - "package:flutter/material.dart"
 Cohesion: 0.01
-Nodes (459): body_map.dart, ../catalog/detailed_muscles.dart, charts.dart, coaching_evidence_sheet.dart, dialogs.dart, entrance.dart, file_thumb.dart, glass.dart (+451 more)
+Nodes (500): body_map.dart, ../catalog/detailed_muscles.dart, charts.dart, coaching_evidence_sheet.dart, dialogs.dart, entrance.dart, file_thumb.dart, glass.dart (+492 more)
 
 ### Community 25 - "exercise_detail_screen.dart"
 Cohesion: 0.01
-Nodes (360): ../app/desktop.dart, ../catalog/exercise_catalog.dart, circuit_screen.dart, exercises_screen.dart, history_screen.dart, ladder_sheet.dart, ../models/place.dart, ../models/route_track.dart (+352 more)
+Nodes (349): ../app/desktop.dart, ../catalog/exercise_catalog.dart, circuit_screen.dart, exercises_screen.dart, history_screen.dart, ladder_sheet.dart, ../models/place.dart, package:flutter/rendering.dart (+341 more)
 
 ### Community 26 - "List"
 Cohesion: 0.01
@@ -312,7 +312,7 @@ Nodes (220): Locale get, addCustomGear, _adoptDeviceLanguage, alarmAllowed, alar
 
 ### Community 31 - "State"
 Cohesion: 0.01
-Nodes (217): AnimationController, AppShell, _AppShellState, AutomaticKeepAliveClientMixin, _AddFoodSheet, _AddFoodSheetState, _BatchEditor, _BatchEditorState (+209 more)
+Nodes (215): AnimationController, AppShell, _AppShellState, AutomaticKeepAliveClientMixin, _AddFoodSheet, _AddFoodSheetState, _BatchEditor, _BatchEditorState (+207 more)
 
 ### Community 32 - "progress_screen.dart"
 Cohesion: 0.02
@@ -357,7 +357,7 @@ Nodes (131): Macros get, Meal, _addAmino, Amino, aminoProtein, aminoScores, amou
 
 ### Community 42 - "cutout_editor.dart"
 Cohesion: 0.01
-Nodes (157): BuildContext, CustomClipper, dart:isolate, dart:ui, GymColors get, Image, ImageDescriptor?, ImmutableBuffer? (+149 more)
+Nodes (139): CustomClipper, dart:isolate, dart:ui, double get, Image, ImageDescriptor?, ImmutableBuffer?, activityType (+131 more)
 
 ### Community 43 - "medal.dart"
 Cohesion: 0.02
@@ -368,8 +368,8 @@ Cohesion: 0.02
 Nodes (129): a, _at, avg, _backdrop, before, _bigRow, _bottom, build (+121 more)
 
 ### Community 45 - "body_map.dart"
-Cohesion: 0.01
-Nodes (144): BodyArt get, ../catalog/body_art.dart, ../catalog/body_svg.dart, ../catalog/merged_exercises.dart, package:sync/detailed_muscles.dart, package:sync/sync.dart, Path, return (+136 more)
+Cohesion: 0.02
+Nodes (123): BodyArt get, ../catalog/body_art.dart, ../catalog/body_svg.dart, ../catalog/merged_exercises.dart, package:sync/detailed_muscles.dart, package:sync/sync.dart, Path, return (+115 more)
 
 ### Community 46 - "plan_pdf.dart"
 Cohesion: 0.02
@@ -391,9 +391,9 @@ Nodes (113): static VoidCallback?, wear_sync.dart, _active, _ambient, _arm, atta
 Cohesion: 0.02
 Nodes (92): build, _ButtonNavScrim, child, _column, createState, dispose, dragDevices, initState (+84 more)
 
-### Community 51 - "server_card.dart"
-Cohesion: 0.04
-Nodes (47): DateTime get, int get, _after, at, _copy, countFrom, elapsedAt, end (+39 more)
+### Community 51 - "report_sheet.dart"
+Cohesion: 0.03
+Nodes (77): RangeReport, DateTime get, DateTimeRange, int get, liquid_notch.dart, _after, at, _copy (+69 more)
 
 ### Community 52 - "backup_zip.dart"
 Cohesion: 0.02
@@ -468,9 +468,9 @@ Nodes (74): PeriodMetricSummary? get, add, addFlowAndClots, addProductEvent, add
 Cohesion: 0.03
 Nodes (72): Client, meal_ai.dart, R, barcode, beginsWith, brand, _cacheImage, carbs (+64 more)
 
-### Community 69 - "sticker_screen.dart"
-Cohesion: 0.01
-Nodes (159): Color a,, ../features/workout_video_share/instagram_story.dart, ../features/workout_video_share/video_export.dart, File?, package:file_picker/file_picker.dart, package:flutter/rendering.dart, package:share_plus/share_plus.dart, plan_import_sheet.dart (+151 more)
+### Community 69 - "ai_plan_screen.dart"
+Cohesion: 0.02
+Nodes (94): package:file_picker/file_picker.dart, package:share_plus/share_plus.dart, plan_import_sheet.dart, _activeCancellation, _added, AiPlanScreen, _AiPlanScreenState, _answer (+86 more)
 
 ### Community 70 - "measures_screen.dart"
 Cohesion: 0.03
@@ -574,9 +574,9 @@ Nodes (39): applyParentData, CardFlow, CardFlowData, column, columnsFor, createR
 Cohesion: 0.05
 Nodes (39): package:path_drawing/path_drawing.dart, barbell, barbellThin, bars, build, checkBold, chevronLeft, chevronRight (+31 more)
 
-### Community 95 - "routes_screen.dart"
-Cohesion: 0.04
-Nodes (45): double get, RouteTrack, activityType, ../models/saved_route.dart, distanceMeters, durationSec, fromJson, id (+37 more)
+### Community 95 - "sticker_screen.dart"
+Cohesion: 0.03
+Nodes (69): Color a,, ../features/workout_video_share/instagram_story.dart, ../features/workout_video_share/video_export.dart, File?, b, _base, _best, _brand (+61 more)
 
 ### Community 96 - "server_link.dart"
 Cohesion: 0.05
@@ -610,9 +610,9 @@ Nodes (34): about, accentCol, cell, delta, gap, head, kicker, label (+26 more)
 Cohesion: 0.03
 Nodes (66): nutrition_widgets.dart, package:flutter/widgets.dart, package:home_widget/home_widget.dart, package:video_player/video_player.dart, _allPainted, appGroup, bodyDays, bodyKey (+58 more)
 
-### Community 104 - "report_sheet.dart"
-Cohesion: 0.07
-Nodes (29): RangeReport, DateTimeRange, ../models/report_doc.dart, ../services/plan_pdf.dart, ../services/report_content.dart, build, _busy, _copy (+21 more)
+### Community 104 - "app_colors.dart"
+Cohesion: 0.04
+Nodes (51): BuildContext, GymColors get, Offset, amoled, bg, bgRaised, bgRaised2, border (+43 more)
 
 ### Community 105 - "moments_screen.dart"
 Cohesion: 0.06

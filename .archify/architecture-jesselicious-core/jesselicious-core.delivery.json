@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "1ae20b62-10f1-4645-a41a-05a0199b7dd9",
+  "receiptId": "d56b656d-1903-4036-9512-71290011e945",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Projects\\jesselicious-core\\.archify\\architecture-jesselicious-core\\candidate.json",
   "output": "C:\\Projects\\jesselicious-core\\.archify\\architecture-jesselicious-core\\jesselicious-core.html",
   "specification": {
-    "sha256": "2565522ee4db02e5141e03d867054c519922d3eaeb47fce522a9d8fba4ccdf95",
+    "sha256": "d0c1048511ead32b652f1986e9052428b1067f6f4a00d192e5b78b8ca31bbcb1",
     "bytes": 7596
   },
   "artifact": {
-    "sha256": "6de849287c32e6a31e9165bfca3236a2f4aec4555b6ddce30bf55aa4ea571a10",
+    "sha256": "9b800b4d798fdfa968e1024efa05724f0fab1808a053194478c65cf59865d9d1",
     "bytes": 969094
   }
 }

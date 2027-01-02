@@ -1,11 +1,11 @@
 {
     "schema_version": 2,
-    "commit": "37af7e6e42775203077340e021075d5714166f03",
-    "indexed_at": "2026-12-07T21:51:54Z",
-    "project": "home-rebecca-Projects-jesselicious-core",
-    "nodes": 16095,
-    "edges": 71841,
-    "original_size": 67764224,
-    "compressed_size": 8117944,
+    "commit": "fe7539872910235070d47e9a403bec9513715442",
+    "indexed_at": "2027-01-02T17:02:56Z",
+    "project": "C-Projects-jesselicious-core",
+    "nodes": 32054,
+    "edges": 111699,
+    "original_size": 933363712,
+    "compressed_size": 14279464,
     "compression_level": 3
 }

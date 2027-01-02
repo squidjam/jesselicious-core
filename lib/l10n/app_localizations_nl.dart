@@ -1805,22 +1805,31 @@ class AppLocalizationsNl extends AppLocalizations {
   String get aboutBlurb => 'Gemaakt door sporters, voor sporters.';
 
   @override
-  String get freeForever => 'Voor altijd gratis';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Geen abonnement, geen advertenties, niets achter een betaalmuur.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '100% offline';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'Geen account, geen server. Je trainingen verlaten deze telefoon nooit.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'Je gegevens zijn van jou';
 
   @override
-  String get yoursToTakeWhy => 'Exporteer ze wanneer je wilt als CSV en verwijder alles in één keer.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'Dit is geen medisch hulpmiddel.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Tracking, schattingen en bewijsmateriaal zijn informatief en diagnosticeren, behandelen of voorkomen geen aandoening.';
 
   @override
   String get whatsInside => 'INHOUD';
@@ -1863,7 +1872,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get welcomeKicker => 'WELKOM BIJ';
 
   @override
-  String get welcomeBlurb => 'Alles blijft op je telefoon. Geen account, geen internet, niets te betalen.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'BEGINNEN';
@@ -1890,13 +1900,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onbPhotoWhy =>
-      'Optioneel. Hij blijft op je telefoon en je kunt hem altijd wijzigen in je profiel.';
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'LATER';
 
   @override
-  String get onbNameWhy => 'Alleen gebruikt om je te begroeten. Verlaat je telefoon nooit.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Een paar gegevens';
@@ -2267,7 +2278,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious communiceert nooit rechtstreeks met AI. Je exporteert je oefeningenlijst, plakt die in de assistent die je al gebruikt en importeert daarna het antwoord. Niets verlaat je telefoon vanzelf.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3238,7 +3249,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'Je stappen blijven op je telefoon. Jesselicious maakt nooit verbinding met internet.';
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'Altijd uit te zetten, in Instellingen of in Health Connect.';
@@ -4823,14 +4834,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Als dit is ingeschakeld, stuurt Jesselicious barcodes en de app-taal naar Open Food Facts. Cameraverwerking en scangeschiedenis blijven op dit apparaat.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Online zoeken naar eten is optioneel';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'De barcodescanner werkt met lokale geschiedenis en handmatige invoer. Online zoeken naar eten is optioneel.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Productafbeeldingen';
@@ -4891,14 +4902,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Er zijn geen advertentie-inkomsten of affiliatelinks. Je kunt online zoeken ingeschakeld houden en productafbeeldingen uitschakelen.';
 
   @override
-  String get scannerLookupTitle => 'Dit product online opzoeken?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious stuurt de barcode en de app-taal naar Open Food Facts. Camerabeelden, activiteit en profielgegevens blijven op dit apparaat.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Zoeken toestaan';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'Product niet gevonden. Probeer het opnieuw of voer het handmatig in.';
@@ -4942,7 +4953,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get scannerCameraLocal =>
-      'Camerabeelden worden op dit apparaat verwerkt. Online zoeken is optioneel.';
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Energie';
@@ -5027,7 +5038,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nutritionAboutTitle => 'Over voeding';
 
   @override
-  String get nutritionAboutSub => 'Wat het is, en wat het nooit wordt.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Onderdeel van je training';
@@ -5048,14 +5059,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'De app bevat meer dan 500 voedingsmiddelen met foto. Je kunt je eigen toevoegen, hun foto’s veranderen en hun waarden aanpassen. Alles blijft op je telefoon, net als de rest van Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Nog in bèta';
 
   @override
   String get nutritionAboutBeta =>
-      'Mis je iets? Stel het voor op GitHub. Alleen geen scanner of grotere voedingsdatabase: naast je privacy zou de app er veel zwaarder van worden. Heb je voeding niet nodig? Zet het uit in Instellingen, je gegevens blijven bewaard.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Idee voorstellen';
@@ -5508,7 +5519,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pdfExport => 'Exporteren als pdf';
 
   @override
-  String get pdfFooter => 'Gratis, open source en offline';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'Het is een shake';
@@ -7909,7 +7920,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mealAiTitle => 'Maaltijden met AI';
 
   @override
-  String get mealAiSubtitle => 'Werkt met elke chatbot. De app blijft offline.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Vragen';
@@ -8164,7 +8176,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get webOwnServerWhy =>
-      'Geen accounts en geen cloud van derden. Je gegevens staan waar jij het draait.';
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Opgeslagen op je server';
@@ -10260,6 +10272,26 @@ class AppLocalizationsNl extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10301,6 +10333,61 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      'Bewaar cyclusdata en symptomen op dit apparaat, klaar voor latere trainingscontext.';
+
+  @override
+  String get periodSettingsNoHistory => 'Er is nog geen cyclus vastgelegd.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'De cyclusgeschiedenis is lokaal beschikbaar.';
+
+  @override
+  String get periodCycleInProgress => 'Huidige cyclus is nog bezig';
+
+  @override
+  String get periodMonths6 => '6 mnd';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'Elke lijn heeft een eigen schaal om trends te vergelijken, niet ruwe eenheden. Patronen tonen verbanden, geen oorzaken.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Op $count dagen in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.',
+      one:
+          'Op één dag in deze periode zijn beide gekozen signalen aanwezig. Herhaling over meerdere cycli zegt meer dan één punt.',
+      zero: 'Er is in deze periode nog geen dag met beide gekozen signalen. Blijf beide bijhouden.',
+    );
+    return '$_temp0 Dit toont verbanden, geen oorzaken; een terugkerend verstorend patroon bespreek je met een gekwalificeerde zorgprofessional.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'Samenvatting cyclusgezondheid';
+
+  @override
+  String get periodHealthCyclesLogged => 'Vastgelegde cycli';
+
+  @override
+  String get periodHealthDailyEntries => 'Dagelijkse registraties';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagelijkse registraties kunnen timing en herhaling tussen cycli laten zien.',
+      one: 'Eén dagelijkse registratie begint een persoonlijk dossier; timing vraagt om meerdere cycli.',
+      zero: 'Nog geen dagelijkse registraties. Prospectieve notities kunnen timing en herhaling laten zien.',
+    );
+    return '$_temp0 Deze samenvatting ondersteunt een klinisch gesprek, maar is geen diagnose.';
   }
 
   @override

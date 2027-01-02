@@ -2,6 +2,7 @@ part of 'fit_state.dart';
 
 mixin PeriodState on FitCore {
   bool periodTrackingEnabled = false;
+  bool periodDataConsent = false;
   bool hcPeriodsRead = false;
   bool hcPeriodsWrite = false;
   bool periodForecastEnabled = false;
@@ -17,7 +18,8 @@ mixin PeriodState on FitCore {
 
   void loadPeriod(Map<String, dynamic>? json) {
     _hcWriteOperation++;
-    periodTrackingEnabled = json?['on'] as bool? ?? false;
+    periodDataConsent = json?['consent'] == true;
+    periodTrackingEnabled = periodDataConsent && json?['on'] == true;
     hcPeriodsRead = json?['hcRead'] as bool? ?? false;
     hcPeriodsWrite = json?['hcWrite'] as bool? ?? false;
     periodForecastEnabled = json?['showPeriodForecast'] as bool? ?? false;
@@ -26,9 +28,11 @@ mixin PeriodState on FitCore {
     final timerSettings = productTimer is Map
         ? productTimer.cast<String, dynamic>()
         : const <String, dynamic>{};
-    periodProductRemindersEnabled = timerSettings['remindersOn'] as bool? ?? false;
+    periodProductRemindersEnabled =
+        timerSettings['remindersOn'] as bool? ?? false;
     final leadMinutes = timerSettings['leadMinutes'];
-    periodProductReminderLeadMinutes = leadMinutes is int && const [15, 30, 60].contains(leadMinutes)
+    periodProductReminderLeadMinutes =
+        leadMinutes is int && const [15, 30, 60].contains(leadMinutes)
         ? leadMinutes
         : 30;
     final fallbackMinutes = timerSettings['fallbackMinutes'];
@@ -43,7 +47,8 @@ mixin PeriodState on FitCore {
       ..clear()
       ..addAll([
         for (final profile in (json?['productProfiles'] as List?) ?? const [])
-          if (profile is Map) PeriodProductProfile.fromJson(profile.cast<String, dynamic>()),
+          if (profile is Map)
+            PeriodProductProfile.fromJson(profile.cast<String, dynamic>()),
       ]);
     periodEntries
       ..clear()
@@ -56,7 +61,8 @@ mixin PeriodState on FitCore {
       ..clear()
       ..addAll([
         for (final entry in (json?['daily'] as List?) ?? const [])
-          if (entry is Map) PeriodDayLog.fromJson(entry.cast<String, dynamic>()),
+          if (entry is Map)
+            PeriodDayLog.fromJson(entry.cast<String, dynamic>()),
       ])
       ..sort((a, b) => a.date.compareTo(b.date));
     _periodSeq = periodEntries.length;
@@ -64,6 +70,7 @@ mixin PeriodState on FitCore {
 
   Map<String, dynamic> periodJson() => {
     if (periodTrackingEnabled) 'on': true,
+    if (periodDataConsent) 'consent': true,
     if (hcPeriodsRead) 'hcRead': true,
     if (hcPeriodsWrite) 'hcWrite': true,
     if (periodForecastEnabled) 'showPeriodForecast': true,
@@ -73,24 +80,33 @@ mixin PeriodState on FitCore {
         periodProductFallbackIntervalMinutes != null)
       'productTimer': {
         if (periodProductRemindersEnabled) 'remindersOn': true,
-        if (periodProductReminderLeadMinutes != 30) 'leadMinutes': periodProductReminderLeadMinutes,
+        if (periodProductReminderLeadMinutes != 30)
+          'leadMinutes': periodProductReminderLeadMinutes,
         if (periodProductFallbackIntervalMinutes != null)
           'fallbackMinutes': periodProductFallbackIntervalMinutes,
       },
-    if (periodEntries.isNotEmpty) 'log': periodEntries.map((entry) => entry.toJson()).toList(),
-    if (periodDayLogs.isNotEmpty) 'daily': periodDayLogs.map((entry) => entry.toJson()).toList(),
+    if (periodEntries.isNotEmpty)
+      'log': periodEntries.map((entry) => entry.toJson()).toList(),
+    if (periodDayLogs.isNotEmpty)
+      'daily': periodDayLogs.map((entry) => entry.toJson()).toList(),
     if (periodProductProfiles.isNotEmpty)
-      'productProfiles': periodProductProfiles.map((profile) => profile.toJson()).toList(),
+      'productProfiles': periodProductProfiles
+          .map((profile) => profile.toJson())
+          .toList(),
   };
 
   void savePeriodProductProfile(PeriodProductProfile profile) {
-    final index = periodProductProfiles.indexWhere((current) => current.id == profile.id);
+    final index = periodProductProfiles.indexWhere(
+      (current) => current.id == profile.id,
+    );
     if (index < 0) {
       periodProductProfiles.add(profile);
     } else {
       periodProductProfiles[index] = profile;
     }
-    periodProductProfiles.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    periodProductProfiles.sort(
+      (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+    );
     _persist();
     notifyListeners();
     syncPeriodProductReminder();
@@ -120,7 +136,9 @@ mixin PeriodState on FitCore {
   PeriodDayLog? localPeriodDayLog(DateTime date) {
     final day = _periodDate(date);
     for (final entry in periodDayLogs) {
-      if (entry.source == PeriodDayLogSource.local && _periodDate(entry.date) == day) return entry;
+      if (entry.source == PeriodDayLogSource.local &&
+          _periodDate(entry.date) == day)
+        return entry;
     }
     return null;
   }
@@ -137,7 +155,9 @@ mixin PeriodState on FitCore {
     if (log.source != PeriodDayLogSource.local) return;
     final date = _periodDate(log.date);
     final existingIndex = periodDayLogs.indexWhere(
-      (entry) => entry.source == PeriodDayLogSource.local && _periodDate(entry.date) == date,
+      (entry) =>
+          entry.source == PeriodDayLogSource.local &&
+          _periodDate(entry.date) == date,
     );
     final saved = PeriodDayLog(
       id: existingIndex < 0 ? log.id : periodDayLogs[existingIndex].id,
@@ -169,15 +189,34 @@ mixin PeriodState on FitCore {
   }
 
   void removePeriodDayLog(String id) {
-    periodDayLogs.removeWhere((entry) => entry.id == id && entry.source == PeriodDayLogSource.local);
+    periodDayLogs.removeWhere(
+      (entry) => entry.id == id && entry.source == PeriodDayLogSource.local,
+    );
     _persist();
     notifyListeners();
     syncPeriodProductReminder();
   }
 
+  void enablePeriodTrackingWithConsent() {
+    if (periodDataConsent && periodTrackingEnabled) return;
+    periodDataConsent = true;
+    periodTrackingEnabled = true;
+    _persist();
+    notifyListeners();
+    syncPeriodReminder();
+    syncPeriodProductReminder();
+  }
+
   void setPeriodTrackingEnabled(bool on) {
+    if (on && !periodDataConsent) return;
     if (periodTrackingEnabled == on) return;
     periodTrackingEnabled = on;
+    if (!on) {
+      periodDataConsent = false;
+      hcPeriodsRead = false;
+      hcPeriodsWrite = false;
+      _hcWriteOperation++;
+    }
     _persist();
     notifyListeners();
     syncPeriodReminder();
@@ -193,7 +232,9 @@ mixin PeriodState on FitCore {
   }
 
   void setPeriodProductReminderLeadMinutes(int minutes) {
-    if (!const [15, 30, 60].contains(minutes) || periodProductReminderLeadMinutes == minutes) return;
+    if (!const [15, 30, 60].contains(minutes) ||
+        periodProductReminderLeadMinutes == minutes)
+      return;
     periodProductReminderLeadMinutes = minutes;
     _persist();
     notifyListeners();
@@ -201,7 +242,9 @@ mixin PeriodState on FitCore {
   }
 
   void setPeriodProductFallbackIntervalMinutes(int? minutes) {
-    if (minutes != null && (minutes < 60 || minutes > 12 * 60 || minutes % 60 != 0)) return;
+    if (minutes != null &&
+        (minutes < 60 || minutes > 12 * 60 || minutes % 60 != 0))
+      return;
     if (periodProductFallbackIntervalMinutes == minutes) return;
     periodProductFallbackIntervalMinutes = minutes;
     _persist();
@@ -253,7 +296,9 @@ mixin PeriodState on FitCore {
 
   void clearLocalPeriodHistory() {
     periodEntries.removeWhere((entry) => !entry.id.startsWith('hc-period-'));
-    periodDayLogs.removeWhere((entry) => entry.source == PeriodDayLogSource.local);
+    periodDayLogs.removeWhere(
+      (entry) => entry.source == PeriodDayLogSource.local,
+    );
     periodProductProfiles.clear();
     _periodSeq = 0;
     _persist();
@@ -262,7 +307,31 @@ mixin PeriodState on FitCore {
     syncPeriodProductReminder();
   }
 
-  PeriodEntry? get lastPeriod => periodEntries.isEmpty ? null : periodEntries.last;
+  bool get hasLocalPeriodData =>
+      periodEntries.any((entry) => !entry.id.startsWith('hc-period-')) ||
+      periodDayLogs.any((entry) => entry.source == PeriodDayLogSource.local) ||
+      periodProductProfiles.isNotEmpty;
+
+  void deletePeriodData() {
+    clearLocalPeriodHistory();
+    periodDataConsent = false;
+    periodTrackingEnabled = false;
+    hcPeriodsRead = false;
+    hcPeriodsWrite = false;
+    _hcWriteOperation++;
+    periodForecastEnabled = false;
+    fertilityForecastEnabled = false;
+    periodProductRemindersEnabled = false;
+    periodProductReminderLeadMinutes = 30;
+    periodProductFallbackIntervalMinutes = null;
+    _persist();
+    notifyListeners();
+    syncPeriodReminder();
+    syncPeriodProductReminder();
+  }
+
+  PeriodEntry? get lastPeriod =>
+      periodEntries.isEmpty ? null : periodEntries.last;
 
   PeriodEntry? get previousPeriod =>
       periodEntries.length < 2 ? null : periodEntries[periodEntries.length - 2];
@@ -324,7 +393,9 @@ mixin PeriodState on FitCore {
         if (operation != _hcWriteOperation || !hcPeriodsWrite) return false;
         await sharePeriodEntry(entry);
       }
-      final localLogs = periodDayLogs.where((log) => log.source == PeriodDayLogSource.local).toList();
+      final localLogs = periodDayLogs
+          .where((log) => log.source == PeriodDayLogSource.local)
+          .toList();
       for (final entry in localLogs) {
         if (operation != _hcWriteOperation || !hcPeriodsWrite) return false;
         await sharePeriodDayLog(entry);
@@ -351,7 +422,8 @@ mixin PeriodState on FitCore {
   Future<void> syncHealthConnectPeriodDetails() async {
     if (!hcPeriodsRead || !HealthMetrics.supportsPeriodSync) return;
     final keys = await HealthMetrics.grantedKeys();
-    if (!keys.contains('menstruation') && !keys.contains('cervicalMucus')) return;
+    if (!keys.contains('menstruation') && !keys.contains('cervicalMucus'))
+      return;
     final now = DateTime.now();
     final records = await HealthMetrics.readPeriodDetails(
       DateTime(now.year - 2, now.month, now.day),
@@ -367,7 +439,9 @@ mixin PeriodState on FitCore {
     for (final record in records) {
       if (record.id.isEmpty || !record.end.isAfter(record.start)) continue;
       final start = _periodDate(record.start.toLocal());
-      final end = _periodDate(record.end.toLocal().subtract(const Duration(microseconds: 1)));
+      final end = _periodDate(
+        record.end.toLocal().subtract(const Duration(microseconds: 1)),
+      );
       if (end.isBefore(start)) continue;
       final id = 'hc-period-${record.id}';
       final existingIndex = periodEntries.indexWhere((entry) => entry.id == id);
@@ -391,18 +465,23 @@ mixin PeriodState on FitCore {
       }
       final overlapsExisting = periodEntries.any((entry) {
         final existingStart = _periodDate(entry.startDate);
-        final existingEnd = entry.endDate == null ? _periodDate(DateTime.now()) : _periodDate(entry.endDate!);
+        final existingEnd = entry.endDate == null
+            ? _periodDate(DateTime.now())
+            : _periodDate(entry.endDate!);
         return !end.isBefore(existingStart) && !start.isAfter(existingEnd);
       });
       if (overlapsExisting) continue;
       periodEntries.add(PeriodEntry(id: id, startDate: start, endDate: end));
       changed = true;
     }
-    if (changed) periodEntries.sort((a, b) => a.startDate.compareTo(b.startDate));
+    if (changed)
+      periodEntries.sort((a, b) => a.startDate.compareTo(b.startDate));
     return changed;
   }
 
-  bool importHealthConnectPeriodDetails(Iterable<HealthPeriodDetailRecord> records) {
+  bool importHealthConnectPeriodDetails(
+    Iterable<HealthPeriodDetailRecord> records,
+  ) {
     var changed = false;
     for (final record in records) {
       if (record.id.isEmpty) continue;
@@ -444,7 +523,9 @@ mixin PeriodState on FitCore {
       );
       final existingIndex = periodDayLogs.indexWhere((entry) => entry.id == id);
       if (existingIndex >= 0) {
-        if (periodDayLogs[existingIndex].toJson().toString() == imported.toJson().toString()) continue;
+        if (periodDayLogs[existingIndex].toJson().toString() ==
+            imported.toJson().toString())
+          continue;
         periodDayLogs[existingIndex] = imported;
       } else {
         periodDayLogs.add(imported);
@@ -456,12 +537,18 @@ mixin PeriodState on FitCore {
   }
 
   Future<bool> sharePeriodEntry(PeriodEntry entry) {
-    if (!hcPeriodsWrite || entry.id.startsWith('hc-period-') || entry.endDate == null) {
+    if (!hcPeriodsWrite ||
+        entry.id.startsWith('hc-period-') ||
+        entry.endDate == null) {
       return Future.value(false);
     }
     final start = _periodDate(entry.startDate);
     final end = _addPeriodDays(entry.endDate!, 1);
-    return HealthMetrics.writePeriod(id: 'jesselicious-period-${entry.id}', start: start, end: end);
+    return HealthMetrics.writePeriod(
+      id: 'jesselicious-period-${entry.id}',
+      start: start,
+      end: end,
+    );
   }
 
   Future<void> sharePeriodDayLog(PeriodDayLog entry) async {
@@ -471,7 +558,9 @@ mixin PeriodState on FitCore {
     final date = _periodDate(entry.date);
     final dayKey =
         '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-    if (keys.contains('writeMenstruation') && entry.flow != null && entry.flow != PeriodFlow.spotting) {
+    if (keys.contains('writeMenstruation') &&
+        entry.flow != null &&
+        entry.flow != PeriodFlow.spotting) {
       await HealthMetrics.writePeriodDetail(
         id: 'jesselicious-period-flow-$dayKey',
         date: date,
@@ -490,11 +579,13 @@ mixin PeriodState on FitCore {
     }
   }
 
-  static DateTime _periodDate(DateTime date) => DateTime(date.year, date.month, date.day);
+  static DateTime _periodDate(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 
   void goPeriod() => pushRoute('period');
 
-  static DateTime _addPeriodDays(DateTime date, int days) => DateTime(date.year, date.month, date.day + days);
+  static DateTime _addPeriodDays(DateTime date, int days) =>
+      DateTime(date.year, date.month, date.day + days);
 
   static int _periodDaysBetween(DateTime start, DateTime end) => DateTime.utc(
     end.year,
@@ -504,11 +595,16 @@ mixin PeriodState on FitCore {
 
   int? get avgCycleLength {
     if (periodEntries.length < 2) return null;
-    final recent = periodEntries.length > 4 ? periodEntries.sublist(periodEntries.length - 4) : periodEntries;
+    final recent = periodEntries.length > 4
+        ? periodEntries.sublist(periodEntries.length - 4)
+        : periodEntries;
     var total = 0;
     var count = 0;
     for (var index = 1; index < recent.length; index++) {
-      final days = _periodDaysBetween(recent[index - 1].startDate, recent[index].startDate);
+      final days = _periodDaysBetween(
+        recent[index - 1].startDate,
+        recent[index].startDate,
+      );
       if (days > 0) {
         total += days;
         count++;
@@ -518,9 +614,13 @@ mixin PeriodState on FitCore {
   }
 
   int? get avgPeriodDuration {
-    final complete = periodEntries.where((entry) => entry.endDate != null).toList();
+    final complete = periodEntries
+        .where((entry) => entry.endDate != null)
+        .toList();
     if (complete.length < 2) return null;
-    final recent = complete.length > 4 ? complete.sublist(complete.length - 4) : complete;
+    final recent = complete.length > 4
+        ? complete.sublist(complete.length - 4)
+        : complete;
     final durations = [
       for (final entry in recent)
         if (!_periodDate(entry.endDate!).isBefore(_periodDate(entry.startDate)))
@@ -536,7 +636,10 @@ mixin PeriodState on FitCore {
     final duration = avgPeriodDuration;
     if (start == null || cycleLength == null || duration == null) return null;
     final projectedStart = _addPeriodDays(start, cycleLength);
-    return (start: projectedStart, end: _addPeriodDays(projectedStart, duration - 1));
+    return (
+      start: projectedStart,
+      end: _addPeriodDays(projectedStart, duration - 1),
+    );
   }
 
   ({DateTime start, DateTime end})? get estimatedFertileWindow =>
@@ -579,12 +682,16 @@ mixin PeriodState on FitCore {
 
   PeriodPhase? get currentPhase {
     final day = currentCycleDay;
-    return day == null ? null : phaseForDay(day, cycleLength: avgCycleLength ?? 28);
+    return day == null
+        ? null
+        : phaseForDay(day, cycleLength: avgCycleLength ?? 28);
   }
 
   DateTime? get nextExpectedPeriod {
     final last = lastPeriod;
-    return last == null ? null : _addPeriodDays(last.startDate, avgCycleLength ?? 28);
+    return last == null
+        ? null
+        : _addPeriodDays(last.startDate, avgCycleLength ?? 28);
   }
 
   ({DateTime start, DateTime end})? get fertileWindow {
@@ -592,7 +699,10 @@ mixin PeriodState on FitCore {
     if (next == null) return null;
     final cycle = avgCycleLength ?? 28;
     final ovulation = _addPeriodDays(next, -(cycle - (cycle / 2).round()));
-    return (start: _addPeriodDays(ovulation, -5), end: _addPeriodDays(ovulation, 1));
+    return (
+      start: _addPeriodDays(ovulation, -5),
+      end: _addPeriodDays(ovulation, 1),
+    );
   }
 
   void syncPeriodReminder() {
@@ -603,7 +713,8 @@ mixin PeriodState on FitCore {
     final expected = nextExpectedPeriod;
     if (expected == null) return;
     final when = DateTime(expected.year, expected.month, expected.day - 2, 19);
-    if (when.isAfter(DateTime.now())) TrackingReminder.instance.schedulePeriod(when);
+    if (when.isAfter(DateTime.now()))
+      TrackingReminder.instance.schedulePeriod(when);
   }
 
   void syncPeriodProductReminder({DateTime? now}) {

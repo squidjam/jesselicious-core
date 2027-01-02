@@ -1800,23 +1800,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get aboutBlurb => 'Fatta da chi si allena, per chi si allena.';
 
   @override
-  String get freeForever => 'Gratis per sempre';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Nessun abbonamento, nessuna pubblicità, niente bloccato a pagamento.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => 'Tutto offline';
+  String get fullyOffline => 'Offline-ready';
 
   @override
   String get fullyOfflineWhy =>
-      'Nessun account, nessun server. I tuoi allenamenti non lasciano mai questo telefono.';
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'I tuoi dati sono tuoi';
 
   @override
-  String get yoursToTakeWhy => 'Esportali in CSV quando vuoi, ed eliminali tutti con un tocco.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'Questo non è un dispositivo medico.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Tracciamento, stime ed evidenze sono informativi e non diagnosticano, trattano o prevengono alcuna condizione.';
 
   @override
   String get whatsInside => 'COSA C\'È DENTRO';
@@ -1859,7 +1867,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get welcomeBlurb =>
-      'Tutto resta sul tuo telefono. Nessun account, niente internet, niente da pagare.';
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'INIZIA';
@@ -1885,13 +1893,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onbPhotoTitle => 'Dai un volto al tuo profilo';
 
   @override
-  String get onbPhotoWhy => 'Facoltativo. Resta sul telefono e puoi cambiarla quando vuoi dal profilo.';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'PIÙ TARDI';
 
   @override
-  String get onbNameWhy => 'Serve solo per salutarti. Non lascia mai il telefono.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Qualche numero';
@@ -2258,7 +2268,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell\'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3233,7 +3243,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'I tuoi passi restano sul telefono. Jesselicious non si connette mai a internet.';
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'Puoi disattivarlo quando vuoi, nelle Impostazioni o in Health Connect.';
@@ -4823,14 +4833,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Se attiva, Jesselicious invia i codici a barre e la lingua dell\'app a Open Food Facts. L\'elaborazione della fotocamera e la cronologia delle scansioni restano su questo dispositivo.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Ricerca online degli alimenti facoltativa';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'Lo scanner dei codici a barre funziona con la cronologia locale e l\'inserimento manuale. La ricerca online degli alimenti è facoltativa.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Immagini degli alimenti';
@@ -4891,14 +4901,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non ci sono ricavi pubblicitari né link affiliati. Puoi tenere attiva la ricerca online e lasciare disattivate le immagini degli alimenti.';
 
   @override
-  String get scannerLookupTitle => 'Cercare questo alimento online?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious invia il codice a barre e la lingua dell\'app a Open Food Facts. Le immagini della fotocamera, l\'attività e i dati del profilo restano su questo dispositivo.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Consenti la ricerca';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'Impossibile trovare l\'alimento. Riprova o inseriscilo manualmente.';
@@ -4942,7 +4952,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scannerCameraLocal =>
-      'L\'elaborazione della fotocamera avviene su questo dispositivo. La ricerca online è facoltativa.';
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Energia';
@@ -5028,7 +5038,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nutritionAboutTitle => 'Informazioni sulla nutrizione';
 
   @override
-  String get nutritionAboutSub => 'Cos’è, e cosa non sarà mai.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Parte del tuo allenamento';
@@ -5049,14 +5059,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'L’app include più di 500 alimenti con foto. Puoi aggiungere i tuoi, cambiarne le foto e modificarne i valori. Tutto resta sul tuo telefono, come il resto di Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Ancora in beta';
 
   @override
   String get nutritionAboutBeta =>
-      'Se ti manca qualcosa, proponilo su GitHub. Ma niente scanner né un database di alimenti più grande: oltre alla tua privacy, renderebbe l’app molto più pesante. Non ti serve la nutrizione? Disattivala nelle Impostazioni e i tuoi dati restano.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Proponi un’idea';
@@ -5503,7 +5513,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pdfExport => 'Esporta in PDF';
 
   @override
-  String get pdfFooter => 'Gratuita, open source e offline';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'È uno shake';
@@ -7908,7 +7918,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mealAiTitle => 'Pasti con l\'IA';
 
   @override
-  String get mealAiSubtitle => 'Funziona con qualsiasi chatbot. L\'app resta offline.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Chiedi';
@@ -8161,7 +8172,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get webOwnServer => 'Il tuo server, le tue regole';
 
   @override
-  String get webOwnServerWhy => 'Niente account né cloud di terzi. I tuoi dati vivono dove lo fai girare.';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Salvato sul tuo server';
@@ -10263,6 +10275,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10304,6 +10336,62 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      'Conserva le date e i sintomi del ciclo su questo dispositivo, pronti per dare contesto agli allenamenti futuri.';
+
+  @override
+  String get periodSettingsNoHistory => 'Nessun ciclo registrato.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'La cronologia del ciclo ? disponibile in locale.';
+
+  @override
+  String get periodCycleInProgress => 'Ciclo attuale in corso';
+
+  @override
+  String get periodMonths6 => '6M';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'Ogni linea usa la propria scala per confrontare le tendenze, non le unità grezze. I pattern mostrano associazioni, non cause.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count giorni di questo intervallo contengono entrambi i segnali selezionati. Una ripetizione su più cicli è più informativa di un solo punto.',
+      one:
+          'Un giorno di questo intervallo contiene entrambi i segnali selezionati. Una ripetizione su più cicli è più informativa di un solo punto.',
+      zero:
+          'In questo intervallo non c’è ancora alcun giorno con entrambi i segnali selezionati. Continua a registrarli.',
+    );
+    return '$_temp0 Questo mostra associazioni, non cause; un pattern ricorrente e limitante va discusso con un professionista sanitario qualificato.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'Riepilogo salute del ciclo';
+
+  @override
+  String get periodHealthCyclesLogged => 'Cicli registrati';
+
+  @override
+  String get periodHealthDailyEntries => 'Voci giornaliere';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci giornaliere possono mostrare tempi e ricorrenze tra cicli.',
+      one: 'Una voce giornaliera avvia uno storico personale, ma per interpretare i tempi servono più cicli.',
+      zero: 'Non ci sono ancora voci giornaliere. Le note prospettiche possono mostrare tempi e ricorrenze.',
+    );
+    return '$_temp0 Questo riepilogo può aiutare un confronto clinico, ma non è una diagnosi.';
   }
 
   @override

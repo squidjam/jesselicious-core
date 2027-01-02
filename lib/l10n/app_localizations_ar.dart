@@ -1793,22 +1793,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutBlurb => 'صنعه متدربون للمتدربين.';
 
   @override
-  String get freeForever => 'مجاني إلى الأبد';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'لا اشتراك ولا إعلانات ولا ميزات محجوبة بالدفع.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '100% دون اتصال';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'لا حساب ولا خادم. تمارينك لا تغادر هذا الهاتف أبدًا.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'بياناتك ملكك';
 
   @override
-  String get yoursToTakeWhy => 'صدّرها بصيغة CSV متى شئت واحذف كل شيء بخطوة واحدة.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'هذا ليس جهازًا طبيًا.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'التتبع والتقديرات والأدلة معلوماتية ولا تشخّص حالة أو تعالجها أو تمنعها.';
 
   @override
   String get whatsInside => 'المحتوى';
@@ -1851,7 +1860,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeKicker => 'مرحبًا بك في';
 
   @override
-  String get welcomeBlurb => 'كل شيء يبقى على هاتفك. لا حساب ولا إنترنت ولا دفع.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'ابدأ';
@@ -1877,13 +1887,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onbPhotoTitle => 'ضع صورة لملفك';
 
   @override
-  String get onbPhotoWhy => 'اختياري. تبقى على هاتفك ويمكنك تغييرها متى شئت من ملفك.';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'لاحقًا';
 
   @override
-  String get onbNameWhy => 'يُستخدم فقط لتحيتك. لا يغادر هاتفك أبدًا.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'بعض البيانات';
@@ -2249,7 +2261,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'لا يتواصل Jesselicious مباشرةً مع أي ذكاء اصطناعي. تصدّر قائمة تمارينك وتلصقها في المساعد الذي تستخدمه ثم تستورد رده. لا شيء يغادر هاتفك تلقائيًا.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3227,7 +3239,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stepsInfoRead => 'يقرأ عدد خطواتك فقط. لا يقرأ أي شيء آخر ولا يكتب في Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'تبقى خطواتك على هاتفك. Jesselicious لا يتصل بالإنترنت أبدًا.';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'يمكنك إيقافه متى شئت من الإعدادات أو من Health Connect.';
@@ -4799,14 +4812,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'عند تفعيل هذا الخيار، يرسل Jesselicious الرموز الشريطية ولغة التطبيق إلى Open Food Facts. تبقى معالجة الكاميرا وسجل المسح على هذا الجهاز.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'البحث عن المنتجات عبر الإنترنت اختياري';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'يعمل ماسح الرموز الشريطية مع السجل المحلي والإدخال اليدوي. البحث عن المنتجات عبر الإنترنت اختياري.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'صور المنتجات';
@@ -4866,14 +4879,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد إعلانات أو روابط تسويق بالعمولة. يمكنك إبقاء البحث عبر الإنترنت مفعّلًا مع إيقاف صور المنتجات.';
 
   @override
-  String get scannerLookupTitle => 'هل تريد البحث عن هذا المنتج عبر الإنترنت؟';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'يرسل Jesselicious الرمز الشريطي ولغة التطبيق إلى Open Food Facts. تبقى صور الكاميرا وبيانات النشاط والملف الشخصي على هذا الجهاز.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'السماح بالبحث';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'تعذّر العثور على المنتج. حاول مرة أخرى أو أدخل بياناته يدويًا.';
@@ -4915,7 +4928,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scannerEnterManually => 'إدخال المنتج يدويًا';
 
   @override
-  String get scannerCameraLocal => 'تتم معالجة الكاميرا على هذا الجهاز. البحث عبر الإنترنت اختياري.';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'الطاقة';
@@ -4998,7 +5012,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutritionAboutTitle => 'حول التغذية';
 
   @override
-  String get nutritionAboutSub => 'ما هي، وما لن تكونه أبدًا.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'جزء من تمرينك';
@@ -5019,14 +5033,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'يأتي التطبيق بأكثر من 500 طعام مع صورها. يمكنك إضافة أطعمتك، وتغيير صورها، وتعديل قيمها. كل شيء يبقى على هاتفك، مثل بقية Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'ما زالت تجريبية';
 
   @override
   String get nutritionAboutBeta =>
-      'إذا افتقدت شيئًا، فاقترحه على GitHub. ما عدا الماسح الضوئي أو قاعدة أطعمة أكبر: فإلى جانب خصوصيتك، سيصبح التطبيق أثقل بكثير. لا تحتاج إلى التغذية؟ أوقفها من الإعدادات، وتبقى بياناتك.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'اقترح فكرة';
@@ -5500,7 +5514,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pdfExport => 'تصدير بصيغة PDF';
 
   @override
-  String get pdfFooter => 'مجاني ومفتوح المصدر ويعمل دون اتصال';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'هذا مشروب بروتين';
@@ -7968,7 +7982,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealAiTitle => 'وجبات بالذكاء الاصطناعي';
 
   @override
-  String get mealAiSubtitle => 'يعمل مع أي روبوت دردشة. يبقى التطبيق دون اتصال.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'اسأل';
@@ -8222,7 +8237,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get webOwnServer => 'خادمك، قواعدك';
 
   @override
-  String get webOwnServerWhy => 'بلا حسابات ولا سحابة طرف ثالث. بياناتك تعيش حيث تشغّله.';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'محفوظ على خادمك';
@@ -10324,6 +10340,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10365,6 +10401,61 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      '????? ??????? ????? ???????? ??? ??? ??????? ????? ????? ????? ??????? ????????.';
+
+  @override
+  String get periodSettingsNoHistory => '?? ???? ???? ?????.';
+
+  @override
+  String get periodSettingsHistoryLocal => '??? ?????? ???? ??????.';
+
+  @override
+  String get periodCycleInProgress => '?????? ??????? ??????';
+
+  @override
+  String get periodMonths6 => '? ????';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'تُقاس الخطوط كلٌّ بمقياس مستقل لمقارنة الاتجاهات، لا القيم الخام. الأنماط تُظهر ارتباطات وليست أسبابًا.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count يومًا في هذه النافذة تحتوي الإشارتين المحددتين. التكرار عبر دورات عدة أكثر دلالة من نقطة واحدة.',
+      one:
+          'يوم واحد في هذه النافذة يحتوي الإشارتين المحددتين. التكرار عبر دورات عدة أكثر دلالة من نقطة واحدة.',
+      zero: 'لا توجد بعد أيام تحتوي الإشارتين المحددتين في هذه النافذة. واصل تسجيلهما.',
+    );
+    return '$_temp0 يعرض هذا روابط، لا أسبابًا؛ والنمط المتكرر الذي يعطل الحياة اليومية أو التدريب يستحق المناقشة مع مختص رعاية صحية مؤهل.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'ملخص صحة الدورة';
+
+  @override
+  String get periodHealthCyclesLogged => 'الدورات المسجلة';
+
+  @override
+  String get periodHealthDailyEntries => 'إدخالات يومية';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إدخالًا يوميًا قد يوضح التوقيت والتكرار عبر الدورات.',
+      one: 'إدخال يومي واحد يبدأ سجلاً شخصيًا، لكن تفسير التوقيت يحتاج دورات متكررة.',
+      zero: 'لا توجد إدخالات يومية بعد. يمكن للسجل المستقبلي أن يوضح التوقيت والتكرار.',
+    );
+    return '$_temp0 يمكن لهذا الملخص دعم حديث مع مختص، لكنه لا يشخّص حالة.';
   }
 
   @override

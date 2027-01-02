@@ -24,7 +24,7 @@ void main() {
     expect(fit.moodTrackingEnabled, isTrue);
     expect(fit.periodTrackingEnabled, isFalse);
 
-    fit.setPeriodTrackingEnabled(true);
+    fit.enablePeriodTrackingWithConsent();
     fit.persistNow();
     fit.setPeriodTrackingEnabled(false);
     fit.loadFromStore();
@@ -34,7 +34,7 @@ void main() {
 
   test('reset all data revokes mood and period opt-ins and clears entries', () {
     fit.setMoodTrackingEnabled(true);
-    fit.setPeriodTrackingEnabled(true);
+    fit.enablePeriodTrackingWithConsent();
     fit.addMoodEntry(date: DateTime(2026, 12, 7), mood: 4);
     fit.addPeriodEntry(startDate: DateTime(2026, 12, 1));
 
@@ -49,14 +49,11 @@ void main() {
   test('period estimates are calendar-based and do not create medical data', () {
     fit.addPeriodEntry(startDate: DateTime(2026, 11, 1), cycleLength: 28);
     expect(fit.nextExpectedPeriod, DateTime(2026, 11, 29));
-    expect(fit.fertileWindow, (
-      start: DateTime(2026, 11, 10),
-      end: DateTime(2026, 11, 16),
-    ));
+    expect(fit.fertileWindow, (start: DateTime(2026, 11, 10), end: DateTime(2026, 11, 16)));
   });
 
   test('period and low sleep both offer non-blocking slower guidance', () {
-    fit.setPeriodTrackingEnabled(true);
+    fit.enablePeriodTrackingWithConsent();
     fit.addPeriodEntry(startDate: DateTime.now());
     expect(fit.takeItSlowerHint, contains('Cycle day'));
 

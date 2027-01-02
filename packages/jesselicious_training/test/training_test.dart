@@ -139,11 +139,11 @@ void main() {
   });
 
   group('coaching evidence policy', () {
-    final reviewedAt = DateTime(2026, 12, 8);
+    final reviewedAt = DateTime(2027, 1, 2);
 
     test('catalog covers the current coaching categories without audit issues', () {
       expect(auditCoachingEvidence(now: reviewedAt), isEmpty);
-      for (final kind in const {'load', 'muscle', 'balance', 'up'}) {
+      for (final kind in const {'load', 'muscle', 'balance', 'up', 'period-performance', 'period-health', 'period-products'}) {
         expect(coachingEvidenceFor(kind, now: reviewedAt), isNotEmpty, reason: kind);
       }
     });
@@ -154,6 +154,23 @@ void main() {
       expect(reference.isSafeAndCurrent(DateTime(2029, 12, 8)), isFalse);
       expect(Uri.parse(reference.url).scheme, 'https');
       expect(coachingEvidenceFor('unknown', now: reviewedAt), isEmpty);
+    });
+
+    test('performance and period health references stay distinct', () {
+      final performance = coachingEvidenceFor('period-performance', now: reviewedAt)
+          .map((evidence) => evidence.id)
+          .toSet();
+      final health = coachingEvidenceFor('period-health', now: reviewedAt)
+          .map((evidence) => evidence.id)
+          .toSet();
+
+      expect(performance, hasLength(3));
+      expect(health, hasLength(6));
+      expect(performance.intersection(health), isEmpty);
+    });
+
+    test('period product evidence covers athlete bleeding context', () {
+      expect(coachingEvidenceFor('period-products', now: reviewedAt), hasLength(3));
     });
   });
 }

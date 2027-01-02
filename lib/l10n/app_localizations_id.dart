@@ -1760,22 +1760,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get aboutBlurb => 'Dibuat oleh orang yang angkat beban, untuk orang yang angkat beban.';
 
   @override
-  String get freeForever => 'Gratis selamanya';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Tanpa langganan, tanpa iklan, tidak ada yang dikunci di balik pembayaran.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => 'Sepenuhnya offline';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'Tanpa akun, tanpa server. Latihanmu tidak pernah meninggalkan ponsel ini.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'Datamu milikmu';
 
   @override
-  String get yoursToTakeWhy => 'Ekspor ke CSV kapan pun kamu mau, dan hapus semuanya dengan satu ketukan.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'Ini bukan perangkat medis.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Pelacakan, perkiraan, dan bukti bersifat informasional serta tidak mendiagnosis, mengobati, atau mencegah kondisi apa pun.';
 
   @override
   String get whatsInside => 'ISINYA';
@@ -1818,7 +1827,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get welcomeKicker => 'SELAMAT DATANG DI';
 
   @override
-  String get welcomeBlurb => 'Semuanya tetap di ponselmu. Tanpa akun, tanpa internet, tanpa bayar.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'MULAI';
@@ -1844,13 +1854,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get onbPhotoTitle => 'Beri wajah pada profilmu';
 
   @override
-  String get onbPhotoWhy => 'Opsional. Tetap di ponselmu dan bisa kamu ganti kapan saja dari profil.';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'NANTI';
 
   @override
-  String get onbNameWhy => 'Hanya dipakai untuk menyapamu. Tidak pernah keluar dari ponsel.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Beberapa angka';
@@ -2208,7 +2220,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious tidak pernah berbicara dengan AI. Kamu mengambil daftar gerakanmu, menempelkannya ke asisten apa pun yang sudah kamu pakai, lalu membawa jawabannya kembali. Tidak ada yang keluar dari ponsel dengan sendirinya.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3165,7 +3177,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'Langkahmu tetap di ponselmu. Jesselicious tidak pernah terhubung ke internet.';
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'Matikan kapan saja di Pengaturan atau di Health Connect.';
@@ -4708,14 +4720,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Jika diaktifkan, Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Pemrosesan kamera dan riwayat pemindaian tetap di perangkat ini.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Pencarian makanan online bersifat opsional';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'Pemindai kode batang tetap berfungsi dengan riwayat lokal dan input manual. Pencarian makanan online bersifat opsional.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Gambar produk makanan';
@@ -4776,14 +4788,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada pendapatan iklan atau tautan afiliasi. Pencarian online dapat tetap aktif sementara gambar produk dinonaktifkan.';
 
   @override
-  String get scannerLookupTitle => 'Cari produk ini secara online?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious mengirim kode batang dan bahasa aplikasi ke Open Food Facts. Gambar kamera, aktivitas, dan data profil tetap di perangkat ini.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Izinkan pencarian';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed =>
@@ -4828,7 +4840,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scannerCameraLocal =>
-      'Pemrosesan kamera berlangsung di perangkat ini. Pencarian online bersifat opsional.';
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Energi';
@@ -4912,7 +4924,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get nutritionAboutTitle => 'Tentang Nutrisi';
 
   @override
-  String get nutritionAboutSub => 'Apa itu, dan apa yang tidak akan pernah menjadi.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Bagian dari latihanmu';
@@ -4933,14 +4945,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Lebih dari 500 makanan berfoto sudah ada di dalam aplikasi. Kamu bisa menambahkan punyamu, mengganti fotonya, dan mengedit nilainya. Semuanya tetap di ponselmu, seperti bagian lain Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Masih beta';
 
   @override
   String get nutritionAboutBeta =>
-      'Kalau ada yang kurang, usulkan di GitHub. Hanya saja bukan pemindaian atau basis data makanan yang lebih besar: selain soal privasimu, itu akan membuat aplikasi jauh lebih berat. Tidak butuh Nutrisi? Matikan di Pengaturan dan datamu tetap ada.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Usulkan ide';
@@ -5378,7 +5390,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get pdfExport => 'Ekspor sebagai PDF';
 
   @override
-  String get pdfFooter => 'Gratis, sumber terbuka, dan offline';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'Ini shake';
@@ -7736,7 +7748,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get mealAiTitle => 'Menu dengan AI';
 
   @override
-  String get mealAiSubtitle => 'Bisa dengan chatbot apa pun. Aplikasi tetap offline.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Tanya';
@@ -7985,7 +7998,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get webOwnServerWhy =>
-      'Tanpa akun dan tanpa cloud pihak ketiga. Datamu ada di tempat kamu menjalankannya.';
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Tersimpan di servermu';
@@ -10073,6 +10086,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10114,6 +10147,61 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      'Simpan tanggal dan gejala siklus di perangkat ini, siap memberi konteks latihan pada masa mendatang.';
+
+  @override
+  String get periodSettingsNoHistory => 'Belum ada siklus yang dicatat.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'Riwayat siklus tersedia secara lokal.';
+
+  @override
+  String get periodCycleInProgress => 'Siklus saat ini sedang berjalan';
+
+  @override
+  String get periodMonths6 => '6 bln';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'Setiap garis memakai skalanya sendiri untuk membandingkan tren, bukan satuan mentah. Pola menunjukkan asosiasi, bukan sebab.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.',
+      one:
+          'Satu hari dalam rentang ini memuat kedua sinyal terpilih. Pola yang berulang di beberapa siklus lebih informatif daripada satu titik.',
+      zero: 'Belum ada hari dalam rentang ini yang memuat kedua sinyal terpilih. Terus catat keduanya.',
+    );
+    return '$_temp0 Ini menunjukkan asosiasi, bukan sebab; pola berulang yang mengganggu sebaiknya dibahas dengan tenaga kesehatan yang berkualifikasi.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'Ringkasan kesehatan siklus';
+
+  @override
+  String get periodHealthCyclesLogged => 'Siklus tercatat';
+
+  @override
+  String get periodHealthDailyEntries => 'Catatan harian';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catatan harian dapat menunjukkan waktu dan pengulangan antarsiklus.',
+      one: 'Satu catatan harian memulai riwayat pribadi, tetapi memahami waktu memerlukan beberapa siklus.',
+      zero: 'Belum ada catatan harian. Pencatatan prospektif dapat menunjukkan waktu dan pengulangan.',
+    );
+    return '$_temp0 Ringkasan ini dapat mendukung diskusi klinis, bukan diagnosis.';
   }
 
   @override

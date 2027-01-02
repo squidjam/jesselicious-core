@@ -16,6 +16,19 @@ void main() {
     fit.resetAllData();
   });
 
+  test('privacy copy scopes offline use and connected features', () {
+    setAppLanguage('en');
+
+    expect(t.fullyOffline, 'Offline-ready');
+    expect(t.fullyOfflineWhy, contains('off until you enable'));
+    expect(t.stepsInfoLocal, contains('does not send it'));
+    expect(t.onboardingFoodPrivacyWhy, contains('unknown barcode'));
+    expect(t.scannerLookupBody, contains('outside Jesselicious'));
+    expect(t.scannerCameraLocal, contains('nothing is sent unless you allow it'));
+    expect(t.nutritionAboutLocal, contains('separate choices'));
+    expect(t.aiIntro, contains('Connected AI is always opt-in'));
+  });
+
   testWidgets('about page retains Jesselicious identity and local information', (tester) async {
     setAppLanguage('en');
     await tester.pumpWidget(
@@ -28,6 +41,8 @@ void main() {
 
     expect(find.text('Jesselicious'), findsOneWidget);
     expect(find.text(t.aboutBlurb), findsOneWidget);
+    expect(find.text(t.aboutMedicalDevice), findsOneWidget);
+    expect(find.text(t.aboutMedicalDeviceWhy), findsOneWidget);
     expect(find.text(t.whatsInside), findsOneWidget);
     expect(find.text('ko-fi.com/inlitx'), findsOneWidget);
   });

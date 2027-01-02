@@ -356,7 +356,7 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
 
   Widget _cycleComparison(GymColors gc, PeriodCycleComparison comparison) => Container(
     width: 190,
-    margin: const EdgeInsets.only(right: 8),
+    margin: const EdgeInsetsDirectional.only(end: 8),
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
     child: Column(
@@ -374,13 +374,33 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
           style: AppTheme.f(10, color: gc.textTertiary),
         ),
         if (comparison.pain case final pain?)
-          Padding(
-            padding: const EdgeInsets.only(top: 5),
-            child: Text(
-              '${t.periodPainLevel}: ${pain.average.toStringAsFixed(1)}/10 · '
-              '${t.periodInsightsObservationCount(pain.observations)}',
-              style: AppTheme.f(10.5, color: gc.textSecondary),
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 5),
+                child: Text(
+                  '${t.periodPainLevel}: ${pain.average.toStringAsFixed(1)}/10 · '
+                  '${t.periodInsightsObservationCount(pain.observations)}',
+                  style: AppTheme.f(10.5, color: gc.textSecondary),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Semantics(
+                label: '${t.periodPainLevel}: ${pain.average.toStringAsFixed(1)}/10',
+                value: t.periodInsightsObservationCount(pain.observations),
+                child: ExcludeSemantics(
+                  child: LinearProgressIndicator(
+                    key: ValueKey('period-cycle-pain-chart-${comparison.startDate.millisecondsSinceEpoch}'),
+                    value: (pain.average / 10).clamp(0, 1).toDouble(),
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(4),
+                    backgroundColor: gc.bgRaised,
+                    color: gc.magenta,
+                  ),
+                ),
+              ),
+            ],
           ),
         if (comparison.flowDays.isNotEmpty) ...[
           Padding(
@@ -390,16 +410,62 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
               style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ),
-          Wrap(
-            spacing: 4,
-            runSpacing: 4,
-            children: [
-              for (final entry in comparison.flowDays.entries)
-                Chip(
-                  visualDensity: VisualDensity.compact,
-                  label: Text('${_flowLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}'),
-                ),
-            ],
+          const SizedBox(height: 5),
+          SizedBox(
+            height: 68,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final flow in PeriodFlow.values)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: Tooltip(
+                        message:
+                            '${_flowLabel(flow)} · ${t.periodInsightsCount(comparison.flowDays[flow] ?? 0)}',
+                        excludeFromSemantics: true,
+                        child: Semantics(
+                          label: _flowLabel(flow),
+                          value: t.periodInsightsCount(comparison.flowDays[flow] ?? 0),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Align(
+                                  alignment: AlignmentDirectional.bottomCenter,
+                                  child: FractionallySizedBox(
+                                    heightFactor: _flowShare(comparison.flowDays, flow),
+                                    widthFactor: 1,
+                                    child: DecoratedBox(
+                                      key: ValueKey(
+                                        'period-cycle-flow-chart-${comparison.startDate.millisecondsSinceEpoch}-${flow.name}',
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: _flowTone(gc, flow),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                _flowLabel(flow),
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                style: AppTheme.f(8.5, color: gc.textSecondary),
+                              ),
+                              Text(
+                                '${comparison.flowDays[flow] ?? 0}',
+                                style: AppTheme.f(8.5, color: gc.textTertiary),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ],
         if (comparison.pain == null && comparison.flowDays.isEmpty)
@@ -415,6 +481,19 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
       ],
     ),
   );
+
+  double _flowShare(Map<PeriodFlow, int> counts, PeriodFlow flow) {
+    final maximum = counts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    if (maximum == 0) return 0;
+    return (counts[flow] ?? 0) / maximum;
+  }
+
+  Color _flowTone(GymColors gc, PeriodFlow flow) => switch (flow) {
+    PeriodFlow.spotting => gc.lavender.withValues(alpha: .5),
+    PeriodFlow.light => gc.lavender.withValues(alpha: .8),
+    PeriodFlow.medium => gc.magenta.withValues(alpha: .75),
+    PeriodFlow.heavy => gc.magenta,
+  };
 
   Widget _metricChoice(_InsightMetric metric, String label) => ChoiceChip(
     key: ValueKey('period-insight-chart-metric-${metric.name}'),
@@ -625,9 +704,27 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
         for (final entry in _sortedSymptoms(symptoms))
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              '${_symptomLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}',
-              style: AppTheme.f(11, color: gc.text),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${_symptomLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}',
+                    style: AppTheme.f(11, color: gc.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 76,
+                  child: LinearProgressIndicator(
+                    key: ValueKey('period-symptom-bar-${entry.key}-$label'),
+                    value: _countShare(symptoms, entry.value),
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(4),
+                    backgroundColor: gc.bgRaised,
+                    color: gc.magenta,
+                  ),
+                ),
+              ],
             ),
           ),
       ],
@@ -769,31 +866,96 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
     ({String label, Map<T, int> counts}) group,
     List<T> categories,
     String Function(T category) categoryLabel,
-  ) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        group.label,
-        style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary),
-      ),
-      Text(
-        t.periodInsightsObservationCount(group.counts.values.fold<int>(0, (total, count) => total + count)),
-        style: AppTheme.f(10, color: gc.textTertiary),
-      ),
-      Wrap(
-        spacing: 6,
-        runSpacing: 4,
-        children: [
-          for (final category in categories)
-            if (group.counts[category] case final count?)
-              Chip(
-                visualDensity: VisualDensity.compact,
-                label: Text('${categoryLabel(category)} · ${t.periodInsightsCount(count)}'),
-              ),
-        ],
-      ),
-    ],
-  );
+  ) {
+    final maximum = group.counts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          group.label,
+          style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary),
+        ),
+        Text(
+          t.periodInsightsObservationCount(group.counts.values.fold<int>(0, (total, count) => total + count)),
+          style: AppTheme.f(10, color: gc.textTertiary),
+        ),
+        const SizedBox(height: 5),
+        SizedBox(
+          height: 66,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final category in categories)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Tooltip(
+                      message:
+                          '${categoryLabel(category)} · ${t.periodInsightsCount(group.counts[category] ?? 0)}',
+                      excludeFromSemantics: true,
+                      child: Semantics(
+                        label: categoryLabel(category),
+                        value: t.periodInsightsCount(group.counts[category] ?? 0),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Align(
+                                alignment: AlignmentDirectional.bottomCenter,
+                                child: FractionallySizedBox(
+                                  heightFactor: maximum == 0 ? 0 : (group.counts[category] ?? 0) / maximum,
+                                  widthFactor: 1,
+                                  child: DecoratedBox(
+                                    key: ValueKey(
+                                      'period-category-bar-${category.runtimeType}-${category.name}-${group.label}',
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _categoryTone(gc, category),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              categoryLabel(category),
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(8.5, color: gc.textSecondary),
+                            ),
+                            Text(
+                              '${group.counts[category] ?? 0}',
+                              style: AppTheme.f(8.5, color: gc.textTertiary),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  double _countShare(Map<String, int> counts, int count) {
+    final maximum = counts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    return maximum == 0 ? 0 : count / maximum;
+  }
+
+  Color _categoryTone(GymColors gc, Enum category) => switch (category) {
+    PeriodFlow.spotting => gc.lavender.withValues(alpha: .5),
+    PeriodFlow.light => gc.lavender.withValues(alpha: .8),
+    PeriodFlow.medium => gc.magenta.withValues(alpha: .75),
+    PeriodFlow.heavy => gc.magenta,
+    PeriodClotLevel.none => gc.lavender.withValues(alpha: .35),
+    PeriodClotLevel.small => gc.lavender.withValues(alpha: .65),
+    PeriodClotLevel.medium => gc.magenta.withValues(alpha: .75),
+    PeriodClotLevel.large => gc.magenta,
+    _ => gc.lavender,
+  };
 
   List<MapEntry<String, int>> _sortedSymptoms(Map<String, int> symptoms) =>
       symptoms.entries.toList()..sort((a, b) {

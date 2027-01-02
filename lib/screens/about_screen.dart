@@ -58,6 +58,7 @@ class AboutScreen extends StatelessWidget {
           ? (PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
           : (PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
       (PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+      (PhosphorIconsRegular.firstAidKit, t.aboutMedicalDevice, t.aboutMedicalDeviceWhy),
     ]),
     const SizedBox(height: 18),
     _sectionLabel(gc, t.whatsInside),

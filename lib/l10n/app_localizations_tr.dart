@@ -1803,22 +1803,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aboutBlurb => 'Spor yapanlar tarafından, spor yapanlar için geliştirildi.';
 
   @override
-  String get freeForever => 'Sonsuza kadar ücretsiz';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Abonelik yok, reklam yok, ücret duvarı yok.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '%100 çevrimdışı';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'Hesap yok, sunucu yok. Antrenman verilerin bu telefondan asla çıkmaz.';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'Verilerin sana ait';
 
   @override
-  String get yoursToTakeWhy => 'İstediğin zaman CSV olarak dışa aktar ve her şeyi tek dokunuşla sil.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'Bu tıbbi bir cihaz değildir.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Takip, tahminler ve kanıtlar bilgi amaçlıdır; herhangi bir durumu teşhis etmez, tedavi etmez veya önlemez.';
 
   @override
   String get whatsInside => 'İÇERİK';
@@ -1861,7 +1870,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get welcomeKicker => 'HOŞ GELDİN';
 
   @override
-  String get welcomeBlurb => 'Her şey telefonunda kalır. Hesap yok, internet yok, ödeme yok.';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'BAŞLA';
@@ -1888,13 +1898,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onbPhotoWhy =>
-      'İsteğe bağlı. Telefonunda kalır ve profilinden istediğin zaman değiştirebilirsin.';
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'SONRA';
 
   @override
-  String get onbNameWhy => 'Yalnızca sana hitap etmek için kullanılır. Telefonundan asla çıkmaz.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Birkaç bilgi';
@@ -2269,7 +2280,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious hiçbir zaman doğrudan bir yapay zekâyla iletişim kurmaz. Egzersiz listesini dışa aktarır, kullandığın asistana yapıştırır ve yanıtını yeniden içe aktarırsın. Hiçbir şey kendiliğinden telefondan çıkmaz.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3236,7 +3247,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca adım sayını okur. Başka hiçbir şey okumaz ve Health Connect\'e yazmaz.';
 
   @override
-  String get stepsInfoLocal => 'Adımların telefonunda kalır. Jesselicious asla internete bağlanmaz.';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'İstediğin zaman Ayarlar\'dan veya Health Connect\'ten kapatabilirsin.';
@@ -4810,14 +4822,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Açık olduğunda Jesselicious barkodları ve uygulama dilini Open Food Facts\'e gönderir. Kamera işleme ve tarama geçmişi bu cihazda kalır.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Çevrimiçi yiyecek arama isteğe bağlıdır';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'Barkod tarayıcı yerel geçmiş ve elle girişle çalışır. Çevrimiçi yiyecek arama isteğe bağlıdır.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Yiyecek görselleri';
@@ -4878,14 +4890,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Reklam veya satış ortaklığı bağlantısı yoktur. Çevrimiçi aramayı açık tutup yiyecek görsellerini kapalı bırakabilirsin.';
 
   @override
-  String get scannerLookupTitle => 'Bu yiyecek çevrimiçi aransın mı?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious barkodu ve uygulama dilini Open Food Facts\'e gönderir. Kamera görüntüleri, etkinlik ve profil bilgileri bu cihazda kalır.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Aramaya izin ver';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'Yiyecek bulunamadı. Yeniden dene veya bilgilerini elle gir.';
@@ -4928,7 +4940,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scannerEnterManually => 'Yiyeceği elle gir';
 
   @override
-  String get scannerCameraLocal => 'Kamera görüntüsü bu cihazda işlenir. Çevrimiçi arama isteğe bağlıdır.';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Enerji';
@@ -5012,7 +5025,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nutritionAboutTitle => 'Beslenme hakkında';
 
   @override
-  String get nutritionAboutSub => 'Ne olduğu ve asla ne olmayacağı.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Antrenmanının bir parçası';
@@ -5033,14 +5046,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Uygulamada fotoğraflı 500’den fazla yiyecek var. Kendi yiyeceklerini ekleyebilir, fotoğraflarını değiştirebilir ve değerlerini düzenleyebilirsin. Jesselicious’in geri kalanı gibi her şey telefonunda kalır.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Hâlâ beta';
 
   @override
   String get nutritionAboutBeta =>
-      'Eksik bir şey varsa GitHub’da öner. Yalnızca tarayıcı ya da daha büyük bir gıda veritabanı olmasın: gizliliğinin yanı sıra uygulamayı çok daha ağır yapar. Beslenmeye ihtiyacın yok mu? Ayarlar’dan kapat, verilerin kalır.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Fikir öner';
@@ -5486,7 +5499,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pdfExport => 'PDF olarak dışa aktar';
 
   @override
-  String get pdfFooter => 'Ücretsiz, açık kaynak ve çevrimdışı';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'Bu bir shake';
@@ -7878,7 +7891,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mealAiTitle => 'Yapay zekâ ile öğünler';
 
   @override
-  String get mealAiSubtitle => 'Her sohbet botuyla çalışır. Uygulama çevrimdışı kalır.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Sor';
@@ -8132,7 +8146,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get webOwnServerWhy =>
-      'Hesap yok, üçüncü taraf bulut yok. Verilerin onu nerede çalıştırırsan orada yaşar.';
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Sunucuna kaydedildi';
@@ -10218,6 +10232,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10259,6 +10293,61 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      'D?ng? tarihlerini ve belirtileri bu cihazda tut; b?ylece gelecekteki antrenman ba?lam? i?in haz?r olsun.';
+
+  @override
+  String get periodSettingsNoHistory => 'Hen?z kaydedilmi? bir d?ng? yok.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'D?ng? ge?mi?i yerel olarak kullan?labilir.';
+
+  @override
+  String get periodCycleInProgress => 'Mevcut d?ng? devam ediyor';
+
+  @override
+  String get periodMonths6 => '6 ay';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'Her çizgi, ham birimler değil eğilimler karşılaştırılsın diye kendi ölçeğini kullanır. Örüntüler ilişki gösterir, nedenleri kanıtlamaz.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bu aralıktaki $count gün seçili iki sinyali de içeriyor. Birden çok döngüde tekrarlanan zamanlama, tek bir noktadan daha anlamlıdır.',
+      one:
+          'Bu aralıkta bir gün seçili iki sinyali de içeriyor. Birden çok döngüde tekrarlanan zamanlama, tek bir noktadan daha anlamlıdır.',
+      zero: 'Bu aralıkta seçili iki sinyali birden içeren gün henüz yok. İkisini de kaydetmeye devam et.',
+    );
+    return '$_temp0 Bu ilişki gösterir, neden değil; günlük yaşamı veya antrenmanı bozuyorsa kalifiye bir sağlık uzmanıyla görüşün.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'Döngü sağlık özeti';
+
+  @override
+  String get periodHealthCyclesLogged => 'Kaydedilen döngüler';
+
+  @override
+  String get periodHealthDailyEntries => 'Günlük kayıtlar';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count günlük kayıt döngüler arasındaki zamanlama ve tekrarı gösterebilir.',
+      one: 'Bir günlük kayıt kişisel geçmiş başlatır; zamanlamayı yorumlamak için birden çok döngü gerekir.',
+      zero: 'Henüz günlük kayıt yok. İleriye dönük notlar zamanlama ve tekrarı gösterebilir.',
+    );
+    return '$_temp0 Bu özet klinik görüşmeyi destekler, tanı koymaz.';
   }
 
   @override

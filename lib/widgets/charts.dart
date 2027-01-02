@@ -455,6 +455,141 @@ class _TrendPainter extends CustomPainter {
       o.values != values || o.color != color || o.grid != grid || o.bounds != bounds;
 }
 
+class ComparisonTrendChart extends StatelessWidget {
+  const ComparisonTrendChart({
+    super.key,
+    required this.first,
+    required this.second,
+    required this.firstColor,
+    required this.secondColor,
+    this.height = 132,
+  });
+
+  final List<double?> first;
+  final List<double?> second;
+  final Color firstColor;
+  final Color secondColor;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _ComparisonTrendPainter(
+          first: first,
+          second: second,
+          firstColor: firstColor,
+          secondColor: secondColor,
+          dotBg: gc.bgRaised,
+          grid: gc.border,
+        ),
+      ),
+    );
+  }
+}
+
+class _ComparisonTrendPainter extends CustomPainter {
+  const _ComparisonTrendPainter({
+    required this.first,
+    required this.second,
+    required this.firstColor,
+    required this.secondColor,
+    required this.dotBg,
+    required this.grid,
+  });
+
+  final List<double?> first;
+  final List<double?> second;
+  final Color firstColor;
+  final Color secondColor;
+  final Color dotBg;
+  final Color grid;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gridPaint = Paint()
+      ..color = grid.withValues(alpha: .5)
+      ..strokeWidth = 1;
+    for (final fraction in const [.12, .5, .88]) {
+      final y = size.height * fraction;
+      for (var x = 0.0; x < size.width; x += 7) {
+        canvas.drawLine(Offset(x, y), Offset(math.min(x + 3, size.width), y), gridPaint);
+      }
+    }
+    _drawSeries(canvas, size, first, firstColor);
+    _drawSeries(canvas, size, second, secondColor);
+  }
+
+  void _drawSeries(Canvas canvas, Size size, List<double?> values, Color color) {
+    final present = values.whereType<double>().toList();
+    if (present.isEmpty) return;
+    final minimum = present.reduce(math.min);
+    final maximum = present.reduce(math.max);
+    final constant = (maximum - minimum).abs() < 1e-6;
+    final range = constant ? 1.0 : maximum - minimum;
+    final linePaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final areaPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [color.withValues(alpha: .18), color.withValues(alpha: 0)],
+      ).createShader(Offset.zero & size);
+    var segment = <Offset>[];
+
+    void flush() {
+      if (segment.isEmpty) return;
+      final line = smoothPath(segment);
+      if (segment.length > 1) {
+        final area = Path.from(line)
+          ..lineTo(segment.last.dx, size.height)
+          ..lineTo(segment.first.dx, size.height)
+          ..close();
+        canvas.drawPath(area, areaPaint);
+        canvas.drawPath(line, linePaint);
+      }
+      for (final at in segment) {
+        canvas.drawCircle(at, 3, Paint()..color = dotBg);
+        canvas.drawCircle(
+          at,
+          3,
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.8,
+        );
+      }
+      segment = [];
+    }
+
+    for (var i = 0; i < values.length; i++) {
+      final value = values[i];
+      if (value == null) {
+        flush();
+        continue;
+      }
+      final x = values.length == 1 ? 0.0 : size.width * i / (values.length - 1);
+      final normalized = constant ? .5 : (value - minimum) / range;
+      segment.add(Offset(x, size.height * (.88 - normalized * .76)));
+    }
+    flush();
+  }
+
+  @override
+  bool shouldRepaint(covariant _ComparisonTrendPainter oldDelegate) =>
+      oldDelegate.first != first ||
+      oldDelegate.second != second ||
+      oldDelegate.firstColor != firstColor ||
+      oldDelegate.secondColor != secondColor;
+}
+
 class Heatmap extends StatelessWidget {
   const Heatmap({
     super.key,

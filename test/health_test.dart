@@ -358,8 +358,14 @@ void main() {
         expect(parts[i]['start'], parts[i - 1]['end'], reason: 'segments touch without overlapping');
       }
       expect((parts[0]['end'] as int) - (parts[0]['start'] as int), 3000 * 1000 * 3 ~/ 9);
-      final run = LoggedSession(end, 1800, [LoggedExercise('running', 'Running', 'cardio', [LoggedSet(0, 0, sec: 1800)])]);
-      expect(fit.healthWorkoutSegments(run), isEmpty, reason: 'cardio workouts do not contain strength segments');
+      final run = LoggedSession(end, 1800, [
+        LoggedExercise('running', 'Running', 'cardio', [LoggedSet(0, 0, sec: 1800)]),
+      ]);
+      expect(
+        fit.healthWorkoutSegments(run),
+        isEmpty,
+        reason: 'cardio workouts do not contain strength segments',
+      );
       expect(fit.healthWorkoutSegments(LoggedSession(end, 60, const [])), isEmpty);
       expect(HealthState.healthSegmentKind('Seated Dumbbell Curl'), 'armCurl');
       expect(HealthState.healthSegmentKind('Bulgarian Split Squat'), 'lunge');
@@ -417,19 +423,45 @@ void main() {
   testWidgets('health dashboard shows period history and opens its log', (tester) async {
     fit.periodTrackingEnabled = true;
     final start = DateTime.now().subtract(const Duration(days: 3));
+    fit.addPeriodEntry(
+      startDate: start.subtract(const Duration(days: 28)),
+      endDate: start.subtract(const Duration(days: 24)),
+    );
     fit.addPeriodEntry(startDate: start, endDate: start.add(const Duration(days: 2)));
+    fit.periodDayLogs.add(
+      PeriodDayLog(id: 'health-summary-day', date: start, painLevel: 2, symptoms: const ['cramps']),
+    );
+    await tester.binding.setSurfaceSize(const Size(400, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.dark,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(body: HealthScreen()),
+        home: const MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(body: HealthScreen()),
+        ),
       ),
     );
     await tester.pumpAndSettle();
 
     expect(find.text(t.periodTracking), findsOneWidget);
-    await tester.tap(find.text(t.periodTracking));
+    expect(find.byKey(const ValueKey('period-health-summary-card')), findsOneWidget);
+    expect(find.text('2'), findsWidgets);
+    expect(find.text('1'), findsWidgets);
+    expect(find.text(t.periodDays(28)), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-health-evidence')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-comparison-card')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-daily-comparison-chart')), findsOneWidget);
+    final sevenDays = find.text(t.days7);
+    await tester.ensureVisible(sevenDays);
+    await tester.tap(sevenDays);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('period-daily-window-toggle')), findsOneWidget);
+    final periodLink = find.text(t.periodTracking);
+    await tester.ensureVisible(periodLink);
+    await tester.tap(periodLink);
     expect(fit.route, 'period');
   });
 

@@ -1756,23 +1756,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aboutBlurb => 'Do người tập tạ làm ra, cho người tập tạ.';
 
   @override
-  String get freeForever => 'Miễn phí mãi mãi';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'Không thuê bao, không quảng cáo, không có gì bị khóa sau tường phí.';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => 'Hoàn toàn ngoại tuyến';
+  String get fullyOffline => 'Offline-ready';
 
   @override
   String get fullyOfflineWhy =>
-      'Không tài khoản, không máy chủ. Dữ liệu tập luyện không bao giờ rời khỏi điện thoại này.';
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'Dữ liệu là của bạn';
 
   @override
-  String get yoursToTakeWhy => 'Xuất ra CSV bất cứ khi nào bạn muốn, và xóa sạch chỉ với một lần chạm.';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'Đây không phải là thiết bị y tế.';
+
+  @override
+  String get aboutMedicalDeviceWhy =>
+      'Theo dõi, ước tính và bằng chứng chỉ mang tính thông tin, không chẩn đoán, điều trị hoặc phòng ngừa bệnh.';
 
   @override
   String get whatsInside => 'CÓ GÌ BÊN TRONG';
@@ -1816,7 +1824,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomeBlurb =>
-      'Mọi thứ đều ở trên điện thoại của bạn. Không tài khoản, không cần internet, không phải trả tiền.';
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => 'BẮT ĐẦU';
@@ -1843,13 +1851,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onbPhotoWhy =>
-      'Không bắt buộc. Ảnh chỉ nằm trên điện thoại và bạn có thể đổi bất cứ lúc nào trong hồ sơ.';
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'ĐỂ SAU';
 
   @override
-  String get onbNameWhy => 'Chỉ dùng để chào bạn. Tên không bao giờ rời khỏi điện thoại.';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'Vài con số';
@@ -2209,7 +2218,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'Jesselicious không bao giờ kết nối với AI. Bạn lấy danh sách bài tập ra, dán vào trợ lý mà bạn vẫn dùng, rồi mang câu trả lời của nó trở lại. Không gì tự rời khỏi điện thoại.';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3169,7 +3178,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'Số bước chỉ nằm trên điện thoại của bạn. Jesselicious không bao giờ kết nối internet.';
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => 'Tắt bất cứ lúc nào trong Cài đặt hoặc trong Health Connect.';
@@ -4711,14 +4720,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      'Khi bật, Jesselicious gửi mã vạch và ngôn ngữ ứng dụng đến Open Food Facts. Hình ảnh camera và lịch sử quét vẫn ở trên thiết bị này.';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'Tra cứu thực phẩm trực tuyến là tùy chọn';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
   String get onboardingFoodPrivacyWhy =>
-      'Trình quét mã vạch vẫn hoạt động với lịch sử trên thiết bị và nhập liệu thủ công. Tra cứu thực phẩm trực tuyến là tùy chọn.';
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => 'Hình ảnh sản phẩm';
@@ -4779,14 +4788,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không có quảng cáo hay liên kết tiếp thị. Bạn có thể bật tra cứu trực tuyến nhưng vẫn tắt hình ảnh sản phẩm.';
 
   @override
-  String get scannerLookupTitle => 'Tra cứu sản phẩm này trực tuyến?';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesselicious gửi mã vạch và ngôn ngữ ứng dụng đến Open Food Facts. Hình ảnh camera, hoạt động và thông tin hồ sơ vẫn ở trên thiết bị này.';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => 'Cho phép tra cứu';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => 'Không tìm thấy sản phẩm. Hãy thử lại hoặc nhập thông tin thủ công.';
@@ -4829,7 +4838,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scannerCameraLocal =>
-      'Hình ảnh camera được xử lý trên thiết bị này. Tra cứu trực tuyến là tùy chọn.';
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'Năng lượng';
@@ -4915,7 +4924,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nutritionAboutTitle => 'Về Dinh dưỡng';
 
   @override
-  String get nutritionAboutSub => 'Nó là gì, và những gì nó sẽ không bao giờ trở thành.';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'Một phần của việc tập luyện';
@@ -4936,14 +4945,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của Jesselicious.';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'Vẫn đang beta';
 
   @override
   String get nutritionAboutBeta =>
-      'Nếu thiếu gì, hãy đề xuất trên GitHub. Chỉ trừ tính năng quét mã hay cơ sở dữ liệu thực phẩm lớn hơn: ngoài quyền riêng tư của bạn, chúng sẽ khiến ứng dụng nặng hơn nhiều. Không cần Dinh dưỡng? Tắt nó trong Cài đặt và dữ liệu của bạn vẫn được giữ.';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'Đề xuất ý tưởng';
@@ -5380,7 +5389,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pdfExport => 'Xuất dạng PDF';
 
   @override
-  String get pdfFooter => 'Miễn phí, mã nguồn mở và ngoại tuyến';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'Đây là shake';
@@ -7743,7 +7752,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mealAiTitle => 'Bữa ăn với AI';
 
   @override
-  String get mealAiSubtitle => 'Dùng được với mọi chatbot. Ứng dụng vẫn ngoại tuyến.';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => 'Hỏi';
@@ -7992,7 +8002,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get webOwnServer => 'Máy chủ của bạn, luật của bạn';
 
   @override
-  String get webOwnServerWhy => 'Không tài khoản, không đám mây bên thứ ba. Dữ liệu nằm ở nơi bạn chạy nó.';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'Đã lưu trên máy chủ của bạn';
@@ -10075,6 +10086,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -10116,6 +10147,61 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint =>
+      'L?u ng?y v? tri?u ch?ng c?a chu k? tr?n thi?t b? n?y ?? d?ng l?m b?i c?nh cho c?c bu?i t?p sau.';
+
+  @override
+  String get periodSettingsNoHistory => 'Ch?a c? chu k? n?o ???c ghi l?i.';
+
+  @override
+  String get periodSettingsHistoryLocal => 'L?ch s? chu k? c? s?n c?c b?.';
+
+  @override
+  String get periodCycleInProgress => 'Chu k? hi?n t?i v?n ?ang di?n ra';
+
+  @override
+  String get periodMonths6 => '6 th?ng';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      'Mỗi đường dùng thang riêng để so sánh xu hướng, không phải đơn vị thô. Mẫu chỉ thể hiện liên hệ, không chứng minh nguyên nhân.';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count ngày trong khoảng này có cả hai tín hiệu đã chọn. Thời điểm lặp lại qua nhiều chu kỳ hữu ích hơn một điểm.',
+      one:
+          'Một ngày trong khoảng này có cả hai tín hiệu đã chọn. Thời điểm lặp lại qua nhiều chu kỳ hữu ích hơn một điểm.',
+      zero: 'Chưa có ngày nào trong khoảng này chứa cả hai tín hiệu đã chọn. Hãy tiếp tục ghi cả hai.',
+    );
+    return '$_temp0 Điều này thể hiện liên hệ, không phải nguyên nhân; mẫu lặp lại gây ảnh hưởng đáng kể nên được trao đổi với chuyên gia y tế.';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => 'Tóm tắt sức khỏe chu kỳ';
+
+  @override
+  String get periodHealthCyclesLogged => 'Chu kỳ đã ghi';
+
+  @override
+  String get periodHealthDailyEntries => 'Ghi chép hằng ngày';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ghi chép hằng ngày có thể cho thấy thời điểm và sự lặp lại giữa các chu kỳ.',
+      one: 'Một ghi chép hằng ngày bắt đầu hồ sơ cá nhân, nhưng cần nhiều chu kỳ để hiểu thời điểm.',
+      zero: 'Chưa có ghi chép hằng ngày. Theo dõi tiếp có thể cho thấy thời điểm và sự lặp lại.',
+    );
+    return '$_temp0 Tóm tắt này hỗ trợ trao đổi với chuyên môn y tế, không phải chẩn đoán.';
   }
 
   @override

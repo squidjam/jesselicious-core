@@ -12,13 +12,14 @@ import '../models/exercise.dart' show exerciseName;
 import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
-import '../services/period_insights.dart';
+import '../services/cycle_training_insights.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
 import '../widgets/charts.dart';
+import '../widgets/cycle_training_dashboard.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../widgets/entrance.dart';
@@ -31,7 +32,6 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/muscle_radar.dart';
 import '../widgets/nutrition_art.dart' show ValueLineChart;
-import '../widgets/period_insights_chart_card.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
@@ -72,14 +72,12 @@ class ProgressScreen extends StatelessWidget {
       if (fit.sessions.isEmpty) _setupCard(context, gc),
       _heroRow(context, gc, change, bw),
       _consistency(context, gc),
-      if (fit.periodTrackingEnabled)
-        PeriodInsightsChartCard(
-          insights: PeriodInsights.calculate(
-            logs: fit.periodDayLogs,
+      if (fit.periodTrackingEnabled && fit.lastPeriod != null)
+        CycleTrainingDashboard(
+          insights: CycleTrainingInsights.calculate(
+            periodEntries: fit.periodEntries,
             sessions: fit.sessions,
             phaseOn: fit.phaseOn,
-            cycleDayOn: fit.cycleDayOn,
-            periods: fit.periodEntries,
           ),
         ),
       _totals(gc),
@@ -139,15 +137,13 @@ class ProgressScreen extends StatelessWidget {
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
             _consistency(context, gc),
-            if (fit.periodTrackingEnabled) ...[
+            if (fit.periodTrackingEnabled && fit.lastPeriod != null) ...[
               const SizedBox(height: 12),
-              PeriodInsightsChartCard(
-                insights: PeriodInsights.calculate(
-                  logs: fit.periodDayLogs,
+              CycleTrainingDashboard(
+                insights: CycleTrainingInsights.calculate(
+                  periodEntries: fit.periodEntries,
                   sessions: fit.sessions,
                   phaseOn: fit.phaseOn,
-                  cycleDayOn: fit.cycleDayOn,
-                  periods: fit.periodEntries,
                 ),
               ),
             ],

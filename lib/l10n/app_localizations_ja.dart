@@ -1751,22 +1751,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aboutBlurb => 'トレーニングする人が、トレーニングする人のために作りました。';
 
   @override
-  String get freeForever => 'ずっと無料';
+  String get freeForever => 'Free and ad-free';
 
   @override
-  String get freeForeverWhy => 'サブスクなし、広告なし、課金でロックされる機能なし。';
+  String get freeForeverWhy => 'No subscription, ads, or paywall in the current app.';
 
   @override
-  String get fullyOffline => '100%オフライン';
+  String get fullyOffline => 'Offline-ready';
 
   @override
-  String get fullyOfflineWhy => 'アカウントもサーバーも不要。ワークアウトデータはこの端末から出ません。';
+  String get fullyOfflineWhy =>
+      'Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.';
 
   @override
   String get yoursToTake => 'データはあなたのもの';
 
   @override
-  String get yoursToTakeWhy => 'いつでもCSVで書き出し、ワンタップですべて削除できます。';
+  String get yoursToTakeWhy =>
+      'Export a copy whenever you like, or delete your local data after confirming the action.';
+
+  @override
+  String get aboutMedicalDevice => 'これは医療機器ではありません。';
+
+  @override
+  String get aboutMedicalDeviceWhy => '記録、推定、根拠情報は参考用であり、状態の診断、治療、予防を行うものではありません。';
 
   @override
   String get whatsInside => '内容';
@@ -1808,7 +1816,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get welcomeKicker => 'ようこそ';
 
   @override
-  String get welcomeBlurb => 'すべて端末内に保存。アカウント不要、インターネット不要、支払いなし。';
+  String get welcomeBlurb =>
+      'Core training features work offline with no account. Connected tools are optional; you choose when to enable them and can use manual entry when you do not want a network connection.';
 
   @override
   String get welcomeStart => '始める';
@@ -1834,13 +1843,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onbPhotoTitle => 'プロフィールに顔を';
 
   @override
-  String get onbPhotoWhy => '任意です。写真は端末に残り、プロフィールからいつでも変更できます。';
+  String get onbPhotoWhy =>
+      'Optional. It is stored on this device and is included only when you choose to export, back up, or share it.';
 
   @override
   String get onbPhotoLater => 'あとで';
 
   @override
-  String get onbNameWhy => '挨拶にのみ使用します。端末外には送信されません。';
+  String get onbNameWhy =>
+      'Used locally to greet you. It is included only when you choose to export, back up, or share your data.';
 
   @override
   String get onbBodyTitle => 'いくつかの数値';
@@ -2194,7 +2205,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'JesseliciousがAIと直接通信することはありません。種目リストを書き出し、普段使っているAIアシスタントに貼り付け、その回答を読み込みます。端末から自動で送信されるものはありません。';
+      'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
   String aiMissing(int n) {
@@ -3142,7 +3153,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stepsInfoRead => '歩数だけを読み取ります。それ以外は読まず、Health Connect に書き込むこともありません。';
 
   @override
-  String get stepsInfoLocal => '歩数は端末内に残ります。Jesselicious はインターネットに接続しません。';
+  String get stepsInfoLocal =>
+      'The steps feature stores its data on this device and does not send it. Other optional features can use the internet when you enable them.';
 
   @override
   String get stepsInfoOff => '設定または Health Connect でいつでもオフにできます。';
@@ -4664,13 +4676,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get foodOnlineLookupHint =>
-      '有効にすると、Jesseliciousはバーコードとアプリの言語をOpen Food Factsに送信します。カメラの処理とスキャン履歴はこのデバイス内に残ります。';
+      'Turning this on allows unknown barcodes and the app language to be sent to Open Food Facts. Camera images and scan history stay on this device; use manual entry or local history if you prefer no connection.';
 
   @override
-  String get onboardingFoodPrivacyTitle => 'オンライン食品検索は任意です';
+  String get onboardingFoodPrivacyTitle => 'You control online access';
 
   @override
-  String get onboardingFoodPrivacyWhy => 'バーコードスキャナーはローカル履歴と手動入力でも使えます。オンライン食品検索は任意です。';
+  String get onboardingFoodPrivacyWhy =>
+      'Core food logging works offline. With online lookup enabled, an unknown barcode is sent to Open Food Facts; use manual entry or local history to stay disconnected.';
 
   @override
   String get foodProductImagesTitle => '食品の画像';
@@ -4724,14 +4737,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get foodPrivacyRevenueNote => '広告収入やアフィリエイトリンクはありません。オンライン検索を有効にしたまま、食品画像を無効にできます。';
 
   @override
-  String get scannerLookupTitle => 'この商品をオンラインで検索しますか？';
+  String get scannerLookupTitle => 'Send this barcode for online lookup?';
 
   @override
   String get scannerLookupBody =>
-      'Jesseliciousはバーコードとアプリの言語をOpen Food Factsに送信します。カメラ画像、アクティビティ、プロフィールデータはこのデバイス内に残ります。';
+      'Allowing this lookup sends the barcode and app language outside Jesselicious to Open Food Facts. Camera images, workout data, and profile data are not included. You can cancel and enter the product manually.';
 
   @override
-  String get scannerLookupAllow => '検索を許可';
+  String get scannerLookupAllow => 'Send to Open Food Facts';
 
   @override
   String get scannerLookupFailed => '商品が見つかりませんでした。もう一度試すか、手動で入力してください。';
@@ -4771,7 +4784,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scannerEnterManually => '商品を手動で入力';
 
   @override
-  String get scannerCameraLocal => 'カメラ画像の処理はこのデバイス上で行われます。オンライン検索は任意です。';
+  String get scannerCameraLocal =>
+      'Camera processing is local. Scanning an unknown product may open an online lookup; nothing is sent unless you allow it.';
 
   @override
   String get scannerEnergy => 'エネルギー';
@@ -4854,7 +4868,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nutritionAboutTitle => '食事について';
 
   @override
-  String get nutritionAboutSub => 'これが何なのか、そして決してならないもの。';
+  String get nutritionAboutSub => 'What it does, and where its boundaries are.';
 
   @override
   String get nutritionAboutWhatTitle => 'トレーニングの一部';
@@ -4875,14 +4889,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。Jesselicious の他の部分と同じく、すべてあなたのスマホに残ります。';
+      'The bundled food library, your food log, edits, and photos are stored on this device. Exports, backups, optional online lookup, and connected integrations are separate choices.';
 
   @override
   String get nutritionAboutBetaTitle => 'まだベータ版';
 
   @override
   String get nutritionAboutBeta =>
-      '足りないものがあれば GitHub で提案してください。ただしスキャナーや大きな食品データベースは除きます。プライバシーの問題に加えて、アプリがずっと重くなってしまいます。食事が不要なら、設定でオフにできます。データは残ります。';
+      'Missing something? Suggest it on GitHub. You can turn Nutrition off in Settings; existing local records remain unless you choose to delete them.';
 
   @override
   String get nutritionAboutSuggest => 'アイデアを提案';
@@ -5314,7 +5328,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pdfExport => 'PDFで書き出す';
 
   @override
-  String get pdfFooter => '無料・オープンソース・オフライン';
+  String get pdfFooter => 'Free and open source - core features work offline';
 
   @override
   String get shakeTag => 'シェイクです';
@@ -7617,7 +7631,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mealAiTitle => 'AI で食事';
 
   @override
-  String get mealAiSubtitle => 'どのチャットボットでも使えます。アプリはオフラインのままです。';
+  String get mealAiSubtitle =>
+      'Works with your chosen chatbot. You control what data you copy out of the app.';
 
   @override
   String get mealAiStepAsk => '聞く';
@@ -7862,7 +7877,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get webOwnServer => 'あなたのサーバー、あなたのルール';
 
   @override
-  String get webOwnServerWhy => 'アカウントも第三者のクラウドもありません。データは動かしている場所にあります。';
+  String get webOwnServerWhy =>
+      'Core data lives where you run the server. Connected services are used only when you enable them.';
 
   @override
   String get webServerSaved => 'サーバーに保存しました';
@@ -9917,6 +9933,26 @@ class AppLocalizationsJa extends AppLocalizations {
   String get periodProductInsightsTitle => 'Product-use observations';
 
   @override
+  String get periodProductTrainingChanges => 'Product changes';
+
+  @override
+  String get periodProductTrainingFullness => 'Average fullness at change';
+
+  @override
+  String periodProductTrainingEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count product events can help show individual timing, leakage-management needs, and bleeding-burden patterns alongside training.',
+      one:
+          'One product event can provide an initial training-context signal; repeated days are more informative.',
+      zero: 'No product events are aligned with a training day in this view yet.',
+    );
+    return '$_temp0 Product change frequency and fullness are not blood-volume measurements and do not diagnose a condition; frequent or disruptive bleeding is worth discussing with a qualified healthcare professional.';
+  }
+
+  @override
   String periodProductInsightsEventCount(int count) {
     return 'Events: $count';
   }
@@ -9958,6 +9994,58 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String periodCycleComparisonLoggedDays(int count) {
     return 'Days with pain or flow logged: $count';
+  }
+
+  @override
+  String get periodTrackingOnboardingHint => '?????????????????????????????????????????????';
+
+  @override
+  String get periodSettingsNoHistory => '???????????????';
+
+  @override
+  String get periodSettingsHistoryLocal => '??????????????????';
+
+  @override
+  String get periodCycleInProgress => '???????????';
+
+  @override
+  String get periodMonths6 => '6??';
+
+  @override
+  String get periodComparisonNormalizedHint =>
+      '傾向を比べるため各線は独自の目盛りで表示し、元の単位同士は比較しません。パターンは関連を示し、原因を示すものではありません。';
+
+  @override
+  String periodCorrelationEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この期間の$count日で、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。',
+      one: 'この期間の1日に、選択した両方の指標があります。複数周期で繰り返すタイミングは1点だけより有用です。',
+      zero: 'この期間には、選択した両方の指標がある日はまだありません。両方の記録を続けてください。',
+    );
+    return '$_temp0 これは関連を示すだけで原因ではありません。生活や運動に支障が続く場合は資格を持つ医療専門職へ相談してください。';
+  }
+
+  @override
+  String get periodHealthSummaryTitle => '周期の健康サマリー';
+
+  @override
+  String get periodHealthCyclesLogged => '記録した周期';
+
+  @override
+  String get periodHealthDailyEntries => '日々の記録';
+
+  @override
+  String periodHealthEvidenceConclusion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の日次記録は、周期間のタイミングや再発を示すことがあります。',
+      one: '1件の日次記録は個人の履歴の始まりですが、タイミングの判断には複数周期が必要です。',
+      zero: '日々の記録はまだありません。継続記録はタイミングと再発を示すことがあります。',
+    );
+    return '$_temp0 これは医療相談を支える情報であり、診断ではありません。';
   }
 
   @override

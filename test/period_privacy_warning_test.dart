@@ -18,11 +18,14 @@ void main() {
     setAppLanguage('en');
   });
 
-  Widget host(Widget child) => MaterialApp(
+  Widget host(Widget child, {double textScale = 1}) => MaterialApp(
     theme: AppTheme.dark,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(body: child),
+    home: MediaQuery(
+      data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+      child: Scaffold(body: child),
+    ),
   );
 
   testWidgets('period tracking warning requires an explicit confirmation', (tester) async {
@@ -72,14 +75,18 @@ void main() {
   });
 
   testWidgets('Beta settings exposes period controls without coupling other features', (tester) async {
-    await tester.pumpWidget(host(const SettingsScreen(section: 'beta')));
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(host(const SettingsScreen(section: 'beta'), textScale: 2));
     await tester.pumpAndSettle();
 
     expect(find.text(t.periodTracking), findsOneWidget);
+    expect(find.bySemanticsLabel(t.periodTracking), findsOneWidget);
     expect(find.text(t.moodTracking), findsOneWidget);
     expect(fit.periodTrackingEnabled, isFalse);
 
-    await tester.tap(find.text(t.periodTracking));
+    final periodTracking = find.text(t.periodTracking);
+    await tester.ensureVisible(periodTracking);
+    await tester.tap(periodTracking);
     await tester.pumpAndSettle();
     expect(find.text(t.periodTrackingPrivacyTitle), findsOneWidget);
     await tester.tap(find.byType(TextButton).last);
@@ -88,7 +95,9 @@ void main() {
     await tester.pumpWidget(host(const SettingsScreen(section: 'beta')));
     await tester.pumpAndSettle();
     expect(find.text(t.periodLogTitle), findsOneWidget);
+    expect(find.bySemanticsLabel(t.periodLogTitle), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 401));
+    semantics.dispose();
   });
 }

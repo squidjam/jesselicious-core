@@ -38,7 +38,11 @@ void main() {
       for (final entity in library.listSync(recursive: true).whereType<File>()) {
         if (!entity.path.endsWith('.dart')) continue;
         final source = entity.readAsStringSync();
-        for (final directive in RegExp(r'\b(?:import|export|part)\b([^;]*);', dotAll: true).allMatches(source)) {
+        for (final directive in RegExp(
+          r'^\s*(?:import|export|part)\s+([^;]*);',
+          multiLine: true,
+          dotAll: true,
+        ).allMatches(source)) {
           final uris = RegExp(r'''['"]([^'"]+)['"]''').allMatches(directive.group(1)!);
           for (final uriMatch in uris) {
             final uri = uriMatch.group(1)!;

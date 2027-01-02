@@ -690,9 +690,27 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
         for (final entry in _sortedSymptoms(symptoms))
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              '${_symptomLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}',
-              style: AppTheme.f(11, color: gc.text),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${_symptomLabel(entry.key)} · ${t.periodInsightsCount(entry.value)}',
+                    style: AppTheme.f(11, color: gc.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 76,
+                  child: LinearProgressIndicator(
+                    key: ValueKey('period-symptom-bar-${entry.key}-$label'),
+                    value: _countShare(symptoms, entry.value),
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(4),
+                    backgroundColor: gc.bgRaised,
+                    color: gc.magenta,
+                  ),
+                ),
+              ],
             ),
           ),
       ],
@@ -834,31 +852,83 @@ class _PeriodInsightsChartCardState extends State<PeriodInsightsChartCard> {
     ({String label, Map<T, int> counts}) group,
     List<T> categories,
     String Function(T category) categoryLabel,
-  ) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        group.label,
-        style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary),
-      ),
-      Text(
-        t.periodInsightsObservationCount(group.counts.values.fold<int>(0, (total, count) => total + count)),
-        style: AppTheme.f(10, color: gc.textTertiary),
-      ),
-      Wrap(
-        spacing: 6,
-        runSpacing: 4,
-        children: [
-          for (final category in categories)
-            if (group.counts[category] case final count?)
-              Chip(
-                visualDensity: VisualDensity.compact,
-                label: Text('${categoryLabel(category)} · ${t.periodInsightsCount(count)}'),
-              ),
-        ],
-      ),
-    ],
-  );
+  ) {
+    final maximum = group.counts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          group.label,
+          style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary),
+        ),
+        Text(
+          t.periodInsightsObservationCount(group.counts.values.fold<int>(0, (total, count) => total + count)),
+          style: AppTheme.f(10, color: gc.textTertiary),
+        ),
+        const SizedBox(height: 5),
+        SizedBox(
+          height: 34,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (final category in categories)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomCenter,
+                      child: FractionallySizedBox(
+                        heightFactor: maximum == 0 ? 0 : (group.counts[category] ?? 0) / maximum,
+                        widthFactor: 1,
+                        child: DecoratedBox(
+                          key: ValueKey(
+                            'period-category-bar-${category.runtimeType}-${category.name}-${group.label}',
+                          ),
+                          decoration: BoxDecoration(
+                            color: _categoryTone(gc, category),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 5),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            for (final category in categories)
+              if (group.counts[category] case final count?)
+                Chip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text('${categoryLabel(category)} · ${t.periodInsightsCount(count)}'),
+                ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  double _countShare(Map<String, int> counts, int count) {
+    final maximum = counts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    return maximum == 0 ? 0 : count / maximum;
+  }
+
+  Color _categoryTone(GymColors gc, Enum category) => switch (category) {
+    PeriodFlow.spotting => gc.lavender.withValues(alpha: .5),
+    PeriodFlow.light => gc.lavender.withValues(alpha: .8),
+    PeriodFlow.medium => gc.magenta.withValues(alpha: .75),
+    PeriodFlow.heavy => gc.magenta,
+    PeriodClotLevel.none => gc.lavender.withValues(alpha: .35),
+    PeriodClotLevel.small => gc.lavender.withValues(alpha: .65),
+    PeriodClotLevel.medium => gc.magenta.withValues(alpha: .75),
+    PeriodClotLevel.large => gc.magenta,
+    _ => gc.lavender,
+  };
 
   List<MapEntry<String, int>> _sortedSymptoms(Map<String, int> symptoms) =>
       symptoms.entries.toList()..sort((a, b) {

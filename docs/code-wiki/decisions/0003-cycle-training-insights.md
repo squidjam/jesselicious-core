@@ -47,6 +47,9 @@ recorded.
 - Completed-cycle comparisons visualize pain and flow distributions rather
   than relying on numeric text and count chips alone; exact values remain
   available as labels for precision and accessibility.
+- Symptom frequency and phase/cycle-day flow or clot distributions use
+  proportional charts, with the exact category counts retained as supporting
+  labels.
 - Phase assignments remain estimates and must not be described as medical
   conclusions.
 - User-facing strings stay in localization resources; the dedicated

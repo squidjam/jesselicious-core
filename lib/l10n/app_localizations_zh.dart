@@ -2188,6 +2188,237 @@ class AppLocalizationsZh extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => '检查请求';
+
+  @override
+  String get byokPreviewDisclosure => '只有选择发送后，此请求才会原样直接发送到 Gemini。';
+
+  @override
+  String get byokPreviewDataSummary => '应用数据摘要';
+
+  @override
+  String get byokPreviewSystemInstruction => '系统指令';
+
+  @override
+  String get byokPreviewUserContent => '用户内容';
+
+  @override
+  String get byokPreviewRequestDetails => '请求详情';
+
+  @override
+  String get byokPreviewProvider => '提供方';
+
+  @override
+  String get byokPreviewModel => '模型';
+
+  @override
+  String get byokPreviewEndpoint => '端点';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return '提示文本 · $bytes UTF-8 字节';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return '序列化请求 · $bytes 字节';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · 最多 $tokens 个令牌';
+  }
+
+  @override
+  String get byokPreviewSizeNote => '序列化大小也包括为 Gemini 编码的图像数据。';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return '附件 $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => '无法预览图像';
+
+  @override
+  String get byokPreviewSend => '发送到 Gemini';
+
+  @override
+  String get byokSettingsModelHint => '输入所选模型的准确 ID';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API 密钥';
+  }
+
+  @override
+  String get byokSettingsKeyHint => '输入要保存或替换的密钥';
+
+  @override
+  String get byokSettingsKeyNotice => '保存的密钥不会再次显示。保存配置不会启用 BYOK，也不会联系所选服务提供商。';
+
+  @override
+  String get byokSettingsConsent => '我理解并同意：确认请求时，已批准的工作流数据将直接发送给所选服务提供商。';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return '在支持的 AI 工作流中使用 $provider';
+  }
+
+  @override
+  String get byokSettingsSave => '保存配置';
+
+  @override
+  String get byokSettingsRemoveTitle => '移除已保存的 AI 服务提供商密钥？';
+
+  @override
+  String get byokSettingsRemoveBody => '密钥将从此设备中删除。BYOK 将关闭。';
+
+  @override
+  String get byokSettingsRemoveKey => '移除已保存的密钥';
+
+  @override
+  String get byokSettingsRetryRemoval => '重试移除';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => '目标';
+
+  @override
+  String get byokRoutineSessionLength => '训练时长（分钟）';
+
+  @override
+  String get byokRoutineConstraints => '可选条件';
+
+  @override
+  String get byokRoutineReviewRequest => '检查训练计划请求';
+
+  @override
+  String get byokRoutineSending => '正在发送到 Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => '改用复制/粘贴';
+
+  @override
+  String get byokRoutineUseGemini => '改用 Gemini';
+
+  @override
+  String get byokRoutineSendFailed => '无法生成训练计划。未添加任何内容。请重试或使用复制/粘贴。';
+
+  @override
+  String get byokRoutineRequestTooLarge => '此请求超过大小限制。请缩短备注或使用复制/粘贴。';
+
+  @override
+  String get byokRoutineNeedInputs => '请输入目标和 1 到 240 分钟的训练时长。';
+
+  @override
+  String get byokRoutineResponse => '生成的回复（导入前请检查）';
+
+  @override
+  String get byokRoutineDataCategories => '个人资料中的年龄、身高和体重；每周训练目标；近期训练次数和最佳组；当前健身房及可用动作；你的目标、训练时长和可选条件。';
+
+  @override
+  String get byokMealDataCategories => '餐食/全天计划背景；卡路里和宏量营养素目标；饮食偏好；餐食备注；今天记录的食物。';
+
+  @override
+  String get byokMealSendFailed => '无法生成餐食草稿。没有添加或保存任何内容。请重试，或改用复制/粘贴。';
+
+  @override
+  String get byokMealRequestTooLarge => '餐食请求过大，无法发送。请缩短备注或改用复制/粘贴。';
+
+  @override
+  String get byokFoodSourceHint => '输入食品名称、营养标签文字或网址；也可以添加一张照片。';
+
+  @override
+  String get byokFoodUrlNotFetched => 'Jesselicious不会打开此网址。发送后，网址文本会直接发送给Gemini。';
+
+  @override
+  String get byokFoodDataCategories => '你输入的食品名称、标签文字或网址；可选一张已标准化且已移除元数据的食品照片。';
+
+  @override
+  String get byokFoodSendFailed => '无法生成食品信息。未保存任何内容。请重试，或改用复制/粘贴。';
+
+  @override
+  String get byokFoodRequestTooLarge => '食品请求过大，无法发送。请缩短文字、选择较小的照片，或改用复制/粘贴。';
+
+  @override
   String aiMissing(int n) {
     return '有 $n 个名称不在你的动作库里';
   }
@@ -13212,6 +13443,159 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get aiIntro =>
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
+
+  @override
+  String get byokPreviewTitle => '檢查請求';
+
+  @override
+  String get byokPreviewDisclosure => '只有選擇傳送後，此請求才會原樣直接傳送至 Gemini。';
+
+  @override
+  String get byokPreviewDataSummary => '應用程式資料摘要';
+
+  @override
+  String get byokPreviewSystemInstruction => '系統指示';
+
+  @override
+  String get byokPreviewUserContent => '使用者內容';
+
+  @override
+  String get byokPreviewRequestDetails => '請求詳細資料';
+
+  @override
+  String get byokPreviewProvider => '提供者';
+
+  @override
+  String get byokPreviewModel => '模型';
+
+  @override
+  String get byokPreviewEndpoint => '端點';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return '提示文字 · $bytes UTF-8 位元組';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return '序列化請求 · $bytes 位元組';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · 最多 $tokens 個權杖';
+  }
+
+  @override
+  String get byokPreviewSizeNote => '序列化大小也包含為 Gemini 編碼的影像資料。';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return '附件 $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => '無法預覽影像';
+
+  @override
+  String get byokPreviewSend => '傳送至 Gemini';
+
+  @override
+  String get byokSettingsModelHint => '輸入所選模型的正確 ID';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API 金鑰';
+  }
+
+  @override
+  String get byokSettingsKeyHint => '輸入要儲存或取代的金鑰';
+
+  @override
+  String get byokSettingsKeyNotice => '已儲存的金鑰不會再次顯示。儲存設定不會啟用 BYOK，也不會聯絡所選供應商。';
+
+  @override
+  String get byokSettingsConsent => '我了解並同意，在確認要求時，已核准的工作流程資料會直接傳送給所選供應商。';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return '在支援的 AI 工作流程中使用 $provider';
+  }
+
+  @override
+  String get byokSettingsSave => '儲存設定';
+
+  @override
+  String get byokSettingsRemoveTitle => '要移除已儲存的 AI 供應商金鑰嗎？';
+
+  @override
+  String get byokSettingsRemoveBody => '金鑰將從此裝置刪除。BYOK 將會關閉。';
+
+  @override
+  String get byokSettingsRemoveKey => '移除已儲存的金鑰';
+
+  @override
+  String get byokSettingsRetryRemoval => '重試移除';
+
+  @override
+  String get byokRoutineGoal => '目標';
+
+  @override
+  String get byokRoutineSessionLength => '訓練時間（分鐘）';
+
+  @override
+  String get byokRoutineConstraints => '選填條件';
+
+  @override
+  String get byokRoutineReviewRequest => '檢查訓練計畫請求';
+
+  @override
+  String get byokRoutineSending => '正在傳送至 Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => '改用複製／貼上';
+
+  @override
+  String get byokRoutineUseGemini => '改用 Gemini';
+
+  @override
+  String get byokRoutineSendFailed => '無法建立訓練計畫。沒有新增任何內容。請再試一次或使用複製／貼上。';
+
+  @override
+  String get byokRoutineRequestTooLarge => '此請求超出大小限制。請縮短備註或使用複製／貼上。';
+
+  @override
+  String get byokRoutineNeedInputs => '請輸入目標及 1 到 240 分鐘的訓練時間。';
+
+  @override
+  String get byokRoutineResponse => '產生的回覆（匯入前請檢查）';
+
+  @override
+  String get byokRoutineDataCategories => '個人資料的年齡、身高和體重；每週訓練目標；近期訓練次數和最佳組數；目前健身房及可用動作；你的目標、訓練時間和選填條件。';
+
+  @override
+  String get byokMealDataCategories => '餐食/全天計畫背景；卡路里和宏量營養素目標；飲食偏好；餐食備註；今天記錄的食物。';
+
+  @override
+  String get byokMealSendFailed => '無法建立餐食草稿。沒有新增或儲存任何內容。請重試，或改用複製/貼上。';
+
+  @override
+  String get byokMealRequestTooLarge => '餐食請求太大，無法傳送。請縮短備註或改用複製/貼上。';
+
+  @override
+  String get byokFoodSourceHint => '輸入食品名稱、營養標籤文字或網址；也可以新增一張照片。';
+
+  @override
+  String get byokFoodUrlNotFetched => 'Jesselicious 不會開啟此網址。傳送後，網址文字會直接傳給 Gemini。';
+
+  @override
+  String get byokFoodDataCategories => '你輸入的食品名稱、標籤文字或網址；可選一張已標準化且已移除中繼資料的食品照片。';
+
+  @override
+  String get byokFoodSendFailed => '無法建立食品資訊。沒有儲存任何內容。請重試，或改用複製/貼上。';
+
+  @override
+  String get byokFoodRequestTooLarge => '食品請求太大，無法傳送。請縮短文字、選擇較小的照片，或改用複製/貼上。';
 
   @override
   String aiMissing(int n) {

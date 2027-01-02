@@ -2281,6 +2281,250 @@ class AppLocalizationsBn extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'অনুরোধ পর্যালোচনা করুন';
+
+  @override
+  String get byokPreviewDisclosure => 'আপনি পাঠাতে না বললে এই অনুরোধটি সরাসরি Gemini-তে যাবে না।';
+
+  @override
+  String get byokPreviewDataSummary => 'অ্যাপের ডেটার সারাংশ';
+
+  @override
+  String get byokPreviewSystemInstruction => 'সিস্টেম নির্দেশনা';
+
+  @override
+  String get byokPreviewUserContent => 'ব্যবহারকারীর কনটেন্ট';
+
+  @override
+  String get byokPreviewRequestDetails => 'অনুরোধের বিবরণ';
+
+  @override
+  String get byokPreviewProvider => 'প্রোভাইডার';
+
+  @override
+  String get byokPreviewModel => 'মডেল';
+
+  @override
+  String get byokPreviewEndpoint => 'এন্ডপয়েন্ট';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'প্রম্পট · $bytes UTF-8 বাইট';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'সিরিয়ালাইজড অনুরোধ · $bytes বাইট';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · সর্বোচ্চ $tokens টোকেন';
+  }
+
+  @override
+  String get byokPreviewSizeNote => 'সিরিয়ালাইজড আকারে Gemini-র জন্য এনকোড করা ছবির ডেটাও অন্তর্ভুক্ত।';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'সংযুক্তি $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'ছবির প্রিভিউ উপলভ্য নয়';
+
+  @override
+  String get byokPreviewSend => 'Gemini-তে পাঠান';
+
+  @override
+  String get byokSettingsModelHint => 'নির্বাচিত মডেলের সঠিক আইডি লিখুন';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API কী';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'সংরক্ষণ বা প্রতিস্থাপনের জন্য একটি কী লিখুন';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'সংরক্ষিত কী আর দেখানো হবে না। কনফিগারেশন সংরক্ষণে BYOK চালু হয় না বা নির্বাচিত প্রোভাইডারের সঙ্গে যোগাযোগ হয় না।';
+
+  @override
+  String get byokSettingsConsent =>
+      'অনুরোধ নিশ্চিত করলে অনুমোদিত ওয়ার্কফ্লো ডেটা সরাসরি নির্বাচিত প্রোভাইডারকে পাঠাতে আমি বুঝে সম্মতি দিচ্ছি।';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'সমর্থিত AI ওয়ার্কফ্লোতে $provider ব্যবহার করুন';
+  }
+
+  @override
+  String get byokSettingsSave => 'কনফিগারেশন সংরক্ষণ করুন';
+
+  @override
+  String get byokSettingsRemoveTitle => 'সংরক্ষিত AI প্রোভাইডার কী সরাবেন?';
+
+  @override
+  String get byokSettingsRemoveBody => 'কীটি এই ডিভাইস থেকে মুছে যাবে। BYOK বন্ধ করা হবে।';
+
+  @override
+  String get byokSettingsRemoveKey => 'সংরক্ষিত কী সরান';
+
+  @override
+  String get byokSettingsRetryRemoval => 'আবার সরানোর চেষ্টা করুন';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'লক্ষ্য';
+
+  @override
+  String get byokRoutineSessionLength => 'সেশনের সময় (মিনিট)';
+
+  @override
+  String get byokRoutineConstraints => 'ঐচ্ছিক সীমাবদ্ধতা';
+
+  @override
+  String get byokRoutineReviewRequest => 'রুটিনের অনুরোধ পর্যালোচনা করো';
+
+  @override
+  String get byokRoutineSending => 'Gemini-তে পাঠানো হচ্ছে…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'এর বদলে কপি/পেস্ট ব্যবহার করো';
+
+  @override
+  String get byokRoutineUseGemini => 'এর বদলে Gemini ব্যবহার করো';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'রুটিন তৈরি করা যায়নি। কিছু যোগ করা হয়নি। আবার চেষ্টা করো অথবা কপি/পেস্ট ব্যবহার করো।';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'অনুরোধটি নির্ধারিত সীমার চেয়ে বড়। নোট ছোট করো অথবা কপি/পেস্ট ব্যবহার করো।';
+
+  @override
+  String get byokRoutineNeedInputs => '১ থেকে ২৪০ মিনিটের মধ্যে একটি লক্ষ্য ও সেশনের সময় দাও।';
+
+  @override
+  String get byokRoutineResponse => 'তৈরি করা উত্তর (ইমপোর্টের আগে পর্যালোচনা করো)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'বয়স, উচ্চতা ও ওজন; সাপ্তাহিক প্রশিক্ষণের লক্ষ্য; সাম্প্রতিক ওয়ার্কআউটের সংখ্যা ও সেরা সেট; বর্তমান জিম ও উপলভ্য ব্যায়ামের তালিকা; তোমার লক্ষ্য, সেশনের সময় ও ঐচ্ছিক সীমাবদ্ধতা।';
+
+  @override
+  String get byokMealDataCategories =>
+      'খাবার/দিনের প্রেক্ষাপট; ক্যালোরি ও পুষ্টির লক্ষ্য; খাদ্যপছন্দ; খাবার সম্পর্কে তোমার নোট; আজ নথিভুক্ত খাবার।';
+
+  @override
+  String get byokMealSendFailed =>
+      'খাবারের খসড়া তৈরি করা যায়নি। কিছু যোগ বা সংরক্ষণ করা হয়নি। আবার চেষ্টা করো অথবা কপি/পেস্ট ব্যবহার করো।';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'খাবারের অনুরোধটি পাঠানোর সীমার চেয়ে বড়। নোট ছোট করো অথবা কপি/পেস্ট ব্যবহার করো।';
+
+  @override
+  String get byokFoodSourceHint =>
+      'খাবারের নাম, পুষ্টির লেবেলের লেখা বা URL লিখুন; চাইলে একটি ছবিও যোগ করতে পারেন।';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious এই URL খুলবে না। পাঠালে URL-এর লেখাটি সরাসরি Gemini-তে যাবে।';
+
+  @override
+  String get byokFoodDataCategories =>
+      'আপনার দেওয়া খাবারের নাম, লেবেলের লেখা বা URL; ঐচ্ছিকভাবে মেটাডেটা-মুছে-ফেলা একটি খাবারের ছবি।';
+
+  @override
+  String get byokFoodSendFailed =>
+      'খাবারের তথ্য তৈরি করা যায়নি। কিছু সংরক্ষণ করা হয়নি। আবার চেষ্টা করুন অথবা কপি/পেস্ট ব্যবহার করুন।';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'খাবারের অনুরোধটি পাঠানোর জন্য খুব বড়। লেখা ছোট করুন, ছোট ছবি বেছে নিন অথবা কপি/পেস্ট ব্যবহার করুন।';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

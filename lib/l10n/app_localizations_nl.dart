@@ -2281,6 +2281,253 @@ class AppLocalizationsNl extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'Verzoek controleren';
+
+  @override
+  String get byokPreviewDisclosure =>
+      'Dit exacte verzoek wordt alleen rechtstreeks naar Gemini gestuurd als je Verzenden kiest.';
+
+  @override
+  String get byokPreviewDataSummary => 'Samenvatting appgegevens';
+
+  @override
+  String get byokPreviewSystemInstruction => 'Systeeminstructie';
+
+  @override
+  String get byokPreviewUserContent => 'Gebruikersinhoud';
+
+  @override
+  String get byokPreviewRequestDetails => 'Verzoekdetails';
+
+  @override
+  String get byokPreviewProvider => 'Provider';
+
+  @override
+  String get byokPreviewModel => 'Model';
+
+  @override
+  String get byokPreviewEndpoint => 'Eindpunt';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'Prompttekst · $bytes UTF-8-bytes';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'Geserialiseerd verzoek · $bytes bytes';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · maximaal $tokens tokens';
+  }
+
+  @override
+  String get byokPreviewSizeNote =>
+      'De geserialiseerde grootte bevat ook voor Gemini gecodeerde afbeeldingsgegevens.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'Bijlage $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'Afbeeldingsvoorbeeld niet beschikbaar';
+
+  @override
+  String get byokPreviewSend => 'Verzenden naar Gemini';
+
+  @override
+  String get byokSettingsModelHint => 'Voer de exacte ID van het geselecteerde model in';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return 'API-sleutel voor $provider';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'Voer een sleutel in om op te slaan of te vervangen';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'Een opgeslagen sleutel wordt nooit opnieuw getoond. De configuratie opslaan schakelt BYOK niet in en neemt geen contact op met de geselecteerde provider.';
+
+  @override
+  String get byokSettingsConsent =>
+      'Ik begrijp en ga ermee akkoord dat goedgekeurde workflowgegevens rechtstreeks naar de geselecteerde provider worden gestuurd wanneer ik een verzoek bevestig.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return '$provider gebruiken voor ondersteunde AI-workflows';
+  }
+
+  @override
+  String get byokSettingsSave => 'Configuratie opslaan';
+
+  @override
+  String get byokSettingsRemoveTitle => 'Opgeslagen AI-providersleutel verwijderen?';
+
+  @override
+  String get byokSettingsRemoveBody =>
+      'De sleutel wordt van dit apparaat verwijderd. BYOK wordt uitgeschakeld.';
+
+  @override
+  String get byokSettingsRemoveKey => 'Opgeslagen sleutel verwijderen';
+
+  @override
+  String get byokSettingsRetryRemoval => 'Verwijderen opnieuw proberen';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'Doel';
+
+  @override
+  String get byokRoutineSessionLength => 'Sessieduur (minuten)';
+
+  @override
+  String get byokRoutineConstraints => 'Optionele voorwaarden';
+
+  @override
+  String get byokRoutineReviewRequest => 'Routineverzoek bekijken';
+
+  @override
+  String get byokRoutineSending => 'Verzenden naar Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'In plaats daarvan kopiëren en plakken';
+
+  @override
+  String get byokRoutineUseGemini => 'In plaats daarvan Gemini gebruiken';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'De routine kon niet worden gemaakt. Er is niets toegevoegd. Probeer het opnieuw of gebruik kopiëren en plakken.';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'Dit verzoek overschrijdt de groottelimiet. Kort je notities in of gebruik kopiëren en plakken.';
+
+  @override
+  String get byokRoutineNeedInputs => 'Voer een doel en een sessieduur van 1 tot 240 minuten in.';
+
+  @override
+  String get byokRoutineResponse => 'Gegenereerd antwoord (bekijk vóór importeren)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'Leeftijd, lengte en gewicht uit profiel; wekelijks trainingsdoel; recente trainingen en beste sets; huidige sportschool en beschikbare oefeningen; je doel, sessieduur en optionele voorwaarden.';
+
+  @override
+  String get byokMealDataCategories =>
+      'Maaltijd-/dagcontext; calorie- en macrodoelen; dieetvoorkeuren; je maaltijdnotities; vandaag geregistreerde voedingsmiddelen.';
+
+  @override
+  String get byokMealSendFailed =>
+      'Het maaltijdconcept kon niet worden gemaakt. Er is niets toegevoegd of opgeslagen. Probeer het opnieuw of gebruik kopiëren en plakken.';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'Dit maaltijdverzoek is te groot om te verzenden. Maak je notities korter of gebruik kopiëren en plakken.';
+
+  @override
+  String get byokFoodSourceHint =>
+      'Vul een voedingsnaam, tekst van het voedingsetiket of URL in; je kunt ook een foto toevoegen.';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious opent deze URL niet. Als je deze verstuurt, gaat de URL-tekst rechtstreeks naar Gemini.';
+
+  @override
+  String get byokFoodDataCategories =>
+      'Je ingevoerde voedingsnaam, etikettekst of URL; optioneel één genormaliseerde voedselfoto zonder metadata.';
+
+  @override
+  String get byokFoodSendFailed =>
+      'De voedingsgegevens konden niet worden gemaakt. Er is niets opgeslagen. Probeer het opnieuw of gebruik kopiëren en plakken.';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'Dit voedingsverzoek is te groot om te verzenden. Maak de tekst korter, kies een kleinere foto of gebruik kopiëren en plakken.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

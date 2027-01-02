@@ -65,6 +65,10 @@ class _MealAiSheetState extends State<_MealAiSheet> {
   bool _showText = false;
   bool _reviewed = false;
   bool _truncated = false;
+  bool _directBusy = false;
+  bool _directPreviewOpen = false;
+  String? _directFailure;
+  ByokCancellationToken? _activeCancellation;
   int _pick = 0;
   List<AiDraftOption> _drafts = const [];
 
@@ -76,6 +80,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
 
   @override
   void dispose() {
+    _activeCancellation?.cancel();
     _notes.dispose();
     _answer.dispose();
     super.dispose();
@@ -97,21 +102,107 @@ class _MealAiSheetState extends State<_MealAiSheet> {
     for (final e in today) {
       if (!eaten.contains(e.name)) eaten.add(e.name);
     }
-    return buildMealAiPrompt(MealAiBrief(
-      language: languageNameOf(appLanguage),
-      day: _day,
-      mealId: widget.meal.id,
-      mealLabel: mealName(widget.meal),
-      slots: [for (final s in fit.mealSlots) (s.meal.id, mealName(s.meal))],
-      kcal: _kcal,
-      protein: _protein,
-      carbs: _carbs,
-      fat: _fat,
-      options: _options,
-      tags: [for (final tag in _aiTags) if (_lastTags.contains(tag.$1)) tag.$2],
-      notes: _notes.text,
-      eaten: eaten.take(10).toList(),
-    ));
+    return buildMealAiPrompt(
+      MealAiBrief(
+        language: languageNameOf(appLanguage),
+        day: _day,
+        mealId: widget.meal.id,
+        mealLabel: mealName(widget.meal),
+        slots: [for (final s in fit.mealSlots) (s.meal.id, mealName(s.meal))],
+        kcal: _kcal,
+        protein: _protein,
+        carbs: _carbs,
+        fat: _fat,
+        options: _options,
+        tags: [
+          for (final tag in _aiTags)
+            if (_lastTags.contains(tag.$1)) tag.$2,
+        ],
+        notes: _notes.text,
+        eaten: eaten.take(10).toList(),
+      ),
+    );
+  }
+
+  bool get _byokAvailable => fit.byokAiState.enabled && ByokAiScope.maybeOf(context) != null;
+
+  String _failureMessage(ByokFailureKind kind) =>
+      kind == ByokFailureKind.requestTooLarge ? t.byokMealRequestTooLarge : t.byokMealSendFailed;
+
+  Future<void> _generateDirect() async {
+    final service = ByokAiScope.maybeOf(context);
+    final config = fit.byokAiState.config;
+    if (!fit.byokAiState.enabled || service == null || config == null || _directBusy || _directPreviewOpen) {
+      return;
+    }
+
+    _lastNotes = _notes.text;
+    FocusScope.of(context).unfocus();
+    final request = ByokMealRequestBuilder().build(
+      requestId: 'meal-${DateTime.now().toUtc().microsecondsSinceEpoch}',
+      legacyPrompt: _prompt,
+      dataCategorySummary: t.byokMealDataCategories,
+    );
+    final validationError = request.validationError;
+    if (validationError != null) {
+      setState(
+        () => _directFailure = validationError == ByokRequestValidationError.textTooLarge
+            ? t.byokMealRequestTooLarge
+            : t.byokMealSendFailed,
+      );
+      return;
+    }
+
+    final ByokPreview preview;
+    try {
+      preview = service.createPreview(config: config, request: request);
+    } on ByokPreviewException catch (error) {
+      setState(() => _directFailure = _failureMessage(error.kind));
+      return;
+    } catch (_) {
+      setState(() => _directFailure = t.byokMealSendFailed);
+      return;
+    }
+
+    setState(() => _directPreviewOpen = true);
+    final confirmed = await showByokRequestPreviewSheet(context, preview: preview);
+    if (!mounted) return;
+    setState(() => _directPreviewOpen = false);
+    if (!confirmed) return;
+
+    final cancellation = ByokCancellationToken();
+    _activeCancellation = cancellation;
+    setState(() {
+      _directBusy = true;
+      _directFailure = null;
+    });
+    ByokResult result;
+    try {
+      result = await service.sendPreview(
+        preview,
+        enabled: fit.byokAiState.enabled,
+        activeConfig: fit.byokAiState.config,
+        cancellationToken: cancellation,
+      );
+    } catch (_) {
+      result = const ByokFailure(ByokFailureKind.unknown);
+    }
+    if (!mounted) return;
+    _activeCancellation = null;
+    if (result is ByokSuccess) {
+      _answer.text = result.text;
+      setState(() {
+        _directBusy = false;
+        _directFailure = null;
+        _step = 1;
+      });
+      await _review();
+      return;
+    }
+    setState(() {
+      _directBusy = false;
+      _directFailure = result is ByokFailure ? _failureMessage(result.kind) : null;
+    });
   }
 
   Future<void> _copy() async {
@@ -296,23 +387,37 @@ class _MealAiSheetState extends State<_MealAiSheet> {
               ),
             ),
             const SizedBox(height: 8),
-            _stepper(
-              gc,
-              sentenceCase(t.macroProtein),
-              StepperControl(
-                value: ltr('$_protein g'),
-                minWidth: 86,
-                fontSize: 15,
-                onDec: () => setState(() => _protein = (_protein - 5).clamp(5, 250)),
-                onInc: () => setState(() => _protein = (_protein + 5).clamp(5, 250)),
+            Text(
+              byokProviderText(
+                t.byokRoutineSending,
+                fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
               ),
             ),
-            const SizedBox(height: 10),
-            Text(t.mealAiLeft(_energy(_left), _leftProtein),
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
-          ] else
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
+            TextButton(
+              key: const ValueKey('byok-meal-cancel'),
+              onPressed: _activeCancellation?.cancel,
+              child: Text(t.cancel),
+            ),
+          ],
+          if (_directFailure case final failure?) ...[
+            const SizedBox(height: 8),
+            Text(failure, key: const ValueKey('byok-meal-failure')),
+            TextButton(
+              key: const ValueKey('byok-meal-copy-paste-fallback'),
+              onPressed: () => setState(() => _step = 1),
+              child: Text(t.byokRoutineUseCopyPaste),
+            ),
+          ],
+          const SizedBox(height: 8),
+        ],
+        PrimaryButton(label: t.mealAiCopy, onTap: _copy),
+        const SizedBox(height: 4),
+        Pressable(
+          onTap: () => setState(() => _showText = !_showText),
+          scale: 0.97,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Center(
               child: Text(
                   '${_energy(_kcal)} · ${ltr('$_protein g')} ${t.macroProtein.toLowerCase()} · ${ltr('$_carbs g')} ${t.macroCarbs.toLowerCase()} · ${ltr('$_fat g')} ${t.macroFat.toLowerCase()}',
                   style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.4)),
@@ -375,7 +480,47 @@ class _MealAiSheetState extends State<_MealAiSheet> {
           child: Center(
             child: Text(_showText ? t.mealAiHideText : t.mealAiShowText,
                 style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.teal)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _notes,
+          minLines: 2,
+          maxLines: 4,
+          textCapitalization: TextCapitalization.sentences,
+          keyboardType: TextInputType.multiline,
+          onChanged: (v) => _lastNotes = v,
+          style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text, height: 1.35),
+          cursorColor: gc.teal,
+          decoration: InputDecoration(
+            hintText: t.mealAiNotesHint,
+            hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
+            filled: true,
+            fillColor: gc.bgRaised2,
+            contentPadding: const EdgeInsets.all(16),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
           ),
+        ),
+        const SizedBox(height: 16),
+        _stepper(
+          gc,
+          t.mealAiOptions,
+          StepperControl(
+            value: '$_options',
+            minWidth: 40,
+            fontSize: 15,
+            onDec: () => setState(() => _options = (_options - 1).clamp(1, _day ? 3 : 4)),
+            onInc: () => setState(() => _options = (_options + 1).clamp(1, _day ? 3 : 4)),
+          ),
+        ),
+        const SizedBox(height: 20),
+        if (_byokAvailable) ...[
+          FilledButton(
+            key: const ValueKey('byok-meal-generate'),
+            onPressed: _directBusy || _directPreviewOpen ? null : _generateDirect,
+            child: Text(t.byokRoutineReviewRequest),
+          ),
+          if (_directBusy) ...[
         ),
       ),
       AnimatedSize(
@@ -413,22 +558,39 @@ class _MealAiSheetState extends State<_MealAiSheet> {
   Widget _pastePage(GymColors gc) {
     final empty = _answer.text.trim().isEmpty;
     final done = _reviewed && _drafts.isNotEmpty;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      TextField(
-        controller: _answer,
-        minLines: done ? 2 : 5,
-        maxLines: done ? 2 : 9,
-        keyboardType: TextInputType.multiline,
-        onChanged: (_) => setState(() {}),
-        style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.text, height: 1.35),
-        cursorColor: gc.teal,
-        decoration: InputDecoration(
-          hintText: t.mealAiPasteHint,
-          hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
-          filled: true,
-          fillColor: gc.bgRaised2,
-          contentPadding: const EdgeInsets.all(16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_byokAvailable)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              key: const ValueKey('byok-meal-use-gemini'),
+              onPressed: () => setState(() => _step = 0),
+              child: Text(
+                byokProviderText(
+                  t.byokRoutineUseGemini,
+                  fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+                ),
+              ),
+            ),
+          ),
+        TextField(
+          controller: _answer,
+          minLines: done ? 2 : 5,
+          maxLines: done ? 2 : 9,
+          keyboardType: TextInputType.multiline,
+          onChanged: (_) => setState(() {}),
+          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.text, height: 1.35),
+          cursorColor: gc.teal,
+          decoration: InputDecoration(
+            hintText: t.mealAiPasteHint,
+            hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
+            filled: true,
+            fillColor: gc.bgRaised2,
+            contentPadding: const EdgeInsets.all(16),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+          ),
         ),
       ),
       const SizedBox(height: 10),
@@ -791,21 +953,111 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
       );
 
   Widget _askPage(GymColors gc) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.foodAiHow, style: AppTheme.s(13.5, color: gc.textSecondary, height: 1.45)),
-      const SizedBox(height: 10),
-      Text(t.foodAiCheck, style: AppTheme.s(13.5, color: gc.textSecondary, height: 1.45)),
-      const SizedBox(height: 20),
-      PrimaryButton(label: t.mealAiCopy, onTap: _copy),
-      const SizedBox(height: 4),
-      Pressable(
-        onTap: () => setState(() => _showText = !_showText),
-        scale: 0.97,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Center(
-            child: Text(_showText ? t.mealAiHideText : t.mealAiShowText,
-                style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.teal)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!_byokAvailable)
+          Text(t.foodAiHow, style: AppTheme.s(13.5, color: gc.textSecondary, height: 1.45)),
+        const SizedBox(height: 10),
+        Text(t.foodAiCheck, style: AppTheme.s(13.5, color: gc.textSecondary, height: 1.45)),
+        if (_byokAvailable) ...[
+          const SizedBox(height: 14),
+          TextField(
+            key: const ValueKey('byok-food-source'),
+            controller: _source,
+            minLines: 2,
+            maxLines: 5,
+            keyboardType: TextInputType.multiline,
+            onChanged: (_) => setState(() => _directFailure = null),
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.4),
+            cursorColor: gc.teal,
+            decoration: InputDecoration(
+              hintText: t.byokFoodSourceHint,
+              filled: true,
+              fillColor: gc.bgRaised2,
+              contentPadding: const EdgeInsets.all(14),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            byokProviderText(
+              t.byokFoodUrlNotFetched,
+              fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+            ),
+            style: AppTheme.s(12, color: gc.textTertiary, height: 1.4),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('byok-food-image-pick'),
+            onPressed: _pickImage,
+            icon: const Icon(Icons.add_photo_alternate_outlined),
+            label: Text(_attachment == null ? t.addPhoto : '${t.addPhoto} · ${_attachment!.bytes.length} B'),
+          ),
+          if (_attachment != null)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                key: const ValueKey('byok-food-image-remove'),
+                onPressed: () => setState(() {
+                  _attachment = null;
+                  _directFailure = null;
+                }),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(t.removePhoto),
+              ),
+            ),
+          const SizedBox(height: 6),
+          FilledButton(
+            key: const ValueKey('byok-food-generate'),
+            onPressed:
+                _directBusy || _directPreviewOpen || (_source.text.trim().isEmpty && _attachment == null)
+                ? null
+                : _generateDirect,
+            child: Text(t.byokPreviewTitle),
+          ),
+          if (_directBusy) ...[
+            const SizedBox(height: 8),
+            Text(
+              byokProviderText(
+                t.byokRoutineSending,
+                fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            TextButton(
+              key: const ValueKey('byok-food-cancel'),
+              onPressed: _activeCancellation?.cancel,
+              child: Text(t.cancel),
+            ),
+          ],
+          if (_directFailure case final failure?) ...[
+            const SizedBox(height: 8),
+            Text(failure, key: const ValueKey('byok-food-failure')),
+            TextButton(
+              key: const ValueKey('byok-food-copy-paste-fallback'),
+              onPressed: () => setState(() => _step = 1),
+              child: Text(t.byokRoutineUseCopyPaste),
+            ),
+          ],
+        ],
+        const SizedBox(height: 20),
+        PrimaryButton(label: t.mealAiCopy, onTap: _copy),
+        const SizedBox(height: 4),
+        Pressable(
+          onTap: () => setState(() => _showText = !_showText),
+          scale: 0.97,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Center(
+              child: Text(
+                _showText ? t.mealAiHideText : t.mealAiShowText,
+                style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.teal),
+              ),
+            ),
           ),
         ),
       ),
@@ -821,30 +1073,56 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
                   child: SelectableText(_prompt,
                       style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: gc.textSecondary, height: 1.4)),
                 ),
+  final _source = TextEditingController();
+  ByokAttachment? _attachment;
               )
             : const SizedBox(width: double.infinity),
       ),
+  bool _directBusy = false;
+  bool _directPreviewOpen = false;
+  String? _directFailure;
+  ByokCancellationToken? _activeCancellation;
     ]);
   }
+  bool get _byokAvailable => fit.byokAiState.enabled && ByokAiScope.maybeOf(context) != null;
 
   Widget _pastePage(GymColors gc) {
     final empty = _answer.text.trim().isEmpty;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      TextField(
-        controller: _answer,
-        minLines: 5,
-        maxLines: 9,
-        keyboardType: TextInputType.multiline,
-        onChanged: (_) => setState(() => _failed = false),
-        style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.text, height: 1.35),
-        cursorColor: gc.teal,
-        decoration: InputDecoration(
-          hintText: t.mealAiPasteHint,
-          hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
-          filled: true,
-          fillColor: gc.bgRaised2,
-          contentPadding: const EdgeInsets.all(16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+    _activeCancellation?.cancel();
+    _source.dispose();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_byokAvailable)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              key: const ValueKey('byok-food-use-gemini'),
+              onPressed: () => setState(() => _step = 0),
+              child: Text(
+                byokProviderText(
+                  t.byokRoutineUseGemini,
+                  fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+                ),
+              ),
+            ),
+          ),
+        TextField(
+          controller: _answer,
+          minLines: 5,
+          maxLines: 9,
+          keyboardType: TextInputType.multiline,
+          onChanged: (_) => setState(() => _failed = false),
+          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.text, height: 1.35),
+          cursorColor: gc.teal,
+          decoration: InputDecoration(
+            hintText: t.mealAiPasteHint,
+            hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textTertiary),
+            filled: true,
+            fillColor: gc.bgRaised2,
+            contentPadding: const EdgeInsets.all(16),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+          ),
         ),
       ),
       const SizedBox(height: 10),
@@ -855,6 +1133,139 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
       ]),
       const SizedBox(height: 16),
       PrimaryButton(
+  Future<void> _pickImage() async {
+    final source = await pickPhotoSource(
+      context,
+      onRemove: _attachment == null
+          ? null
+          : () {
+              if (!mounted) return;
+              setState(() {
+                _attachment = null;
+                _directFailure = null;
+              });
+            },
+    );
+    if (source == null || !mounted) return;
+
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: ByokFoodImageNormalizer.maxDimension.toDouble(),
+        maxHeight: ByokFoodImageNormalizer.maxDimension.toDouble(),
+        imageQuality: 90,
+        requestFullMetadata: false,
+      );
+      if (picked == null || !mounted) return;
+      final normalized = const ByokFoodImageNormalizer().normalize(await picked.readAsBytes());
+      if (!mounted) return;
+      setState(() {
+        _attachment = normalized;
+        _directFailure = null;
+      });
+    } on ByokFoodImageException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _directFailure = error.failure == ByokFoodImageFailure.tooLarge
+            ? t.byokFoodRequestTooLarge
+            : t.byokFoodSendFailed;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _directFailure = t.byokFoodSendFailed);
+    }
+  }
+
+  Future<void> _generateDirect() async {
+    final service = ByokAiScope.maybeOf(context);
+    final config = fit.byokAiState.config;
+    if (!fit.byokAiState.enabled ||
+        service == null ||
+        config == null ||
+        (_source.text.trim().isEmpty && _attachment == null) ||
+        _directBusy ||
+        _directPreviewOpen) {
+      return;
+    }
+
+    FocusScope.of(context).unfocus();
+    final request = ByokFoodRequestBuilder().build(
+      requestId: 'food-${DateTime.now().toUtc().microsecondsSinceEpoch}',
+      legacyPrompt: _prompt,
+      foodSourceText: _source.text,
+      dataCategorySummary: t.byokFoodDataCategories,
+      attachment: _attachment,
+    );
+    final validationError = request.validationError;
+    if (validationError != null) {
+      setState(
+        () => _directFailure =
+            validationError == ByokRequestValidationError.textTooLarge ||
+                validationError == ByokRequestValidationError.attachmentTooLarge ||
+                validationError == ByokRequestValidationError.serializedRequestTooLarge
+            ? t.byokFoodRequestTooLarge
+            : t.byokFoodSendFailed,
+      );
+      return;
+    }
+
+    final ByokPreview preview;
+    try {
+      preview = service.createPreview(config: config, request: request);
+    } on ByokPreviewException catch (error) {
+      setState(() => _directFailure = _foodFailureMessage(error.kind));
+      return;
+    } catch (_) {
+      setState(() => _directFailure = t.byokFoodSendFailed);
+      return;
+    }
+
+    setState(() => _directPreviewOpen = true);
+    final confirmed = await showByokRequestPreviewSheet(context, preview: preview);
+    if (!mounted) return;
+    setState(() => _directPreviewOpen = false);
+    if (!confirmed) return;
+
+    final cancellation = ByokCancellationToken();
+    _activeCancellation = cancellation;
+    setState(() {
+      _directBusy = true;
+      _directFailure = null;
+    });
+    ByokResult result;
+    try {
+      result = await service.sendPreview(
+        preview,
+        enabled: fit.byokAiState.enabled,
+        activeConfig: fit.byokAiState.config,
+        cancellationToken: cancellation,
+      );
+    } catch (_) {
+      result = const ByokFailure(ByokFailureKind.unknown);
+    }
+    if (!mounted) return;
+    _activeCancellation = null;
+    if (result is ByokSuccess) {
+      _answer.text = result.text;
+      setState(() {
+        _attachment = null;
+        _directBusy = false;
+        _directFailure = null;
+        _failed = false;
+        _step = 1;
+      });
+      return;
+    }
+    setState(() {
+      _attachment = null;
+      _directBusy = false;
+      _directFailure = result is ByokFailure ? _foodFailureMessage(result.kind) : null;
+    });
+  }
+
+  String _foodFailureMessage(ByokFailureKind kind) =>
+      kind == ByokFailureKind.requestTooLarge ? t.byokFoodRequestTooLarge : t.byokFoodSendFailed;
+
         label: t.foodAiFill,
         bg: empty ? gc.bgRaised2 : gc.magenta,
         fg: empty ? gc.textTertiary : gc.onMagenta,

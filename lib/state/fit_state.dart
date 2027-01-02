@@ -37,6 +37,7 @@ import '../models/saved_route.dart';
 import '../models/workout.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
+import '../services/byok_ai_types.dart';
 import '../services/device_kind.dart';
 import '../services/exercise_artwork.dart';
 import '../services/exercise_match.dart';
@@ -65,6 +66,7 @@ export 'package:jesselicious_contracts/journal_insights.dart';
 export '../features/journal/journal_insights_adapter.dart'
     show JournalDayContext;
 
+part 'byok_ai_state.dart';
 part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'fit_core.dart';
@@ -112,10 +114,31 @@ class FitState extends FitCore
         AwardsState,
         RoutinesState,
         WorkoutState,
+  ByokAiState byokAiState = const ByokAiState.disabled();
+
         RouteLibraryState {
   FitState() {
     setLoad = loadOf;
   }
+  void setByokAiConfiguration(ByokAiConfig config) {
+    if (!config.isValid) throw ArgumentError.value(config, 'config', 'Invalid BYOK config');
+    byokAiState = ByokAiState(config: config);
+    _persist();
+    notifyListeners();
+  }
+
+  void setByokAiEnabled(bool enabled) {
+    byokAiState = ByokAiState(enabled: enabled, config: byokAiState.config);
+    _persist();
+    notifyListeners();
+  }
+
+  void clearByokAiConfiguration() {
+    byokAiState = const ByokAiState.disabled();
+    _persist();
+    notifyListeners();
+  }
+
 
   void setDayCutoff(int hour) {
     final before = day_clock.todayDate();
@@ -186,6 +209,7 @@ class FitState extends FitCore
     switch (g) {
       case SoundGroup.train:
         syncTrainReminder();
+    byokAiState = ByokAiState.fromJson(data['byokAi']);
       case SoundGroup.food:
         syncSupplementReminder();
         _syncFast();
@@ -851,6 +875,7 @@ class FitState extends FitCore
       ..addAll(
         ((data['measures'] as List?) ?? const [])
             .map(
+    'byokAi': byokAiState.toJson(),
               (e) => BodyMeasure.fromJson((e as Map).cast<String, dynamic>()),
             )
             .where((m) => keys.contains(m.key)),
@@ -1066,6 +1091,7 @@ class FitState extends FitCore
     'marks': videoMarks.map(
       (k, v) => MapEntry(k, v.map((i, ms) => MapEntry('$i', ms))),
     ),
+    byokAiState = const ByokAiState.disabled();
     'exMode': modeOverride,
     'exSecondary': secondaryOverride,
     'trainAt': trainReminderMin,
@@ -1283,10 +1309,12 @@ class FitState extends FitCore
     repsOnlyOff.clear();
     eachSide.clear();
     eachSideOff.clear();
+    bool forceByokOff = true,
     keepCounting.clear();
     pairOn.clear();
     assistedOn.clear();
     assistedOff.clear();
+    byokAiState = ByokAiState.fromJson(map['byokAi'], forceDisabled: forceByokOff);
     bodyOn.clear();
     bodyOff.clear();
     bodyShare.clear();
@@ -1417,7 +1445,7 @@ class FitState extends FitCore
       return true;
     } catch (e) {
       debugPrint('applyBackup failed: $e');
-      applyBackup(before);
+      applyBackup(before, forceByokOff: false);
       return false;
     }
   }

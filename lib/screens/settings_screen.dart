@@ -17,6 +17,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../services/period_history_export.dart';
+import '../services/byok_ai_service.dart';
+import '../services/byok_credential_store.dart';
 import '../services/graphics_mode.dart';
 import '../services/heart_monitor.dart';
 import '../services/health_metrics.dart';
@@ -43,6 +45,8 @@ import 'help_topics.dart';
 import '../widgets/app_icon_sheet.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/quick_tiles_sheet.dart';
+import '../widgets/byok_ai_scope.dart';
+import '../widgets/byok_ai_settings_card.dart';
 import '../widgets/watch_sheet.dart';
 import '../widgets/auto_backup_sheet.dart';
 import '../widgets/body_rulers.dart';
@@ -161,6 +165,9 @@ class SettingsScreen extends StatelessWidget {
         title: titleCase(_sectionTitle(id)),
         eyebrow: t.settings,
         onBack: fit.popRoute,
+      case 'ai-provider':
+        final service = ByokAiScope.maybeOf(context);
+        return service == null ? [] : [ByokAiSettingsCard(state: fit, service: service)];
         children: riseAll(_sectionBody(context, gc, id)),
       ),
     );
@@ -1483,6 +1490,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _linkGroup(gc, [
+    'ai-provider' => t.byokSettingsTitle,
             (
               PhosphorIconsRegular.githubLogo,
               t.nutritionAboutSuggest,
@@ -1762,70 +1770,58 @@ class SettingsScreen extends StatelessWidget {
   List<_Category> _categories() {
     const r = PhosphorIconsRegular.gearSix;
     return [
-      _Category(
-        'general',
-        PhosphorIconsRegular.slidersHorizontal,
-        _sectionTitle('general'),
-        [
-          (t.exerciseArtwork, PhosphorIconsRegular.images),
-          (t.theme, PhosphorIconsRegular.moon),
-          (t.languageLabel, PhosphorIconsRegular.translate),
-          (t.unitsLabel, PhosphorIconsRegular.scales),
-          (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
-          (t.streakByGoalSetting, PhosphorIconsRegular.flame),
-          (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
-          (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
-          (t.background, PhosphorIconsRegular.image),
-          if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
-          (t.perfSetting, PhosphorIconsRegular.lightning),
-          (t.textSizeSetting, PhosphorIconsRegular.textAa),
-        ],
-      ),
-      _Category(
-        'training',
-        PhosphorIconsRegular.barbell,
-        _sectionTitle('training'),
-        [
-          (t.restTimer, PhosphorIconsRegular.timer),
-          (t.miniRest, PhosphorIconsRegular.timer),
-          (t.changeRest, PhosphorIconsRegular.timer),
-          (t.sideRest, PhosphorIconsRegular.arrowsLeftRight),
-          (t.effortSetting, PhosphorIconsRegular.gauge),
-          (t.weightStepSetting, PhosphorIconsRegular.barbell),
-          (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
-          (t.deloadSetting, PhosphorIconsRegular.feather),
-          (t.voiceSetting, PhosphorIconsRegular.waveform),
-          if (NfcTags.available)
-            (t.nfcRow, PhosphorIconsRegular.contactlessPayment),
-          if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
-          (t.autoAdvance, PhosphorIconsRegular.skipForward),
-          (t.autoHold, PhosphorIconsRegular.hourglassMedium),
-          (t.countdownSetting, PhosphorIconsRegular.timer),
-          (t.keepScreenOn, PhosphorIconsRegular.sun),
-          (t.checkInSetting, PhosphorIconsRegular.moon),
-          (t.tuneSetting, PhosphorIconsRegular.equalizer),
-          (t.miniBodySetting, PhosphorIconsRegular.person),
-          (t.multiPlanSetting, PhosphorIconsRegular.stack),
-          (t.levelHintsSetting, PhosphorIconsRegular.stairs),
-          (t.layoutSetting, PhosphorIconsRegular.rows),
-          (t.demoSizeTitle, PhosphorIconsRegular.filmStrip),
-          (t.demoLoopTitle, PhosphorIconsRegular.repeat),
-          (t.placesLabel, PhosphorIconsRegular.mapPin),
-        ],
-      ),
-      _Category(
-        'alerts',
-        PhosphorIconsRegular.bellSimple,
-        _sectionTitle('alerts'),
-        [
-          (t.trainReminder, PhosphorIconsRegular.bellSimple),
-          (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
-          (t.alarmSound, PhosphorIconsRegular.speakerHigh),
-          (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),
-          (t.restGlowSetting, PhosphorIconsRegular.sunDim),
-          (t.toastSoundSetting, PhosphorIconsRegular.bellSimple),
-        ],
-      ),
+      if (!kIsWeb && (Platform.isAndroid || Platform.isIOS))
+        _Category('ai-provider', PhosphorIconsRegular.sparkle, t.byokSettingsTitle, [
+          ('Gemini', PhosphorIconsRegular.sparkle),
+        ]),
+      _Category('general', PhosphorIconsRegular.slidersHorizontal, _sectionTitle('general'), [
+        (t.exerciseArtwork, PhosphorIconsRegular.images),
+        (t.theme, PhosphorIconsRegular.moon),
+        (t.languageLabel, PhosphorIconsRegular.translate),
+        (t.unitsLabel, PhosphorIconsRegular.scales),
+        (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
+        (t.streakByGoalSetting, PhosphorIconsRegular.flame),
+        (t.heatRangeSetting, PhosphorIconsRegular.calendarDots),
+        (t.heatmapLabelsSetting, PhosphorIconsRegular.gridNine),
+        (t.background, PhosphorIconsRegular.image),
+        if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
+        (t.perfSetting, PhosphorIconsRegular.lightning),
+        (t.textSizeSetting, PhosphorIconsRegular.textAa),
+      ]),
+      _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [
+        (t.restTimer, PhosphorIconsRegular.timer),
+        (t.miniRest, PhosphorIconsRegular.timer),
+        (t.changeRest, PhosphorIconsRegular.timer),
+        (t.sideRest, PhosphorIconsRegular.arrowsLeftRight),
+        (t.effortSetting, PhosphorIconsRegular.gauge),
+        (t.weightStepSetting, PhosphorIconsRegular.barbell),
+        (t.autoProgressSetting, PhosphorIconsRegular.trendUp),
+        (t.deloadSetting, PhosphorIconsRegular.feather),
+        (t.voiceSetting, PhosphorIconsRegular.waveform),
+        if (NfcTags.available) (t.nfcRow, PhosphorIconsRegular.contactlessPayment),
+        if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
+        (t.autoAdvance, PhosphorIconsRegular.skipForward),
+        (t.autoHold, PhosphorIconsRegular.hourglassMedium),
+        (t.countdownSetting, PhosphorIconsRegular.timer),
+        (t.keepScreenOn, PhosphorIconsRegular.sun),
+        (t.checkInSetting, PhosphorIconsRegular.moon),
+        (t.tuneSetting, PhosphorIconsRegular.equalizer),
+        (t.miniBodySetting, PhosphorIconsRegular.person),
+        (t.multiPlanSetting, PhosphorIconsRegular.stack),
+        (t.levelHintsSetting, PhosphorIconsRegular.stairs),
+        (t.layoutSetting, PhosphorIconsRegular.rows),
+        (t.demoSizeTitle, PhosphorIconsRegular.filmStrip),
+        (t.demoLoopTitle, PhosphorIconsRegular.repeat),
+        (t.placesLabel, PhosphorIconsRegular.mapPin),
+      ]),
+      _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
+        (t.trainReminder, PhosphorIconsRegular.bellSimple),
+        (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
+        (t.alarmSound, PhosphorIconsRegular.speakerHigh),
+        (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),
+        (t.restGlowSetting, PhosphorIconsRegular.sunDim),
+        (t.toastSoundSetting, PhosphorIconsRegular.bellSimple),
+      ]),
       _Category('home', PhosphorIconsRegular.house, _sectionTitle('home'), [
         (t.focusCard, PhosphorIconsRegular.target),
         (t.homeRecommended, PhosphorIconsRegular.sparkle),
@@ -2204,7 +2200,10 @@ class SettingsScreen extends StatelessWidget {
       body: t.gfxRestartBody,
       confirmLabel: t.gfxRestart,
     );
-    if (!ok) return;
+    if (!ok || !context.mounted) return;
+    final service = ByokAiScope.maybeOf(context);
+    fit.setByokAiEnabled(false);
+    final removal = service == null ? null : await service.removeCredential();
     fit.persistNow();
     await GraphicsMode.restartWith(!GraphicsMode.compat);
   }
@@ -2464,13 +2463,43 @@ class SettingsScreen extends StatelessWidget {
     );
     if (!ok) return;
     fit.resetAllData();
-    if (context.mounted) _snack(context, t.resetDone);
+    if (!context.mounted) return;
+    if (removal is CredentialStoreFailure<void> && service != null) {
+      _showByokRemovalFailure(context, service, afterReset: true);
+      return;
+    }
+    _snack(context, t.resetDone);
   }
 
-  Future<void> _exportBackup(
-    BuildContext context, {
-    bool gymMane = false,
-  }) async {
+  void _showByokRemovalFailure(BuildContext context, ByokAiService service, {bool afterReset = false}) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          afterReset
+              ? t.byokSettingsResetRemovalFailed
+              : t.byokSettingsRemovalFailed,
+        ),
+        action: SnackBarAction(
+          label: t.byokSettingsRetryRemoval,
+          onPressed: () => unawaited(_retryByokRemoval(context, service)),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _retryByokRemoval(BuildContext context, ByokAiService service) async {
+    final result = await service.removeCredential();
+    if (!context.mounted) return;
+    if (result is CredentialStoreSuccess<void>) {
+      _snack(context, t.byokSettingsKeyRemoved);
+    } else {
+      _showByokRemovalFailure(context, service);
+    }
+  }
+
+  Future<void> _exportBackup(BuildContext context, {bool gymMane = false}) async {
     final destination = await _chooseExportDestination(context);
     if (destination == null || !context.mounted) return;
     final stamp = DateTime.now().toIso8601String().split('T').first;

@@ -2221,6 +2221,252 @@ class AppLocalizationsVi extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'Xem lại yêu cầu';
+
+  @override
+  String get byokPreviewDisclosure =>
+      'Yêu cầu chính xác này chỉ được gửi trực tiếp đến Gemini nếu bạn chọn Gửi.';
+
+  @override
+  String get byokPreviewDataSummary => 'Tóm tắt dữ liệu ứng dụng';
+
+  @override
+  String get byokPreviewSystemInstruction => 'Chỉ dẫn hệ thống';
+
+  @override
+  String get byokPreviewUserContent => 'Nội dung người dùng';
+
+  @override
+  String get byokPreviewRequestDetails => 'Chi tiết yêu cầu';
+
+  @override
+  String get byokPreviewProvider => 'Nhà cung cấp';
+
+  @override
+  String get byokPreviewModel => 'Mô hình';
+
+  @override
+  String get byokPreviewEndpoint => 'Điểm cuối';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'Văn bản lời nhắc · $bytes byte UTF-8';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'Yêu cầu đã tuần tự hóa · $bytes byte';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · tối đa $tokens token';
+  }
+
+  @override
+  String get byokPreviewSizeNote =>
+      'Kích thước đã tuần tự hóa bao gồm dữ liệu hình ảnh được mã hóa cho Gemini.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'Tệp đính kèm $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'Không có bản xem trước hình ảnh';
+
+  @override
+  String get byokPreviewSend => 'Gửi đến Gemini';
+
+  @override
+  String get byokSettingsModelHint => 'Nhập chính xác mã của mô hình đã chọn';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return 'Khóa API $provider';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'Nhập khóa để lưu hoặc thay thế';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'Khóa đã lưu sẽ không được hiển thị lại. Lưu cấu hình không bật BYOK và không liên hệ với nhà cung cấp đã chọn.';
+
+  @override
+  String get byokSettingsConsent =>
+      'Tôi hiểu và đồng ý gửi dữ liệu quy trình đã được duyệt trực tiếp đến nhà cung cấp đã chọn khi tôi xác nhận yêu cầu.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'Dùng $provider cho các quy trình AI được hỗ trợ';
+  }
+
+  @override
+  String get byokSettingsSave => 'Lưu cấu hình';
+
+  @override
+  String get byokSettingsRemoveTitle => 'Xóa khóa nhà cung cấp AI đã lưu?';
+
+  @override
+  String get byokSettingsRemoveBody => 'Khóa sẽ bị xóa khỏi thiết bị này. BYOK sẽ bị tắt.';
+
+  @override
+  String get byokSettingsRemoveKey => 'Xóa khóa đã lưu';
+
+  @override
+  String get byokSettingsRetryRemoval => 'Thử xóa lại';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'Mục tiêu';
+
+  @override
+  String get byokRoutineSessionLength => 'Thời lượng buổi tập (phút)';
+
+  @override
+  String get byokRoutineConstraints => 'Điều kiện tùy chọn';
+
+  @override
+  String get byokRoutineReviewRequest => 'Xem lại yêu cầu tạo lịch tập';
+
+  @override
+  String get byokRoutineSending => 'Đang gửi đến Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'Dùng cách sao chép/dán';
+
+  @override
+  String get byokRoutineUseGemini => 'Dùng Gemini';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'Không thể tạo lịch tập. Chưa có gì được thêm. Hãy thử lại hoặc dùng cách sao chép/dán.';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'Yêu cầu vượt quá giới hạn kích thước. Hãy rút ngắn ghi chú hoặc dùng cách sao chép/dán.';
+
+  @override
+  String get byokRoutineNeedInputs => 'Nhập mục tiêu và thời lượng buổi tập từ 1 đến 240 phút.';
+
+  @override
+  String get byokRoutineResponse => 'Câu trả lời đã tạo (xem lại trước khi nhập)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'Tuổi, chiều cao và cân nặng trong hồ sơ; mục tiêu tập luyện hằng tuần; số buổi tập gần đây và các hiệp tốt nhất; phòng tập hiện tại và danh sách bài tập có sẵn; mục tiêu, thời lượng buổi tập và điều kiện tùy chọn của bạn.';
+
+  @override
+  String get byokMealDataCategories =>
+      'Ngữ cảnh bữa ăn/ngày; mục tiêu calo và dưỡng chất đa lượng; sở thích ăn uống; ghi chú về bữa ăn; thực phẩm đã ghi hôm nay.';
+
+  @override
+  String get byokMealSendFailed =>
+      'Không thể tạo bản nháp bữa ăn. Không có gì được thêm hoặc lưu. Hãy thử lại hoặc dùng sao chép/dán.';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'Yêu cầu bữa ăn này quá lớn để gửi. Hãy rút ngắn ghi chú hoặc dùng sao chép/dán.';
+
+  @override
+  String get byokFoodSourceHint =>
+      'Nhập tên thực phẩm, nội dung nhãn dinh dưỡng hoặc URL; bạn cũng có thể thêm ảnh.';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious không mở URL này. Nếu gửi, nội dung URL sẽ được chuyển thẳng đến Gemini.';
+
+  @override
+  String get byokFoodDataCategories =>
+      'Tên thực phẩm, nội dung nhãn hoặc URL bạn nhập; tùy chọn một ảnh thực phẩm đã chuẩn hóa và xóa siêu dữ liệu.';
+
+  @override
+  String get byokFoodSendFailed =>
+      'Không thể tạo thông tin thực phẩm. Không có gì được lưu. Hãy thử lại hoặc dùng sao chép/dán.';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'Yêu cầu thực phẩm này quá lớn để gửi. Hãy rút ngắn văn bản, chọn ảnh nhỏ hơn hoặc dùng sao chép/dán.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

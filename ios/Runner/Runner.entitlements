@@ -12,5 +12,10 @@
 	<array>
 		<string>group.com.jesselicious.app</string>
 	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(CFBundleIdentifier)</string>
+		<string>$(AppIdentifierPrefix)group.com.jesselicious.app</string>
+	</array>
 </dict>
 </plist>

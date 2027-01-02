@@ -3,12 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../services/byok_ai_service.dart';
+import '../services/byok_ai_transport.dart';
+import '../services/byok_ai_types.dart';
+import '../services/byok_routine_request.dart';
 import '../l10n/l10n.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/byok_ai_scope.dart';
+import '../widgets/byok_request_preview_sheet.dart';
 import '../widgets/ui_kit.dart';
 import 'plan_import_sheet.dart';
 import '../services/file_share.dart';
@@ -30,9 +36,15 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
   bool _format = false;
 
   @override
+  bool _useCopyPaste = false;
+  bool _directHasResponse = false;
+  bool _directBusy = false;
+  String? _directFailure;
+  ByokCancellationToken? _activeCancellation;
   void dispose() {
     _answer.dispose();
     super.dispose();
+    _activeCancellation?.cancel();
   }
 
   @override
@@ -42,6 +54,10 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
       bottom: false,
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
+    final service = ByokAiScope.maybeOf(context);
+    if (fit.byokAiState.enabled && service != null && !_useCopyPaste) {
+      return _buildDirect(context, service);
+    }
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,6 +67,18 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
             SoftCard(
               radius: 22,
               child: Column(
+            if (fit.byokAiState.enabled && service != null && _useCopyPaste) ...[
+              TextButton(
+                key: const ValueKey('byok-routine-use-gemini'),
+                onPressed: () => setState(() => _useCopyPaste = false),
+                child: Text(
+                  byokProviderText(
+                    t.byokRoutineUseGemini,
+                    fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+                  ),
+                ),
+              ),
+            ],
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(children: [
@@ -168,6 +196,191 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
         const SizedBox(width: 12),
         Expanded(
             child: Text(text, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.45))),
+  Widget _buildDirect(BuildContext context, ByokAiService service) {
+    final gc = context.gc;
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        clipBehavior: Clip.none,
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan, titleSize: 22),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('byok-routine-goal'),
+              controller: _goal,
+              maxLength: 500,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: t.byokRoutineGoal),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('byok-routine-session-length'),
+              controller: _sessionLength,
+              keyboardType: TextInputType.number,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: t.byokRoutineSessionLength),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('byok-routine-constraints'),
+              controller: _constraints,
+              minLines: 2,
+              maxLines: 4,
+              maxLength: 2000,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: t.byokRoutineConstraints),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              key: const ValueKey('byok-routine-generate'),
+              onPressed: _directBusy ? null : () => _reviewAndSend(service),
+              child: Text(t.byokRoutineReviewRequest),
+            ),
+            if (_directBusy) ...[
+              const SizedBox(height: 8),
+              Text(
+                byokProviderText(
+                  t.byokRoutineSending,
+                  fit.byokAiState.config?.providerId.displayName ?? AiProviderId.gemini.displayName,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              TextButton(onPressed: _activeCancellation?.cancel, child: Text(t.cancel)),
+            ],
+            if (_directFailure case final failure?) ...[
+              const SizedBox(height: 12),
+              Text(
+                failure,
+                key: const ValueKey('byok-routine-failure'),
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.danger),
+              ),
+            ],
+            if (_directHasResponse) ...[
+              const SizedBox(height: 16),
+              Text(
+                t.byokRoutineResponse,
+                style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('byok-routine-answer'),
+                controller: _answer,
+                minLines: 8,
+                maxLines: 16,
+                keyboardType: TextInputType.multiline,
+                onChanged: (_) => setState(() {}),
+                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.text, height: 1.35),
+                decoration: InputDecoration(
+                  hintText: t.aiPasteHint,
+                  filled: true,
+                  fillColor: gc.bgRaised,
+                  contentPadding: const EdgeInsets.all(16),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              PrimaryButton(
+                label: t.importAction,
+                bg: _answer.text.trim().isEmpty ? gc.bgRaised2 : gc.magenta,
+                fg: _answer.text.trim().isEmpty ? gc.textTertiary : gc.onMagenta,
+                onTap: _import,
+              ),
+              if (_unreadable || _added > 0 || _notesAdded > 0 || _missed.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                _result(gc),
+              ],
+            ],
+            const SizedBox(height: 12),
+            TextButton(
+              key: const ValueKey('byok-routine-copy-paste-fallback'),
+              onPressed: _directBusy ? null : () => setState(() => _useCopyPaste = true),
+              child: Text(t.byokRoutineUseCopyPaste),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _reviewAndSend(ByokAiService service) async {
+    final goal = _goal.text.trim();
+    final sessionLength = int.tryParse(_sessionLength.text.trim());
+    if (goal.isEmpty || sessionLength == null || sessionLength < 1 || sessionLength > 240) {
+      setState(() => _directFailure = t.byokRoutineNeedInputs);
+      return;
+    }
+    final config = fit.byokAiState.config;
+    if (config == null) {
+      setState(() => _directFailure = t.byokRoutineSendFailed);
+      return;
+    }
+
+    final request = const ByokRoutineRequestBuilder().build(
+      requestId: 'routine-${DateTime.now().microsecondsSinceEpoch}',
+      legacyPrompt: fit.planRequestText(),
+      askFirstInstruction: t.planAskFirst,
+      goal: goal,
+      sessionLengthMinutes: sessionLength,
+      constraints: _constraints.text,
+      dataCategorySummary: t.byokRoutineDataCategories,
+    );
+    final ByokPreview preview;
+    try {
+      preview = service.createPreview(config: config, request: request);
+    } on ByokPreviewException catch (error) {
+      setState(
+        () => _directFailure = error.kind == ByokFailureKind.requestTooLarge
+            ? t.byokRoutineRequestTooLarge
+            : t.byokRoutineSendFailed,
+      );
+      return;
+    } catch (_) {
+      setState(() => _directFailure = t.byokRoutineSendFailed);
+      return;
+    }
+
+    final sendConfirmed = await showByokRequestPreviewSheet(context, preview: preview);
+    if (!sendConfirmed || !mounted) return;
+
+    final cancellation = ByokCancellationToken();
+    setState(() {
+      _directBusy = true;
+      _directFailure = null;
+      _activeCancellation = cancellation;
+    });
+    final result = await service.sendPreview(
+      preview,
+      enabled: fit.byokAiState.enabled,
+      activeConfig: fit.byokAiState.config,
+      cancellationToken: cancellation,
+    );
+    if (!mounted) return;
+    setState(() {
+      _directBusy = false;
+      _activeCancellation = null;
+      switch (result) {
+        case ByokSuccess(:final text):
+          _answer.text = text;
+          _directHasResponse = true;
+          _directFailure = null;
+        case ByokCancelled():
+          _directFailure = null;
+        case ByokFailure(:final kind):
+          _directFailure = kind == ByokFailureKind.requestTooLarge
+              ? t.byokRoutineRequestTooLarge
+              : t.byokRoutineSendFailed;
+      }
+    });
+  }
+
       ],
     );
   }

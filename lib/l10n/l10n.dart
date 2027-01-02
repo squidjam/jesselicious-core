@@ -33,6 +33,9 @@ bool get isRtlLanguage => kRtlLanguages.contains(appLanguage);
 
 String ltr(String s) => isRtlLanguage ? '\u2066$s\u2069' : s;
 
+String byokProviderText(String message, String providerName) =>
+    providerName == 'Gemini' ? message : message.replaceAll('Gemini', providerName);
+
 final _grouped = <String, NumberFormat>{};
 
 String groupedInt(int n) {

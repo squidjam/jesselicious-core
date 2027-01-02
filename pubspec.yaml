@@ -18,6 +18,7 @@ dependencies:
   flutter_svg: ^2.0.10
   home_widget: ^0.7.0
   image_picker: ^1.2.3
+  image: ^4.13.1
   intl: ^0.20.2
   path_drawing: ^1.0.1
   path_provider: ^2.1.6
@@ -29,6 +30,7 @@ dependencies:
   video_player: ^2.9.2
   archive: ^4.7.1
   xml: ^7.0.1
+  crypto: ^3.0.8
   sync:
     path: packages/sync
   jesselicious_contracts:
@@ -45,13 +47,13 @@ dependencies:
   web: ^1.1.1
   http: ^1.6.0
   mobile_scanner: ^7.5.0
+  flutter_secure_storage: ^10.3.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.1
-  crypto: ^3.0.8
 
 flutter_launcher_icons:
   android: true

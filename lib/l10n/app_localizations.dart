@@ -4169,6 +4169,414 @@ abstract class AppLocalizations {
   /// **'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.'**
   String get aiIntro;
 
+  /// No description provided for @byokPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review request'**
+  String get byokPreviewTitle;
+
+  /// No description provided for @byokPreviewDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'This exact request will go directly to the selected provider only if you choose Send.'**
+  String get byokPreviewDisclosure;
+
+  /// No description provided for @byokPreviewDataSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'App data summary'**
+  String get byokPreviewDataSummary;
+
+  /// No description provided for @byokPreviewSystemInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'System instruction'**
+  String get byokPreviewSystemInstruction;
+
+  /// No description provided for @byokPreviewUserContent.
+  ///
+  /// In en, this message translates to:
+  /// **'User content'**
+  String get byokPreviewUserContent;
+
+  /// No description provided for @byokPreviewRequestDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Request details'**
+  String get byokPreviewRequestDetails;
+
+  /// No description provided for @byokPreviewProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get byokPreviewProvider;
+
+  /// No description provided for @byokPreviewModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get byokPreviewModel;
+
+  /// No description provided for @byokPreviewEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get byokPreviewEndpoint;
+
+  /// No description provided for @byokPreviewPromptBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt text · {bytes} UTF-8 bytes'**
+  String byokPreviewPromptBytes(int bytes);
+
+  /// No description provided for @byokPreviewSerializedBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Serialized request · {bytes} bytes'**
+  String byokPreviewSerializedBytes(int bytes);
+
+  /// No description provided for @byokPreviewOutputTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON · up to {tokens} tokens'**
+  String byokPreviewOutputTokens(int tokens);
+
+  /// No description provided for @byokPreviewSizeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The serialized size includes any image data encoded for the selected provider.'**
+  String get byokPreviewSizeNote;
+
+  /// No description provided for @byokPreviewAttachmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment {index}'**
+  String byokPreviewAttachmentTitle(int index);
+
+  /// No description provided for @byokPreviewImageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Image preview unavailable'**
+  String get byokPreviewImageUnavailable;
+
+  /// No description provided for @byokPreviewSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get byokPreviewSend;
+
+  /// No description provided for @byokSettingsModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the exact selected model ID'**
+  String get byokSettingsModelHint;
+
+  /// No description provided for @byokSettingsProviderApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} API key'**
+  String byokSettingsProviderApiKey(String provider);
+
+  /// No description provided for @byokSettingsKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a key to save or replace it'**
+  String get byokSettingsKeyHint;
+
+  /// No description provided for @byokSettingsKeyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'A saved key is never shown again. Saving configuration does not enable BYOK or contact the selected provider.'**
+  String get byokSettingsKeyNotice;
+
+  /// No description provided for @byokSettingsConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand and agree to send approved workflow data directly to the selected provider when I confirm a request.'**
+  String get byokSettingsConsent;
+
+  /// No description provided for @byokSettingsUseProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {provider} for supported AI workflows'**
+  String byokSettingsUseProvider(String provider);
+
+  /// No description provided for @byokSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save configuration'**
+  String get byokSettingsSave;
+
+  /// No description provided for @byokSettingsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved AI provider key?'**
+  String get byokSettingsRemoveTitle;
+
+  /// No description provided for @byokSettingsRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The key will be deleted from this device. BYOK will be turned off.'**
+  String get byokSettingsRemoveBody;
+
+  /// No description provided for @byokSettingsRemoveKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved key'**
+  String get byokSettingsRemoveKey;
+
+  /// No description provided for @byokSettingsRetryRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry removal'**
+  String get byokSettingsRetryRemoval;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'AI provider'**
+  String get byokSettingsTitle;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid {provider} model ID.'**
+  String byokSettingsInvalidModel(String provider);
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure storage is unavailable. The requested action could not be completed.'**
+  String get byokSettingsStorageUnavailable;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration saved. BYOK remains off until you enable it.'**
+  String get byokSettingsConfigSaved;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved in secure storage. BYOK remains off until you enable it.'**
+  String get byokSettingsKeySaved;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'BYOK is off. The saved key was not removed.'**
+  String get byokSettingsByokOff;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and accept the provider disclosure before enabling BYOK.'**
+  String get byokSettingsConsentNeeded;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the model configuration before enabling BYOK.'**
+  String get byokSettingsSaveBeforeEnable;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Save an API key for {provider} before enabling BYOK.'**
+  String byokSettingsKeyNeeded(String provider);
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is enabled for supported AI workflows.'**
+  String byokSettingsEnabled(String provider);
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved API key removed.'**
+  String get byokSettingsKeyRemoved;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Key removal failed. BYOK is off; retry removal.'**
+  String get byokSettingsRemovalFailed;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'App data was reset, but the saved provider key could not be removed.'**
+  String get byokSettingsResetRemovalFailed;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get byokSettingsTestConnection;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a {provider} API key on its official site, then return here. Saving the key does not enable BYOK.'**
+  String byokSettingsKeyHelp(String provider);
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {provider} API key'**
+  String byokSettingsGetKey(String provider);
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the provider key guide. Open the provider\'s official site in your browser.'**
+  String get byokSettingsKeyHelpUnavailable;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.'**
+  String get byokTestDataCategory;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Run connection test'**
+  String get byokTestSend;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection test succeeded. BYOK settings were not changed.'**
+  String get byokTestSuccess;
+
+  /// English fallback for locales without a dedicated translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection test failed or returned an unexpected response. Check the key and model.'**
+  String get byokTestFailed;
+
+  /// No description provided for @byokRoutineGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get byokRoutineGoal;
+
+  /// No description provided for @byokRoutineSessionLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Session length (minutes)'**
+  String get byokRoutineSessionLength;
+
+  /// No description provided for @byokRoutineConstraints.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional constraints'**
+  String get byokRoutineConstraints;
+
+  /// No description provided for @byokRoutineReviewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Review routine request'**
+  String get byokRoutineReviewRequest;
+
+  /// No description provided for @byokRoutineSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to the selected provider…'**
+  String get byokRoutineSending;
+
+  /// No description provided for @byokRoutineUseCopyPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Use copy/paste instead'**
+  String get byokRoutineUseCopyPaste;
+
+  /// No description provided for @byokRoutineUseGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Use direct AI instead'**
+  String get byokRoutineUseGemini;
+
+  /// No description provided for @byokRoutineSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the routine. Nothing was added. Try again or use copy/paste instead.'**
+  String get byokRoutineSendFailed;
+
+  /// No description provided for @byokRoutineRequestTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This request exceeds the routine size limit. Shorten your notes or use copy/paste instead.'**
+  String get byokRoutineRequestTooLarge;
+
+  /// No description provided for @byokRoutineNeedInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a goal and a session length from 1 to 240 minutes.'**
+  String get byokRoutineNeedInputs;
+
+  /// No description provided for @byokRoutineResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated response (review before import)'**
+  String get byokRoutineResponse;
+
+  /// No description provided for @byokRoutineDataCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile age, height and weight; weekly target; recent training count and best sets; current gym and available exercise list; your goal, session length and optional constraints.'**
+  String get byokRoutineDataCategories;
+
+  /// No description provided for @byokMealDataCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal/day context; calorie and macro targets; dietary preferences; your meal notes; foods logged today.'**
+  String get byokMealDataCategories;
+
+  /// No description provided for @byokMealSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the meal draft. Nothing was added or saved. Try again or use copy/paste instead.'**
+  String get byokMealSendFailed;
+
+  /// No description provided for @byokMealRequestTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This meal request is too large to send. Shorten your notes or use copy/paste instead.'**
+  String get byokMealRequestTooLarge;
+
+  /// No description provided for @byokFoodSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a food name, nutrition-label text, or URL; you can also add a photo.'**
+  String get byokFoodSourceHint;
+
+  /// No description provided for @byokFoodUrlNotFetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Jesselicious does not open this URL. If you send it, the URL text goes directly to the selected provider.'**
+  String get byokFoodUrlNotFetched;
+
+  /// No description provided for @byokFoodDataCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food name, label text or URL; optionally one normalized food photo with metadata removed.'**
+  String get byokFoodDataCategories;
+
+  /// No description provided for @byokFoodSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create food details. Nothing was saved. Try again or use copy/paste instead.'**
+  String get byokFoodSendFailed;
+
+  /// No description provided for @byokFoodRequestTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This food request is too large to send. Shorten the text, choose a smaller photo, or use copy/paste instead.'**
+  String get byokFoodRequestTooLarge;
+
   /// No description provided for @aiMissing.
   ///
   /// In en, this message translates to:

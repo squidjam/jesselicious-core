@@ -11,6 +11,8 @@ import 'native/librepods_gateway.dart';
 import 'native/wear_ongoing_gateway.dart';
 import 'services/alarm_store.dart';
 import 'services/auto_backup.dart';
+import 'services/byok_ai_service.dart';
+import 'services/byok_credential_store.dart';
 import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/nutrition_widgets.dart';
@@ -33,6 +35,7 @@ import 'services/wear_ongoing.dart';
 import 'wear/wear_app.dart';
 import 'wear/wear_surfaces.dart';
 import 'wear/wear_sync.dart';
+import 'widgets/byok_ai_scope.dart';
 import 'widgets/heart_monitor_scope.dart';
 import 'widgets/librepods_scope.dart';
 
@@ -90,6 +93,16 @@ Future<void> main() async {
   AutoBackup.instance.init();
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());
+  final supportsByok =
+      !kIsWeb &&
+      !watch &&
+      (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+  final app = supportsByok
+      ? ByokAiScope(
+          service: ByokAiService(credentials: SecureByokCredentialStore()),
+          child: const JesseliciousApp(),
+        )
+      : const JesseliciousApp();
   runApp(
     HeartMonitorScope(
       monitor: monitor,

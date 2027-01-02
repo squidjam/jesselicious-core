@@ -2276,6 +2276,250 @@ class AppLocalizationsHi extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'अनुरोध की समीक्षा करें';
+
+  @override
+  String get byokPreviewDisclosure => 'यह सटीक अनुरोध सीधे Gemini को तभी भेजा जाएगा जब आप भेजें चुनेंगे।';
+
+  @override
+  String get byokPreviewDataSummary => 'ऐप डेटा का सारांश';
+
+  @override
+  String get byokPreviewSystemInstruction => 'सिस्टम निर्देश';
+
+  @override
+  String get byokPreviewUserContent => 'उपयोगकर्ता सामग्री';
+
+  @override
+  String get byokPreviewRequestDetails => 'अनुरोध विवरण';
+
+  @override
+  String get byokPreviewProvider => 'प्रदाता';
+
+  @override
+  String get byokPreviewModel => 'मॉडल';
+
+  @override
+  String get byokPreviewEndpoint => 'एंडपॉइंट';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'प्रॉम्प्ट टेक्स्ट · $bytes UTF-8 बाइट';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'सीरियलाइज़ किया गया अनुरोध · $bytes बाइट';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · अधिकतम $tokens टोकन';
+  }
+
+  @override
+  String get byokPreviewSizeNote =>
+      'सीरियलाइज़ किए गए आकार में Gemini के लिए एन्कोड किया गया इमेज डेटा भी शामिल है।';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'अटैचमेंट $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'इमेज पूर्वावलोकन उपलब्ध नहीं है';
+
+  @override
+  String get byokPreviewSend => 'Gemini को भेजें';
+
+  @override
+  String get byokSettingsModelHint => 'चुने गए मॉडल की सटीक ID दर्ज करें';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API कुंजी';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'सहेजने या बदलने के लिए कुंजी दर्ज करें';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'सहेजी गई कुंजी फिर कभी नहीं दिखाई जाएगी। कॉन्फ़िगरेशन सहेजने से BYOK चालू नहीं होता और चुने गए प्रदाता से संपर्क नहीं होता।';
+
+  @override
+  String get byokSettingsConsent =>
+      'मैं समझता/समझती हूँ और सहमत हूँ कि अनुरोध की पुष्टि करने पर स्वीकृत वर्कफ़्लो डेटा सीधे चुने गए प्रदाता को भेजा जाए।';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'समर्थित AI वर्कफ़्लो के लिए $provider इस्तेमाल करें';
+  }
+
+  @override
+  String get byokSettingsSave => 'कॉन्फ़िगरेशन सहेजें';
+
+  @override
+  String get byokSettingsRemoveTitle => 'सहेजी गई AI प्रदाता कुंजी हटाएँ?';
+
+  @override
+  String get byokSettingsRemoveBody => 'कुंजी इस डिवाइस से हट जाएगी। BYOK बंद हो जाएगा।';
+
+  @override
+  String get byokSettingsRemoveKey => 'सहेजी गई कुंजी हटाएँ';
+
+  @override
+  String get byokSettingsRetryRemoval => 'हटाने की फिर कोशिश करें';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'लक्ष्य';
+
+  @override
+  String get byokRoutineSessionLength => 'सेशन की अवधि (मिनट)';
+
+  @override
+  String get byokRoutineConstraints => 'वैकल्पिक शर्तें';
+
+  @override
+  String get byokRoutineReviewRequest => 'रूटीन अनुरोध की समीक्षा करें';
+
+  @override
+  String get byokRoutineSending => 'Gemini को भेजा जा रहा है…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'इसके बजाय कॉपी/पेस्ट करें';
+
+  @override
+  String get byokRoutineUseGemini => 'इसके बजाय Gemini इस्तेमाल करें';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'रूटीन नहीं बन सकी। कुछ भी जोड़ा नहीं गया। फिर कोशिश करें या कॉपी/पेस्ट करें।';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'यह अनुरोध आकार सीमा से बड़ा है। नोट छोटा करें या कॉपी/पेस्ट करें।';
+
+  @override
+  String get byokRoutineNeedInputs => '1 से 240 मिनट की अवधि के साथ लक्ष्य दर्ज करें।';
+
+  @override
+  String get byokRoutineResponse => 'बनाया गया जवाब (इंपोर्ट से पहले समीक्षा करें)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'प्रोफ़ाइल की उम्र, लंबाई और वज़न; साप्ताहिक प्रशिक्षण लक्ष्य; हाल के वर्कआउट की संख्या और सबसे अच्छे सेट; मौजूदा जिम और उपलब्ध एक्सरसाइज़; आपका लक्ष्य, सेशन अवधि और वैकल्पिक शर्तें।';
+
+  @override
+  String get byokMealDataCategories =>
+      'भोजन/दिन का संदर्भ; कैलोरी और मैक्रो लक्ष्य; खान-पान की पसंद; भोजन के बारे में आपके नोट; आज दर्ज किए गए खाद्य पदार्थ।';
+
+  @override
+  String get byokMealSendFailed =>
+      'भोजन का ड्राफ़्ट नहीं बनाया जा सका। कुछ भी जोड़ा या सहेजा नहीं गया। फिर कोशिश करें या कॉपी/पेस्ट करें।';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'भोजन का अनुरोध भेजने के लिए बहुत बड़ा है। अपने नोट छोटे करें या कॉपी/पेस्ट करें।';
+
+  @override
+  String get byokFoodSourceHint => 'खाने का नाम, पोषण लेबल का पाठ या URL लिखें; चाहें तो एक फ़ोटो भी जोड़ें।';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious यह URL नहीं खोलता। भेजने पर URL का पाठ सीधे Gemini को जाएगा।';
+
+  @override
+  String get byokFoodDataCategories =>
+      'आपका दिया हुआ खाने का नाम, लेबल का पाठ या URL; वैकल्पिक रूप से मेटाडेटा हटाई गई एक सामान्यीकृत खाने की फ़ोटो।';
+
+  @override
+  String get byokFoodSendFailed =>
+      'खाने की जानकारी नहीं बनाई जा सकी। कुछ भी सेव नहीं हुआ। फिर कोशिश करें या कॉपी/पेस्ट करें।';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'खाने का अनुरोध भेजने के लिए बहुत बड़ा है। पाठ छोटा करें, छोटी फ़ोटो चुनें या कॉपी/पेस्ट करें।';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

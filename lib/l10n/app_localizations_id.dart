@@ -2223,6 +2223,251 @@ class AppLocalizationsId extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'Tinjau permintaan';
+
+  @override
+  String get byokPreviewDisclosure =>
+      'Permintaan ini hanya akan dikirim langsung ke Gemini jika Anda memilih Kirim.';
+
+  @override
+  String get byokPreviewDataSummary => 'Ringkasan data aplikasi';
+
+  @override
+  String get byokPreviewSystemInstruction => 'Instruksi sistem';
+
+  @override
+  String get byokPreviewUserContent => 'Konten pengguna';
+
+  @override
+  String get byokPreviewRequestDetails => 'Detail permintaan';
+
+  @override
+  String get byokPreviewProvider => 'Penyedia';
+
+  @override
+  String get byokPreviewModel => 'Model';
+
+  @override
+  String get byokPreviewEndpoint => 'Endpoint';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'Teks prompt · $bytes byte UTF-8';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'Permintaan serial · $bytes byte';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · hingga $tokens token';
+  }
+
+  @override
+  String get byokPreviewSizeNote => 'Ukuran serial mencakup data gambar yang dikodekan untuk Gemini.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'Lampiran $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'Pratinjau gambar tidak tersedia';
+
+  @override
+  String get byokPreviewSend => 'Kirim ke Gemini';
+
+  @override
+  String get byokSettingsModelHint => 'Masukkan ID model terpilih yang persis';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return 'Kunci API $provider';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'Masukkan kunci untuk disimpan atau diganti';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'Kunci tersimpan tidak akan ditampilkan lagi. Menyimpan konfigurasi tidak mengaktifkan BYOK atau menghubungi penyedia yang dipilih.';
+
+  @override
+  String get byokSettingsConsent =>
+      'Saya memahami dan setuju untuk mengirim data alur kerja yang disetujui langsung ke penyedia terpilih saat saya mengonfirmasi permintaan.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'Gunakan $provider untuk alur kerja AI yang didukung';
+  }
+
+  @override
+  String get byokSettingsSave => 'Simpan konfigurasi';
+
+  @override
+  String get byokSettingsRemoveTitle => 'Hapus kunci penyedia AI yang tersimpan?';
+
+  @override
+  String get byokSettingsRemoveBody => 'Kunci akan dihapus dari perangkat ini. BYOK akan dimatikan.';
+
+  @override
+  String get byokSettingsRemoveKey => 'Hapus kunci tersimpan';
+
+  @override
+  String get byokSettingsRetryRemoval => 'Coba hapus lagi';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'Tujuan';
+
+  @override
+  String get byokRoutineSessionLength => 'Durasi sesi (menit)';
+
+  @override
+  String get byokRoutineConstraints => 'Batasan opsional';
+
+  @override
+  String get byokRoutineReviewRequest => 'Tinjau permintaan rutinitas';
+
+  @override
+  String get byokRoutineSending => 'Mengirim ke Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'Gunakan salin/tempel';
+
+  @override
+  String get byokRoutineUseGemini => 'Gunakan Gemini';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'Rutinitas tidak dapat dibuat. Tidak ada yang ditambahkan. Coba lagi atau gunakan salin/tempel.';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'Permintaan ini melebihi batas ukuran. Persingkat catatan atau gunakan salin/tempel.';
+
+  @override
+  String get byokRoutineNeedInputs => 'Masukkan tujuan dan durasi sesi 1 hingga 240 menit.';
+
+  @override
+  String get byokRoutineResponse => 'Respons yang dibuat (tinjau sebelum diimpor)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'Usia, tinggi, dan berat profil; target latihan mingguan; jumlah latihan terbaru dan set terbaik; gym saat ini dan daftar latihan yang tersedia; tujuan, durasi sesi, dan batasan opsional Anda.';
+
+  @override
+  String get byokMealDataCategories =>
+      'Konteks makanan/hari; target kalori dan makro; preferensi makanan; catatan makanan Anda; makanan yang dicatat hari ini.';
+
+  @override
+  String get byokMealSendFailed =>
+      'Draf makanan tidak dapat dibuat. Tidak ada yang ditambahkan atau disimpan. Coba lagi atau gunakan salin/tempel.';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'Permintaan makanan terlalu besar untuk dikirim. Persingkat catatan atau gunakan salin/tempel.';
+
+  @override
+  String get byokFoodSourceHint =>
+      'Masukkan nama makanan, teks label gizi, atau URL; Anda juga dapat menambahkan foto.';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious tidak membuka URL ini. Jika dikirim, teks URL akan langsung diteruskan ke Gemini.';
+
+  @override
+  String get byokFoodDataCategories =>
+      'Nama makanan, teks label, atau URL yang Anda masukkan; opsional satu foto makanan yang dinormalisasi tanpa metadata.';
+
+  @override
+  String get byokFoodSendFailed =>
+      'Informasi makanan tidak dapat dibuat. Tidak ada yang disimpan. Coba lagi atau gunakan salin/tempel.';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'Permintaan makanan ini terlalu besar untuk dikirim. Persingkat teks, pilih foto yang lebih kecil, atau gunakan salin/tempel.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n nama tidak ada di pustakamu');
     return '$_temp0';

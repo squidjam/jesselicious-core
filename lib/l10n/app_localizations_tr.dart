@@ -2283,6 +2283,251 @@ class AppLocalizationsTr extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'İsteği incele';
+
+  @override
+  String get byokPreviewDisclosure => 'Bu istek yalnızca Gönder\'i seçersen doğrudan Gemini\'ye gönderilir.';
+
+  @override
+  String get byokPreviewDataSummary => 'Uygulama verilerinin özeti';
+
+  @override
+  String get byokPreviewSystemInstruction => 'Sistem talimatı';
+
+  @override
+  String get byokPreviewUserContent => 'Kullanıcı içeriği';
+
+  @override
+  String get byokPreviewRequestDetails => 'İstek ayrıntıları';
+
+  @override
+  String get byokPreviewProvider => 'Sağlayıcı';
+
+  @override
+  String get byokPreviewModel => 'Model';
+
+  @override
+  String get byokPreviewEndpoint => 'Uç nokta';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'İstem metni · $bytes UTF-8 bayt';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'Serileştirilmiş istek · $bytes bayt';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · en fazla $tokens belirteç';
+  }
+
+  @override
+  String get byokPreviewSizeNote =>
+      'Serileştirilmiş boyuta Gemini için kodlanan görsel verileri de dahildir.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'Ek $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'Görsel önizlemesi kullanılamıyor';
+
+  @override
+  String get byokPreviewSend => 'Gemini\'ye gönder';
+
+  @override
+  String get byokSettingsModelHint => 'Seçilen modelin tam kimliğini girin';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API anahtarı';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'Kaydetmek veya değiştirmek için bir anahtar girin';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'Kaydedilen anahtar bir daha gösterilmez. Yapılandırmayı kaydetmek BYOK\'u etkinleştirmez veya seçilen sağlayıcıyla bağlantı kurmaz.';
+
+  @override
+  String get byokSettingsConsent =>
+      'Bir isteği onayladığımda onaylanmış iş akışı verilerinin doğrudan seçilen sağlayıcıya gönderilmesini anlıyor ve kabul ediyorum.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'Desteklenen yapay zekâ iş akışlarında $provider kullan';
+  }
+
+  @override
+  String get byokSettingsSave => 'Yapılandırmayı kaydet';
+
+  @override
+  String get byokSettingsRemoveTitle => 'Kaydedilmiş yapay zekâ sağlayıcı anahtarı kaldırılsın mı?';
+
+  @override
+  String get byokSettingsRemoveBody => 'Anahtar bu cihazdan silinecek. BYOK kapatılacak.';
+
+  @override
+  String get byokSettingsRemoveKey => 'Kaydedilmiş anahtarı kaldır';
+
+  @override
+  String get byokSettingsRetryRemoval => 'Kaldırmayı yeniden dene';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'Hedef';
+
+  @override
+  String get byokRoutineSessionLength => 'Seans süresi (dakika)';
+
+  @override
+  String get byokRoutineConstraints => 'İsteğe bağlı koşullar';
+
+  @override
+  String get byokRoutineReviewRequest => 'Rutin isteğini incele';
+
+  @override
+  String get byokRoutineSending => 'Gemini\'ye gönderiliyor…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'Bunun yerine kopyala/yapıştır kullan';
+
+  @override
+  String get byokRoutineUseGemini => 'Bunun yerine Gemini kullan';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'Rutin oluşturulamadı. Hiçbir şey eklenmedi. Tekrar deneyin veya kopyala/yapıştır kullanın.';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'Bu istek boyut sınırını aşıyor. Notlarınızı kısaltın veya kopyala/yapıştır kullanın.';
+
+  @override
+  String get byokRoutineNeedInputs => '1 ile 240 dakika arasında bir hedef ve seans süresi girin.';
+
+  @override
+  String get byokRoutineResponse => 'Oluşturulan yanıt (içe aktarmadan önce inceleyin)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'Profil yaşı, boyu ve kilosu; haftalık antrenman hedefi; yakın tarihli antrenman sayısı ve en iyi setler; mevcut spor salonu ve kullanılabilir egzersizler; hedefiniz, seans süreniz ve isteğe bağlı koşullar.';
+
+  @override
+  String get byokMealDataCategories =>
+      'Öğün/gün bağlamı; kalori ve makro hedefleri; beslenme tercihleri; öğün notlarınız; bugün kaydedilen yiyecekler.';
+
+  @override
+  String get byokMealSendFailed =>
+      'Öğün taslağı oluşturulamadı. Hiçbir şey eklenmedi veya kaydedilmedi. Tekrar deneyin ya da kopyala/yapıştır kullanın.';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'Bu öğün isteği gönderilemeyecek kadar büyük. Notlarınızı kısaltın ya da kopyala/yapıştır kullanın.';
+
+  @override
+  String get byokFoodSourceHint =>
+      'Yiyecek adını, besin etiketi metnini veya URL\'yi girin; isterseniz bir fotoğraf da ekleyin.';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious bu URL\'yi açmaz. Gönderirseniz URL metni doğrudan Gemini\'ye iletilir.';
+
+  @override
+  String get byokFoodDataCategories =>
+      'Girdiğiniz yiyecek adı, etiket metni veya URL; isteğe bağlı olarak meta verileri kaldırılmış tek bir yiyecek fotoğrafı.';
+
+  @override
+  String get byokFoodSendFailed =>
+      'Yiyecek bilgileri oluşturulamadı. Hiçbir şey kaydedilmedi. Tekrar deneyin ya da kopyala/yapıştır kullanın.';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'Bu yiyecek isteği gönderilemeyecek kadar büyük. Metni kısaltın, daha küçük bir fotoğraf seçin ya da kopyala/yapıştır kullanın.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

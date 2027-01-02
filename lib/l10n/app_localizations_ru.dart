@@ -2349,6 +2349,252 @@ class AppLocalizationsRu extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => 'Проверить запрос';
+
+  @override
+  String get byokPreviewDisclosure =>
+      'Этот запрос будет отправлен напрямую в Gemini только после выбора команды «Отправить».';
+
+  @override
+  String get byokPreviewDataSummary => 'Сводка данных приложения';
+
+  @override
+  String get byokPreviewSystemInstruction => 'Системная инструкция';
+
+  @override
+  String get byokPreviewUserContent => 'Пользовательские данные';
+
+  @override
+  String get byokPreviewRequestDetails => 'Сведения о запросе';
+
+  @override
+  String get byokPreviewProvider => 'Поставщик';
+
+  @override
+  String get byokPreviewModel => 'Модель';
+
+  @override
+  String get byokPreviewEndpoint => 'Конечная точка';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return 'Текст запроса · $bytes байт UTF-8';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return 'Сериализованный запрос · $bytes байт';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · до $tokens токенов';
+  }
+
+  @override
+  String get byokPreviewSizeNote =>
+      'В сериализованный размер входят и закодированные для Gemini данные изображений.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return 'Вложение $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => 'Предпросмотр изображения недоступен';
+
+  @override
+  String get byokPreviewSend => 'Отправить в Gemini';
+
+  @override
+  String get byokSettingsModelHint => 'Введите точный идентификатор выбранной модели';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return 'Ключ API $provider';
+  }
+
+  @override
+  String get byokSettingsKeyHint => 'Введите ключ для сохранения или замены';
+
+  @override
+  String get byokSettingsKeyNotice =>
+      'Сохранённый ключ больше не будет показан. Сохранение конфигурации не включает BYOK и не связывается с выбранным провайдером.';
+
+  @override
+  String get byokSettingsConsent =>
+      'Я понимаю и согласен(на), что подтверждённые данные рабочего процесса будут отправлены напрямую выбранному провайдеру после подтверждения запроса.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return 'Использовать $provider для поддерживаемых ИИ-сценариев';
+  }
+
+  @override
+  String get byokSettingsSave => 'Сохранить конфигурацию';
+
+  @override
+  String get byokSettingsRemoveTitle => 'Удалить сохранённый ключ ИИ-провайдера?';
+
+  @override
+  String get byokSettingsRemoveBody => 'Ключ будет удалён с этого устройства. BYOK будет выключен.';
+
+  @override
+  String get byokSettingsRemoveKey => 'Удалить сохранённый ключ';
+
+  @override
+  String get byokSettingsRetryRemoval => 'Повторить удаление';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => 'Цель';
+
+  @override
+  String get byokRoutineSessionLength => 'Длительность тренировки (минуты)';
+
+  @override
+  String get byokRoutineConstraints => 'Дополнительные условия';
+
+  @override
+  String get byokRoutineReviewRequest => 'Проверить запрос плана';
+
+  @override
+  String get byokRoutineSending => 'Отправка в Gemini…';
+
+  @override
+  String get byokRoutineUseCopyPaste => 'Вместо этого использовать копирование и вставку';
+
+  @override
+  String get byokRoutineUseGemini => 'Использовать Gemini';
+
+  @override
+  String get byokRoutineSendFailed =>
+      'Не удалось создать план. Ничего не добавлено. Попробуйте ещё раз или используйте копирование и вставку.';
+
+  @override
+  String get byokRoutineRequestTooLarge =>
+      'Запрос превышает допустимый размер. Сократите заметки или используйте копирование и вставку.';
+
+  @override
+  String get byokRoutineNeedInputs => 'Укажите цель и длительность тренировки от 1 до 240 минут.';
+
+  @override
+  String get byokRoutineResponse => 'Созданный ответ (проверьте перед импортом)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      'Возраст, рост и вес; недельная цель тренировок; недавние тренировки и лучшие подходы; текущий зал и доступные упражнения; ваша цель, длительность тренировки и дополнительные условия.';
+
+  @override
+  String get byokMealDataCategories =>
+      'Контекст приёма пищи/дня; цели по калориям и макронутриентам; пищевые предпочтения; заметки о еде; продукты, записанные сегодня.';
+
+  @override
+  String get byokMealSendFailed =>
+      'Не удалось создать черновик блюда. Ничего не добавлено и не сохранено. Попробуйте ещё раз или используйте копирование и вставку.';
+
+  @override
+  String get byokMealRequestTooLarge =>
+      'Запрос о еде слишком велик для отправки. Сократите заметки или используйте копирование и вставку.';
+
+  @override
+  String get byokFoodSourceHint =>
+      'Введите название продукта, текст пищевой этикетки или URL; также можно добавить фото.';
+
+  @override
+  String get byokFoodUrlNotFetched =>
+      'Jesselicious не открывает этот URL. При отправке текст ссылки передаётся напрямую в Gemini.';
+
+  @override
+  String get byokFoodDataCategories =>
+      'Введённое название продукта, текст этикетки или URL; при желании одно фото продукта без метаданных.';
+
+  @override
+  String get byokFoodSendFailed =>
+      'Не удалось создать данные о продукте. Ничего не сохранено. Попробуйте ещё раз или используйте копирование и вставку.';
+
+  @override
+  String get byokFoodRequestTooLarge =>
+      'Запрос о продукте слишком велик. Сократите текст, выберите фото поменьше или используйте копирование и вставку.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

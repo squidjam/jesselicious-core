@@ -2221,6 +2221,238 @@ class AppLocalizationsKo extends AppLocalizations {
       'Connected AI is always opt-in. In this copy-and-paste flow, Jesselicious sends nothing: you choose what to paste into an assistant and what answer to bring back. Any future in-app connection will show exactly what it sends before you approve it.';
 
   @override
+  String get byokPreviewTitle => '요청 검토';
+
+  @override
+  String get byokPreviewDisclosure => '보내기를 선택한 경우에만 이 요청이 Gemini로 직접 전송됩니다.';
+
+  @override
+  String get byokPreviewDataSummary => '앱 데이터 요약';
+
+  @override
+  String get byokPreviewSystemInstruction => '시스템 지침';
+
+  @override
+  String get byokPreviewUserContent => '사용자 콘텐츠';
+
+  @override
+  String get byokPreviewRequestDetails => '요청 세부정보';
+
+  @override
+  String get byokPreviewProvider => '제공업체';
+
+  @override
+  String get byokPreviewModel => '모델';
+
+  @override
+  String get byokPreviewEndpoint => '엔드포인트';
+
+  @override
+  String byokPreviewPromptBytes(int bytes) {
+    return '프롬프트 텍스트 · $bytes UTF-8 바이트';
+  }
+
+  @override
+  String byokPreviewSerializedBytes(int bytes) {
+    return '직렬화된 요청 · $bytes바이트';
+  }
+
+  @override
+  String byokPreviewOutputTokens(int tokens) {
+    return 'JSON · 최대 $tokens개 토큰';
+  }
+
+  @override
+  String get byokPreviewSizeNote => '직렬화된 크기에는 Gemini용으로 인코딩된 이미지 데이터가 포함됩니다.';
+
+  @override
+  String byokPreviewAttachmentTitle(int index) {
+    return '첨부 파일 $index';
+  }
+
+  @override
+  String get byokPreviewImageUnavailable => '이미지 미리보기를 사용할 수 없습니다';
+
+  @override
+  String get byokPreviewSend => 'Gemini로 보내기';
+
+  @override
+  String get byokSettingsModelHint => '선택한 모델의 정확한 ID를 입력하세요';
+
+  @override
+  String byokSettingsProviderApiKey(String provider) {
+    return '$provider API 키';
+  }
+
+  @override
+  String get byokSettingsKeyHint => '저장하거나 교체할 키를 입력하세요';
+
+  @override
+  String get byokSettingsKeyNotice => '저장된 키는 다시 표시되지 않습니다. 구성을 저장해도 BYOK가 켜지거나 선택한 제공업체에 연결되지 않습니다.';
+
+  @override
+  String get byokSettingsConsent => '요청을 확인할 때 승인된 워크플로 데이터가 선택한 제공업체로 직접 전송되는 것에 동의합니다.';
+
+  @override
+  String byokSettingsUseProvider(String provider) {
+    return '지원되는 AI 워크플로에 $provider 사용';
+  }
+
+  @override
+  String get byokSettingsSave => '구성 저장';
+
+  @override
+  String get byokSettingsRemoveTitle => '저장된 AI 제공업체 키를 삭제할까요?';
+
+  @override
+  String get byokSettingsRemoveBody => '키가 이 기기에서 삭제되고 BYOK가 꺼집니다.';
+
+  @override
+  String get byokSettingsRemoveKey => '저장된 키 삭제';
+
+  @override
+  String get byokSettingsRetryRemoval => '삭제 다시 시도';
+
+  @override
+  String get byokSettingsTitle => 'AI provider';
+
+  @override
+  String byokSettingsInvalidModel(String provider) {
+    return 'Enter a valid $provider model ID.';
+  }
+
+  @override
+  String get byokSettingsStorageUnavailable =>
+      'Secure storage is unavailable. The requested action could not be completed.';
+
+  @override
+  String get byokSettingsConfigSaved => 'Configuration saved. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsKeySaved => 'Key saved in secure storage. BYOK remains off until you enable it.';
+
+  @override
+  String get byokSettingsByokOff => 'BYOK is off. The saved key was not removed.';
+
+  @override
+  String get byokSettingsConsentNeeded => 'Review and accept the provider disclosure before enabling BYOK.';
+
+  @override
+  String get byokSettingsSaveBeforeEnable => 'Save the model configuration before enabling BYOK.';
+
+  @override
+  String byokSettingsKeyNeeded(String provider) {
+    return 'Save an API key for $provider before enabling BYOK.';
+  }
+
+  @override
+  String byokSettingsEnabled(String provider) {
+    return '$provider is enabled for supported AI workflows.';
+  }
+
+  @override
+  String get byokSettingsKeyRemoved => 'Saved API key removed.';
+
+  @override
+  String get byokSettingsRemovalFailed => 'Key removal failed. BYOK is off; retry removal.';
+
+  @override
+  String get byokSettingsResetRemovalFailed =>
+      'App data was reset, but the saved provider key could not be removed.';
+
+  @override
+  String get byokSettingsTestConnection => 'Test connection';
+
+  @override
+  String byokSettingsKeyHelp(String provider) {
+    return 'Create a $provider API key on its official site, then return here. Saving the key does not enable BYOK.';
+  }
+
+  @override
+  String byokSettingsGetKey(String provider) {
+    return 'Get $provider API key';
+  }
+
+  @override
+  String get byokSettingsKeyHelpUnavailable =>
+      'Could not open the provider key guide. Open the provider\'s official site in your browser.';
+
+  @override
+  String get byokTestDataCategory =>
+      'Fixed test prompt only; no profile, workout, nutrition, notes, or image data is included. Uses your saved provider key; quota or cost may apply.';
+
+  @override
+  String get byokTestSend => 'Run connection test';
+
+  @override
+  String get byokTestSuccess => 'Connection test succeeded. BYOK settings were not changed.';
+
+  @override
+  String get byokTestFailed =>
+      'Connection test failed or returned an unexpected response. Check the key and model.';
+
+  @override
+  String get byokRoutineGoal => '목표';
+
+  @override
+  String get byokRoutineSessionLength => '세션 시간(분)';
+
+  @override
+  String get byokRoutineConstraints => '선택 조건';
+
+  @override
+  String get byokRoutineReviewRequest => '루틴 요청 검토';
+
+  @override
+  String get byokRoutineSending => 'Gemini로 전송 중…';
+
+  @override
+  String get byokRoutineUseCopyPaste => '대신 복사/붙여넣기 사용';
+
+  @override
+  String get byokRoutineUseGemini => '대신 Gemini 사용';
+
+  @override
+  String get byokRoutineSendFailed => '루틴을 만들지 못했습니다. 추가된 항목은 없습니다. 다시 시도하거나 복사/붙여넣기를 사용하세요.';
+
+  @override
+  String get byokRoutineRequestTooLarge => '요청이 크기 제한을 초과합니다. 메모를 줄이거나 복사/붙여넣기를 사용하세요.';
+
+  @override
+  String get byokRoutineNeedInputs => '목표와 1~240분의 세션 시간을 입력하세요.';
+
+  @override
+  String get byokRoutineResponse => '생성된 응답(가져오기 전에 검토)';
+
+  @override
+  String get byokRoutineDataCategories =>
+      '프로필의 나이·키·체중, 주간 운동 목표, 최근 운동 횟수와 최고 세트, 현재 체육관과 이용 가능한 운동 목록, 목표·세션 시간·선택 조건.';
+
+  @override
+  String get byokMealDataCategories => '식사/하루 맥락, 칼로리 및 영양소 목표, 식단 선호, 식사 메모, 오늘 기록한 음식.';
+
+  @override
+  String get byokMealSendFailed => '식사 초안을 만들지 못했습니다. 추가하거나 저장한 내용은 없습니다. 다시 시도하거나 복사/붙여넣기를 사용하세요.';
+
+  @override
+  String get byokMealRequestTooLarge => '식사 요청이 너무 커서 보낼 수 없습니다. 메모를 줄이거나 복사/붙여넣기를 사용하세요.';
+
+  @override
+  String get byokFoodSourceHint => '음식 이름, 영양 라벨 텍스트 또는 URL을 입력하세요. 사진도 추가할 수 있습니다.';
+
+  @override
+  String get byokFoodUrlNotFetched => 'Jesselicious는 이 URL을 열지 않습니다. 보내면 URL 텍스트가 Gemini로 직접 전송됩니다.';
+
+  @override
+  String get byokFoodDataCategories => '입력한 음식 이름, 라벨 텍스트 또는 URL; 선택적으로 메타데이터를 제거하고 정규화한 음식 사진 한 장.';
+
+  @override
+  String get byokFoodSendFailed => '음식 정보를 만들지 못했습니다. 저장된 내용은 없습니다. 다시 시도하거나 복사/붙여넣기를 사용하세요.';
+
+  @override
+  String get byokFoodRequestTooLarge => '음식 요청이 너무 커서 보낼 수 없습니다. 텍스트를 줄이거나 더 작은 사진을 선택하거나 복사/붙여넣기를 사용하세요.';
+
+  @override
   String aiMissing(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

@@ -1780,7 +1780,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => 'Ini bukan perangkat medis.';
+  String get aboutMedicalDevice => 'Perangkat lunak ini bukan perangkat medis.';
 
   @override
   String get aboutMedicalDeviceWhy =>

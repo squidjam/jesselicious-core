@@ -1813,7 +1813,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => 'هذا ليس جهازًا طبيًا.';
+  String get aboutMedicalDevice => 'هذا البرنامج ليس جهازًا طبيًا.';
 
   @override
   String get aboutMedicalDeviceWhy =>

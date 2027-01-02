@@ -1828,7 +1828,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => 'Dies ist kein Medizinprodukt.';
+  String get aboutMedicalDevice => 'Diese Software ist kein Medizinprodukt.';
 
   @override
   String get aboutMedicalDeviceWhy =>

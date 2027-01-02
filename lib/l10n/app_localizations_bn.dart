@@ -1831,7 +1831,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => 'এটি কোনো চিকিৎসা ডিভাইস নয়।';
+  String get aboutMedicalDevice => 'এই সফ্টওয়্যারটি কোনো চিকিৎসা যন্ত্র নয়।';
 
   @override
   String get aboutMedicalDeviceWhy =>

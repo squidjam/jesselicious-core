@@ -1776,7 +1776,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => 'Đây không phải là thiết bị y tế.';
+  String get aboutMedicalDevice => 'Phần mềm này không phải là thiết bị y tế.';
 
   @override
   String get aboutMedicalDeviceWhy =>

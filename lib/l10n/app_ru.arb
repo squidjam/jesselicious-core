@@ -480,7 +480,7 @@
   "fullyOfflineWhy": "Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.",
   "yoursToTake": "Данные — твои",
   "yoursToTakeWhy": "Export a copy whenever you like, or delete your local data after confirming the action.",
-  "aboutMedicalDevice": "Это не медицинское устройство.",
+  "aboutMedicalDevice": "Это программное обеспечение не является медицинским изделием.",
   "aboutMedicalDeviceWhy": "Отслеживание, оценки и научные данные носят информационный характер и не диагностируют, не лечат и не предотвращают заболевания.",
   "whatsInside": "ЧТО ВНУТРИ",
   "exercisesInside": "{n} упражнений",

@@ -1756,7 +1756,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => '这不是医疗器械。';
+  String get aboutMedicalDevice => '本软件不是医疗器械。';
 
   @override
   String get aboutMedicalDeviceWhy => '记录、估算和证据仅供参考，不能诊断、治疗或预防任何状况。';

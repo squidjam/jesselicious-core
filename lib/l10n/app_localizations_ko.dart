@@ -1784,7 +1784,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Export a copy whenever you like, or delete your local data after confirming the action.';
 
   @override
-  String get aboutMedicalDevice => '이 앱은 의료기기가 아닙니다.';
+  String get aboutMedicalDevice => '이 소프트웨어는 의료기기가 아닙니다.';
 
   @override
   String get aboutMedicalDeviceWhy => '기록, 추정치 및 근거 자료는 참고용이며 질환을 진단, 치료 또는 예방하지 않습니다.';

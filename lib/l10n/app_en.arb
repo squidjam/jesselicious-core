@@ -593,7 +593,7 @@
   "fullyOfflineWhy": "Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.",
   "yoursToTake": "Your data is yours",
   "yoursToTakeWhy": "Export a copy whenever you like, or delete your local data after confirming the action.",
-  "aboutMedicalDevice": "This is not a medical device.",
+  "aboutMedicalDevice": "This software is not a medical device.",
   "aboutMedicalDeviceWhy": "Tracking, estimates, and evidence are informational and do not diagnose, treat, or prevent a condition.",
   "whatsInside": "WHAT'S INSIDE",
   "exercisesInside": "{n} exercises",

@@ -29,6 +29,23 @@ void main() {
     expect(t.aiIntro, contains('Connected AI is always opt-in'));
   });
 
+  test('medical-device disclaimer is translated for every supported language', () {
+    final englishDisclaimer = lookupAppLocalizations(const Locale('en')).aboutMedicalDevice;
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      final disclaimer = lookupAppLocalizations(locale).aboutMedicalDevice;
+      if (locale.languageCode == 'en') {
+        expect(disclaimer, englishDisclaimer);
+      } else {
+        expect(
+          disclaimer,
+          isNot(englishDisclaimer),
+          reason: 'Missing localized medical-device disclaimer for $locale',
+        );
+      }
+    }
+  });
+
   testWidgets('about page retains Jesselicious identity and local information', (tester) async {
     setAppLanguage('en');
     await tester.pumpWidget(

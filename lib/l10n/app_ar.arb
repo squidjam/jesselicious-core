@@ -480,7 +480,7 @@
   "fullyOfflineWhy": "Core training features work without a connection. Connected services and integrations are optional, off until you enable them, and must explain what data they send.",
   "yoursToTake": "بياناتك ملكك",
   "yoursToTakeWhy": "Export a copy whenever you like, or delete your local data after confirming the action.",
-  "aboutMedicalDevice": "هذا ليس جهازًا طبيًا.",
+  "aboutMedicalDevice": "هذا البرنامج ليس جهازًا طبيًا.",
   "aboutMedicalDeviceWhy": "التتبع والتقديرات والأدلة معلوماتية ولا تشخّص حالة أو تعالجها أو تمنعها.",
   "whatsInside": "المحتوى",
   "exercisesInside": "{n} تمارين",

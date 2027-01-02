@@ -172,6 +172,9 @@ for network features, including optional cloud sync. Health Connect access is
 opt-in. Other permissions support features such as media capture, rest-timer
 notifications, and widgets.
 
+This software is not a medical device. Tracking, estimates, and evidence are
+informational and do not diagnose, treat, or prevent a condition.
+
 ## Read-only MCP server
 
 The separate `mcp/` Dart package can expose a local training log through six
